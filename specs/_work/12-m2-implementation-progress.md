@@ -270,3 +270,19 @@ Início do encontro resolve hint de URL na agenda própria vigente/paciente exib
 Resultado terminal final:30/30 Firefox (16 FE-022+10 FE-021+4 MFA), `/tmp/vidaplena-fe022-final-browser.log`, processo36164 saída0; primeira revisão30/30 também aprovada, conjuntos sobrepostos. Corrigida falha real de navegação22/23 da rodada inicial, sem enfraquecer teste.35/35 integrações HTTP/PostgreSQL (13 BE-036+12 BE-035+10 BE-043), `/tmp/vidaplena-fe022-backend.log`, processo11788 saída0;31/31 Node e2/2 Vitest, processos63950/20729 saída0; cliente HTTP7/7. Lint final111 frontend/344 backend sem erro. Telas820/360px escuras e foco/overflow/textarea160px conferidos, imagens `/tmp/vidaplena-fe022-{820,360}-dark.png` revisadas. Sem tsc/build/banco/.env/caixa reais, deploy ou push. PostgreSQL descartável vp-m1-postgres-test reiniciado para as integrações.
 
 4/4 aceites+2/2 DoD FE-022 verificados no escopo local; treino RNF-004/90% com pessoas de FE-021 e leitor de tela/validação clínica/assinatura jurídica permanecem sem comprovação. Testes de browser simulam API,35 integrações provam backend separado; não afirmar browser/API real ou nova regressão global156/156. Próxima FE-023; restam9 FE a implementar e integrações/homologações explícitas. Objetivo integral M2 permanece ativo, sem M3.
+
+
+## FE-023 — início em03/12/2026
+
+HEAD1392ee6, worktree limpa. Spec38 linhas lida integralmente (primeira à última), contrato alerts/P-63 e DRS RF-018/DS §§18.1/21/32 relidos no disco. BE-037 use case170 linhas e schemas/rotas consultados integralmente. P-72 antes do código. Plano: serviço/schema Zod compartilhado pelo header, detalhes expansíveis com paginação/estado/autoria/histórico, criação/confirmar/desativação versionadas e renovação do header sem desmontar rascunho FE-022; testes de erro/conflito/RBAC/pré/urgência/acessibilidade e regressão.9 FE em escopo, sem M3.
+
+
+## FE-023 — fechamento local em03/12/2026
+
+Serviço/schema Zod único de alerta reutilizado pelo header; detalhe expansível com paginação/filtro no servidor, autoria/data, relatos sem confirmação implícita, histórico criado/confirmado/desativado e motivo. Criação, confirmação explícita e desativação enviam contrato/versionamento BE-037, sem DELETE/PATCH de original. Pós/urgência só leitura, pré somente ativos/sem histórico. Fluxo de prescrição será ligado em FE-024.
+
+Renovação do resumo não desmonta editor FE-022: callback/contexto estáveis e atualização apenas de alertas, mantendo guard/timer de acesso. Negativa/contrato inválido remove dados clínicos; falha de rede sinaliza resumo não atualizado e preserva digitação/formulário. Resposta incerta não dispara segundo POST, pede conferir lista; erro409 conserva justificativa e exige versão reconsultada.
+
+13/13 específicas e39/39 Firefox no lote com FE-021/022, processo22846 saída0 (`/tmp/vidaplena-fe023-browser.log`). Revisão visual1/1 com foco dentro do viewport, processo77669 saída0 (`/tmp/vidaplena-fe023-visual-review.log`), corrige apenas captura de artefato: filtro grayscale no HTML truncava full-page Firefox; screenshots de viewport mostram header/ações/estado, sem alterar UI do produto. Imagem `/tmp/vidaplena-fe023-360-grayscale.png` revisada; texto, badges e autoria legíveis em cinza. Lint114 sem alterações (`/tmp/vidaplena-fe023-lint.log`), sem tsc/build/DB real. BE-037 código não alterado, evidência de persistência/guard permanece nos testes de backend anteriores.
+
+Spec38, BE-037 use case170, schema62 e router86 lidos integralmente da primeira à última; fonte DS/DRS e shared lidas por seção indicada. Aceites1–3 e DoD implementados; quarto aceite mantém ensaio manual com leitor de tela, embora texto/ARIA/teclado/cinza estejam automatizados. 8 FE ainda a implementar (FE-024–029/040/041), além de ligações/homologações explícitas. M2 integral continua ativa, sem M3.

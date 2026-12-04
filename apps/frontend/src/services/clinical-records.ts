@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ApiError, apiClient } from './api-client'
+import { clinicalAlertSummary } from './clinical-alerts'
 
 export const clinicalTimelineTypes = [
   'encounter',
@@ -18,18 +19,7 @@ const encounter = z.object({
   startedAt: z.iso.datetime(),
   endedAt: z.iso.datetime().nullable(),
 })
-const alert = z.object({
-  id: z.uuid(),
-  patientId: z.uuid(),
-  kind: z.enum(['allergy', 'condition', 'continuous_medication', 'other']),
-  term: z.string(),
-  substanceCode: z.string().nullable(),
-  verificationState: z.enum(['reported', 'confirmed']),
-  active: z.literal(true),
-  version: z.number().int().positive(),
-  author: named,
-  date: z.iso.datetime(),
-})
+const alert = clinicalAlertSummary.extend({ active: z.literal(true) })
 const header = z.object({
   recordId: z.uuid(),
   recordNumber: z.string(),

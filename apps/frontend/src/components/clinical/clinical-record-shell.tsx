@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {
   createContext,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -15,6 +16,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { ApiError } from '@/services/api-client'
+import { clinicalAlertLabels } from '@/services/clinical-alerts'
 import {
   type ClinicalHeader,
   clinicalRecords,
@@ -33,18 +35,13 @@ type RecordContext = {
   serverNow: string
   reload: () => void
   fail: (error: unknown) => void
+  refreshAlerts: () => Promise<void>
 }
 const RecordContext = createContext<RecordContext | null>(null)
 export function useClinicalRecord() {
   const value = useContext(RecordContext)
   if (!value) throw new Error('Contexto clínico ausente')
   return value
-}
-const alertLabel = {
-  allergy: 'Alergia',
-  condition: 'Condição crítica',
-  continuous_medication: 'Medicamento contínuo',
-  other: 'Alerta',
 }
 function RecordSkeleton() {
   return (
@@ -90,7 +87,31 @@ export function ClinicalRecordShell({
       serverNow: string
       epoch: number
     } | null>(null),
-    [error, setError] = useState<unknown>(null)
+    [error, setError] = useState<unknown>(null),
+    [alertsError, setAlertsError] = useState(false)
+  const fail = useCallback((failure: unknown) => {
+    setData(null)
+    setError(failure)
+  }, [])
+  const refreshAlerts = useCallback(async () => {
+    try {
+      const current = await clinicalRecords.header(patientId)
+      setAlertsError(false)
+      setData((value) =>
+        value?.epoch === epoch
+          ? { ...value, header: { ...value.header, alerts: current.alerts } }
+          : value,
+      )
+    } catch (failure) {
+      if (
+        failure instanceof ApiError &&
+        [401, 403, 404, 502].includes(failure.status)
+      )
+        fail(failure)
+      else setAlertsError(true)
+      throw failure
+    }
+  }, [patientId, epoch, fail])
   useEffect(() => {
     if (!allowed || !valid) return
     const controller = new AbortController()
@@ -110,6 +131,7 @@ export function ClinicalRecordShell({
           return
         }
         setData({ header, ...context, epoch })
+        setAlertsError(false)
         timer = setTimeout(
           () => {
             if (active) {
@@ -205,10 +227,8 @@ export function ClinicalRecordShell({
       value={{
         ...data,
         reload: () => setEpoch((v) => v + 1),
-        fail: (failure) => {
-          setData(null)
-          setError(failure)
-        },
+        fail,
+        refreshAlerts,
       }}
     >
       <div className="space-y-6">
@@ -270,7 +290,11 @@ export function ClinicalRecordShell({
                   />
                   <div className="min-w-0 text-sm">
                     <p className="break-words font-semibold">
-                      {alertLabel[a.kind]}: {a.term}
+                      {clinicalAlertLabels[a.kind]}: {a.term}
+                    </p>
+                    <p className="mt-1 text-xs">
+                      Registrado por {a.author.name} ·{' '}
+                      {clinicalDate(a.date, data.clinicTimeZone)}
                     </p>
                     <p className="mt-0.5 text-xs">
                       {a.verificationState === 'reported'
@@ -281,6 +305,15 @@ export function ClinicalRecordShell({
                 </li>
               ))}
             </ul>
+          )}
+          {alertsError && (
+            <p
+              role="alert"
+              className="rounded-xl bg-status-warning-background p-3 text-sm text-status-warning-foreground"
+            >
+              Não foi possível atualizar o resumo dos alertas. Confira os
+              detalhes e tente atualizar antes de tomar decisões clínicas.
+            </p>
           )}
           <p className="flex items-start gap-2 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
             <ShieldCheck

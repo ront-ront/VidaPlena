@@ -2,7 +2,7 @@
 
 - **Software:** front
 - **Milestone:** M2 Prontuário
-- **Status:** pendente
+- **Status:** implementada localmente; integração FE-024 e ensaio manual com leitor de tela pendentes
 - **Depende de:** FE-021, BE-037
 - **Requisitos cobertos:** RF-018, UI-010, UI-012
 
@@ -22,17 +22,23 @@ Ler Design System §§18.1/21/32, `specs/frontend/design-system.md`, `specs/shar
 - Ação de prescrever navega FE-024, que recebe alerta da API; não calcular compatibilidade só no cliente.
 
 ## 5. Critérios de aceite
-- [ ] Dado alerta ativo, quando abrir qualquer atendimento autorizado, então header o mostra com texto/ícone e dados de autoria.
-- [ ] Dado relato ainda não confirmado, quando exibir, então rótulo impede confusão com alerta validado.
-- [ ] Dada desativação sem motivo, quando tentar, então formulário bloqueia envio; após sucesso, histórico ainda mostra evento anterior.
+- [x] Dado alerta ativo, quando abrir qualquer atendimento autorizado, então header o mostra com texto/ícone e dados de autoria.
+- [x] Dado relato ainda não confirmado, quando exibir, então rótulo impede confusão com alerta validado.
+- [x] Dada desativação sem motivo, quando tentar, então formulário bloqueia envio; após sucesso, histórico ainda mostra evento anterior.
 - [ ] Dado leitor de tela/escala de cinza, quando ler alerta, então severidade/estado continuam compreensíveis.
 
 ## 6. Testes esperados
 Header, CRUD sem delete, relato/confirmado, motivo, autorização, contraste/teclado e estados; lint.
 
 ## 7. Definition of Done
-- [ ] UI preserva informação crítica sem depender de cor/hover e usa FE-002.
-- [ ] Testes/lint passam; sem `tsc`.
+- [x] UI preserva informação crítica sem depender de cor/hover e usa FE-002.
+- [x] Testes/lint passam; sem `tsc`.
 
 ## 8. Suposições e pontos em aberto
 Vocabulário/associação de substância com medicamentos dependem P-13; alerta textual sem código continua visível.
+
+### Evidência local —03/12/2026
+
+13/13 Firefox específicas e39/39 no lote com FE-021/022, revisão visual1/1 e lint114 aprovados. APIs simuladas; contrato/autorização/persistência de alertas têm evidência separada de BE-037. Casos cobrem criação com header/autoria/relato, manutenção de texto da evolução durante renovação, confirmação explícita, motivo obrigatório/sem DELETE, histórico preservado, resposta perdida sem reenvio,400/retry/409/versionamento, pré/pós/urgência sem escrita, filtros/paginação, negativa sem dados anteriores e falha de renovar resumo sem perder formulário.
+
+360px em tema escuro/escala de cinza, estados por texto/ícone, foco e nomes acessíveis verificados; screenshots de viewport, pois filtro CSS no HTML causa captura full-page truncada no Firefox. O quarto aceite permanece aberto para ensaio manual com leitor de tela, sem declarar WCAG integral por automação. Ligação ao fluxo de prescrição integra FE-024 depois da rota existir; nada de compatibilidade farmacológica só no cliente.

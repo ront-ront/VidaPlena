@@ -1,3 +1,4 @@
+import { ClinicalAlertsSection } from '@/components/clinical/clinical-alerts'
 import { ClinicalTimelineView } from '@/components/clinical/clinical-timeline'
 import { EncounterEvolutionPanel } from '@/components/clinical/evolution-editor'
 export default async function PatientRecordPage({
@@ -8,6 +9,7 @@ export default async function PatientRecordPage({
   const { appointmentId } = await searchParams
   return (
     <div className="space-y-6">
+      <ClinicalAlertsSection />
       <EncounterEvolutionPanel
         appointmentId={
           typeof appointmentId === 'string' ? appointmentId : undefined
