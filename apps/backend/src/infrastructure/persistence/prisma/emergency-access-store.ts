@@ -3,6 +3,7 @@ import { ApplicationError } from '../../../application/errors/application-error'
 import type {
   EmergencyAccessStore,
   EmergencyAccessTransaction,
+  EmergencyClosure,
   EmergencyGrant,
   EmergencyReview,
   EmergencyReviewOutcome,
@@ -27,6 +28,7 @@ type StoredGrant = {
   grantedAt: Date
   expiresAt: Date
   review: StoredReview | null
+  closure: EmergencyClosure | null
 }
 export class PrismaEmergencyAccessStore implements EmergencyAccessStore {
   constructor(
@@ -58,6 +60,7 @@ export class PrismaEmergencyAccessStore implements EmergencyAccessStore {
       grantedAt: row.grantedAt,
       expiresAt: row.expiresAt,
       review: row.review ? this.review(row.review) : null,
+      closure: row.closure,
     }
   }
   transaction<T>(
@@ -81,14 +84,25 @@ export class PrismaEmergencyAccessStore implements EmergencyAccessStore {
                 `emergency_access:${id}`,
               ),
             },
-            include: { review: true },
+            include: { review: true, closure: true },
           }),
         )
       },
+      emergencyPatient: async (id) => {
+        const row = await tx.patientProfile.findFirst({
+          where: { id, status: 'active' },
+          select: { id: true, fullName: true },
+        })
+        return row ? { id: row.id, name: row.fullName } : null
+      },
+      closeEmergency: (grantId, closedByUserId, closedAt) =>
+        tx.emergencyAccessClosure.create({
+          data: { grantId, closedByUserId, closedAt },
+        }),
       emergencyById: async (id) => {
         const row = await tx.emergencyAccessGrant.findUnique({
           where: { id },
-          include: { review: true },
+          include: { review: true, closure: true },
         })
         return row ? this.grant(row) : null
       },
@@ -98,6 +112,7 @@ export class PrismaEmergencyAccessStore implements EmergencyAccessStore {
             professionalId,
             patientId,
             grantedAt: { lte: now },
+            closure: null,
             expiresAt: { gt: now },
             OR: [
               { review: null },
@@ -105,7 +120,7 @@ export class PrismaEmergencyAccessStore implements EmergencyAccessStore {
             ],
           },
           orderBy: [{ expiresAt: 'desc' }, { id: 'desc' }],
-          include: { review: true },
+          include: { review: true, closure: true },
         })
         return row ? this.grant(row) : null
       },
@@ -162,7 +177,7 @@ export class PrismaEmergencyAccessStore implements EmergencyAccessStore {
           },
           orderBy: [{ grantedAt: 'desc' }, { id: 'desc' }],
           take: 31,
-          include: { review: true },
+          include: { review: true, closure: true },
         })
         return {
           items: rows.slice(0, 30).map((row) => this.grant(row)),

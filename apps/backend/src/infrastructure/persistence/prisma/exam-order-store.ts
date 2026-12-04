@@ -28,7 +28,7 @@ export class PrismaExamOrderStore implements ExamOrderStore {
         c."source"='substitution' OR
         (c."source"='appointment' AND EXISTS(SELECT 1 FROM "Appointment" a WHERE a."id"=c."sourceAppointmentId" AND a."patientId"=c."patientId" AND a."professionalId"=c."professionalId" AND a."status"<>'cancelled' AND a."startsAt"<=${now})) OR
         (c."source"='shared_case' AND EXISTS(SELECT 1 FROM "CareLink" parent JOIN "Appointment" a ON a."id"=parent."sourceAppointmentId" WHERE parent."id"=c."parentLinkId" AND parent."patientId"=c."patientId" AND parent."source"='appointment' AND parent."status"='active' AND parent."startsAt"<=${now} AND parent."endsAt">${now} AND a."patientId"=parent."patientId" AND a."professionalId"=parent."professionalId" AND a."status"<>'cancelled' AND a."startsAt"<=${now}))
-      )) OR EXISTS(SELECT 1 FROM "EmergencyAccessGrant" g WHERE g."patientId"=r."patientId" AND g."professionalId"=${professionalId}::uuid AND g."grantedAt"<=${now} AND g."expiresAt">${now} AND NOT EXISTS(SELECT 1 FROM "EmergencyAccessReview" review WHERE review."grantId"=g."id" AND review."outcome"='rejected'))
+      )) OR EXISTS(SELECT 1 FROM "EmergencyAccessGrant" g WHERE g."patientId"=r."patientId" AND g."professionalId"=${professionalId}::uuid AND g."grantedAt"<=${now} AND g."expiresAt">${now} AND NOT EXISTS(SELECT 1 FROM "EmergencyAccessClosure" closure WHERE closure."grantId"=g."id") AND NOT EXISTS(SELECT 1 FROM "EmergencyAccessReview" review WHERE review."grantId"=g."id" AND review."outcome"='rejected'))
     )`
   }
   scope(tx: Prisma.TransactionClient): ExamOrderTransaction {

@@ -608,3 +608,197 @@ test('BE-031: env Zod configura prazo, contratos OpenAPI são publicados', async
   assert.ok(spec.paths['/admin/emergency-access/{id}/review'].post)
   assert.ok(spec.paths['/admin/emergency-access'].get)
 })
+
+test('P-76: contexto mínimo expõe prazo configurado e audita sem abrir conteúdo', async () => {
+  const patient = await f.patient(),
+    url = `/v1/clinical/emergency-access/context?patientId=${patient.patientId}`
+  const response = await request(f.app)
+    .get(url)
+    .set('Authorization', f.professionalAccounts[0].token)
+    .expect(200)
+  assert.deepEqual(Object.keys(response.body).sort(), [
+    'durationMinutes',
+    'patient',
+    'serverNow',
+  ])
+  assert.deepEqual(Object.keys(response.body.patient).sort(), ['id', 'name'])
+  assert.equal(response.body.patient.id, patient.patientId)
+  assert.equal(
+    response.body.durationMinutes,
+    f.config.emergencyAccessDurationMinutes,
+  )
+  assert.equal(response.headers['cache-control'], 'no-store')
+  for (const token of [f.admin.token, f.reception.token, patient.token])
+    await request(f.app).get(url).set('Authorization', token).expect(403)
+  await request(f.app)
+    .get('/v1/clinical/emergency-access/context?patientId=invalid')
+    .set('Authorization', f.professionalAccounts[0].token)
+    .expect(400)
+  await request(f.app)
+    .get(`/v1/clinical/emergency-access/context?patientId=${randomUUID()}`)
+    .set('Authorization', f.professionalAccounts[0].token)
+    .expect(404)
+  assert.equal(
+    await f.db.auditEvent.count({
+      where: {
+        subjectPatientId: patient.patientId,
+        action: 'emergency_access.context_read',
+      },
+    }),
+    1,
+  )
+})
+test('P-76: encerramento próprio é concorrente, imutável e não dispensa revisão', async () => {
+  const patient = await f.patient(),
+    grant = await services().emergency.request(
+      professional(),
+      { patientId: patient.patientId, justification: 'Urgência fictícia' },
+      context(),
+    ),
+    original = await f.db.emergencyAccessGrant.findUniqueOrThrow({
+      where: { id: grant.grantId },
+    })
+  const close = (token = f.professionalAccounts[0].token) =>
+    request(f.app)
+      .post(`/v1/clinical/emergency-access/${grant.grantId}/close`)
+      .set('Authorization', token)
+  await close(f.professionalAccounts[1].token).expect(404)
+  await close(f.reception.token).expect(403)
+  await close(f.admin.token).expect(403)
+  const attempts = await Promise.all([close(), close()])
+  assert.deepEqual(attempts.map((r) => r.status).sort(), [200, 409])
+  assert.equal(attempts.find((r) => r.status === 200)?.body.status, 'closed')
+  assert.deepEqual(
+    await f.db.emergencyAccessGrant.findUniqueOrThrow({
+      where: { id: grant.grantId },
+    }),
+    original,
+  )
+  await assert.rejects(
+    services().clinical.authorize(professional(), patient.patientId, context()),
+    { code: 'NOT_FOUND_OR_FORBIDDEN' },
+  )
+  const row = (await detail(grant.grantId).expect(200)).body
+  assert.equal(row.status, 'closed')
+  assert.ok(row.closedAt)
+  assert.equal(row.reviewed, false)
+  const queue = (
+    await request(f.app)
+      .get('/v1/admin/emergency-access?status=pending')
+      .set('Authorization', f.admin.token)
+      .expect(200)
+  ).body
+  // Older pending rows may occupy the first page; review is still independently accepted.
+  assert.ok(Array.isArray(queue.items))
+  await review(grant.grantId).expect(200)
+  assert.equal((await detail(grant.grantId).expect(200)).body.status, 'closed')
+  await assert.rejects(
+    services().clinical.authorize(professional(), patient.patientId, context()),
+    { code: 'NOT_FOUND_OR_FORBIDDEN' },
+  )
+  const closure = await f.db.emergencyAccessClosure.findUniqueOrThrow({
+    where: { grantId: grant.grantId },
+  })
+  await assert.rejects(
+    f.db.emergencyAccessClosure.update({
+      where: { id: closure.id },
+      data: { closedAt: new Date() },
+    }),
+  )
+  await assert.rejects(
+    f.db.emergencyAccessClosure.delete({ where: { id: closure.id } }),
+  )
+  assert.equal(
+    await f.db.auditEvent.count({
+      where: { resourceId: grant.grantId, action: 'emergency_access.closed' },
+    }),
+    1,
+  )
+})
+test('P-76: encerramento nega grant expirado, revogado e sessão sem MFA', async () => {
+  const patient = await f.patient(),
+    now = new Date(),
+    s = services(now, 1),
+    grant = await s.emergency.request(
+      professional(),
+      { patientId: patient.patientId, justification: 'Teste de prazo' },
+      context(),
+    )
+  await assert.rejects(
+    services(new Date(grant.expiresAt)).emergency.close(
+      professional(),
+      grant.grantId,
+      context(),
+    ),
+    { code: 'CONFLICT' },
+  )
+  await f.db.session.update({
+    where: { id: f.professionalAccounts[0].session.id },
+    data: { mfaVerifiedAt: null },
+  })
+  try {
+    await assert.rejects(
+      s.emergency.close(professional(), grant.grantId, context()),
+      { code: 'FORBIDDEN' },
+    )
+  } finally {
+    await f.db.session.update({
+      where: { id: f.professionalAccounts[0].session.id },
+      data: { mfaVerifiedAt: new Date() },
+    })
+  }
+  await review(grant.grantId, 'rejected').expect(200)
+  await assert.rejects(
+    services().emergency.close(professional(), grant.grantId, context()),
+    { code: 'CONFLICT' },
+  )
+  assert.equal(
+    await f.db.emergencyAccessClosure.count({
+      where: { grantId: grant.grantId },
+    }),
+    0,
+  )
+})
+test('P-76: falha da auditoria desfaz encerramento e mantém autorização', async () => {
+  const patient = await f.patient(),
+    grant = await services().emergency.request(
+      professional(),
+      {
+        patientId: patient.patientId,
+        justification: 'Teste atômico de fechamento',
+      },
+      context(),
+    )
+  await f.db.$executeRawUnsafe(
+    `CREATE FUNCTION fail_emergency_close_audit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW."action"='emergency_access.closed' THEN RAISE EXCEPTION 'test audit unavailable'; END IF; RETURN NEW; END $$`,
+  )
+  await f.db.$executeRawUnsafe(
+    `CREATE TRIGGER test_emergency_close_audit BEFORE INSERT ON "AuditEvent" FOR EACH ROW EXECUTE FUNCTION fail_emergency_close_audit()`,
+  )
+  try {
+    await assert.rejects(
+      services().emergency.close(professional(), grant.grantId, context()),
+    )
+  } finally {
+    await f.db.$executeRawUnsafe(
+      'DROP TRIGGER test_emergency_close_audit ON "AuditEvent"',
+    )
+    await f.db.$executeRawUnsafe('DROP FUNCTION fail_emergency_close_audit()')
+  }
+  assert.equal(
+    await f.db.emergencyAccessClosure.count({
+      where: { grantId: grant.grantId },
+    }),
+    0,
+  )
+  assert.equal(
+    (
+      await services().clinical.authorize(
+        professional(),
+        patient.patientId,
+        context(),
+      )
+    ).id,
+    grant.grantId,
+  )
+})

@@ -1,5 +1,8 @@
 import type { z } from 'zod'
 import {
+  emergencyClosedSchema,
+  emergencyContextQuery,
+  emergencyContextSchema,
   emergencyCreated,
   emergencyDetailSchema,
   emergencyGrantBody,
@@ -31,6 +34,22 @@ export const emergencyAccessOpenApiPaths = {
         content: { 'application/json': { schema: emergencyGrantBody } },
       },
       responses: { '201': response(emergencyCreated), ...errors },
+    },
+  },
+  '/clinical/emergency-access/context': {
+    get: {
+      ...shared,
+      operationId: 'readEmergencyContext',
+      requestParams: { query: emergencyContextQuery },
+      responses: { '200': response(emergencyContextSchema), ...errors },
+    },
+  },
+  '/clinical/emergency-access/{id}/close': {
+    post: {
+      ...shared,
+      operationId: 'closeOwnEmergencyAccess',
+      requestParams: { path: emergencyId },
+      responses: { '200': response(emergencyClosedSchema), ...errors },
     },
   },
   '/clinical/emergency-access/{id}': {

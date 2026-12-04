@@ -19,10 +19,13 @@ export function emergencySummary(row: EmergencyGrant, now: Date) {
     status:
       row.review?.outcome === 'rejected'
         ? 'revoked'
-        : now >= row.expiresAt
-          ? 'expired'
-          : 'active',
+        : row.closure
+          ? 'closed'
+          : now >= row.expiresAt
+            ? 'expired'
+            : 'active',
     reviewed: !!row.review,
+    closedAt: row.closure?.closedAt.toISOString() ?? null,
   }
 }
 export class ManageEmergencyAccess {
@@ -66,6 +69,60 @@ export class ManageEmergencyAccess {
         })
       throw error
     }
+  }
+  context(actor: Principal, patientId: string, context: AuditContext) {
+    return this.run(actor, context, patientId, async (tx) => {
+      const current = await this.actor(tx, actor)
+      if (!(await tx.professional(current)))
+        throw new ApplicationError('FORBIDDEN')
+      const patient = await tx.emergencyPatient(patientId)
+      if (!patient) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+      await tx.audit.append({
+        ...context,
+        actorUserId: current.userId,
+        actorRoles: current.roles,
+        action: 'emergency_access.context_read',
+        resourceType: 'PatientProfile',
+        resourceId: patientId,
+        subjectPatientId: patientId,
+        authorizationBasis: 'professional_emergency_identification',
+      })
+      return {
+        patient,
+        durationMinutes: this.durationMinutes,
+        serverNow: this.now().toISOString(),
+      }
+    })
+  }
+  close(actor: Principal, id: string, context: AuditContext) {
+    return this.run(actor, context, id, async (tx) => {
+      const current = await this.actor(tx, actor),
+        professional = await tx.professional(current)
+      if (!professional) throw new ApplicationError('FORBIDDEN')
+      await tx.lockEmergency(id)
+      const row = await tx.emergencyById(id)
+      if (!row || row.professionalId !== professional.id)
+        throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+      const now = this.now()
+      if (emergencySummary(row, now).status !== 'active' || now < row.grantedAt)
+        throw new ApplicationError('CONFLICT')
+      const event = await tx.closeEmergency(id, current.userId, now)
+      await tx.audit.append({
+        ...context,
+        actorUserId: current.userId,
+        actorRoles: current.roles,
+        action: 'emergency_access.closed',
+        resourceType: 'EmergencyAccessGrant',
+        resourceId: id,
+        subjectPatientId: row.patientId,
+        authorizationBasis: `emergency_access:${id}`,
+      })
+      return {
+        grantId: id,
+        closedAt: event.closedAt.toISOString(),
+        status: 'closed' as const,
+      }
+    })
   }
   request(
     actor: Principal,

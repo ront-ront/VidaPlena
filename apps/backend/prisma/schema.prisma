@@ -67,6 +67,7 @@ model User {
   absenceRevisions AbsenceRevision[]
   grantedCareLinks CareLink[] @relation("CareLinkGrantor")
   emergencyReviews EmergencyAccessReview[]
+  emergencyClosures EmergencyAccessClosure[]
   importedClinicalHistories ImportedHistory[]
   submittedExamResults ExamResult[]
   documentTypeChanges DocumentTypeVersion[]
@@ -875,8 +876,18 @@ model EmergencyAccessGrant {
   patient PatientProfile @relation(fields:[patientId],references:[id],onDelete:Restrict)
   professional ProfessionalProfile @relation(fields:[professionalId],references:[id],onDelete:Restrict)
   review EmergencyAccessReview?
+  closure EmergencyAccessClosure?
   @@index([professionalId,patientId,expiresAt])
   @@index([grantedAt,id])
+}
+
+model EmergencyAccessClosure {
+  id String @id @default(uuid()) @db.Uuid
+  grantId String @unique @db.Uuid
+  closedByUserId String @db.Uuid
+  closedAt DateTime @db.Timestamptz(3)
+  grant EmergencyAccessGrant @relation(fields:[grantId],references:[id],onDelete:Restrict)
+  closedBy User @relation(fields:[closedByUserId],references:[id],onDelete:Restrict)
 }
 
 model EmergencyAccessReview {

@@ -3,6 +3,7 @@ import type { SessionVerifier } from '../../../application/ports/session-verifie
 import type { Authorize } from '../../../application/use-cases/authorize'
 import type { ManageEmergencyAccess } from '../../../application/use-cases/manage-emergency-access'
 import {
+  emergencyContextQuery,
   emergencyGrantBody,
   emergencyId,
   emergencyQuery,
@@ -31,6 +32,34 @@ export function createEmergencyAccessRouter(
             auditContext(req, res),
           ),
         )
+    },
+  )
+  router.get(
+    '/clinical/emergency-access/context',
+    accessGuard(tokens, authorize, 'clinical_actor'),
+    async (req, res) => {
+      res.setHeader('Cache-Control', 'no-store')
+      res.json(
+        await service.context(
+          principalOf(res),
+          parseInput(emergencyContextQuery, req.query).patientId,
+          auditContext(req, res),
+        ),
+      )
+    },
+  )
+  router.post(
+    '/clinical/emergency-access/:id/close',
+    accessGuard(tokens, authorize, 'clinical_actor'),
+    async (req, res) => {
+      res.setHeader('Cache-Control', 'no-store')
+      res.json(
+        await service.close(
+          principalOf(res),
+          parseInput(emergencyId, req.params).id,
+          auditContext(req, res),
+        ),
+      )
     },
   )
   router.get(

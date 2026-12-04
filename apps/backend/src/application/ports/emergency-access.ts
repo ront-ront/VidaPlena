@@ -11,6 +11,11 @@ export type EmergencyReview = {
   notes: string
   reviewedAt: Date
 }
+export type EmergencyClosure = {
+  id: string
+  closedByUserId: string
+  closedAt: Date
+}
 export type EmergencyGrant = {
   id: string
   patientId: string
@@ -19,6 +24,7 @@ export type EmergencyGrant = {
   grantedAt: Date
   expiresAt: Date
   review: EmergencyReview | null
+  closure: EmergencyClosure | null
 }
 export type EmergencyQuery = {
   status?: 'pending' | 'reviewed'
@@ -36,8 +42,14 @@ export type ClinicalAuthorization =
     }
 export interface EmergencyAccessTransaction extends CareLinkTransaction {
   emergencyGrant(
-    input: Omit<EmergencyGrant, 'id' | 'review'>,
+    input: Omit<EmergencyGrant, 'id' | 'review' | 'closure'>,
   ): Promise<EmergencyGrant>
+  emergencyPatient(id: string): Promise<{ id: string; name: string } | null>
+  closeEmergency(
+    grantId: string,
+    userId: string,
+    now: Date,
+  ): Promise<EmergencyClosure>
   emergencyById(id: string): Promise<EmergencyGrant | null>
   activeEmergency(
     professionalId: string,

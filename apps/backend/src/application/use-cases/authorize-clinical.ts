@@ -33,7 +33,8 @@ export class AuthorizeClinical {
       grant &&
       grant.grantedAt <= now &&
       now < grant.expiresAt &&
-      grant.review?.outcome !== 'rejected'
+      grant.review?.outcome !== 'rejected' &&
+      !grant.closure
     )
       return {
         id: grant.id,

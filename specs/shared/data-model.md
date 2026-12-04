@@ -185,3 +185,7 @@ Quatro tipos textuais compartilham ClinicalDocument e payload cifrado versionado
 ### BE-043 — publicação explícita do portal (P-70)
 
 PatientPublication referencia patientId, resourceType/resourceId e visibilityKind; guarda publishedByProfessionalId, publishedAt, occurredAt, timelineType, specialtyId?, modality?, projectionEncrypted?, importedOriginEncrypted? e revogação (revokedAt?, revokedByProfessionalId?, revocationReasonEncrypted?). Fonte e projeção são imutáveis; só acrescenta revogação completa, sem DELETE/TRUNCATE. Índice único parcial de publicação ativa por recurso/visibilidade; nova publicação após revogação usa novo ID. Check de combinação/tipo/fonte/sujeito; ClinicalRecord/arquivos/originais clínicos permanecem retidos. Conteúdo clínico original não é serializado para o portal. ConfirmedSummary é projeção de snapshots CID selecionados e confirmação explícita, nunca do campo de hipóteses.
+
+### Complemento P-76 — encerramento de urgência
+
+`EmergencyAccessClosure`: id UUID, grantId único FK restrita, closedByUserId FK restrita, closedAt timestamptz. Evidência append-only protegida contra UPDATE/DELETE, criada sob lock da concessão pelo próprio profissional ativo/MFA. Não reescreve grant/review; revisão posterior segue possível e não reativa autorização. Nenhum grant com closure é elegível em leituras, arquivos ou pendências.
