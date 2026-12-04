@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "test:api": "tsx --test src/services/api-client.test.ts",
+    "test:api": "tsx --test src/services/api-client.test.ts src/services/clinical-files.test.ts",
     "start": "next start",
     "lint": "biome check",
     "lint:fix": "biome check --write",

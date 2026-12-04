@@ -215,3 +215,41 @@ test('erro estrutural de importação preserva relatório para validação pelo 
     },
   )
 })
+
+test('download binário renova 401, preserva bearer/no-store e não tenta interpretar PDF como JSON', async () => {
+  let downloads = 0
+  const client = new ApiClient(
+    'http://localhost:3333',
+    (async (url, init) => {
+      if (String(url).endsWith('/auth/refresh'))
+        return json({
+          accessToken: 'renewed',
+          expiresAt: new Date(Date.now() + 60000).toISOString(),
+        })
+      downloads++
+      assert.equal(init?.cache, 'no-store')
+      if (downloads === 1)
+        return json({ error: { code: 'UNAUTHENTICATED' } }, 401)
+      assert.equal(
+        new Headers(init?.headers).get('Authorization'),
+        'Bearer renewed',
+      )
+      return new Response('%PDF-1.7\nconteudo ficticio', {
+        headers: { 'Content-Type': 'application/pdf' },
+      })
+    }) as typeof fetch,
+    () => 'csrf',
+  )
+  client.adoptSession({
+    accessToken: 'old',
+    expiresAt: new Date(Date.now() + 60000).toISOString(),
+  })
+  const result = await client.request<Blob>(
+    '/v1/file-download/test-only',
+    {},
+    { responseType: 'blob' },
+  )
+  assert.equal(result.type, 'application/pdf')
+  assert.equal(await result.text(), '%PDF-1.7\nconteudo ficticio')
+  assert.equal(downloads, 2)
+})

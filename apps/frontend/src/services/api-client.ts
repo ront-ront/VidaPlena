@@ -180,7 +180,11 @@ export class ApiClient {
   async request<T>(
     path: `/v1/${string}`,
     init: RequestInit = {},
-    options: { authenticated?: boolean; expectedStatus?: number } = {},
+    options: {
+      authenticated?: boolean
+      expectedStatus?: number
+      responseType?: 'json' | 'blob'
+    } = {},
   ): Promise<T> {
     const authenticated = options.authenticated !== false
     let token = this.accessToken
@@ -235,6 +239,7 @@ export class ApiClient {
     )
       throw new ApiError(502, 'SERVICE_UNAVAILABLE')
     if (response.status === 204) return undefined as T
+    if (options.responseType === 'blob') return (await response.blob()) as T
     return (await response.json()) as T
   }
 
