@@ -9,6 +9,7 @@ import { destinationForPath } from '@/lib/navigation'
 
 const availableRoutes = new Set<string>([
   '/clinico/agenda',
+  '/prontuarios/acesso-urgente',
   '/importacoes/pacientes',
   '/importacoes/agenda',
   '/agendar',

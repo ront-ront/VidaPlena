@@ -273,7 +273,7 @@ export async function setupPrescriptionApi(
             : null,
         linkBasis: {
           id: id(101),
-          expiresAt: new Date(Date.now() + 3600000).toISOString(),
+          expiresAt: new Date(Date.parse(rxStamp) + 3600000).toISOString(),
           kind: state.scope === 'emergency' ? 'emergency' : 'care_link',
           scope: state.scope,
         },

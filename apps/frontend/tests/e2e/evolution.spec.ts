@@ -176,7 +176,7 @@ async function setup(page: Page) {
               id: id(101),
               kind: 'care_link',
               scope: 'during',
-              expiresAt: new Date(Date.now() + 3600000).toISOString(),
+              expiresAt: new Date(Date.parse(stamp) + 3600000).toISOString(),
             },
           })
     if (path === `/v1/clinical/records/${patientId}/timeline`)

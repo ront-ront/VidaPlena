@@ -13,6 +13,11 @@ export type NavigationDestination = {
 
 // Include a destination in availableRoutes only after its page is implemented.
 export const navigationDestinations: readonly NavigationDestination[] = [
+  {
+    href: '/prontuarios/acesso-urgente',
+    label: 'Acesso de urgência',
+    roles: ['professional'],
+  },
   { href: '/clinico/agenda', label: 'Agenda clínica', roles: ['professional'] },
   {
     href: '/importacoes/agenda',
@@ -85,6 +90,8 @@ export function isCurrentDestination(pathname: string, href: string): boolean {
 }
 
 export function destinationForPath(pathname: string) {
+  if (pathname === '/prontuarios/acesso-urgente')
+    return navigationDestinations.find((d) => d.href === pathname)
   if (
     pathname === '/prontuarios' ||
     pathname.startsWith('/prontuarios/') ||

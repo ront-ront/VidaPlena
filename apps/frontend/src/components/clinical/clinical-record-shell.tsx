@@ -21,6 +21,7 @@ import {
   type ClinicalHeader,
   clinicalRecords,
 } from '@/services/clinical-records'
+import { EmergencyClose } from './emergency-close'
 
 export function clinicalDate(value: string, zone: string) {
   return new Intl.DateTimeFormat('pt-BR', {
@@ -125,7 +126,8 @@ export function ClinicalRecordShell({
     ])
       .then(([header, context]) => {
         if (!active) return
-        const remaining = Date.parse(header.linkBasis.expiresAt) - Date.now()
+        const remaining =
+          Date.parse(header.linkBasis.expiresAt) - Date.parse(context.serverNow)
         if (remaining <= 0) {
           setError(new ApiError(404, 'NOT_FOUND_OR_FORBIDDEN'))
           return
@@ -135,8 +137,7 @@ export function ClinicalRecordShell({
         timer = setTimeout(
           () => {
             if (active) {
-              if (Date.now() < Date.parse(header.linkBasis.expiresAt))
-                setEpoch((v) => v + 1)
+              if (remaining > 2147483647) setEpoch((v) => v + 1)
               else {
                 setData(null)
                 setError(new ApiError(404, 'NOT_FOUND_OR_FORBIDDEN'))
@@ -360,6 +361,25 @@ export function ClinicalRecordShell({
               ? ' · leitura pré-consulta limitada'
               : ''}
           </p>
+          {h.linkBasis.kind === 'emergency' && (
+            <div className="flex flex-wrap gap-3">
+              <EmergencyClose
+                grantId={h.linkBasis.id}
+                onClosed={() =>
+                  fail(new ApiError(404, 'NOT_FOUND_OR_FORBIDDEN'))
+                }
+                onUnavailable={() =>
+                  fail(new ApiError(404, 'NOT_FOUND_OR_FORBIDDEN'))
+                }
+              />
+              <Link
+                className="text-sm text-primary underline"
+                href={`/prontuarios/acesso-urgente?grantId=${h.linkBasis.id}`}
+              >
+                Conferir estado da urgência
+              </Link>
+            </div>
+          )}
         </section>
         {children}
       </div>

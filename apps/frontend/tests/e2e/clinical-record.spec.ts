@@ -3,7 +3,7 @@ import { id, row } from '../support/agenda-data'
 
 async function setup(page: Page, role = 'professional') {
   let mode: 'normal' | 'denied' | 'empty' | 'pre' | 'wrong' = 'normal',
-    expiry = Date.now() + 3600000
+    expiry = Date.parse('2030-05-12T12:00:00.000Z') + 3600000
   const calls: string[] = []
   await page
     .context()
@@ -297,7 +297,7 @@ test('FE-021: resposta de outro paciente é recusada e expiração remove dados'
     page.getByRole('heading', { name: 'Mariana Fictícia' }),
   ).toHaveCount(0)
   s.mode('normal')
-  s.expire(Date.now() + 3000)
+  s.expire(Date.parse('2030-05-12T12:00:00.000Z') + 3000)
   await page.getByRole('button', { name: 'Tentar novamente' }).click()
   await expect(
     page.getByRole('heading', { name: 'Mariana Fictícia' }),
