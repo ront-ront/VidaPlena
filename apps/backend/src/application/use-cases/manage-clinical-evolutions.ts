@@ -250,6 +250,8 @@ export class ManageClinicalEvolutions {
       if (subject.status === 'draft')
         return this.drafts.readInTransaction(tx, actor, id, context)
       const { row, attachments, addenda } = await this.verified(tx, id)
+      const patient = await tx.identification(basis.patientId)
+      if (!patient) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
       await tx.audit.append({
         ...context,
         actorUserId: actor.userId,
@@ -264,6 +266,7 @@ export class ManageClinicalEvolutions {
         ...evolutionSaved(row),
         encounterId: row.encounterId,
         patientId: basis.patientId,
+        patient,
         authorProfessionalId: row.authorProfessionalId,
         author: await tx.authorProfessional(row.authorProfessionalId),
         finalizedAt: row.finalizedAt?.toISOString(),

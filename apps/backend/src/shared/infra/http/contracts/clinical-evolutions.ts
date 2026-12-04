@@ -37,6 +37,11 @@ export const finalizedEvolutionResponse = evolutionDraftResponse
   .omit({ status: true })
   .extend({
     status: z.literal('finalized'),
+    patient: z.object({
+      id: z.uuid(),
+      name: z.string(),
+      birthDate: z.iso.date(),
+    }),
     author,
     finalizedAt: z.iso.datetime(),
     contentHash: z.string().regex(/^[a-f0-9]{64}$/),

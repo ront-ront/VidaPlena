@@ -309,7 +309,15 @@ test('BE-036/030: autor mantém leitura/adendo após vínculo expirar; original 
     .get(`/v1/clinical/records/${v.patientId}`)
     .set('Authorization', token())
     .expect(404)
-  await get(v.evolutionId).expect(200)
+  const ownRead = (await get(v.evolutionId).expect(200)).body
+  const patient = await f.db.patientProfile.findUniqueOrThrow({
+    where: { id: v.patientId },
+  })
+  assert.deepEqual(ownRead.patient, {
+    id: v.patientId,
+    name: patient.fullName,
+    birthDate: patient.birthDate.toISOString().slice(0, 10),
+  })
   const a = (await addendum(v.evolutionId.toUpperCase()).expect(201)).body
   addendumResponse.parse(a)
   assert.equal(a.originalEvolutionId, v.evolutionId)
@@ -759,4 +767,27 @@ test('BE-036: lista própria paginada sem vínculo contém só finalizadas do au
     .get('/v1/clinical/evolutions/mine')
     .set('Authorization', token())
     .expect(400)
+})
+
+test('BE-036/FE-022: identificação mínima atual não reescreve original finalizado nem amplia acesso', async () => {
+  const v = await draft()
+  await finalize(v.evolutionId).expect(200)
+  const original = (await get(v.evolutionId).expect(200)).body
+  await f.db.patientProfile.update({
+    where: { id: v.patientId },
+    data: { fullName: 'Identificação cadastral fictícia atualizada' },
+  })
+  const current = (await get(v.evolutionId).expect(200)).body
+  assert.equal(
+    current.patient.name,
+    'Identificação cadastral fictícia atualizada',
+  )
+  assert.equal(current.contentHash, original.contentHash)
+  assert.deepEqual(Object.keys(current.patient).sort(), [
+    'birthDate',
+    'id',
+    'name',
+  ])
+  const denied = await get(v.evolutionId, f.admin.token).expect(403)
+  assert.ok(!JSON.stringify(denied.body).includes('Identificação cadastral'))
 })
