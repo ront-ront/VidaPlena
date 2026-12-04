@@ -110,7 +110,12 @@ export function ClinicalDocumentFiles({
   onReload: () => Promise<void>
 }) {
   const exam = document.typeCode === 'exam_order'
-  const noun = exam ? 'pedido de exames' : 'prescrição'
+  const textual = !exam && document.typeCode !== 'prescription'
+  const noun = textual
+    ? document.typeLabel.toLocaleLowerCase('pt-BR')
+    : exam
+      ? 'pedido de exames'
+      : 'prescrição'
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState(''),
     [preview, setPreview] = useState<string | null>(null),
@@ -216,6 +221,7 @@ export function ClinicalDocumentFiles({
         </Button>
         {canVoid && document.status !== 'voided' && (
           <Button
+            className="h-auto min-h-11 max-w-full whitespace-normal"
             variant="outline"
             disabled={busy}
             onClick={() => setVoidOpen(true)}
@@ -245,9 +251,11 @@ export function ClinicalDocumentFiles({
         {preview && (
           <iframe
             title={
-              exam
-                ? 'PDF do pedido de exames arquivado'
-                : 'PDF da prescrição arquivada'
+              textual
+                ? 'PDF do documento clínico arquivado'
+                : exam
+                  ? 'PDF do pedido de exames arquivado'
+                  : 'PDF da prescrição arquivada'
             }
             src={preview}
             className="h-[55dvh] w-full rounded-lg border border-border bg-background"
@@ -275,9 +283,11 @@ export function ClinicalDocumentFiles({
         onOpenChange={setVoidOpen}
         title={`Anular ${noun}?`}
         description={
-          exam
-            ? 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita um novo pedido de exames.'
-            : 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita antes uma nova prescrição e vincule a substituição.'
+          textual
+            ? 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita um novo documento e vincule a substituição.'
+            : exam
+              ? 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita um novo pedido de exames.'
+              : 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita antes uma nova prescrição e vincule a substituição.'
         }
       >
         <div className="grid gap-2">

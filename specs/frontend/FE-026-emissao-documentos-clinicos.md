@@ -2,7 +2,7 @@
 
 - **Software:** front
 - **Milestone:** M2 Prontuário
-- **Status:** pendente
+- **Status:** implementada localmente (dev; 04/12/2026)
 - **Depende de:** FE-021, BE-042
 - **Requisitos cobertos:** RF-021, RN-009
 
@@ -19,16 +19,22 @@ Ler DRS §3.3.6, Q-10, specs/shared/api-contracts.md#m2 (documents), specs/share
 Layout proposto Q-14 em /prontuarios/[patientId]/documentos: header clínico FE-021, seletor de tipo, campos do modelo, prévia, ação salvar/emitir, lista de versões e estado de assinatura. Mostrar nível exigido recebido do catálogo; emissão por DevSignatureProvider mostra selo “sem validade jurídica” e nunca aparência de documento ICP-Brasil. Anulação exige motivo e não altera original; download passa por endpoint autenticado/auditado. Loading, vazio, erro de validação/provider e sucesso com foco acessível; texto e ícone além de cor.
 
 ## 5. Critérios de aceite
-- [ ] Dado tipo que exige qualificada, quando só houver provider dev, então a prévia e emissão ficam marcadas sem validade jurídica.
-- [ ] Dado provider indisponível, quando emitir, então rascunho persiste e não há documento emitido.
-- [ ] Dado documento emitido, quando anular com motivo, então original segue consultável como anulado e novo evento é auditado.
-- [ ] Dado usuário sem vínculo, quando acessar URL direta, então nenhum conteúdo é mostrado..
+- [x] Dado tipo que exige qualificada, quando só houver provider dev, então a prévia e emissão ficam marcadas sem validade jurídica.
+- [x] Dado provider indisponível, quando emitir, então rascunho persiste e não há documento emitido.
+- [x] Dado documento emitido, quando anular com motivo, então original segue consultável como anulado e novo evento é auditado.
+- [x] Dado usuário sem vínculo, quando acessar URL direta, então nenhum conteúdo é mostrado.
 
 ## 6. Testes esperados
 Validar formulário por tipo, rascunho, estado dev, falha de assinatura, anulação/versionamento, autorização de download e acessibilidade; lint.
 
 ## 7. Definition of Done
-- [ ] Contrato e nível do catálogo respeitados; critérios/testes e lint pertinentes passam, sem tsc; sem emissão real presumida.
+- [x] Contrato e nível do catálogo respeitados; critérios/testes e lint pertinentes passam, sem tsc; sem emissão real presumida.
 
 ## 8. Suposições e pontos em aberto
 P-02 exige validação jurídica dos níveis e provider real antes de produção.
+
+## Evidência local
+
+Quatro tipos com seleção explícita de atendimento próprio durante/pós, modelo vazio, corpo/período, rascunho/conflito/recuperação, prévia/emissão, PDF autenticado, anulação e cópia/substituição preservando o original. Anulação verifica elegibilidade do atendimento independentemente da disponibilidade do modelo atual. P-75 define a consulta paginada compartilhada.
+
+94/94 Firefox FE-021–026; após ajuste da conferência de substituição, 21/21 FE-026. 12/12 HTTP/arquivos, lint frontend148; dependência P-75:75/75 integrações documentais,31/31 Node,2/2 Vitest,lint354 versionados. Nova asserção de anulação com modelo indisponível:12/12 BE-042. Ver `_work/12-m2-implementation-progress.md`. Validade jurídica/modelos reais e homologação humana permanecem pendentes; publicação FE-027 não é automática.

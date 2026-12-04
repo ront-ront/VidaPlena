@@ -28,11 +28,16 @@ export function ClinicalDocumentList({
 }: {
   epoch: number
   selectedId?: string
-  typeCode?: 'prescription' | 'exam_order'
+  typeCode?: ClinicalDocument['typeCode']
 }) {
   const { header, clinicTimeZone, fail } = useClinicalRecord()
   const exam = typeCode === 'exam_order'
-  const plural = exam ? 'pedidos de exames' : 'prescrições'
+  const textual = typeCode !== 'prescription' && !exam
+  const plural = textual
+    ? 'documentos'
+    : exam
+      ? 'pedidos de exames'
+      : 'prescrições'
   const [status, setStatus] = useState<'' | ClinicalDocument['status']>(''),
     [retry, setRetry] = useState(0),
     [data, setData] = useState<ClinicalDocumentPage | null>(null),
@@ -115,11 +120,19 @@ export function ClinicalDocumentList({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="prescriptions-list-title" className="text-lg font-semibold">
-          {exam ? 'Pedidos de exames do paciente' : 'Prescrições do paciente'}
+          {textual
+            ? 'Documentos do paciente'
+            : exam
+              ? 'Pedidos de exames do paciente'
+              : 'Prescrições do paciente'}
         </h2>
         <div className="grid gap-2">
           <Label htmlFor="prescription-status-filter">
-            {exam ? 'Estado do pedido' : 'Estado da prescrição'}
+            {textual
+              ? 'Estado do documento'
+              : exam
+                ? 'Estado do pedido'
+                : 'Estado da prescrição'}
           </Label>
           <select
             id="prescription-status-filter"
@@ -145,24 +158,36 @@ export function ClinicalDocumentList({
       ) : !data ? (
         <LoadingState
           label={
-            exam
-              ? 'Carregando pedidos de exames autorizados…'
-              : 'Carregando prescrições autorizadas…'
+            textual
+              ? 'Carregando documentos autorizados…'
+              : exam
+                ? 'Carregando pedidos de exames autorizados…'
+                : 'Carregando prescrições autorizadas…'
           }
         />
       ) : !data.items.length ? (
         <EmptyState
           title={
-            exam
-              ? 'Nenhum pedido neste filtro'
-              : 'Nenhuma prescrição neste filtro'
+            textual
+              ? 'Nenhum documento neste filtro'
+              : exam
+                ? 'Nenhum pedido neste filtro'
+                : 'Nenhuma prescrição neste filtro'
           }
-          description="Rascunhos são visíveis somente ao seu autor. Altere o filtro ou inicie um novo documento durante o atendimento."
+          description={
+            textual
+              ? 'Rascunhos são visíveis somente ao seu autor. Altere o filtro ou selecione um atendimento próprio em andamento ou concluído.'
+              : 'Rascunhos são visíveis somente ao seu autor. Altere o filtro ou inicie um novo documento durante o atendimento.'
+          }
         />
       ) : (
         <ul
           aria-label={
-            exam ? 'Pedidos de exames registrados' : 'Prescrições registradas'
+            textual
+              ? 'Documentos registrados'
+              : exam
+                ? 'Pedidos de exames registrados'
+                : 'Prescrições registradas'
           }
           className="space-y-3"
         >
@@ -219,14 +244,16 @@ export function ClinicalDocumentList({
                 aria-current={
                   selectedId === item.documentId ? 'true' : undefined
                 }
-                href={`/prontuarios/${header.patient.id}/${exam ? 'exames' : 'prescricao'}?documentId=${item.documentId}`}
+                href={`/prontuarios/${header.patient.id}/${textual ? 'documentos' : exam ? 'exames' : 'prescricao'}?documentId=${item.documentId}${textual ? `&typeCode=${item.typeCode}` : ''}`}
                 className={buttonVariants({ variant: 'outline' })}
               >
                 {item.status === 'draft'
                   ? 'Retomar rascunho'
-                  : exam
-                    ? 'Consultar pedido'
-                    : 'Consultar prescrição'}
+                  : textual
+                    ? 'Consultar documento'
+                    : exam
+                      ? 'Consultar pedido'
+                      : 'Consultar prescrição'}
               </Link>
             </li>
           ))}

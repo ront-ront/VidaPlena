@@ -206,7 +206,7 @@ export const clinicalDocuments = {
   async create(
     patientId: string,
     encounterId: string,
-    typeCode: 'prescription' | 'exam_order',
+    typeCode: (typeof documentTypeCodes)[number],
     payload: unknown,
   ) {
     const value = scoped(

@@ -509,6 +509,19 @@ test('BE-042: PDF longo mantém conteúdo e selo em várias páginas; modelo sem
     templateVersion: '1',
     body: 'Texto',
   }).expect(503)
+  await request(f.app)
+    .post(`/v1/clinical/documents/${r.documentId}/void`)
+    .set('Authorization', auth())
+    .send({ reason: 'Anulação do original mesmo com modelo novo indisponível' })
+    .expect(200)
+  const preserved = (
+    await request(f.app)
+      .get(`/v1/clinical/documents/${r.documentId}`)
+      .set('Authorization', auth())
+      .expect(200)
+  ).body
+  assert.equal(preserved.status, 'voided')
+  assert.equal(preserved.sha256, r.sha256)
 })
 
 const encounters = (patientId: string, token = auth(), cursor?: string) =>
