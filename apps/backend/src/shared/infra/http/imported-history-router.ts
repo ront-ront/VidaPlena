@@ -20,6 +20,20 @@ export function createImportedHistoryRouter(
   maxBytes: number,
 ) {
   const router = Router()
+  router.get(
+    '/clinical/imported-history/policy',
+    accessGuard(tokens, authorize, 'import_patients'),
+    async (_req, res) => {
+      res.setHeader('Cache-Control', 'no-store')
+      res.json({
+        blindEntry: true,
+        formats: ['application/pdf', 'image/jpeg', 'image/png'],
+        maxBytes,
+        maxFiles: 1,
+        parameterKey: 'file.attachment_max_mb',
+      })
+    },
+  )
   router.post(
     '/clinical/records/:patientId/imported-history',
     accessGuard(tokens, authorize, 'import_patients'),

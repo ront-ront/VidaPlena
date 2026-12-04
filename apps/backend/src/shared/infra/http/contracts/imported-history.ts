@@ -45,8 +45,24 @@ export const importedHistoryDetail = importedHistoryReceipt
       id: z.uuid(),
       contentType: z.string(),
       size: z.number(),
+      sha256: z.string().regex(/^[a-f0-9]{64}$/),
       scanStatus: z.string(),
     }),
     check: importedHistoryCheckResponse.nullable(),
     addenda: z.array(importedHistoryAddendumResponse),
   })
+
+export const importedPatientQuery = z
+  .object({ cpf: z.string().trim().min(11).max(14) })
+  .strict()
+export const importedPatientCandidate = z.object({
+  patientId: z.uuid(),
+  fullName: z.string(),
+})
+export const importedHistoryPolicy = z.object({
+  blindEntry: z.literal(true),
+  formats: z.array(z.enum(['application/pdf', 'image/jpeg', 'image/png'])),
+  maxBytes: z.number().int().positive(),
+  maxFiles: z.literal(1),
+  parameterKey: z.literal('file.attachment_max_mb'),
+})

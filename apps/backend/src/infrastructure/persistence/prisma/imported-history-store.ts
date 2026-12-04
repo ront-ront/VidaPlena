@@ -66,6 +66,7 @@ export class PrismaImportedHistoryStore implements ImportedHistoryStore {
             id: row.file.id,
             contentType: row.file.contentTypeDetected,
             size: Number(row.file.size),
+            sha256: row.file.sha256,
             scanStatus: row.file.scanStatus,
           },
           check: row.check

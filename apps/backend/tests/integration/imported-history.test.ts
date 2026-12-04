@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Readable } from 'node:stream'
@@ -177,6 +177,7 @@ test('BE-033: conteúdo só abre com vínculo fora da pré-consulta, entrada nã
   importedHistoryDetail.parse(d)
   assert.equal(d.originalAuthor, 'Autor anterior fictício')
   assert.equal(d.signatureStatus, 'not_signed')
+  assert.equal(d.file.sha256, createHash('sha256').update(pdf).digest('hex'))
   assert.equal(d.check, null)
   assert.deepEqual(d.addenda, [])
   for (const token of [
@@ -453,6 +454,15 @@ test('BE-033: urgência permite leitura/download, mas não conferência/adendo s
   )
   await check(imported.id).expect(404)
   await addendum(imported.id).expect(404)
+  await request(f.app)
+    .post(`/v1/clinical/emergency-access/${grant.grantId}/close`)
+    .set('Authorization', f.professionalAccounts[0].token)
+    .expect(200)
+  await detail(imported.id).expect(404)
+  await request(f.app)
+    .get(link.url)
+    .set('Authorization', f.professionalAccounts[0].token)
+    .expect(404)
 })
 test('BE-033: contratos OpenAPI preservam upload cego e rotas clínicas', async () => {
   const doc = (await request(f.app).get('/v1/openapi.json').expect(200)).body
@@ -462,4 +472,60 @@ test('BE-033: contratos OpenAPI preservam upload cego e rotas clínicas', async 
   )
   assert.ok(doc.paths['/clinical/imported-history/{id}'].get)
   assert.ok(doc.paths['/clinical/imported-history/{id}/check'].post)
+})
+
+test('P-77: candidato exato e política expõem somente apoio à entrada cega', async () => {
+  const p = await f.patient(),
+    patient = await f.db.patientProfile.findUniqueOrThrow({
+      where: { id: p.patientId },
+      select: { cpf: true, fullName: true },
+    }),
+    manager = await f.account('manager')
+  for (const token of [f.admin.token, manager.token]) {
+    const candidate = await request(f.app)
+      .get(`/v1/patients/import-candidate?cpf=${patient.cpf}`)
+      .set('Authorization', token)
+      .expect(200)
+    assert.deepEqual(candidate.body, {
+      patientId: p.patientId,
+      fullName: patient.fullName,
+    })
+    assert.equal(candidate.headers['cache-control'], 'no-store')
+    const policy = await request(f.app)
+      .get('/v1/clinical/imported-history/policy')
+      .set('Authorization', token)
+      .expect(200)
+    assert.equal(policy.body.blindEntry, true)
+    assert.equal(policy.body.parameterKey, 'file.attachment_max_mb')
+    assert.equal(
+      policy.body.maxBytes,
+      f.config.fileAttachmentMaxMb * 1024 * 1024,
+    )
+    assert.equal(policy.body.maxFiles, 1)
+  }
+  for (const token of [
+    p.token,
+    f.professionalAccounts[0].token,
+    f.reception.token,
+  ]) {
+    await request(f.app)
+      .get(`/v1/patients/import-candidate?cpf=${patient.cpf}`)
+      .set('Authorization', token)
+      .expect(403)
+    await request(f.app)
+      .get('/v1/clinical/imported-history/policy')
+      .set('Authorization', token)
+      .expect(403)
+  }
+  await request(f.app)
+    .get('/v1/patients/import-candidate?cpf=11111111111')
+    .set('Authorization', f.admin.token)
+    .expect(400)
+  const event = await f.db.auditEvent.findFirstOrThrow({
+    where: { action: 'patient.import_lookup', subjectPatientId: p.patientId },
+  })
+  assert.ok(!JSON.stringify(event).includes(patient.cpf))
+  const doc = (await request(f.app).get('/v1/openapi.json').expect(200)).body
+  assert.ok(doc.paths['/patients/import-candidate'].get)
+  assert.ok(doc.paths['/clinical/imported-history/policy'].get)
 })

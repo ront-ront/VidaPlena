@@ -8,7 +8,10 @@ import {
   importedHistoryId,
   importedHistoryMetadata,
   importedHistoryPatient,
+  importedHistoryPolicy,
   importedHistoryReceipt,
+  importedPatientCandidate,
+  importedPatientQuery,
 } from './contracts/imported-history'
 import { errorResponse } from './contracts/m0'
 
@@ -24,6 +27,21 @@ const errors = Object.fromEntries(
 )
 const common = { tags: ['Clinico'], security: [{ bearerAuth: [] }] }
 export const importedHistoryOpenApiPaths = {
+  '/patients/import-candidate': {
+    get: {
+      ...common,
+      operationId: 'identifyBlindImportPatient',
+      requestParams: { query: importedPatientQuery },
+      responses: { '200': response(importedPatientCandidate), ...errors },
+    },
+  },
+  '/clinical/imported-history/policy': {
+    get: {
+      ...common,
+      operationId: 'readBlindImportPolicy',
+      responses: { '200': response(importedHistoryPolicy), ...errors },
+    },
+  },
   '/clinical/records/{patientId}/imported-history': {
     post: {
       ...common,

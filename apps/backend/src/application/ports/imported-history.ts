@@ -29,7 +29,13 @@ export type ImportedHistoryRecord = {
   originalAuthor: string | null
   importedBy: string
   importedAt: Date
-  file: { id: string; contentType: string; size: number; scanStatus: string }
+  file: {
+    id: string
+    contentType: string
+    size: number
+    sha256: string
+    scanStatus: string
+  }
   check: ImportedHistoryCheck | null
   addenda: ImportedHistoryAddendum[]
 }

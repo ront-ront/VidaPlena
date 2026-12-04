@@ -19,7 +19,7 @@ Ler DRS §2.6/§3.3.1/§4.2.1, Q-19, specs/shared/api-contracts.md#m2 (imported-
 Layout proposto Q-14 em /importacoes/historico: identificação do paciente, origem/data/autor anterior/importador, anexo, resumo de conferência, indicador Histórico importado e ação Registrar. Admin/gestor só podem executar o fluxo após P-11 definir conteúdo permitido; sem isso a ação clínica permanece bloqueada. Profissional vinculado vê item e marca Conferido por mim, com data; correção por adendo justificado. Loading, vazio, erro de arquivo/autorização e sucesso.
 
 ## 5. Critérios de aceite
-- [ ] Dada P-11 sem decisão, quando admin tentar enviar conteúdo clínico, então interface não permite gravação.
+- [ ] Dada P-11 aprovada como entrada cega, quando admin/gestor enviar, então recebe somente protocolo/metadados; sem política válida a interface bloqueia envio e nunca oferece prévia/download administrativo.
 - [ ] Dado item importado, quando profissional o abrir, então origem/importador e natureza não assinada aparecem.
 - [ ] Dado correção, quando salvar, então adendo é exibido junto e original permanece.
 - [ ] Dado paciente importado sem consentimento, quando abrir portal, então acesso digital é negado..
@@ -31,4 +31,4 @@ Bloqueio P-11, importado imutável, conferência, adendo, permissão, arquivo e 
 - [ ] Fluxo segue contrato BE-033 e não concede leitura clínica por papel administrativo; testes/lint passam, sem tsc.
 
 ## 8. Suposições e pontos em aberto
-Bloqueada para conteúdo até resolução P-11; data de corte/fonte real em P-07.
+P-11 resolvida pelo usuário: entrada cega. P-77 concretiza identificação/política de upload/integridade. Data de corte/fonte real e validação clínica permanecem P-07.
