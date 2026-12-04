@@ -184,6 +184,12 @@ export function ClinicalRecordShell({
             Solicitar acesso de urgência
           </Link>
         </p>
+        <Link
+          className={buttonVariants({ variant: 'outline' })}
+          href={`/clinico/evolucoes?patientId=${encodeURIComponent(patientId)}`}
+        >
+          Consultar evoluções de minha autoria
+        </Link>
       </div>
     )
   if (!data || data.epoch !== epoch) return <RecordSkeleton />

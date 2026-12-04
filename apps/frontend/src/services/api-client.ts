@@ -38,6 +38,7 @@ type ApiErrorBody = {
     alternatives?: unknown
     duplicateAppointments?: unknown
     importReport?: unknown
+    draftConflict?: unknown
   }
 }
 
@@ -92,6 +93,7 @@ export class ApiError extends Error {
       typeof duplicateAppointmentsSchema
     > = [],
     readonly importReport?: unknown,
+    readonly draftConflict?: unknown,
   ) {
     super(
       errorMessages[code] ??
@@ -223,6 +225,7 @@ export class ApiClient {
         alternatives.success ? alternatives.data : [],
         duplicates.success ? duplicates.data : [],
         body.error?.importReport,
+        body.error?.draftConflict,
       )
     }
 

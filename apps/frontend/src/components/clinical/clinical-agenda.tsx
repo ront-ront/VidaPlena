@@ -222,13 +222,22 @@ export function ClinicalAgendaView() {
                         : `Presencial${row.room ? ` · ${row.room.name}` : ''}`}
                     </p>
                   </div>
-                  <Link
-                    className={buttonVariants()}
-                    href={`/prontuarios/${row.patient.id}?appointmentId=${row.id}`}
-                  >
-                    Abrir prontuário
-                    <span className="sr-only"> de {row.patient.name}</span>
-                  </Link>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      className={buttonVariants()}
+                      href={`/prontuarios/${row.patient.id}?appointmentId=${row.id}`}
+                    >
+                      Abrir prontuário
+                      <span className="sr-only"> de {row.patient.name}</span>
+                    </Link>
+                    <Link
+                      className={buttonVariants({ variant: 'outline' })}
+                      href={`/clinico/evolucoes?patientId=${row.patient.id}`}
+                    >
+                      Evoluções de minha autoria
+                      <span className="sr-only"> de {row.patient.name}</span>
+                    </Link>
+                  </div>
                 </li>
               ))}
             </ul>

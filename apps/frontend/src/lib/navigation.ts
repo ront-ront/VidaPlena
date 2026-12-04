@@ -84,7 +84,12 @@ export function isCurrentDestination(pathname: string, href: string): boolean {
 }
 
 export function destinationForPath(pathname: string) {
-  if (pathname === '/prontuarios' || pathname.startsWith('/prontuarios/'))
+  if (
+    pathname === '/prontuarios' ||
+    pathname.startsWith('/prontuarios/') ||
+    pathname === '/clinico/evolucoes' ||
+    pathname.startsWith('/clinico/evolucoes/')
+  )
     return navigationDestinations.find((d) => d.href === '/clinico/agenda')
   if (/^\/recepcao\/pacientes\/[0-9a-f-]{36}\/consentimento$/i.test(pathname))
     return navigationDestinations.find(

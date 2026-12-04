@@ -1,6 +1,7 @@
 'use client'
 import { Temporal } from '@js-temporal/polyfill'
 import { Filter, History, RefreshCw } from 'lucide-react'
+import Link from 'next/link'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
@@ -269,6 +270,14 @@ export function ClinicalTimelineView() {
                 <h3 className="mt-1 text-sm font-semibold">
                   {timelineLabels[item.type]}
                 </h3>
+                {item.type === 'evolution' && (
+                  <Link
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline focus-visible:ring-2 focus-visible:ring-ring"
+                    href={`/clinico/evolucoes/${item.resourceId}`}
+                  >
+                    Ler evolução e adendos
+                  </Link>
+                )}
                 <p className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
                   {item.summary}
                 </p>

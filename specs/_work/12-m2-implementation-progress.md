@@ -245,3 +245,28 @@ Usuário reativou o objetivo integral M2, com commits por entrega. Worktree limp
 Revisão reproduzida:21/21 Firefox com saída0 (10 FE-021,7 agenda,4 MFA), `/tmp/vidaplena-fe021-resume-regression.log`, lint102 sem alterações. Screenshots desktop claro,820/360px escuros gerados; desktop/360 revisados visualmente, teclado/overflow/foco testados. Sem tsc/build, banco/.env/caixa reais, push ou deploy. APIs de navegador simuladas; persistência/auditoria backend têm evidência155/155 separada, sem pretender teste integrado de browser/API real.
 
 Fechamento registra código implementado, sem concluir ensaio RNF-004 com pessoas ou leitor de tela; terceiro aceite de urgência fica aberto até FE-028. Nenhum dado anterior após negação/expiração, pré-consulta limitada e IDs trocados recusados. Restam10 FE a implementar, objetivo integral M2 continua ativo. Próxima FE-022.
+
+
+## FE-022 — início/contratos em03/12/2026
+
+Spec38 linhas lida integralmente, primeira à última; §§18.4/19/32 do DS, DRS RF-017/NF008, contrato M2 evolução/terminologias, RN-008 e política de acesso lidos diretamente. P-71 registrada antes de código. Next16.3.6 docs locais page(searchParams Promise), Link.onNavigate/bloqueio e use-client consultadas. Plano: schemas/serviço Zod, workspace de draft versionado/serializado e buffer de memória, painel clínico/CID/finalização/adendo e leitura própria fora do guard de prontuário; testes de relógio/conflito/rede/sessão/autoria/imutabilidade e lint. Sem tsc, código M3 ou banco real.10 FE restantes, objetivo integral ativo.
+
+
+### FE-022 — implementação e verificação em andamento
+
+Serviço/schema Zod, workspace serializado/versionado com retry de nonce/payload, buffer em memória por usuário/encontro, comparação explícita, início de consulta validado na agenda própria, CID local, política de obrigatoriedade, finalização reconciliada e leitor de original/adendos/autor implementados. Guard avisa ao sair/recarga; login avisa sem expor conteúdo após expiração e nova conta purga buffers anteriores. Adendos não enviados também ficam em memória vinculados ao autor/original, sem envio automático.
+
+Primeira rodada Firefox22/23 aprovou; falha real: aviso global de navegação bloqueava também retorno ao editor por causa do buffer de outra página. Corrigido separando edição ativa de buffer recuperável. Revisão em processo93861 (`/tmp/vidaplena-fe022-review.log`), não declarar concluída antes de resultado terminal. Cliente HTTP7/7 (`/tmp/vidaplena-fe022-api.log`) e lint111 aprovados até esta revisão; sem tsc/build/banco real. Revisão visual da tela820px escura conferida; original/adendo e autoria têm testes simulados, persistência/imutabilidade reais já exercitadas em BE-035/036.
+
+Pontos de revisão antes de fechar: falha inicial de leitura não deve revelar buffer antigo; erro definitivo400 deve permitir corrigir seleção/payload sem repetir indefinidamente o comando inválido; completar resultados da revisão, testar criação inicial, troca de conta e adendo recuperável. Não iniciar FE-023 ainda;10 FE M2 em escopo (FE-022 em andamento).
+
+
+## FE-022 — fechamento local em03/12/2026
+
+Código em memória de aba por conta/paciente/encontro, autorização renovada antes de revelar recuperação, escrita serializada com nonce/payload estável só em falha incerta, erro400/422 libera correção do próximo comando e409 exige comparação/autorização explícita da base. Intervalo30s não é debounce; edição durante salvamento preservada e Salvo somente após recibo. Sem PHI em localStorage/sessionStorage/URL/log. Saída de edição ativa e recarga avisadas; retorno/reautenticação da mesma conta oferece comparação, outra conta purga buffers. Adendos não enviados também preservados em memória, sem segundo POST automático.
+
+Início do encontro resolve hint de URL na agenda própria vigente/paciente exibido antes de confirmação; GET não inicia. Política requiredFields vem do servidor, queixa/conduta padrão; busca CID local mostra demo e envia somente code/version. Finalização só após salvar/confirmar, resposta incerta reconciliada por GET, original imutável com autor/data/hash e sem assinatura legal. Leitura própria isolada mantém exceção Q-21 sem prontuário completo. P-71 acrescentou identificação cadastral mínima no backend (commit34b32ba), testando metadado atual sem mudar hash/original/permissões. Nenhuma migration necessária.
+
+Resultado terminal final:30/30 Firefox (16 FE-022+10 FE-021+4 MFA), `/tmp/vidaplena-fe022-final-browser.log`, processo36164 saída0; primeira revisão30/30 também aprovada, conjuntos sobrepostos. Corrigida falha real de navegação22/23 da rodada inicial, sem enfraquecer teste.35/35 integrações HTTP/PostgreSQL (13 BE-036+12 BE-035+10 BE-043), `/tmp/vidaplena-fe022-backend.log`, processo11788 saída0;31/31 Node e2/2 Vitest, processos63950/20729 saída0; cliente HTTP7/7. Lint final111 frontend/344 backend sem erro. Telas820/360px escuras e foco/overflow/textarea160px conferidos, imagens `/tmp/vidaplena-fe022-{820,360}-dark.png` revisadas. Sem tsc/build/banco/.env/caixa reais, deploy ou push. PostgreSQL descartável vp-m1-postgres-test reiniciado para as integrações.
+
+4/4 aceites+2/2 DoD FE-022 verificados no escopo local; treino RNF-004/90% com pessoas de FE-021 e leitor de tela/validação clínica/assinatura jurídica permanecem sem comprovação. Testes de browser simulam API,35 integrações provam backend separado; não afirmar browser/API real ou nova regressão global156/156. Próxima FE-023; restam9 FE a implementar e integrações/homologações explícitas. Objetivo integral M2 permanece ativo, sem M3.

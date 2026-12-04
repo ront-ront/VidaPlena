@@ -34,6 +34,7 @@
 | Rota proposta / tela | Objetivo, seções e componentes | Fluxo principal / estados | Origem / FE |
 | --- | --- | --- | --- |
 | `/clinico/agenda`, `/prontuarios/[patientId]` | **Layout de origem:** identificação/alerta, timeline, área de evolução com badge de salvamento e ações. | Agenda/fila → paciente vinculado → histórico; sem vínculo, negar/urgência. | Design System §§18/32; FE-021/022/023 |
+| `/clinico/evolucoes?patientId=...`, `/clinico/evolucoes/[evolutionId]` | Evoluções próprias finalizadas e leitura de original/adendos com identificação mínima, autoria/data/hash. | Autoria preserva leitura após vínculo expirar, sem abrir restante do prontuário; correção justificada só pelo autor. | RF-017/RN-008/Q-21, P-71; FE-022 |
 | `/prontuarios/[patientId]/prescricao` | Busca de fármaco, posologia, alerta de alergia, selo de assinatura. | Rascunho → alerta → emissão; dev sem validade jurídica. | RF-019; FE-024 |
 | `/prontuarios/[patientId]/exames` | Solicitação, pedido, resultados/anexos e alertas pendentes. | Prescrever exame → anexar resultado → notificar. | RF-020; FE-025 |
 | `/prontuarios/[patientId]/documentos` | Tipo, modelo, conteúdo, assinatura/verificação. | Criar rascunho → assinar/emitir; anular com novo documento. | RF-021; FE-026 |

@@ -7,6 +7,7 @@ import {
   useEffect,
   useState,
 } from 'react'
+import { EvolutionRecoveryGuard } from '@/components/clinical/evolution-recovery-guard'
 import { apiClient } from '@/services/api-client'
 import { type CurrentUser, currentUser } from '@/services/session'
 
@@ -86,6 +87,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider
       value={{ status, user, activateSession, reloadUser, signOut }}
     >
+      <EvolutionRecoveryGuard
+        userId={user?.id}
+        anonymous={status === 'anonymous'}
+      />
       {children}
     </AuthContext.Provider>
   )
