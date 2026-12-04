@@ -283,6 +283,7 @@ A cobertura documental está completa. Ao implementar, atualizar por requisito s
 
 | FE-025 | RF-020/RNF-021 parcial | Pedido particular/TUSS/indicação, draft/409/emissão/PDF com selo, resultados associados/externos e pendência própria na agenda por parâmetro do servidor;18/18 próprias,73/73 lote clínico,72/72 integrações P-74,12/12 HTTP/arquivos e lint141/354 | Browser/API simulada e backend verificados separadamente; upload FE-040/publicação FE-027 pendentes, catálogo/assinatura P-02/P-13 e homologação humana antes de produção |
 | FE-026 | RF-021/RN-009 parcial | Quatro modelos textuais/atendimentos próprios, draft/conflito/preview/emissão dev/PDF, anulação/cópia/substituição;94/94 Firefox clínicos,21/21 específicas após correção,12/12 HTTP/arquivos,lint148 e75/75 integrações P-75 | Assinatura/modelos reais e validação jurídica P-02 pendentes; publicação FE-027 separada, homologação humana antes de produção |
+| FE-027 | RF-022/RNF-003/RNF-019 parcial | Portal allowlist, sujeito/dependente, filtros no fuso clínico, blocos, selo/anulação e arquivo publicado autenticado;12/12 Firefox,9/9 consultas existentes,lint154;360px escuro revisado | Sem evolução interna; publicação explícita BE-043. P-01 e leitor de tela/homologação humana pendentes; upload FE-040 separado |
 
 P-06/P-11 resolvidas para implementação conforme respostas de24/11/2026; P-13 limitado a testes simples de desenvolvimento. Não afirmar cobertura global M2 por entrega de fundação; objetivo integral continua25 specs.
 
@@ -316,3 +317,5 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 **P-75/FE-026 —04/12/2026:** seleção de encontros próprios elegíveis BE-042 verificada em12/12 específicas e75/75 documentais,31/31 Node,2/2 Vitest e lint354 versionados. Sem nova permissão, conteúdo, rascunho implícito ou alteração de assinatura. FE-026 segue pendente de UI; seis FE sem fechamento.
 
 **FE-026 fechada localmente (04/12/2026):**94/94 Firefox FE-021–026 e21/21 próprias após ajuste de substituição sem modelo atual. Cinco FE M2 sem fechamento (027/028/029/040/041); cobertura jurídica/produção continua parcial.
+
+**FE-027 fechada localmente (04/12/2026):**12/12 próprias,9/9 regressão de consultas e lint154. Quatro FE M2 sem fechamento (028/029/040/041); jurídico/acessibilidade humana/produção permanecem parciais.
