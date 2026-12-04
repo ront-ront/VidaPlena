@@ -109,6 +109,8 @@ export function ClinicalDocumentFiles({
   onChanged: (document: ClinicalDocument) => void
   onReload: () => Promise<void>
 }) {
+  const exam = document.typeCode === 'exam_order'
+  const noun = exam ? 'pedido de exames' : 'prescrição'
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState(''),
     [preview, setPreview] = useState<string | null>(null),
@@ -218,7 +220,7 @@ export function ClinicalDocumentFiles({
             disabled={busy}
             onClick={() => setVoidOpen(true)}
           >
-            Anular prescrição
+            Anular {noun}
           </Button>
         )}
       </div>
@@ -242,7 +244,11 @@ export function ClinicalDocumentFiles({
       >
         {preview && (
           <iframe
-            title="PDF da prescrição arquivada"
+            title={
+              exam
+                ? 'PDF do pedido de exames arquivado'
+                : 'PDF da prescrição arquivada'
+            }
             src={preview}
             className="h-[55dvh] w-full rounded-lg border border-border bg-background"
           />
@@ -267,8 +273,12 @@ export function ClinicalDocumentFiles({
       <ClinicalConfirmation
         open={voidOpen}
         onOpenChange={setVoidOpen}
-        title="Anular prescrição?"
-        description="A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita antes uma nova prescrição e vincule a substituição."
+        title={`Anular ${noun}?`}
+        description={
+          exam
+            ? 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita um novo pedido de exames.'
+            : 'A anulação preserva o arquivo e o histórico. Para corrigir conteúdo, emita antes uma nova prescrição e vincule a substituição.'
+        }
       >
         <div className="grid gap-2">
           <Label htmlFor="prescription-void-reason">

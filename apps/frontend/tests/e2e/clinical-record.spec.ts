@@ -50,6 +50,13 @@ async function setup(page: Page, role = 'professional') {
         serverNow: '2030-05-12T12:00:00.000Z',
         localDate: '2030-05-12',
       })
+    if (path === '/v1/clinical/exam-orders/pending')
+      return json({
+        items: [],
+        nextCursor: null,
+        thresholdDays: 7,
+        asOf: '2030-05-12T12:00:00.000Z',
+      })
     if (path === '/v1/catalog/specialties')
       return json({
         items: [

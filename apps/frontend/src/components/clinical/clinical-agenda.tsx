@@ -12,6 +12,7 @@ import {
   type ClinicalAppointment,
   clinicalRecords,
 } from '@/services/clinical-records'
+import { PendingExamOrders } from './pending-exam-orders'
 
 const statuses: Record<
   ClinicalAppointment['status'],
@@ -253,6 +254,7 @@ export function ClinicalAgendaView() {
           )}
         </>
       )}
+      {page && <PendingExamOrders zone={page.clinicTimeZone} epoch={epoch} />}
     </div>
   )
 }

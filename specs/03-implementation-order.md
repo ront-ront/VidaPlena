@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | M0 — Fundação | Ambiente, identidade, cadastro, consentimento, autorização, auditoria, arquivos e base operacional. | 26/26 specs redigidas (incluindo FE-042 complementar) e escopo implementável de M0 concluído localmente; API, front, worker e PostgreSQL integrados; 24/24 integrações, 20/20 testes Node, 2/2 Vitest, 3/3 front API, lint e build aprovados. Portões jurídicos/operacionais P-01/P-03/P-07/P-08 e revisão manual de acessibilidade permanecem antes de produção; arquivo genérico P-20 só ativa com recurso M2/M3. |
 | M1 — Agenda | Catálogo, grade, salas, reserva concorrente, consultas, lista de espera, lembretes, recepção e CSV. |25/25 specs com implementação local concluída em24/11/2026 (14 BE e11 FE).160/160 integrações HTTP/PostgreSQL,26/26 Node,2/2 Vitest; regressão Firefox124/124 e revisão posterior52/52; cliente7/7, nonce3/3, fuso3/3, lint do escopo e build aprovados. Ensaios RNF-001/004 com pessoas/leitor de tela, carga formal BE-051, jurídico e homologação permanecem explicitamente pendentes. Auditoria em `_work/11-m1-completion-audit.md`; nenhuma implementação M2 iniciada. |
-| M2 — Prontuário | Vínculo, histórico, evolução/adendo, alertas, documentos, acesso de urgência e projeção do paciente. | Retomada em03/12/2026;14 BE verificadas localmente (155/155 integrações e restore1/1), FE-021–024 implementadas (55/55 Firefox no lote,35/35 integrações da dependência FE-022 e lint). Restam7 FE para implementar, além da integração FE-028/ensaio RNF-004 explícitos. Jurídico/catálogos reais/produção permanecem pendentes. |
+| M2 — Prontuário | Vínculo, histórico, evolução/adendo, alertas, documentos, acesso de urgência e projeção do paciente. | Retomada em03/12/2026;14 BE verificadas localmente (155/155 integrações e restore1/1), FE-021–025 implementadas (73/73 Firefox no lote,35/35 integrações da dependência FE-022 e lint). Restam6 FE para implementar, além da integração FE-028/ensaio RNF-004 explícitos. Jurídico/catálogos reais/produção permanecem pendentes. |
 | M3 — Teleconsulta | Termo, vídeo P2P, arquivos e gravação revogável. | 11/11 specs redigidas; RNF-014 parcial e portões P-03/P-04/P-10 pendentes. |
 | M4 — Gestão | Indicadores, relatórios, auditoria consultável e ensaios de desempenho. | 9/9 specs redigidas; produção depende de P-07/P-14. |
 
@@ -105,7 +105,7 @@ flowchart LR
 | 67 | M2 | [FE-022](frontend/FE-022-editor-evolucao.md) | Editor de evolução, rascunho e adendo | front | FE-021, BE-034, BE-035, BE-036 | Implementada localmente;16/16 próprias,30/30 lote,35/35 backend e lint; P-71 |
 | 68 | M2 | [FE-023](frontend/FE-023-alertas-criticos.md) | Alertas clínicos e condições críticas | front | FE-021, BE-037 | Implementada localmente;13/13 específicas,39/39 lote e lint; ligação FE-024 concluída; leitor de tela pendente |
 | 69 | M2 | [FE-024](frontend/FE-024-prescricao.md) | Prescrição e assinatura de desenvolvimento | front | FE-021, FE-023, BE-039 | Implementada localmente;16/16 próprias,55/55 lote clínico,12/12 HTTP/arquivos e lint132 |
-| 70 | M2 | [FE-025](frontend/FE-025-exames-profissional.md) | Solicitação de exames e resultados | front | FE-021, BE-040, BE-041 | Redigida |
+| 70 | M2 | [FE-025](frontend/FE-025-exames-profissional.md) | Solicitação de exames e resultados | front | FE-021, BE-040, BE-041 | Implementada localmente;18/18 próprias,73/73 lote clínico,72/72 backend da dependência P-74,12/12 HTTP/arquivos e lint |
 | 71 | M2 | [FE-026](frontend/FE-026-emissao-documentos-clinicos.md) | Emissão e consulta de documentos clínicos | front | FE-021, BE-042 | Redigida |
 | 72 | M2 | [FE-027](frontend/FE-027-historico-documentos-paciente.md) | Histórico e documentos do paciente | front | FE-008, BE-043 | Redigida |
 | 73 | M2 | [FE-028](frontend/FE-028-acesso-urgencia.md) | Solicitação de acesso de urgência | front | FE-021, BE-031 | Redigida |
@@ -181,3 +181,6 @@ O plano contém **96 IDs únicos** (54 BE, 42 FE). Cada dependência declarada a
 
 
 **FE-024 verificada em04/12/2026:**16/16 específicas e55/55 na regressão clínica,12/12 HTTP/arquivos e lint132. Código c14713d preservado; retomada/ciência/PDF/reuso/anulação e nova autorização do buffer verificados.7 FE M2 ainda sem fechamento (FE-025–029/040/041); próxima FE-025, sem M3. P-02/P-13 e homologações humanas continuam explícitos.
+
+
+**FE-025 verificada em04/12/2026:**18/18 próprias e73/73 na regressão clínica,72/72 integrações da dependência P-74,12/12 HTTP/arquivos e lint. Pedidos/TUSS/indicação, rascunho/assinatura dev/PDF, resultados autorizados e pendência na agenda integrados. Restam6 FE (026–029/040/041); próxima FE-026. Upload/publicação e homologações mantêm escopos explícitos, sem M3.

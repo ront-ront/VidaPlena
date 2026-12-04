@@ -90,6 +90,7 @@ const metadata = clinicalDocumentSchema.pick({
   typeVersion: true,
   templateVersion: true,
   requiredSignatureLevel: true,
+  examOrder: true,
   version: true,
   status: true,
   createdAt: true,
@@ -161,6 +162,14 @@ function scoped<T extends ClinicalDocumentMetadata>(
           value.signature.seal !== 'sem validade jurídica')))
   )
     throw new ApiError(502, 'SERVICE_UNAVAILABLE')
+  if (
+    (value.typeCode === 'exam_order' &&
+      value.status !== 'draft' &&
+      !value.examOrder) ||
+    ((value.typeCode !== 'exam_order' || value.status === 'draft') &&
+      value.examOrder)
+  )
+    throw new ApiError(502, 'SERVICE_UNAVAILABLE')
   return value
 }
 export function documentLegalLabel(value: ClinicalDocumentMetadata) {
@@ -197,7 +206,7 @@ export const clinicalDocuments = {
   async create(
     patientId: string,
     encounterId: string,
-    typeCode: 'prescription',
+    typeCode: 'prescription' | 'exam_order',
     payload: unknown,
   ) {
     const value = scoped(

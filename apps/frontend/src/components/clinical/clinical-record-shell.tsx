@@ -254,6 +254,14 @@ export function ClinicalRecordShell({
               Prescrições
             </Link>
           )}
+          {h.linkBasis.scope !== 'pre' && (
+            <Link
+              className={buttonVariants({ variant: 'outline' })}
+              href={`/prontuarios/${h.patient.id}/exames`}
+            >
+              Exames
+            </Link>
+          )}
         </nav>
         <section
           aria-label="Identificação do paciente"
