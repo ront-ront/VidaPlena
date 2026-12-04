@@ -33,7 +33,7 @@ export function createExamResultRouter(
       )
       res.json({
         ...subject,
-        formats: ['application/pdf', 'image/jpeg', 'image/png'],
+        formats: files.resultFormats(),
         maxBytes,
         maxFiles: 1,
         parameterKey: 'file.result_max_mb',

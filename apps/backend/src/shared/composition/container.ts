@@ -1139,6 +1139,7 @@ export function createServiceContainer(
         {
           attachmentMaxMb: options.fileAttachmentMaxMb,
           resultMaxMb: options.fileResultMaxMb,
+          resultFormats: options.fileResultFormats,
           recordingMaxMb: options.fileRecordingMaxMb,
           maxPerRecord: options.fileMaxPerRecord,
           signedUrlTtlSeconds: options.fileSignedUrlTtlSeconds,

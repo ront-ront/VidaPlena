@@ -160,6 +160,15 @@ export const environmentSchema = z
     FILE_STORAGE_PATH: requiredText.default('var/files'),
     FILE_ATTACHMENT_MAX_MB: integer(10, 1, 1024),
     FILE_RESULT_MAX_MB: integer(20, 1, 1024),
+    FILE_RESULT_FORMATS: requiredText
+      .transform((value) =>
+        value.split(',').map((item) => item.trim().toLowerCase()),
+      )
+      .pipe(
+        z.array(z.enum(['application/pdf', 'image/jpeg', 'image/png'])).min(1),
+      )
+      .transform((values) => [...new Set(values)])
+      .default(['application/pdf', 'image/jpeg', 'image/png']),
     FILE_RECORDING_MAX_MB: integer(500, 1, 2048),
     FILE_RECORDING_MAX_MINUTES: integer(60, 1, 720),
     FILE_MAX_PER_RECORD: integer(10, 1, 100),
@@ -283,6 +292,7 @@ export const environmentSchema = z
       fileStoragePath: env.FILE_STORAGE_PATH,
       fileAttachmentMaxMb: env.FILE_ATTACHMENT_MAX_MB,
       fileResultMaxMb: env.FILE_RESULT_MAX_MB,
+      fileResultFormats: env.FILE_RESULT_FORMATS,
       fileRecordingMaxMb: env.FILE_RECORDING_MAX_MB,
       fileRecordingMaxMinutes: env.FILE_RECORDING_MAX_MINUTES,
       fileMaxPerRecord: env.FILE_MAX_PER_RECORD,

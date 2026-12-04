@@ -21,12 +21,27 @@ export class ManageFiles {
     private readonly limits: {
       attachmentMaxMb: number
       resultMaxMb: number
+      resultFormats?: readonly (
+        | 'application/pdf'
+        | 'image/jpeg'
+        | 'image/png'
+      )[]
       recordingMaxMb: number
       maxPerRecord: number
       signedUrlTtlSeconds: number
     },
     private readonly now = () => new Date(),
   ) {}
+
+  resultFormats(): readonly ('application/pdf' | 'image/jpeg' | 'image/png')[] {
+    return (
+      this.limits.resultFormats ?? [
+        'application/pdf',
+        'image/jpeg',
+        'image/png',
+      ]
+    )
+  }
 
   async upload(input: {
     actor: Principal | null
@@ -65,6 +80,13 @@ export class ManageFiles {
         size: saved.size,
         maxBytes,
       })
+      if (
+        input.category === 'result' &&
+        !this.resultFormats().some((format) => format === scan.detectedType)
+      )
+        throw new ApplicationError('UNPROCESSABLE_FILE', [
+          { field: 'file', reason: 'Formato não permitido para resultados.' },
+        ])
       const record = await this.repository.create(
         {
           category: input.category,

@@ -182,3 +182,7 @@ Ambiente: `IMPORT_MAX_FILE_MB`, `IMPORT_MAX_ROWS`, `IMPORT_PREVIEW_TTL_MINUTES`,
 Ambiente `DOCUMENT_VERIFY_REQUESTS_PER_MINUTE`, inteiro positivo. Rate limit por IP pseudonimizado, persistido no PostgreSQL. Código técnico público nunca dá acesso ao conteúdo clínico.
 
 BE-040: `EXAM_PENDING_RESULT_ALERT_DAYS` mapeia `exam.pending_result_alert_days` (default já aprovado provisoriamente Q-16); inteiro positivo, dias decorridos UTC. A fila de pendência não faz envio clínico à recepção.
+
+### Mapeamento operacional FE-040/P-79
+
+`file.result_formats` → `FILE_RESULT_FORMATS`: CSV de MIME types; default `application/pdf,image/jpeg,image/png`, subconjunto não vazio validado por Zod. A API de contexto expõe os formatos efetivos e ManageFiles revalida após detectar o conteúdo. Não habilita tipos fora da V1. Decisor/status da tabela Arquivos permanecem inalterados; esta configuração técnica não resolve os limites definitivos P-09.

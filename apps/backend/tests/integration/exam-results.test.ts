@@ -14,7 +14,11 @@ import { ReadPendingExamOrders } from '../../src/application/use-cases/read-pend
 import { ConsentEvidenceReconciler } from '../../src/infrastructure/jobs/consent-evidence-reconciler'
 import { syncAppointmentCareLink } from '../../src/infrastructure/persistence/prisma/care-link-store'
 import type { PrismaExamOrderStore } from '../../src/infrastructure/persistence/prisma/exam-order-store'
-import { services } from '../../src/shared/composition/container'
+import {
+  createServiceContainer,
+  services,
+} from '../../src/shared/composition/container'
+import { loadConfig } from '../../src/shared/config/environment'
 import { clinicalDocumentPageResponse } from '../../src/shared/infra/http/contracts/clinical-documents'
 import {
   examOrderCandidatePage,
@@ -1087,4 +1091,70 @@ test('P-78: filtros antes do LIMIT e cursor no mesmo paciente/visibilidade/docum
     .get(`${path}&documentId=${v.documentId}&cursor=${first.nextCursor}`)
     .set('Authorization', f.reception.token)
     .expect(404)
+})
+
+test('P-79: formatos configurados usam Zod e detecção real sem deixar arquivo órfão', async () => {
+  const env = {
+    DATABASE_URL: 'postgresql://example.test/db',
+    CORS_ORIGINS: 'http://localhost:3000',
+    JWT_SECRET: 'a'.repeat(32),
+    FILE_ENCRYPTION_KEY: Buffer.alloc(32).toString('base64'),
+  }
+  assert.deepEqual(loadConfig(env).fileResultFormats, [
+    'application/pdf',
+    'image/jpeg',
+    'image/png',
+  ])
+  assert.deepEqual(
+    loadConfig({ ...env, FILE_RESULT_FORMATS: ' image/png, IMAGE/PNG ' })
+      .fileResultFormats,
+    ['image/png'],
+  )
+  for (const value of ['', 'application/dicom', 'video/webm'])
+    assert.throws(() => loadConfig({ ...env, FILE_RESULT_FORMATS: value }))
+  const patient = await f.patient(),
+    configured = createServiceContainer(
+      { ...f.config, fileResultFormats: ['image/png'] },
+      f.db,
+    ).resolve<ManageFiles>(services.manageFiles),
+    beforeFiles = await f.db.fileObject.count(),
+    beforeDisk = await readdir(join(f.config.fileStoragePath, 'result')),
+    actor = f.principal(f.reception, 'receptionist')
+  assert.deepEqual(configured.resultFormats(), ['image/png'])
+  const { Readable } = await import('node:stream')
+  await assert.rejects(
+    configured.upload({
+      actor,
+      category: 'result',
+      ownerPatientId: patient.patientId,
+      linkedResourceType: 'ExamResult',
+      linkedResourceId: randomUUID(),
+      filename: 'nao-permitido.pdf',
+      source: Readable.from(pdf),
+      context: ctx(),
+    }),
+    { code: 'UNPROCESSABLE_FILE' },
+  )
+  assert.equal(await f.db.fileObject.count(), beforeFiles)
+  assert.deepEqual(
+    await readdir(join(f.config.fileStoragePath, 'result')),
+    beforeDisk,
+  )
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+nmZkAAAAASUVORK5CYII=',
+    'base64',
+  )
+  const saved = await configured.upload({
+    actor,
+    category: 'result',
+    ownerPatientId: patient.patientId,
+    linkedResourceType: 'ExamResult',
+    linkedResourceId: randomUUID(),
+    filename: 'permitido.png',
+    source: Readable.from(png),
+    context: ctx(),
+  })
+  assert.equal(saved.detectedType, 'image/png')
+  await configured.discardUnlinked(saved.fileId)
+  assert.equal(await f.db.fileObject.count(), beforeFiles)
 })
