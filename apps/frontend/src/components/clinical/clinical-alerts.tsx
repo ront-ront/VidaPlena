@@ -5,8 +5,9 @@ import {
   RefreshCw,
   ShieldCheck,
 } from 'lucide-react'
+import Link from 'next/link'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { Label, TextField } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
@@ -542,6 +543,7 @@ function AlertDetails() {
   )
 }
 export function ClinicalAlertsSection() {
+  const { header } = useClinicalRecord()
   const [open, setOpen] = useState(false),
     [activated, setActivated] = useState(false)
   return (
@@ -567,6 +569,14 @@ export function ClinicalAlertsSection() {
       </Button>
       <div id="clinical-alert-details" hidden={!open}>
         {activated && <AlertDetails />}
+        {header.linkBasis.scope !== 'pre' && (
+          <Link
+            className={buttonVariants({ variant: 'outline' })}
+            href={`/prontuarios/${header.patient.id}/prescricao`}
+          >
+            Ir para prescrições
+          </Link>
+        )}
       </div>
     </section>
   )

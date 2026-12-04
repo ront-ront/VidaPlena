@@ -303,3 +303,10 @@ Preparação de transporte frontend ainda não representa UI: cliente HTTP centr
 
 
 Dependência documental commitada em e4673f2. Transporte binário frontend encerrado como suporte P-73 (não como UI FE-024): ApiClient mantém mesmo fluxo de refresh/401/erros/no-store para Blob; helper obtém link pessoal por operação e confere rota local/MIME/tamanho/SHA-256. `test:api` agora inclui testes de arquivos,12/12 saída0, lint116 saída0. Próximo: serviço documental/prescrição e UI da FE-024; oito specs FE ainda sem fechamento.
+
+
+### FE-024 — UI em implementação, ainda não verificada
+
+HEAD8f337df (transporte Blob) após e4673f2 (lista backend). Serviços Zod de documentos/prescrição, lista filtrada, busca/itens/unidades/validação, evidência/preview/download, controller de salvar/comparar/revisar alergias/emitir/reusar/anular/substituir e rota de prescrição foram escritos, ainda sem testes de browser. Buffer clínico genérico em memória adicionado ao registro existente (por usuário/paciente/documento/encontro), mantendo aviso e purga de conta; precisa regressão FE-022. Navegação do header/alertas FE-023 liga à rota, sem fechar integração prematuramente. Lint123 sem erro após formatação; NÃO considerar UI pronta por lint.
+
+Próximo passo obrigatório: criar fixtures/testes Firefox com contratos reais (authorProfessionalId e snapshot de medicamento obrigatórios), testar criação/recarga, erros de campo/409/conservação, ciência e corrida de alergia,503/provider/draft, emissão perdida reconciliada, selo em lista/preview/download pessoal/expiração/hash, reuso sem PATCH original, anulação/substituição e pré/pós/urgência/RBAC/teclado/tablet. Revisar efeitos de navegação e composição do buffer, validação de status/assinatura e mensagens. Nenhum processo de teste vivo neste checkpoint; todos18/59/31/2 e12 do lote de dependência terminaram saída0. Não executar tsc nem usar banco real.8 FE M2 sem fechamento, objetivo integral ativo, sem M3.

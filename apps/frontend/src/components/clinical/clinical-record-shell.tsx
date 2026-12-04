@@ -239,6 +239,22 @@ export function ClinicalRecordShell({
           <ArrowLeft aria-hidden="true" className="size-4" />
           Agenda clínica
         </Link>
+        <nav aria-label="Áreas do prontuário" className="flex flex-wrap gap-3">
+          <Link
+            className={buttonVariants({ variant: 'outline' })}
+            href={`/prontuarios/${h.patient.id}`}
+          >
+            Histórico e evolução
+          </Link>
+          {h.linkBasis.scope !== 'pre' && (
+            <Link
+              className={buttonVariants({ variant: 'outline' })}
+              href={`/prontuarios/${h.patient.id}/prescricao`}
+            >
+              Prescrições
+            </Link>
+          )}
+        </nav>
         <section
           aria-label="Identificação do paciente"
           className="relative z-10 space-y-4 rounded-2xl border border-border bg-card p-5 shadow-(--shadow-1) min-[761px]:sticky min-[761px]:top-3"

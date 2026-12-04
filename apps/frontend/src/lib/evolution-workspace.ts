@@ -46,6 +46,8 @@ const addendumBuffers = new Map<
   { userId: string; reason: string; correction: string }
 >()
 const activeAddenda = new Set<string>()
+const clinicalForms = new Map<string, { userId: string; value: unknown }>()
+const activeClinicalForms = new Set<string>()
 const bufferListeners = new Set<() => void>()
 function notifyBuffers() {
   for (const listener of bufferListeners) listener()
@@ -58,16 +60,40 @@ export function bindEvolutionUser(userId: string) {
       addendumBuffers.delete(key)
       activeAddenda.delete(key)
     }
+  for (const [key, value] of clinicalForms)
+    if (value.userId !== userId) {
+      clinicalForms.delete(key)
+      activeClinicalForms.delete(key)
+    }
   notifyBuffers()
 }
 export function hasUnsavedEvolutions() {
   return (
     addendumBuffers.size > 0 ||
+    clinicalForms.size > 0 ||
     [...workspaces.values()].some((w) => w.snapshot().dirty || w.inFlight)
   )
 }
 export function readAddendumBuffer(key: string) {
   return addendumBuffers.get(key)
+}
+export function readClinicalFormBuffer(key: string): unknown {
+  return clinicalForms.get(key)?.value
+}
+export function writeClinicalFormBuffer(
+  key: string,
+  userId: string,
+  value: unknown,
+) {
+  if (value === undefined) clinicalForms.delete(key)
+  else clinicalForms.set(key, { userId, value })
+  notifyBuffers()
+}
+export function attachClinicalForm(key: string) {
+  activeClinicalForms.add(key)
+  return () => {
+    activeClinicalForms.delete(key)
+  }
 }
 export function writeAddendumBuffer(
   key: string,
@@ -109,7 +135,8 @@ export function confirmLeavingEvolution() {
   return (
     !(
       [...workspaces.values()].some((w) => w.activeChanges) ||
-      [...activeAddenda].some((key) => addendumBuffers.has(key))
+      [...activeAddenda].some((key) => addendumBuffers.has(key)) ||
+      [...activeClinicalForms].some((key) => clinicalForms.has(key))
     ) ||
     window.confirm(
       'Há texto clínico ainda não salvo. Salve antes de sair. Se continuar nesta aba, ele poderá ser recuperado após nova autorização; ao fechar ou recarregar, alterações não sincronizadas podem ser perdidas. Deseja sair?',
