@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** backend implementado e verificado localmente; temporizador/UX de autosave integra FE-022
+- **Status:** implementada e verificada localmente; temporizador/UX de autosave FE-022 integrados
 - **Depende de:** BE-032, BE-034
 - **Requisitos cobertos:** RF-017, RNF-008
 

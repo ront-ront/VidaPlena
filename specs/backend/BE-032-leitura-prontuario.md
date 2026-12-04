@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** leitura e início de atendimento implementados/verificados localmente; alertas BE-037 integrados; conteúdo das próximas specs integra a projeção
+- **Status:** implementada e verificada localmente; alertas e recursos M2 integrados; p95 real BE-051 pendente
 - **Depende de:** BE-030, BE-004, BE-013
 - **Requisitos cobertos:** RF-016, RF-022, RN-007, RNF-009
 

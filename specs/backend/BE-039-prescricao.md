@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** backend demonstrativo implementado/verificado; publicação/visualização do paciente integra BE-043/FE-027, P-02/P-13 bloqueiam emissão clínica real
+- **Status:** implementada/verificada em desenvolvimento; publicação/visualização BE-043/FE-027 integradas; P-02/P-13 bloqueiam emissão clínica real
 - **Depende de:** BE-037, BE-038, BE-036
 - **Requisitos cobertos:** RF-019, RN-009
 
@@ -25,7 +25,7 @@ Ler `specs/shared/api-contracts.md#m2` (medicamentos/documentos), `specs/shared/
 - [x] Dada alergia associada ao item, quando emitir sem ciência explícita, então 409 e draft persiste; com ciência auditada, segue apenas se provider exigido disponível.
 - [x] Dado provider qualificado ausente em produção, quando emitir, então documento segue draft sem aparência de receita válida.
 - [x] Dada prescrição anterior reutilizada, quando editar novo draft, então original/hash permanecem idênticos.
-- [ ] Dada emissão/anulação dev, quando paciente visualizar, então selo “sem validade jurídica” e status/anulação aparecem.
+- [x] Dada emissão/anulação dev, quando paciente visualizar, então selo “sem validade jurídica” e status/anulação aparecem.
 
 ## 6. Testes esperados
 Busca/versão, campos, alergia/ciência, reuso, bloqueio controlados/P-13, assinatura dev/prod, imutabilidade/anulação e autorização; lint.
@@ -46,3 +46,6 @@ PDF real com pdf-lib/fontkit/Noto Sans OFL, selado em cada página, guardado cif
 14/14 específicos (`/tmp/vidaplena-be039-final-integration.log`, sessão39849),110/110 regressão BE-030–039 (`/tmp/vidaplena-be039-regression.log`, sessão36143),4/4 arquivos/consentimento M0 em base isolada (`/tmp/vidaplena-be039-m0-files-consent.log`, sessão38741),31/31 Node,2/2 Vitest e lint314, Prisma validate/generate/diff aprovados. Conjuntos sobrepostos. Revisão PDF com dados fictícios:22 páginas, selo/identificação em todas,30 marcadores finais preservados; extração pdftotext e primeira página conferida visualmente (artefatos `/tmp/vidaplena-be039-review-a.*`). Não é ensaio de carga/homologação clínica.
 
 Primeiro DoD continua como portão jurídico/terminológico P-13 antes de emissão real; não afirma aprovação inexistente. Último aceite de paciente permanece aberto até BE-043/FE-027. Nenhum tsc ou mudança no banco de desenvolvimento.
+
+
+**Integração de portal conferida —04/12/2026:** BE-043 publica prescrições explicitamente com tipo/estado jurídico; FE-027 mostra selo dev e anulação por contrato (`patient-publications.test.ts` e `patient-history.spec.ts`). Último aceite marcado; primeiro DoD de catálogo/provedor real permanece aberto. Auditoria em `../_work/14-m2-completion-audit.md`.

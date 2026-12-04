@@ -2,7 +2,7 @@
 
 - **Software:** front
 - **Milestone:** M2 Prontuário
-- **Status:** implementada localmente; upload FE-040/publicação FE-027 e validações P-02/P-13 seguem seus escopos
+- **Status:** implementada localmente; upload FE-040/portal FE-027 integrados; P-02/P-13 antes de produção
 - **Depende de:** FE-021, BE-040, BE-041
 - **Requisitos cobertos:** RF-020, RNF-021
 

@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** catálogo/loader/snapshot demonstrativos implementados e verificados localmente; persistência clínica integra BE-035/040 e dados reais dependem P-13
+- **Status:** catálogo/loader/snapshots demonstrativos implementados e verificados localmente; CID/TUSS integrados a BE-035/040; dados reais P-13 pendentes
 - **Depende de:** BE-002, BE-003, BE-004, BE-030
 - **Requisitos cobertos:** RF-017, RF-020, RNF-022
 
@@ -23,7 +23,7 @@ Ler `specs/shared/data-model.md#m2`, `specs/shared/api-contracts.md#m2` (Termino
 
 ## 5. Critérios de aceite
 - [x] Dado código CID-10 válido, quando selecionar, então código/descrição/versão são persistidos no diagnóstico.
-- [ ] Dado TUSS ausente em atendimento particular, quando registrar procedimento, então fluxo permitido; código informado inválido é recusado.
+- [x] Dado TUSS ausente em atendimento particular, quando registrar procedimento, então fluxo permitido; código informado inválido é recusado.
 - [x] Dada atualização do catálogo, quando ler registro anterior, então descrição/versão originais continuam visíveis.
 - [x] Dada busca sem resultado, quando consultar, então coleção vazia sem inventar código; nenhuma rota FHIR/TISS operacional é exposta.
 
@@ -46,3 +46,6 @@ Catálogos e entradas versionados imutáveis, seleção ativa atômica, loader C
 Os três primeiros aceites ficam abertos na parte de persistência/leitura do diagnóstico/procedimento concreto até BE-035/040. Helper de snapshot/versão/invalidade e TUSS opcional foi testado em transação real; não confundir esse teste com gravação clínica já implementada. P-13 oficial permanece pendente. Dependências BE-004/030 explicitadas para reuso do escopo de identidade/perfil/auditoria, sem exigir vínculo de paciente para catálogo público aos profissionais.
 
 **Integração CID em BE-035 —25/11/2026:** snapshot realmente persistido no payload clínico cifrado, recuperado por GET e mantido após atualização de descrição/versão no catálogo; seleção explícita obsoleta rejeitada.42/42 regressão aprovada. Parte TUSS/procedimento ainda BE-040 e conteúdo oficial P-13 segue pendente; demo não é código médico válido.
+
+
+**Integração TUSS conferida —04/12/2026:** BE-040 persiste pedido particular sem TUSS e recusa código informado inválido/inativo/obsoleto; atualização do catálogo preserva snapshot emitido (`exam-orders.test.ts`). Segundo aceite marcado; P-13 oficial continua pendente. Auditoria em `../_work/14-m2-completion-audit.md`.

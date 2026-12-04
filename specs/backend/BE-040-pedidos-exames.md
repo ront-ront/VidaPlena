@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** backend demonstrativo implementado e verificado; resultados BE-041/publicação BE-043 pendentes, validade jurídica P-02/P-13 antes de produção
+- **Status:** implementada/verificada em desenvolvimento; resultados BE-041 e publicação BE-043 integrados; P-02/P-13 antes de produção
 - **Depende de:** BE-038, BE-034, BE-036
 - **Requisitos cobertos:** RF-020, RN-009
 

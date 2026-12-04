@@ -473,3 +473,32 @@ HEADcb0f58e antes da seleção. Spec34 linhas original lida integralmente; BE-03
 14/14 Firefox finais, /tmp/vidaplena-fe041-browser.log, processo encerrado com Done/14passed; nenhum processo Playwright vivo na inspeção. Lint179 aprovado /tmp/vidaplena-fe041-closure-lint.log, após corrigir apenas formatação do teste (lint anterior tinha1 erro de formato). Screenshots820/360px /tmp/vidaplena-fe041-{820,360}.png revisadas, cartões/modal sem overflow e foco/Escape testados.4/4 aceites e DoD local verificados; validade jurídica e leitor de tela humano não homologados.
 
 25/25 specs M2 agora têm implementação local (14BE+11FE). Próximo: auditoria de todos os aceites/DoD/dependências/cobertura e regressões globais atuais; não declarar marco completo antes disso. Container próprio vp-m2-fe025-test/008f0e5/localhost32768 confirmado em execução; só bases fictícias *_test. Novo banco-base próprio será criado/migrado para regressão completa (legado files usa base diretamente). Não rodar lint backend global/caixa, tsc/build, nem ler env/caixa/DB reais. Sem M3/push/deploy.
+
+
+## Auditoria final M2 — em execução (04/12/2026)
+
+FE-041 no commit1455879; código final estável desde esse commit.25 specs relidas integralmente (linhas por arquivo em14-m2-completion-audit.md),146 aceites/DoD revisados;96 IDs únicos/DAG acíclico/ordem topológica correta,85 IDs do inventário na matriz e26 IDs nas specs M2. Auditoria persistida em14-m2-completion-audit.md, ainda sem aprovação antecipada das suítes completas. Três checkboxes antigos de integração serão alinhados após testes; portões BE-039 catálogo real, FE-021 treinamento e FE-023 leitor de tela continuam abertos.
+
+Container próprio008f0e5/vp-m2-fe025-test/32768 conferido antes de criar e migrar nova base vidaplena_m2_final_test (somente fictícia). Migrations processo80187 saída0; Node31/31 processo18107 saída0; Vitest2/2 processo99699 saída0; frontend API12/12/fuso3/3/nonce3/3 saída0; lint backend354 versionados saída0. Restore clínico/publicações1/1 processo10552 saída0 (/tmp/vidaplena-m2-final-restore.log). Sem tsc/build/env/caixa/DB reais.
+
+Suítes ainda vivas: frontend completo304 casos processo18641 (/tmp/vidaplena-m2-final-browser.log); backend integração completa44 arquivos processo64641 (/tmp/vidaplena-m2-final-integration.log). Última observação89 Firefox e mais106 integrações sem falha. Continuar mesmos handles/logs, não reiniciar por timeout. Ao terminar, examinar resultados/qualquer falha, alinhar status/matriz/aceites e commitar auditoria. Objetivo M2 integral ativo, sem M3/push/deploy.
+
+
+**Regressão backend final encerrada:** processo64641 saída0,335/335 integrações completas M0/M1/M2,0 falhas/ignoradas/canceladas (/tmp/vidaplena-m2-final-integration.log). Restore1/1 e demais verificações acima também terminais. Frontend completo permanece no mesmo processo18641,251/304 aprovados na última observação, sem falha; não reiniciar. Fontes de produção finais são as do commit1455879; worktree contém somente documentação de auditoria/status/checkboxes. Falta terminal do browser e commit do fechamento.
+
+
+**Regressão Firefox global encerrada:** processo18641 saída1,303/304 aprovados e1 falha de strict mode no seletor getByText de sucesso da correção FE-026. Houve dois elementos durante fechamento do diálogo (aviso da página e aviso do modal); o snapshot e o estado da fixture mostram comando concluído. Minha atualização de progresso baseada apenas no tail deixou essa falha passar; corrigido publicamente e agora contagem inspeciona falhas globais. Não é304/304 aprovado.
+
+Teste FE-026 agora aguarda ausência do diálogo e alerta do main, mantendo vínculo da substituta e payload original. Nenhuma fonte de produção alterada. Suite FE-02621 casos em processo6986, /tmp/vidaplena-m2-final-text-documents.log; último13 sem falha. Teste atual696 linhas relido integralmente nos blocos1–200/201–400/401–600/601–fim. Lint179 após correção aprovado /tmp/vidaplena-m2-final-front-lint.log. Backend335/335 e restore1/1 seguem finais. Container próprio vp-m2-fe025-test parado após testes; nenhum banco de usuário tocado. Ainda falta encerrar teste dirigido e consolidar/commitar auditoria; objetivo M2 ativo, sem M3.
+
+
+## M2 — conclusão local em04/12/2026
+
+25/25 specs implementadas (14BE+11FE),26 IDs rastreados e146 itens de aceite/DoD revisados.143 encerrados localmente;3 externos/humanos permanecem abertos: aprovação de catálogo/assinatura real BE-039, treinamento90%/1h FE-021 e leitor de tela FE-023.96 arquivos mantêm template1–8/IDs únicos/dependências existentes/acíclicas/topologicamente ordenadas;85 IDs do inventário na matriz, sem perda de cobertura. Status atuais alinhados; cronologia anterior preservada. Auditoria detalhada e commits por entrega em14-m2-completion-audit.md.
+
+Resultados finais:335/335 integrações completas M0/M1/M2 (64641 saída0),31/31 Node,2/2 Vitest,restore1/1 (10552 saída0),HTTP12/12,fuso3/3,nonce3/3 e lint backend354 versionados/frontend179 aprovados. Logs /tmp/vidaplena-m2-final-*.log. Browser global303/304 (18641 saída1) expôs somente seletor ambíguo de sucesso FE-026 durante saída do diálogo; primeira correção aprovada21/21 (6986 saída0). Mesmo seletor no segundo caso alinhado, ambos os casos finais2/2 (80457 saída0), lint179 após alteração. Nenhum código de produção mudou desde1455879; não somar lotes sobrepostos nem declarar novo full304/304. Teste final697 linhas: original696 lido em blocos sequenciais até o fim; última alteração de seletor revisada.
+
+Todos os processos de verificação encerrados. Container próprio vp-m2-fe025-test parado após backend/restore; nenhum banco do usuário modificado. Worktree só contém correção de teste e documentação de fechamento, para commit final. Sem tsc/build, consulta manual a env/caixa/dados reais, push/deploy ou M3. Portões P-01/P-02/P-06/P-07/P-08/P-09/P-13/P-14, clínicos e humanos preservados; conclusão é do escopo implementável de desenvolvimento, não homologação produtiva.
+
+
+**Commits finais:**1455879 entrega FE-041;6de5333 corrige exclusivamente teste/nota FE-026. Auditoria final registra335 integrações,303/304 browser inicial e revisões21/21+2/2 sem somar. Fontes de produção inalteradas depois de1455879. Documentação/matriz/ordem preparadas para commit de fechamento; nenhuma pendência de implementação M2, apenas os portões externos/humanos já listados.

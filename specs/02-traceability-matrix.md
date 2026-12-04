@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — requisitos → specs
 
-**Atualização:** fechamento de implementação local M1 em24/11/2026. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
+**Atualização:** fechamento do escopo implementável local M2 em04/12/2026. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
 
 ## Legenda
 
@@ -257,7 +257,9 @@ A cobertura documental está completa. Ao implementar, atualizar por requisito s
 
 **Fechamento local de implementação M1 —24/11/2026:**25/25 specs com código implementado (BE-016–029, FE-010–020); ações de FE-015 integradas.160/160 integrações HTTP/PostgreSQL com saída0,26/26 Node,2/2 Vitest;124/124 Firefox na regressão e52/52 na revisão posterior (conjuntos sobrepostos); cliente7/7, nonce3/3, fuso3/3, lint backend213/front100 e build Next aprovados.85/85 IDs do inventário aparecem na matriz, referências conferidas nos96 metadados, grafo sem ciclo e template preservado. Auditoria detalhada dos29 IDs que participam de M1 e157 itens de aceite/DoD em `_work/11-m1-completion-audit.md`. Não equivale a homologação de produção: RNF-001/004 com participantes/leitor de tela, RNF-009/010 em carga BE-051 e jurídico/parâmetros/dados reais seguem pendentes. RF-016 tem só importação administrativa M1; prontuário continua M2. Nenhuma spec de implementação M1 ficou sem código; as pendências de validação permanecem visíveis, sem marcar cobertura global como plena. Sem staging/commit/tsc nesta continuação.
 
-## Cobertura implementada de M2 (em andamento)
+## Cobertura implementada de M2 — fechamento local (04/12/2026)
+
+25/25 specs implementadas (14 BE+11 FE);26 IDs de requisito/diretriz nas specs M2. Evidência final atual:335/335 integrações completas M0/M1/M2,31/31 Node,2/2 Vitest,restore1/1,HTTP12/12,fuso3/3,nonce3/3 e lint354/179 aprovados. Browser:303/304 na regressão global inicial, com1 seletor de teste ambíguo corrigido;21/21 FE-026 e2/2 casos finais aprovados posteriormente, sem nova execução única304/304. Fontes de produção não mudaram após a regressão global. Detalhes, commits, cobertura por requisito e3 portões externos/humanos de aceite/DoD em `_work/14-m2-completion-audit.md`. Evidências históricas por spec abaixo não são somadas.
 
 | Spec | Requisitos | Evidência | Limite |
 | --- | --- | --- | --- |
@@ -270,11 +272,11 @@ A cobertura documental está completa. Ao implementar, atualizar por requisito s
 | BE-036 | RF-017/RN-008/RN-012/RNF-005 parcial | Finalização/adendo/retenção e integridade de arquivos,12/12 específicas,120/120 regressão, restore lógico1/1,28/28 Node,2/2 Vitest e lint | P-62 validação clínica, P-02 assinatura legal e P-07 operação produtiva pendentes; não é assinatura ICP-Brasil |
 | BE-037 | RF-018/RN-007 parcial | Alertas/eventos imutáveis cifrados, confirmação/desativação e header;82/82 regressão,10/10 revisão específica,28/28 Node,2/2 Vitest e lint285 | Associação/ciência BE-039 integrada; UI FE-023 implementada localmente; vocabulário/validação clínica P-13 |
 | BE-038 | RN-009/RNF-017 parcial | Catálogo/versões, engine documental cifrado/imutável, provider dev/disabled e verificação pública limitada;13/13 específicas,53/53 regressão,31/31 Node,2/2 Vitest e lint297 | Prescrição/PDF BE-039 integrados; BE-040/042 integrados; publicação BE-043 integrada; assinatura ICP-Brasil/prod P-02 não atendida pela simulação |
-| BE-039 | RF-019/RN-009 parcial | Medicamentos dev versionados, draft/reuso, conferência/ciência e PDF cifrado/imutável;14/14 específicas,110/110 regressão,4/4 M0,31/31 Node,2/2 Vitest e lint314 | Publicação BE-043 integrada; visualização FE-024 integrada; FE-027 pendente; catálogo real/controlados/provedor qualificado P-02/P-13 ainda bloqueiam produção |
+| BE-039 | RF-019/RN-009 parcial | Medicamentos dev versionados, draft/reuso, conferência/ciência e PDF cifrado/imutável;14/14 específicas,110/110 regressão,4/4 M0,31/31 Node,2/2 Vitest e lint314 | Publicação BE-043 integrada; visualização FE-024 integrada; FE-027 integrada; catálogo real/controlados/provedor qualificado P-02/P-13 ainda bloqueiam produção |
 | BE-040 | RF-020/RN-009 parcial | Pedido particular/TUSS versionado, ExamOrder/PDF cifrado e fila autorizada;8/8 específicas no lote17/17,4/4 M0,31/31 Node,2/2 Vitest e lint322 | Resultados BE-041 integrados; publicação BE-043 integrada; UI FE-025 implementada localmente; assinatura dev não encerra P-02/P-13 |
 | BE-041 | RF-020/RN-012 parcial | Resultados próprios/dependentes/assistidos cifrados, pedido/primeiro recebimento atômicos, retenção imutável, aviso seguro e acesso clínico;13/13 específicas,44/44 regressão,4/4 M0,31/31 Node,2/2 Vitest e lint331 | Projeção BE-043 integrada; UI FE-025 implementada; FE-040 integrada; jurídico P-01/P-09 e scanner real antes de produção |
 | BE-042 | RF-021/RN-009/RN-012 parcial | Quatro modelos textuais/contexto, emissão durante/após consulta, PDF e retenção imutáveis, anulação/substituto e código seguro;9/9 específicas,13/13 revisão e47/47 consumidores,31/31 Node,2/2 Vitest e lint335 | Publicação BE-043 integrada; UI FE-026 integrada; modelos reais/níveis/provedor P-02 pendentes |
-| BE-043 | RF-022/RN-007/RNF-016 parcial | Publicação/revogação explícitas, allowlist própria/dependente, diagnóstico confirmado e arquivo sob publicação vigente;10/10 específicas,155/155 regressão backend M2+M0 pertinente,31/31 Node,2/2 Vitest, lint344 e restore1/1 |FE-021–029/040 integradas; FE-041 ainda pendente; sigilo/maioridade e validação jurídica/clínica P-01/P-06 permanecem; exportação formal M0 explicitamente separada |
+| BE-043 | RF-022/RN-007/RNF-016 parcial | Publicação/revogação explícitas, allowlist própria/dependente, diagnóstico confirmado e arquivo sob publicação vigente;10/10 específicas,155/155 regressão backend M2+M0 pertinente,31/31 Node,2/2 Vitest, lint344 e restore1/1 |FE-021–029/040 integradas; FE-041 integrada; sigilo/maioridade e validação jurídica/clínica P-01/P-06 permanecem; exportação formal M0 explicitamente separada |
 | FE-021 | RF-016/RF-022/UI-010/UI-012/RNF-004 parcial | Agenda/fila própria, header/alertas, timeline filtrada/paginada/importado e expiração;10/10 Firefox próprias,21/21 com agenda/MFA e lint102; visual360/820px escuro e desktop claro | Auditoria real BE-032/037 verificada no backend; urgência FE-028 integrada, ensaio RNF-004 e leitor de tela manual pendentes |
 | FE-022 | RF-017/RN-008/RNF-008/UI-010 parcial | Editor/CID, autosave30s/versionamento, recuperação/409, confirmação/finalização e original/adendo/autoria;16/16 Firefox próprias,30/30 no lote,7/7 HTTP,35/35 backend da dependência P-71 e lint111/344 | Persistência/imutabilidade em BE-035/036; memória de aba não é offline durável; ensaio com pessoas/leitor de tela e assinatura jurídica pendentes |
 | FE-023 | RF-018/UI-010/UI-012 parcial | Header com autoria, lista/estado/histórico, criação e transições versionadas, motivo e atualização sem perder evolução;13/13 próprias,39/39 lote e revisão1/1, lint114 | Backend BE-037 verificado separadamente; leitor de tela manual pendente; ligação de prescrição FE-024 integrada; P-13 vocabular |
@@ -293,7 +295,7 @@ A cobertura documental está completa. Ao implementar, atualizar por requisito s
 P-06/P-11 resolvidas para implementação conforme respostas de24/11/2026; P-13 limitado a testes simples de desenvolvimento. Não afirmar cobertura global M2 por entrega de fundação; objetivo integral continua25 specs.
 
 
-BE-030 fecha critério de autoria com evolução real após expiração; prontuário integral continua negado. Evidências sobrepostas não são somadas.11 specs M2 ainda sem fechamento (FE-021–029/040/041). Retomada autorizada em25/11/2026; lote antigo117/118 teve timeout de upload corrigido em a07b131 e revisão17/17+4/4 aprovada, sem nova alegação full118/118.
+BE-030 fecha critério de autoria com evolução real após expiração; prontuário integral continua negado. Evidências sobrepostas não são somadas. No checkpoint histórico de26/11/2026,11 specs FE M2 ainda estavam sem fechamento; todas agora têm implementação local, em auditoria final. Retomada autorizada em25/11/2026; lote antigo117/118 teve timeout de upload corrigido em a07b131 e revisão17/17+4/4 aprovada, sem nova alegação full118/118.
 
 ## Correção M0 — reenvio de convite de paciente (25/11/2026)
 
@@ -333,3 +335,6 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 
 
 **FE-041 fechada localmente (04/12/2026):**14/14 próprias e lint179 aprovados.25/25 specs M2 têm implementação local; auditoria final e regressões globais ainda em andamento. Nenhuma declaração de homologação jurídica/produção.
+
+
+**Verificação final M2 —04/12/2026:**85/85 IDs do inventário na matriz,26 IDs M2 com implementação mapeada; nenhuma spec M2 sem código.96 specs mantêm template, IDs únicos e dependências existentes/sem ciclo/na ordem.143/146 itens de aceite/DoD M2 com conclusão local; BE-039 aprovação real, FE-021 treinamento RNF-004 e FE-023 leitor de tela humano continuam abertos. Demais portões produtivos continuam em `04-open-questions.md`; cobertura documental Total nunca equivale a conformidade jurídica/operacional. Auditoria `_work/14-m2-completion-audit.md`. Sem M3.

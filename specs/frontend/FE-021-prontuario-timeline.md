@@ -2,7 +2,7 @@
 
 - **Software:** front
 - **Milestone:** M2 Prontuário
-- **Status:** implementada localmente; ensaio RNF-004 e integração de urgência FE-028 pendentes
+- **Status:** implementada localmente com urgência FE-028 integrada; ensaio RNF-004 e leitor de tela humano pendentes
 - **Depende de:** FE-003, BE-030, BE-032, BE-037
 - **Requisitos cobertos:** RF-016, RF-022, UI-010, UI-012, RNF-004
 
@@ -24,7 +24,7 @@ Ler `apps/frontend/docs/VidaPlena_Design_System.md` §§18/32, `specs/frontend/d
 ## 5. Critérios de aceite
 - [x] Dado profissional vinculado, quando abrir pela fila, então header, alertas e timeline autorizada aparecem e a API audita a leitura.
 - [x] Dado prontuário sem encontros, quando abrir, então estado de primeira consulta aparece sem evento inventado.
-- [ ] Dado vínculo ausente/expirado, quando abrir URL direta, então nenhum conteúdo anterior permanece na tela e acesso de urgência é oferecido quando cabível.
+- [x] Dado vínculo ausente/expirado, quando abrir URL direta, então nenhum conteúdo anterior permanece na tela e acesso de urgência é oferecido quando cabível.
 - [x] Dado timeline extensa, quando rolar/filtrar, então carrega bloco seguinte sem despejar todo histórico; marcador de importado é visível.
 - [ ] Dada sessão de uma hora de treinamento, quando avaliar profissionais, então 90% localizam atendimento anterior e iniciam evolução sem auxílio; medir com FE-022.
 
@@ -41,3 +41,6 @@ Campos entre especialidades dependem P-06. Agenda clínica é proposta Q-14 liga
 Verificação em03/12/2026:10/10 casos Firefox próprios e21/21 no lote com agenda/MFA; lint102 arquivos. APIs de navegador simuladas; auditoria/autorização/persistência exercitadas separadamente nas integrações BE-032/037 e regressão backend155/155. Identificação/alertas removidos em negação, resposta de outro paciente e expiração; filtros UTC/fuso, paginação, importado, teclado e360/820px escuros/desktop claro conferidos. O link de urgência está oferecido; o terceiro aceite permanece aberto até integrar a tela FE-028. Ensaio de uma hora/90% com profissionais ainda não realizado, a medir com FE-022; testes automatizados não substituem essa evidência.
 
 **Integração FE-028 concluída em04/12/2026:** link da negativa, acesso excepcional somente leitura, faixa/encerramento e expiração pelo relógio do servidor verificados na regressão101/101 mais18/18 exames separadamente. Ensaio RNF-004/leitor de tela humano permanece pendente.
+
+
+**Conferência de aceite —04/12/2026:** terceiro checkbox alinhado à integração FE-028 comprovada na nota anterior. Ensaio de treinamento/90% e leitor de tela humano permanecem abertos. Auditoria em `../_work/14-m2-completion-audit.md`.
