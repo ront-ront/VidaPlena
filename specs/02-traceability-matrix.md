@@ -310,3 +310,6 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 
 
 **FE-025 fechada localmente em04/12/2026:**73/73 Firefox FE-021–025 com saída0,12/12 HTTP/arquivos, lint141 e dependência P-74 aprovada em72/72 integrações.6 FE M2 ainda sem fechamento (026–029/040/041), além da integração de urgência/homologações explícitas. Não declarar cobertura global de produção.
+
+
+**P-75/FE-026 —04/12/2026:** seleção de encontros próprios elegíveis BE-042 verificada em12/12 específicas e75/75 documentais,31/31 Node,2/2 Vitest e lint354 versionados. Sem nova permissão, conteúdo, rascunho implícito ou alteração de assinatura. FE-026 segue pendente de UI; seis FE sem fechamento.

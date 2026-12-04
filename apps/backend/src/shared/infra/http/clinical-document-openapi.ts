@@ -30,6 +30,8 @@ import { terminologyQuery } from './contracts/terminologies'
 import {
   documentContextQuery,
   documentContextResponse,
+  documentEncounterPageResponse,
+  documentEncounterQuery,
 } from './contracts/text-documents'
 
 const response = (schema: z.ZodType) => ({
@@ -48,6 +50,18 @@ const common = {
   requestParams: { path: documentParams },
 }
 export const clinicalDocumentOpenApiPaths = {
+  '/clinical/records/{patientId}/document-encounters': {
+    get: {
+      operationId: 'listTextDocumentEncounters',
+      tags: common.tags,
+      security: common.security,
+      requestParams: {
+        path: documentPatientParams,
+        query: documentEncounterQuery,
+      },
+      responses: { '200': response(documentEncounterPageResponse), ...errors },
+    },
+  },
   '/clinical/records/{patientId}/documents': {
     get: {
       operationId: 'listClinicalDocuments',

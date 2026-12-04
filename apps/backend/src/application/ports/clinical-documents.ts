@@ -130,6 +130,12 @@ export interface ClinicalDocumentTransaction
   ): Promise<{ ids: string[]; nextCursor: string | null }>
   documentByVerificationHash(hash: string): Promise<string | null>
   documentEncounter(id: string): Promise<DocumentEncounter | null>
+  documentEncounterPage(
+    patientId: string,
+    professionalId: string,
+    now: Date,
+    cursor?: string,
+  ): Promise<{ ids: string[]; nextCursor: string | null }>
   documentSigner(id: string): Promise<DocumentSigner | null>
   lockDocument(id: string): Promise<void>
   createDocument(

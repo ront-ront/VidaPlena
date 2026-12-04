@@ -357,3 +357,19 @@ Regressão final73/73 Firefox com saída0, processo78568 (`/tmp/vidaplena-fe025-
 4/4 aceites e2/2 DoD implementáveis de FE-025 verificados no escopo dev. Metadados de primeiro recebimento/requester/documento são fonte da UI, sem inferência por página incompleta; pendência vem do servidor e usa sua política/configuração. Template/assinatura/catálogo preservados e sem validade jurídica em dev; bibliotecas e estados seguem fundação existente.660 linhas do controller lidas/revisadas da primeira à última, como registrado; telas820/360px escuros conferidas. Sem tsc/build, alteração de fonte clínica/produção ou upload profissional; dados de testes fictícios e banco isolado.
 
 Próxima FE-026. Restam6 FE M2 sem fechamento:026/027/028/029/040/041. FE-021 ainda liga urgência em FE-028 e mantém ensaio RNF-004/leitor de tela; FE-025 aguarda upload FE-040 e publicação FE-027 conforme suas dependências funcionais. M2 integral ativa, sem M3. Jurídico/validação clínica/catálogos reais/carga/hospedagem e restauração de produção não são declarados satisfeitos por este lote local.
+
+
+## FE-026 — preparação P-75 em04/12/2026
+
+HEAD089dce2 e worktree limpa antes da seleção. FE-026 lida integralmente; DRS RF-021, P-69, modelo compartilhado textual e RN-009/012 por seção. Fontes relidas integralmente antes da dependência: PrismaClinicalDocumentStore553 linhas (blocos1–200/201–400/401–fim), ManageCareLinks282 (1–200/201–fim), CareLink domínio60, router documental238, OpenAPI187 e testes text-documents508 (1–200/201–400/401–fim). ManageClinicalDocuments/porta lidos integralmente no lote anterior, com única adição P-74 conhecida; contexto de escrita/canonical não muda. P-75 definido antes de código para permitir seleção de encontro próprio concluído sem consultar evoluções/guardar UUIDs no browser.
+
+Próximo: adicionar/testar consulta paginada de encontros elegíveis; filtrar no banco antes do LIMIT e reutilizar predicado de escrita sem acumular locks de várias consultas na leitura. Em seguida editor FE-026 de quatro tipos, corpo vazio/sem conteúdo clínico sugerido, período opcional, draft/preview/emissão/selo/PDF/anulação/cópia. Seis FE ainda sem fechamento; M2 integral ativa e sem M3. Container isolado vp-m2-fe025-test continua disponível; usar apenas TEST_DATABASE_URL *_test. Lint backend exclusivamente arquivos versionados, como incidente anterior; nunca caixa/env/DB do usuário ou tsc.
+
+
+### P-75 verificada —04/12/2026
+
+Consulta de encontros textuais elegíveis filtra paciente/autor/estados/vínculo original/tempo antes do LIMIT30. Cursor escopado, ordenação startedAt/id, retorno sem conteúdo/modelo/draft; serviço revalida o mesmo predicado de escrita por item e audita cada vínculo. Predicado extraído sem mudar as permissões de Rx/pedido/textuais; leitura não acumula locks de várias consultas. Contexto existente continua carregado somente após seleção explícita, e comandos guardam seus locks/transações originais.
+
+12/12 específicas (9 BE-042+3 P-75), processo87272 saída0, `/tmp/vidaplena-fe026-encounters-specific.log`;75/75 regressão dos seis arquivos documentais, processo87878 saída0, `/tmp/vidaplena-fe026-documents-regression.log`.31/31 Node,2/2 Vitest, lint354 versionados, processos3125/81636 saída0, logs `/tmp/vidaplena-fe026-back-{node,vitest,tracked-lint}.log`. Testes cobrem andamento/conclusão, ausência de criação de documento, metadados allowlist, auditoria/MFA/admin/paciente/outro autor, compartilhamento/urgência/expiração, paginação/limite/cursor de outro ator/paciente. Sem migração, alteração de conteúdo/assinatura ou DB real. FE-02634 linhas originais lidas integralmente da primeira à última.
+
+Próximo: frontend FE-026, seis FE ainda sem fechamento; M2 integral ativa. Nenhum processo de teste vivo deste lote. Não declarar novo full global backend; este lote75/75 é documental. Banco isolado vp-m2-fe025-test continua disponível, sem tocar bancos do usuário; lint backend por arquivos versionados.

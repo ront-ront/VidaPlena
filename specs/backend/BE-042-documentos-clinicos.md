@@ -38,3 +38,6 @@ Tipos/modelos, níveis, draft/provider, verificação sem vazamento, imutabilida
 Modelos clínicos reais, conselho profissional e níveis finais de assinatura aguardam responsável técnico/jurídico P-02; não incluir texto clínico padrão inventado.
 
 Evidências em26/11/2026:9/9 integrações específicas;13/13 revisão BE-038 e47/47 consumidores clínicos na regressão,31/31 Node,2/2 Vitest e lint335. PDF de6 páginas com180 linhas, identificação/selo em cada página e revisão visual da primeira. A primeira regressão59/60 tinha expectativa histórica de policy ausente, corrigida e revalidada no lote13/13; não declarar nova execução única60/60. Contrato P-69 e detalhes em `../_work/12-m2-implementation-progress.md`.
+
+
+P-75/FE-026 (04/12/2026): seleção paginada de encontros próprios elegíveis para emissão durante/após conclusão, sem conteúdo ou criação de draft. Consulta usa a mesma autorização e revalida o predicado de escrita sem acumular locks; cursor e filtros aplicados antes do limite.12/12 específicas e75/75 regressão documental,31/31 Node,2/2 Vitest e lint354 versionados aprovados. UI FE-026 ainda pendente.

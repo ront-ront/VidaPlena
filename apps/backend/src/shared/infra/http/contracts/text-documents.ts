@@ -42,3 +42,11 @@ export const documentContextResponse = z.object({
   }),
   initialPayload: textDocumentSchema,
 })
+export const documentEncounterQuery = z
+  .object({ cursor: z.uuid().toLowerCase().optional() })
+  .strict()
+export const documentEncounterPageResponse = z.object({
+  patientId: z.uuid(),
+  items: z.array(documentContextResponse.shape.encounter),
+  nextCursor: z.uuid().nullable(),
+})

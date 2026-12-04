@@ -3,11 +3,13 @@ import { mayAccess, type Principal } from '../../domain/rules/access'
 import { ApplicationError } from '../errors/application-error'
 import { ClinicalIntegrityError } from '../errors/clinical-integrity-error'
 import type { AuditContext, AuditWriter } from '../ports/audit-writer'
+import type { ClinicalBasis } from '../ports/care-links'
 import type {
   ClinicalDocument,
   ClinicalDocumentQuery,
   ClinicalDocumentStore,
   ClinicalDocumentTransaction,
+  DocumentEncounter,
   DocumentPolicies,
   DocumentTypeCode,
 } from '../ports/clinical-documents'
@@ -102,6 +104,18 @@ export class ManageClinicalDocuments {
       encounter.patientId,
       encounter.appointmentId,
     )
+    this.assertWritableEncounter(
+      encounter,
+      basis,
+      !!typeCode && !!this.policy(typeCode).allowCompletedEncounter,
+    )
+    return { basis, encounter }
+  }
+  private assertWritableEncounter(
+    encounter: DocumentEncounter,
+    basis: ClinicalBasis,
+    allowCompleted: boolean,
+  ) {
     if (basis.professionalId !== encounter.professionalId)
       throw new ApplicationError('FORBIDDEN')
     const current =
@@ -109,14 +123,25 @@ export class ManageClinicalDocuments {
       encounter.status === 'in_progress' &&
       encounter.appointmentStatus === 'in_service'
     const completed =
-      !!typeCode &&
-      this.policy(typeCode).allowCompletedEncounter &&
+      allowCompleted &&
       basis.phase === 'post' &&
       encounter.status === 'completed' &&
       encounter.appointmentStatus === 'completed'
     if (!current && !completed)
       throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
-    return { basis, encounter }
+  }
+  private encounterView(encounter: DocumentEncounter) {
+    return {
+      id: encounter.id,
+      status: encounter.status,
+      appointmentId: encounter.appointmentId,
+      specialtyId: encounter.specialtyId,
+      modality: encounter.modality,
+      startedAt: encounter.startedAt.toISOString(),
+      endedAt: encounter.endedAt?.toISOString() ?? null,
+      appointmentStartsAt: encounter.appointmentStartsAt.toISOString(),
+      appointmentEndsAt: encounter.appointmentEndsAt.toISOString(),
+    }
   }
   private async written(
     tx: ClinicalDocumentTransaction,
@@ -278,6 +303,60 @@ export class ManageClinicalDocuments {
         : null,
     }
   }
+  encounters(
+    actor: Principal,
+    patientId: string,
+    cursor: string | undefined,
+    context: AuditContext,
+  ) {
+    return this.run(actor, patientId, context, async (tx) => {
+      const access = await this.links.basis(tx, actor, patientId)
+      if (access.phase === 'pre')
+        throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+      const page = await tx.documentEncounterPage(
+        patientId,
+        access.professionalId,
+        this.now(),
+        cursor,
+      )
+      const items = []
+      for (const id of page.ids) {
+        const encounter = await tx.documentEncounter(id)
+        if (!encounter || encounter.patientId !== patientId)
+          throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+        const basis = await this.links.basis(
+          tx,
+          actor,
+          patientId,
+          encounter.appointmentId,
+        )
+        this.assertWritableEncounter(encounter, basis, true)
+        items.push(this.encounterView(encounter))
+        await tx.audit.append({
+          ...context,
+          actorUserId: actor.userId,
+          actorRoles: actor.roles,
+          action: 'document.encounter_listed',
+          resourceType: 'ClinicalEncounter',
+          resourceId: encounter.id,
+          subjectPatientId: patientId,
+          authorizationBasis: clinicalBasisId(basis),
+        })
+      }
+      await tx.audit.append({
+        ...context,
+        actorUserId: actor.userId,
+        actorRoles: actor.roles,
+        action: 'document.encounter_page_read',
+        resourceType: 'PatientProfile',
+        resourceId: patientId,
+        subjectPatientId: patientId,
+        authorizationBasis: clinicalBasisId(access),
+        metadata: { count: items.length },
+      })
+      return { patientId, items, nextCursor: page.nextCursor }
+    })
+  }
   context(
     actor: Principal,
     encounterId: string,
@@ -315,17 +394,7 @@ export class ManageClinicalDocuments {
       return {
         patient,
         recordNumber: record.recordNumber,
-        encounter: {
-          id: encounter.id,
-          status: encounter.status,
-          appointmentId: encounter.appointmentId,
-          specialtyId: encounter.specialtyId,
-          modality: encounter.modality,
-          startedAt: encounter.startedAt.toISOString(),
-          endedAt: encounter.endedAt?.toISOString() ?? null,
-          appointmentStartsAt: encounter.appointmentStartsAt.toISOString(),
-          appointmentEndsAt: encounter.appointmentEndsAt.toISOString(),
-        },
+        encounter: this.encounterView(encounter),
         signer,
         type: {
           code: type.code,

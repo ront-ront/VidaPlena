@@ -23,7 +23,10 @@ import {
   documentReuseBody,
   parsePublicDocumentPayload,
 } from './contracts/prescriptions'
-import { documentContextQuery } from './contracts/text-documents'
+import {
+  documentContextQuery,
+  documentEncounterQuery,
+} from './contracts/text-documents'
 import { accessGuard, auditContext, principalOf } from './middleware/access'
 import { parseInput } from './parse-input'
 export function createClinicalDocumentRouter(
@@ -36,6 +39,21 @@ export function createClinicalDocumentRouter(
   verifyLimit: number,
 ) {
   const router = Router()
+  router.get(
+    '/clinical/records/:patientId/document-encounters',
+    accessGuard(tokens, authorize, 'clinical_actor'),
+    async (req, res) => {
+      res.setHeader('Cache-Control', 'no-store')
+      res.json(
+        await documents.encounters(
+          principalOf(res),
+          parseInput(documentPatientParams, req.params).patientId,
+          parseInput(documentEncounterQuery, req.query).cursor,
+          auditContext(req, res),
+        ),
+      )
+    },
+  )
   router.get(
     '/clinical/records/:patientId/documents',
     accessGuard(tokens, authorize, 'clinical_actor'),

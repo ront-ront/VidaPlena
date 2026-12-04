@@ -7,13 +7,17 @@ import { PDFDocument } from 'pdf-lib'
 import request from 'supertest'
 import type { ManageFiles } from '../../src/application/use-cases/manage-files'
 import { textDocumentCodes } from '../../src/application/validation/text-document'
+import { syncAppointmentCareLink } from '../../src/infrastructure/persistence/prisma/care-link-store'
 import { services } from '../../src/shared/composition/container'
 import { composeBackendApplication } from '../../src/shared/composition/root'
 import {
   clinicalDocumentResponse,
   publicDocumentVerificationResponse,
 } from '../../src/shared/infra/http/contracts/clinical-documents'
-import { documentContextResponse } from '../../src/shared/infra/http/contracts/text-documents'
+import {
+  documentContextResponse,
+  documentEncounterPageResponse,
+} from '../../src/shared/infra/http/contracts/text-documents'
 import { createClinicalFixture } from '../support/m2-clinical'
 
 let f: Awaited<ReturnType<typeof createClinicalFixture>>
@@ -505,4 +509,178 @@ test('BE-042: PDF longo mantém conteúdo e selo em várias páginas; modelo sem
     templateVersion: '1',
     body: 'Texto',
   }).expect(503)
+})
+
+const encounters = (patientId: string, token = auth(), cursor?: string) =>
+  request(f.app)
+    .get(
+      `/v1/clinical/records/${patientId}/document-encounters${cursor ? `?cursor=${cursor}` : ''}`,
+    )
+    .set('Authorization', token)
+test('BE-042/P-75: seleção de atendimento próprio em andamento/concluído só lê metadados e audita vínculo', async () => {
+  const v = await f.visit(),
+    count = await f.db.clinicalDocument.count()
+  const current = (await encounters(v.patientId).expect(200)).body
+  documentEncounterPageResponse.parse(current)
+  assert.equal(current.patientId, v.patientId)
+  assert.equal(current.items.length, 1)
+  assert.equal(current.items[0].id, v.encounterId)
+  assert.equal(current.items[0].status, 'in_progress')
+  for (const key of [
+    'payload',
+    'body',
+    'initialPayload',
+    'patient',
+    'signer',
+    'professionalId',
+    'recordId',
+  ])
+    assert.equal(key in current.items[0], false)
+  assert.equal(await f.db.clinicalDocument.count(), count)
+  await complete(v.encounterId)
+  const done = (await encounters(v.patientId).expect(200)).body
+  documentEncounterPageResponse.parse(done)
+  assert.equal(done.items[0].status, 'completed')
+  assert.ok(done.items[0].endedAt)
+  assert.ok(
+    await f.db.auditEvent.findFirst({
+      where: {
+        action: 'document.encounter_listed',
+        resourceId: v.encounterId,
+        authorizationBasis: `care_link:${v.linkId}`,
+      },
+    }),
+  )
+  for (const token of [f.admin.token, f.reception.token, v.patient.token])
+    await encounters(v.patientId, token).expect(403)
+  await encounters(v.patientId, f.professionalAccounts[1].token).expect(404)
+  await f.db.session.update({
+    where: { id: f.professionalAccounts[0].session.id },
+    data: { mfaVerifiedAt: null },
+  })
+  try {
+    await encounters(v.patientId).expect(401)
+  } finally {
+    await f.db.session.update({
+      where: { id: f.professionalAccounts[0].session.id },
+      data: { mfaVerifiedAt: new Date() },
+    })
+  }
+  const api = (await request(f.app).get('/v1/openapi.json').expect(200)).body
+  assert.ok(api.paths['/clinical/records/{patientId}/document-encounters'].get)
+})
+test('BE-042/P-75: vínculo expirado/urgência/compartilhamento não ampliam escrita nem confirmam IDs alheios', async () => {
+  const v = await f.visit()
+  await complete(v.encounterId)
+  const link = await f.db.careLink.findUniqueOrThrow({
+    where: { id: v.linkId },
+  })
+  await request(f.app)
+    .post('/v1/clinical/care-links/share')
+    .set('Authorization', auth())
+    .send({
+      patientId: v.patientId,
+      targetProfessionalId: f.professionalIds[1],
+      reason: 'Compartilhamento fictício para teste',
+      endsAt: link.endsAt.toISOString(),
+    })
+    .expect(201)
+  const shared = (
+    await encounters(v.patientId, f.professionalAccounts[1].token).expect(200)
+  ).body
+  assert.equal(shared.items.length, 0)
+  await context(
+    v.encounterId,
+    'certificate',
+    f.professionalAccounts[1].token,
+  ).expect(404)
+  await f.db.careLink.update({
+    where: { id: v.linkId },
+    data: { endsAt: new Date(Date.now() - 1) },
+  })
+  await request(f.app)
+    .post('/v1/clinical/emergency-access')
+    .set('Authorization', auth())
+    .send({
+      patientId: v.patientId,
+      justification: 'Urgência fictícia sem permissão documental de escrita',
+    })
+    .expect(201)
+  await encounters(v.patientId).expect(404)
+  assert.ok(
+    await f.db.auditEvent.findFirst({
+      where: { action: 'authorization.denied', resourceId: v.patientId },
+    }),
+  )
+})
+test('BE-042/P-75: filtros de autoria/vínculo precedem LIMIT, cursor fica no paciente e páginas não duplicam', async () => {
+  const v = await f.visit()
+  await complete(v.encounterId)
+  const record = await f.db.clinicalRecord.findUniqueOrThrow({
+      where: { patientId: v.patientId },
+    }),
+    ids = new Set([v.encounterId])
+  async function historical(offsetHours: number, professionalIndex = 0) {
+    return f.db.$transaction(async (tx) => {
+      const startsAt = new Date(Date.now() - offsetHours * 3600000),
+        endsAt = new Date(+startsAt + 1800000)
+      const appointment = await tx.appointment.create({
+        data: {
+          patientId: v.patientId,
+          professionalId: f.professionalIds[professionalIndex],
+          specialtyId: f.specialtyId,
+          modality: 'remote',
+          visitType: 'first',
+          startsAt,
+          endsAt,
+          durationMinutes: 30,
+          specialtyVersion: 1,
+          status: 'completed',
+          bookingSource: 'imported',
+          createdBy: f.admin.user.id,
+        },
+      })
+      const encounter = await tx.clinicalEncounter.create({
+        data: {
+          recordId: record.id,
+          appointmentId: appointment.id,
+          professionalId: appointment.professionalId,
+          status: 'completed',
+          startedAt: new Date(+startsAt + 60000),
+          endedAt: endsAt,
+        },
+      })
+      await syncAppointmentCareLink(
+        tx,
+        appointment,
+        f.config.careLinkPolicy,
+        null,
+        {
+          requestId: randomUUID(),
+          actorRoles: [],
+          authorizationBasis: 'fixture',
+        },
+      )
+      return encounter.id
+    })
+  }
+  for (let i = 1; i <= 31; i++) ids.add(await historical(i + 1))
+  await historical((f.config.careLinkPolicy.postDays + 2) * 24)
+  const foreign = await historical(1, 1)
+  const first = (await encounters(v.patientId).expect(200)).body
+  documentEncounterPageResponse.parse(first)
+  assert.equal(first.items.length, 30)
+  assert.ok(first.nextCursor)
+  const last = (
+    await encounters(v.patientId, auth(), first.nextCursor).expect(200)
+  ).body
+  assert.equal(last.items.length, 2)
+  assert.equal(last.nextCursor, null)
+  assert.deepEqual(
+    new Set([...first.items, ...last.items].map((e) => e.id)),
+    ids,
+  )
+  await encounters(v.patientId, auth(), foreign).expect(404)
+  const other = await f.visit(undefined, true)
+  await encounters(other.patientId, auth(), first.nextCursor).expect(404)
 })
