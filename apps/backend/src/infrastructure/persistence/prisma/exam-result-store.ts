@@ -9,13 +9,35 @@ import type { PrismaClinicalRecordStore } from './clinical-record-store'
 import { dataConsentState } from './consent-state'
 import { enqueueNotification } from './notification-store'
 
-const include = { record: { select: { patientId: true } }, file: true } as const
+const include = {
+  record: { select: { patientId: true } },
+  file: true,
+  order: {
+    select: {
+      documentId: true,
+      document: {
+        select: {
+          author: {
+            select: { id: true, user: { select: { fullName: true } } },
+          },
+        },
+      },
+    },
+  },
+} as const
 type Row = Prisma.ExamResultGetPayload<{ include: typeof include }>
 const project = (r: Row): ExamResultRecord => ({
   id: r.id,
   patientId: r.record.patientId,
   recordId: r.recordId,
   orderId: r.orderId,
+  orderDocumentId: r.order?.documentId ?? null,
+  requester: r.order
+    ? {
+        id: r.order.document.author.id,
+        name: r.order.document.author.user.fullName,
+      }
+    : null,
   submittedBy: r.submittedBy,
   receivedAt: r.receivedAt,
   origin: r.origin as ExamResultRecord['origin'],

@@ -165,6 +165,7 @@ export const clinicalDocumentPageResponse = z.object({
       typeVersion: true,
       templateVersion: true,
       requiredSignatureLevel: true,
+      examOrder: true,
       version: true,
       status: true,
       createdAt: true,

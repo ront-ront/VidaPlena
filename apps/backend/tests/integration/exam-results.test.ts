@@ -15,6 +15,7 @@ import { ConsentEvidenceReconciler } from '../../src/infrastructure/jobs/consent
 import { syncAppointmentCareLink } from '../../src/infrastructure/persistence/prisma/care-link-store'
 import type { PrismaExamOrderStore } from '../../src/infrastructure/persistence/prisma/exam-order-store'
 import { services } from '../../src/shared/composition/container'
+import { clinicalDocumentPageResponse } from '../../src/shared/infra/http/contracts/clinical-documents'
 import {
   examResultDetail,
   examResultPage,
@@ -124,6 +125,8 @@ test('BE-041: envio próprio cria resultado cifrado, retenção e timeline exter
       .expect(200)
   ).body
   examResultDetail.parse(detail)
+  assert.equal(detail.requester, null)
+  assert.equal(detail.orderDocumentId, null)
   const timeline = (
     await request(f.app)
       .get(`/v1/clinical/records/${v.patientId}/timeline?type=exam_result`)
@@ -167,6 +170,37 @@ test('BE-041: resultado do pedido retira pendência, avisa somente solicitante e
   ).body
   examResultPage.parse(page)
   assert.equal(page.items.length, 2)
+  for (const result of page.items) {
+    assert.equal(result.orderDocumentId, v.documentId)
+    assert.deepEqual(result.requester, {
+      id: f.professionalIds[0],
+      name: f.professionalAccounts[0].user.fullName,
+    })
+    assert.equal(result.submittedBy, f.reception.user.id)
+  }
+  const documents = (
+    await request(f.app)
+      .get(`/v1/clinical/records/${v.patientId}/documents?typeCode=exam_order`)
+      .set('Authorization', auth())
+      .expect(200)
+  ).body
+  clinicalDocumentPageResponse.parse(documents)
+  assert.deepEqual(
+    documents.items.find(
+      (d: { documentId: string }) => d.documentId === v.documentId,
+    )?.examOrder,
+    { id: v.orderId, resultReceivedAt: r.receivedAt },
+  )
+  const detail = (
+    await request(f.app)
+      .get(`/v1/clinical/exam-results/${r.resultId}`)
+      .set('Authorization', auth())
+      .expect(200)
+  ).body
+  assert.deepEqual(
+    examResultDetail.parse(detail).requester,
+    page.items[0].requester,
+  )
   const pending = new ReadPendingExamOrders(
     f.scope.resolve<PrismaExamOrderStore>(services.examOrderStore),
     f.scope.resolve<AuthorizeClinical>(services.authorizeClinical),

@@ -44,3 +44,6 @@ Policy de exames integrada ao engine com privateVisit explícito, indicação, s
 8/8 específicos no lote17/17 com histórico (`/tmp/vidaplena-be040-resume.log`, sessão33876, saída0),4/4 arquivos/consentimento M0,31/31 Node,2/2 Vitest e lint322 aprovados. Primeira regressão completa117/118 detectou timeout em upload excessivo de histórico; corrigido no commit a07b131 e revalidado nos lotes acima, sem alegar full118/118 novo. PDF fictício de18 páginas conferido com pdftotext e imagem: selo/identificação em todas e30 exames completos, artefatos `/tmp/vidaplena-be040-review.*`. Código de pedido já incluído em689f71c; fechamento de evidência preserva esse histórico.
 
 Recebimento/saída da fila após resultado real integra BE-041; política de indicação no portal integra BE-043. Assinatura é somente simulação dev, sem validade jurídica; catálogo oficial/provider real continuam P-13/P-02. Não houve tsc ou alteração em banco de desenvolvimento nesta retomada.
+
+
+P-74/FE-025 (04/12/2026): lista documental compartilha examOrder/primeiro recebimento do detalhe, evitando inferência por resultados paginados.8/8 próprias no lote72/72 documentais aprovadas,31/31 Node,2/2 Vitest e lint dos arquivos versionados. BE-041/043 já integradas no backend; UI FE-025 segue em implementação.

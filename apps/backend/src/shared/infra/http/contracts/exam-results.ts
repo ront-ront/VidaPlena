@@ -32,6 +32,8 @@ export const examResultDetail = z.object({
   patientId: z.uuid(),
   recordId: z.uuid(),
   orderId: z.uuid().nullable(),
+  orderDocumentId: z.uuid().nullable(),
+  requester: z.object({ id: z.uuid(), name: z.string() }).nullable(),
   submittedBy: z.uuid(),
   receivedAt: z.iso.datetime(),
   origin: z.enum(['ordered', 'external']),

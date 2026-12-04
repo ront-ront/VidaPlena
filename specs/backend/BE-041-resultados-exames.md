@@ -38,3 +38,6 @@ Arquivo falso/tamanho, associação/externo, IDOR, acesso cego da recepção, no
 Limites finais de arquivo e suporte DICOM permanecem P-09. A política de publicação de resultados ao paciente segue Q-03/BE-043.
 
 Evidências locais em26/11/2026:13/13 integrações específicas HTTP/PostgreSQL;44/44 regressão documental/clínica/notificações e4/4 arquivos/consentimento M0;31/31 Node,2/2 Vitest e lint331. Contrato P-68; produção/scanner real e projeção BE-043 permanecem distintos. Detalhes em `../_work/12-m2-implementation-progress.md`.
+
+
+P-74/FE-025 (04/12/2026): detalhe/lista clínica acrescentam requester mínimo cadastral atual e orderDocumentId, ambos nulos no externo; não altera recibo cego/portal.13/13 próprias no lote72/72 documentais aprovadas,31/31 Node,2/2 Vitest e lint354 dos arquivos versionados.

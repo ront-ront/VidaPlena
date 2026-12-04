@@ -302,3 +302,6 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 
 
 **FE-024 fechada localmente em04/12/2026:**55/55 Firefox no lote FE-021–024,12/12 HTTP/arquivos e lint132. Substitui rodadas iniciais com falhas de layout/fixtures e contagem rígida de GET, sem somar conjuntos sobrepostos.7 FE M2 sem fechamento; objetivo integral continua ativo.
+
+
+**P-74/FE-025 —04/12/2026:** metadados de recebimento na lista BE-038/040 e solicitante/documento na leitura de resultados BE-041 verificados em72/72 integrações documentais,31/31 Node,2/2 Vitest e lint354 dos arquivos versionados. Sem ampliar portal/permissões/hash/recibo de upload. UI FE-025 ainda pendente; sete FE sem fechamento.

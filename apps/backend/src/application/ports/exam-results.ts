@@ -24,6 +24,8 @@ export type ExamResultRecord = {
   patientId: string
   recordId: string
   orderId: string | null
+  orderDocumentId: string | null
+  requester: { id: string; name: string } | null
   submittedBy: string
   receivedAt: Date
   origin: 'ordered' | 'external'

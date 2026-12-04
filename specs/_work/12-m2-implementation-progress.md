@@ -321,3 +321,21 @@ Na retomada, HEAD c14713d já continha a UI/serviços/fixtures/testes da prescri
 FE-0244/4 aceites e2/2 DoD implementáveis verificados para dev; ligação FE-023 concluída. Sem dose inventada, catálogo oficial/controlados ou validade jurídica. Preview usa visualizador nativo com alternativa de download autenticado, PDF imutável/selo conferidos pelo backend. Memória de aba não é offline durável. Sem tsc/build, leitura de .env/mailbox/DB reais, deploy/push. Specs FE-024/025 têm38 linhas nas versões originais, lidas da primeira à última; RF-020/contratos P-66/P-68 consultados por seção para preparar próxima spec, sem código FE-025 ainda.
 
 Restam7 FE M2:025–029/040/041. Próxima FE-025; verificar metadados do recebimento na lista de pedidos antes da UI, evitando inferir ausência de resultado por página incompleta. Objetivo integral ativo, sem M3; jurídico/clinico/manual/produção permanecem pendentes explícitos.
+
+
+## FE-025 — dependência P-74 em implementação (04/12/2026)
+
+HEAD63d0e19 e árvore limpa antes da seleção. FE-02538 linhas lida da primeira à última; DRS RF-020 integral, shared P-66/P-68, parâmetros e mapa/DS consultados por seção. ManageClinicalDocuments841 linhas, porta216 e contrato177 lidos integralmente; ManageExamResults251, porta85 e PrismaExamResultStore227, testes exam-orders479 e exam-results765 também lidos da primeira à última, em blocos sequenciais de200 quando grandes. Next instalado16.3.6: use-client123 linhas e searchParams Promise consultados antes de escrever Next; Context7 não disponível nesta sessão, skill já anunciada e docs locais oficiais utilizadas.
+
+P-74/contrato definidos antes de código: projeção de recebimento em lista documental e identificação mínima do solicitante/referência do pedido em resultados. Sem migração, alteração de fonte/assinatura, portal ou upload. Banco anterior não existe neste ambiente; criado container isolado vp-m2-fe025-test, banco base vidaplena_fe025_test, somente para testes com fixtures e nomes _test. Não tocar vp-postgres ou bancos do usuário. Verificação de dependência antes da UI;7 FE ainda sem fechamento, objetivo integral M2 ativo.
+
+
+### Dependência P-74 verificada —04/12/2026
+
+Lista documental inclui examOrder e primeiro resultReceivedAt sem abrir payload/arquivos; resultado clínico identifica solicitante cadastral atual e documento associado, ou ambos nulos no externo, sem confundir recepção/uploader com autoria. Join/projeção mínima no store existente, sem migração/alterar conteúdo assinado/publicação. Mesmo Zod no HTTP/OpenAPI.
+
+72/72 integrações HTTP/PostgreSQL nos seis arquivos clinical-documents/exam-orders/exam-results/patient-publications/prescriptions/text-documents, processo74427 saída0, `/tmp/vidaplena-fe025-metadata-integration.log`. Mantém8 testes BE-040/13 BE-041, agora também verificando metadados de draft/emitido/primeiro recebimento, solicitante/envio distintos e origem externa; regressões de acesso/imutabilidade/paginação/publicação aprovadas.31/31 Node (processo62132),2/2 Vitest (34806), lint354 arquivos versionados saída0, logs `/tmp/vidaplena-fe025-back-{node,vitest,tracked-lint}.log`. Não é novo full global M2.
+
+Incidente de verificação: lint global incluiu JSON gerado de var/mailbox e falhou por formatação, expondo dados locais na saída da ferramenta. A saída temporária foi substituída por registro sanitizado; nenhum conteúdo/token foi copiado para specs e a caixa não foi alterada. Reexecução restrita a arquivos versionados passou; próximos lints backend devem usar git ls-files (ou paths de código) para evitar artefatos de execução. Não declarar lint global aprovado. Banco de teste é exclusivamente o container vp-m2-fe025-test, URL base com banco _test; nenhum banco do usuário foi consultado.
+
+Próximo: UI FE-025 com formulário TUSS/particular/indicação, draft/conflito/emitir, PDF genérico com selo, lista de pedidos/recebimento, resultados associados/externos e fila de pendência no prontuário/agenda clínica. Reutilizar transporte pessoal e buffers FE-024. Não implementar upload FE-040 nem publicação FE-027 nesta spec.7 FE ainda sem fechamento; M2 integral permanece ativa.

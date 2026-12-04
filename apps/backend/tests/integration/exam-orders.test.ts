@@ -12,7 +12,10 @@ import { ReadPendingExamOrders } from '../../src/application/use-cases/read-pend
 import type { PrismaExamOrderStore } from '../../src/infrastructure/persistence/prisma/exam-order-store'
 import { services } from '../../src/shared/composition/container'
 import { composeBackendApplication } from '../../src/shared/composition/root'
-import { clinicalDocumentResponse } from '../../src/shared/infra/http/contracts/clinical-documents'
+import {
+  clinicalDocumentPageResponse,
+  clinicalDocumentResponse,
+} from '../../src/shared/infra/http/contracts/clinical-documents'
 import { pendingExamOrderResponse } from '../../src/shared/infra/http/contracts/exam-orders'
 import { createClinicalFixture } from '../support/m2-clinical'
 
@@ -85,12 +88,40 @@ test('BE-040: particular sem TUSS gera draft/pedido/PDF imutável e não se publ
     draft = (await create(v.encounterId).expect(201)).body
   assert.equal(draft.payload.exams[0].procedureSnapshot, null)
   assert.equal(draft.examOrder, null)
+  const draftList = (
+    await request(f.app)
+      .get(`/v1/clinical/records/${v.patientId}/documents?typeCode=exam_order`)
+      .set('Authorization', auth())
+      .expect(200)
+  ).body
+  clinicalDocumentPageResponse.parse(draftList)
+  assert.equal(
+    draftList.items.find(
+      (d: { documentId: string }) => d.documentId === draft.documentId,
+    )?.examOrder,
+    null,
+  )
   const issued = (await issue(draft.documentId).expect(200)).body
   clinicalDocumentResponse.parse(issued)
   assert.equal(issued.status, 'issued_dev')
   assert.equal(issued.signature.legalValidity, false)
   assert.ok(issued.examOrder.id)
   assert.equal(issued.examOrder.resultReceivedAt, null)
+  const issuedList = (
+    await request(f.app)
+      .get(`/v1/clinical/records/${v.patientId}/documents?typeCode=exam_order`)
+      .set('Authorization', auth())
+      .expect(200)
+  ).body
+  clinicalDocumentPageResponse.parse(issuedList)
+  assert.deepEqual(
+    issuedList.items.find(
+      (d: { documentId: string }) => d.documentId === issued.documentId,
+    )?.examOrder,
+    issued.examOrder,
+  )
+  assert.equal(issuedList.items[0].payload, undefined)
+  assert.equal(issuedList.items[0].files, undefined)
   assert.equal(issued.files.length, 1)
   const link = (
     await request(f.app)

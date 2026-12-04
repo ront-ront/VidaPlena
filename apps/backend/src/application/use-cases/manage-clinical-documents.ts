@@ -647,6 +647,7 @@ export class ManageClinicalDocuments {
           typeVersion: view.typeVersion,
           templateVersion: view.templateVersion,
           requiredSignatureLevel: view.requiredSignatureLevel,
+          examOrder: view.examOrder,
           version: view.version,
           status: view.status,
           createdAt: view.createdAt,
