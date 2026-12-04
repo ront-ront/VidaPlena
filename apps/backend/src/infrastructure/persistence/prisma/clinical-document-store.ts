@@ -256,6 +256,61 @@ export class PrismaClinicalDocumentStore implements ClinicalDocumentStore {
           : null
       },
       document,
+      documentPage: async (
+        patientId,
+        professionalId,
+        includeOwnDrafts,
+        query,
+      ) => {
+        const where: Prisma.ClinicalDocumentWhereInput = {
+          record: { patientId },
+          ...(query.typeCode
+            ? { typeVersion: { type: { code: query.typeCode } } }
+            : {}),
+          ...(query.encounterId ? { encounterId: query.encounterId } : {}),
+          ...(query.status === 'voided'
+            ? { voidEvent: { isNot: null } }
+            : query.status
+              ? { status: query.status, voidEvent: null }
+              : {}),
+          OR: [
+            { status: { not: 'draft' } },
+            ...(includeOwnDrafts
+              ? [{ status: 'draft', authorProfessionalId: professionalId }]
+              : []),
+          ],
+        }
+        let anchor: { createdAt: Date; id: string } | null = null
+        if (query.cursor) {
+          anchor = await tx.clinicalDocument.findFirst({
+            where: { AND: [where, { id: query.cursor }] },
+            select: { createdAt: true, id: true },
+          })
+          if (!anchor) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+        }
+        const rows = await tx.clinicalDocument.findMany({
+          where: anchor
+            ? {
+                AND: [
+                  where,
+                  {
+                    OR: [
+                      { createdAt: { lt: anchor.createdAt } },
+                      { createdAt: anchor.createdAt, id: { lt: anchor.id } },
+                    ],
+                  },
+                ],
+              }
+            : where,
+          select: { id: true },
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          take: 31,
+        })
+        return {
+          ids: rows.slice(0, 30).map((row) => row.id),
+          nextCursor: rows.length > 30 ? rows[29].id : null,
+        }
+      },
       documentByVerificationHash: async (hash) =>
         (
           await tx.clinicalDocument.findUnique({

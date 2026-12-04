@@ -1,6 +1,19 @@
 import { z } from 'zod'
 import { documentTypeCodes } from '../../../../application/ports/clinical-documents'
 export const documentParams = z.object({ id: z.uuid().toLowerCase() })
+export const documentPatientParams = z.object({
+  patientId: z.uuid().toLowerCase(),
+})
+export const clinicalDocumentQuery = z
+  .object({
+    typeCode: z.enum(documentTypeCodes).optional(),
+    status: z
+      .enum(['draft', 'issued_dev', 'issued_valid', 'voided'])
+      .optional(),
+    encounterId: z.uuid().toLowerCase().optional(),
+    cursor: z.uuid().toLowerCase().optional(),
+  })
+  .strict()
 export const documentTypeQuery = z
   .object({
     active: z
@@ -83,6 +96,7 @@ export const clinicalDocumentResponse = z.object({
   documentId: z.uuid(),
   patientId: z.uuid(),
   encounterId: z.uuid(),
+  authorProfessionalId: z.uuid(),
   typeCode: z.enum(documentTypeCodes),
   typeLabel: z.string(),
   typeVersion: z.number().int().positive(),
@@ -138,4 +152,26 @@ export const publicDocumentVerificationResponse = z.object({
   signatureLevel: z.enum(['simple', 'qualified']),
   legalValidity: z.boolean(),
   seal: z.string().nullable(),
+})
+export const clinicalDocumentPageResponse = z.object({
+  items: z.array(
+    clinicalDocumentResponse.pick({
+      documentId: true,
+      patientId: true,
+      encounterId: true,
+      authorProfessionalId: true,
+      typeCode: true,
+      typeLabel: true,
+      typeVersion: true,
+      templateVersion: true,
+      requiredSignatureLevel: true,
+      version: true,
+      status: true,
+      createdAt: true,
+      savedAt: true,
+      issuedAt: true,
+      signature: true,
+    }),
+  ),
+  nextCursor: z.uuid().nullable(),
 })

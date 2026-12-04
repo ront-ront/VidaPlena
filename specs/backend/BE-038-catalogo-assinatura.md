@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** fundação implementada/verificada localmente; prescrição BE-039 integrada; templates/políticas BE-040/042 e produção P-02 pendentes
+- **Status:** fundação e lista documental implementadas/verificadas localmente; consumidores BE-039/040/042/043 integrados; produção P-02 pendente
 - **Depende de:** BE-013, BE-034, BE-004, BE-032
 - **Requisitos cobertos:** RN-009, RNF-017
 
@@ -46,3 +46,6 @@ Verificação pública por código aleatório/hash, auditoria e rate limit Postg
 13/13 integrações específicas (`/tmp/vidaplena-be038-final-integration.log`, sessão45013),53/53 regressão clínica (`/tmp/vidaplena-be038-regression.log`, sessão66201),31/31 Node e2/2 Vitest, lint297 e Prisma validate/generate/diff aprovados. Conjuntos sobrepostos. Testes cobrem reexecução de migrate deploy sem duplicação, corrida de emissão/alteração do catálogo, rollback de auditoria e falha fechada após alteração simulada de restore. Políticas de payload fictícias existem somente no teste da fundação, sem mock clínico genérico no runtime. PDF/apresentação, regras de alergia/TUSS e publicação ao paciente seguem specs consumidoras; não declarar RN-009/RNF-017 plenamente atendidas.
 
 **Integração BE-039:** policy e PDF concretos de prescrição registrados; engine prepara snapshots no tx, JSON v2 congela arquivos/cópia/ciência e leitor mantém v1.14/14 específicos e110/110 regressão aprovados. Demais tipos aguardam BE-040/042; P-02 continua bloqueando assinatura válida.
+
+
+**Complemento P-73/FE-024 em03/12/2026:** lista clínica de metadados/drafts próprios por paciente/tipo/estado/encontro, sem payload/arquivos/código/justificativa, cursor createdAt/id e filtros/autorização SQL antes do LIMIT30. Emissão/anulação mantêm selo jurídico e passam por integridade antes de listar. Urgência não abre draft; CareLink integral tem precedência quando coexistente para auditar a base que permite rascunho. Detalhe inclui authorProfessionalId já persistido. Sem mudança de schema ou assinatura.18/18 específicas no lote59/59 com prescrição/exames/textos/publicação,31/31 Node,2/2 Vitest e lint344 aprovados. Ainda não conclui UI FE-024 ou M2; sem nova alegação de regressão global.

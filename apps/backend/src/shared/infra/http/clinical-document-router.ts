@@ -8,8 +8,10 @@ import type { Authorize } from '../../../application/use-cases/authorize'
 import type { ManageClinicalDocuments } from '../../../application/use-cases/manage-clinical-documents'
 import type { ManageDocumentTypes } from '../../../application/use-cases/manage-document-types'
 import {
+  clinicalDocumentQuery,
   documentIssueBody,
   documentParams,
+  documentPatientParams,
   documentTypeChange,
   documentTypeQuery,
   documentVerificationParams,
@@ -34,6 +36,21 @@ export function createClinicalDocumentRouter(
   verifyLimit: number,
 ) {
   const router = Router()
+  router.get(
+    '/clinical/records/:patientId/documents',
+    accessGuard(tokens, authorize, 'clinical_actor'),
+    async (req, res) => {
+      res.setHeader('Cache-Control', 'no-store')
+      res.json(
+        await documents.list(
+          principalOf(res),
+          parseInput(documentPatientParams, req.params).patientId,
+          parseInput(clinicalDocumentQuery, req.query),
+          auditContext(req, res),
+        ),
+      )
+    },
+  )
   router.get(
     '/clinical/encounters/:id/document-context',
     accessGuard(tokens, authorize, 'clinical_actor'),

@@ -176,3 +176,5 @@ O plano contém **96 IDs únicos** (54 BE, 42 FE). Cada dependência declarada a
 **FE-022 verificada em03/12/2026:** editor/autosave/conflito/recuperação e original/adendo/autoria implementados;16/16 específicas,30/30 Firefox no lote FE-021/MFA,35/35 integrações da dependência BE-036 e lint. Restam9 FE (FE-023–029/040/041). M2 continua ativa; sem M3.
 
 **FE-023 verificada em03/12/2026:**13/13 específicas,39/39 no lote clínico e revisão visual1/1, lint114. Header/alertas versionados e histórico preservados sem desmontar evolução em edição; faltam8 FE (FE-024–029/040/041), além das integrações/homologações explícitas.
+
+**P-73/FE-024:** dependência BE-038 de lista documental verificada (18/18 específicas,59/59 consumidores,31/31 Node,2/2 Vitest e lint344). Próximo passo é a UI de prescrição; FE-024 permanece pendente de implementação completa/testes, sem avançar M3.

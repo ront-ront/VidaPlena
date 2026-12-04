@@ -5,6 +5,7 @@ import { ClinicalIntegrityError } from '../errors/clinical-integrity-error'
 import type { AuditContext, AuditWriter } from '../ports/audit-writer'
 import type {
   ClinicalDocument,
+  ClinicalDocumentQuery,
   ClinicalDocumentStore,
   ClinicalDocumentTransaction,
   DocumentPolicies,
@@ -252,6 +253,7 @@ export class ManageClinicalDocuments {
       documentId: row.id,
       patientId: row.patientId,
       encounterId: row.encounterId,
+      authorProfessionalId: row.authorProfessionalId,
       typeCode: row.type.code,
       typeLabel: row.type.label,
       typeVersion: row.type.version,
@@ -589,6 +591,82 @@ export class ManageClinicalDocuments {
     }).catch(async (error) => {
       await Promise.allSettled(staged.map((file) => file.discard()))
       throw error
+    })
+  }
+  list(
+    actor: Principal,
+    patientId: string,
+    query: ClinicalDocumentQuery,
+    context: AuditContext,
+  ) {
+    return this.run(actor, patientId, context, async (tx) => {
+      let basis = await this.authorization.basis(tx, actor, patientId)
+      if (basis.phase === 'pre')
+        throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+      let ownDrafts = basis.source !== 'emergency'
+      if (!ownDrafts) {
+        try {
+          const care = await this.links.basis(tx, actor, patientId)
+          if (care.phase !== 'pre') {
+            basis = care
+            ownDrafts = true
+          }
+        } catch (error) {
+          if (
+            !(error instanceof ApplicationError) ||
+            error.code !== 'NOT_FOUND_OR_FORBIDDEN'
+          )
+            throw error
+        }
+      }
+      const page = await tx.documentPage(
+        patientId,
+        basis.professionalId,
+        ownDrafts,
+        query,
+      )
+      const items = []
+      for (const id of page.ids) {
+        const row = await tx.document(id)
+        if (
+          !row ||
+          row.patientId !== patientId ||
+          (row.status === 'draft' &&
+            (!ownDrafts || row.authorProfessionalId !== basis.professionalId))
+        )
+          throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+        this.checked(row)
+        const view = this.view(row)
+        items.push({
+          documentId: view.documentId,
+          patientId: view.patientId,
+          encounterId: view.encounterId,
+          authorProfessionalId: view.authorProfessionalId,
+          typeCode: view.typeCode,
+          typeLabel: view.typeLabel,
+          typeVersion: view.typeVersion,
+          templateVersion: view.templateVersion,
+          requiredSignatureLevel: view.requiredSignatureLevel,
+          version: view.version,
+          status: view.status,
+          createdAt: view.createdAt,
+          savedAt: view.savedAt,
+          issuedAt: view.issuedAt,
+          signature: view.signature,
+        })
+      }
+      await tx.audit.append({
+        ...context,
+        actorUserId: actor.userId,
+        actorRoles: actor.roles,
+        action: 'document.list_read',
+        resourceType: 'PatientProfile',
+        resourceId: patientId,
+        subjectPatientId: patientId,
+        authorizationBasis: clinicalBasisId(basis),
+        metadata: { count: items.length },
+      })
+      return { items, nextCursor: page.nextCursor }
     })
   }
   get(actor: Principal, id: string, context: AuditContext) {

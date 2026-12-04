@@ -22,6 +22,7 @@ import {
   DevSignatureProvider,
   DisabledSignatureProvider,
 } from '../../src/infrastructure/documents/dev-signature-provider'
+import { syncAppointmentCareLink } from '../../src/infrastructure/persistence/prisma/care-link-store'
 import type { PrismaClinicalDocumentStore } from '../../src/infrastructure/persistence/prisma/clinical-document-store'
 import { AesSecretBox } from '../../src/infrastructure/security/aes-secret-box'
 import { CryptoOpaqueTokens } from '../../src/infrastructure/security/passwords'
@@ -29,6 +30,7 @@ import { services } from '../../src/shared/composition/container'
 import { createApp } from '../../src/shared/infra/http/app'
 import { createClinicalDocumentRouter } from '../../src/shared/infra/http/clinical-document-router'
 import {
+  clinicalDocumentPageResponse,
   clinicalDocumentResponse,
   documentTypesResponse,
   publicDocumentVerificationResponse,
@@ -579,10 +581,280 @@ test('BE-038: OpenAPI documenta catálogo, emissão, anulação e verificação 
   const doc = (await request(f.app).get('/v1/openapi.json').expect(200)).body
   assert.deepEqual(doc.paths['/documents/verify/{code}'].get.security, [])
   for (const path of [
+    '/clinical/records/{patientId}/documents',
     '/document-types',
     '/admin/document-types/{id}',
     '/clinical/documents/{id}/issue',
     '/clinical/documents/{id}/void',
   ])
     assert.ok(doc.paths[path])
+})
+
+const list = (
+  patientId: string,
+  query: Record<string, string> = {},
+  token = f.professionalAccounts[0].token,
+) =>
+  request(f.app)
+    .get(`/v1/clinical/records/${patientId}/documents`)
+    .query(query)
+    .set('Authorization', token)
+test('BE-038/FE-024: lista metadados próprios, emitidos/anulados e selo sem conteúdo clínico', async () => {
+  const d = await draft(),
+    emitted = (await issue(d.documentId).expect(200)).body
+  const ownDraft = await engine().createDraft(
+    actor(),
+    d.encounterId,
+    'prescription',
+    { body: 'Texto secreto não retornar na lista' },
+    context(),
+  )
+  const first = (await list(d.patientId).expect(200)).body
+  clinicalDocumentPageResponse.parse(first)
+  assert.equal(first.items.length, 2)
+  assert.ok(
+    first.items.every(
+      (item: { authorProfessionalId: string }) =>
+        item.authorProfessionalId === f.professionalIds[0],
+    ),
+  )
+  const signature = first.items.find(
+    (item: { documentId: string }) => item.documentId === emitted.documentId,
+  ).signature
+  assert.equal(signature.legalValidity, false)
+  assert.equal(signature.seal, 'sem validade jurídica')
+  for (const item of first.items)
+    for (const key of [
+      'payload',
+      'files',
+      'verificationCode',
+      'voidEvent',
+      'allergyAcknowledgements',
+    ])
+      assert.equal(item[key], undefined)
+  assert.ok(!JSON.stringify(first).includes('Texto secreto'))
+  const drafts = (
+    await list(d.patientId, {
+      typeCode: 'prescription',
+      status: 'draft',
+      encounterId: d.encounterId,
+    }).expect(200)
+  ).body
+  assert.deepEqual(
+    drafts.items.map((item: { documentId: string }) => item.documentId),
+    [ownDraft.documentId],
+  )
+  await request(app())
+    .post(`/v1/clinical/documents/${d.documentId}/void`)
+    .set('Authorization', f.professionalAccounts[0].token)
+    .send({ reason: 'Justificativa clínica reservada' })
+    .expect(200)
+  const voided = (await list(d.patientId, { status: 'voided' }).expect(200))
+    .body
+  assert.equal(voided.items.length, 1)
+  assert.equal(voided.items[0].status, 'voided')
+  assert.equal(voided.items[0].signature.seal, 'sem validade jurídica')
+  assert.ok(!JSON.stringify(voided).includes('Justificativa clínica'))
+  assert.equal(
+    (await list(d.patientId, { status: 'issued_dev' }).expect(200)).body.items
+      .length,
+    0,
+  )
+  const event = await f.db.auditEvent.findFirstOrThrow({
+    where: { action: 'document.list_read', resourceId: d.patientId },
+  })
+  assert.equal(event.subjectPatientId, d.patientId)
+  assert.ok(event.authorizationBasis.startsWith('care_link:'))
+})
+test('BE-038/FE-024: cursor e filtros são aplicados no banco e não atravessam paciente/estado', async () => {
+  const d = await draft()
+  for (let i = 0; i < 31; i++)
+    await engine().createDraft(
+      actor(),
+      d.encounterId,
+      'report',
+      { body: `Corpo reservado ${i}` },
+      context(),
+    )
+  const query = {
+    typeCode: 'report',
+    status: 'draft',
+    encounterId: d.encounterId,
+  }
+  const first = (await list(d.patientId, query).expect(200)).body
+  assert.equal(first.items.length, 30)
+  const second = (
+    await list(d.patientId, { ...query, cursor: first.nextCursor }).expect(200)
+  ).body
+  assert.equal(second.items.length, 2)
+  assert.equal(
+    new Set([...first.items, ...second.items].map((item) => item.documentId))
+      .size,
+    32,
+  )
+  assert.equal(second.nextCursor, null)
+  await list(d.patientId, {
+    ...query,
+    status: 'voided',
+    cursor: first.nextCursor,
+  }).expect(404)
+  await list(randomUUID(), { ...query, cursor: first.nextCursor }).expect(404)
+  await list(d.patientId, { typeCode: 'invalid' }).expect(400)
+  await list(d.patientId, { status: 'deleted' }).expect(400)
+  await list(d.patientId, { unexpected: 'value' }).expect(400)
+})
+test('BE-038/FE-024: urgência só lista emitidos, não rascunhos alheios antes do LIMIT', async () => {
+  const d = await draft()
+  await issue(d.documentId).expect(200)
+  for (let i = 0; i < 31; i++)
+    await engine().createDraft(
+      actor(),
+      d.encounterId,
+      'report',
+      { body: 'Draft que não deve vazar' },
+      context(),
+    )
+  const other = f.professionalAccounts[1].token
+  await list(d.patientId, {}, other).expect(404)
+  await request(f.app)
+    .post('/v1/clinical/emergency-access')
+    .set('Authorization', other)
+    .send({
+      patientId: d.patientId,
+      justification: 'Leitura excepcional fictícia',
+    })
+    .expect(201)
+  const result = (await list(d.patientId, {}, other).expect(200)).body
+  assert.equal(result.items.length, 1)
+  assert.equal(result.items[0].documentId, d.documentId)
+  assert.equal(result.nextCursor, null)
+  assert.equal(
+    (await list(d.patientId, { status: 'draft' }, other).expect(200)).body.items
+      .length,
+    0,
+  )
+  await list(
+    d.patientId,
+    {
+      cursor: (
+        await f.db.clinicalDocument.findFirstOrThrow({
+          where: {
+            recordId: (
+              await f.db.clinicalDocument.findUniqueOrThrow({
+                where: { id: d.documentId },
+              })
+            ).recordId,
+            status: 'draft',
+          },
+        })
+      ).id,
+    },
+    other,
+  ).expect(404)
+  const event = await f.db.auditEvent.findFirstOrThrow({
+    where: {
+      action: 'document.list_read',
+      resourceId: d.patientId,
+      actorUserId: f.professionalAccounts[1].user.id,
+    },
+  })
+  assert.ok(event.authorizationBasis.startsWith('emergency_access:'))
+})
+test('BE-038/FE-024: pré-consulta, expiração e papéis administrativos não abrem lista', async () => {
+  const d = await draft()
+  for (const token of [
+    f.admin.token,
+    manager.token,
+    f.reception.token,
+    d.patient.token,
+  ])
+    await list(d.patientId, {}, token).expect(403)
+  await f.clearActive()
+  const startsAt = new Date(Date.now() + 60 * 60000),
+    endsAt = new Date(+startsAt + 3600000)
+  await f.db.$transaction(async (tx) => {
+    const appointment = await tx.appointment.create({
+      data: {
+        patientId: d.patientId,
+        professionalId: f.professionalIds[0],
+        specialtyId: f.specialtyId,
+        modality: 'remote',
+        visitType: 'first',
+        startsAt,
+        endsAt,
+        durationMinutes: 60,
+        specialtyVersion: 1,
+        status: 'confirmed',
+        bookingSource: 'imported',
+        createdBy: f.admin.user.id,
+      },
+    })
+    await tx.slotReservation.create({
+      data: {
+        appointmentId: appointment.id,
+        professionalId: appointment.professionalId,
+        modality: 'remote',
+        startsAt,
+        endsAt,
+        state: 'confirmed',
+        requestKey: randomUUID(),
+        requestHash: 'e'.repeat(64),
+      },
+    })
+    await syncAppointmentCareLink(
+      tx,
+      appointment,
+      f.config.careLinkPolicy,
+      null,
+      context(),
+    )
+  })
+  await list(d.patientId).expect(404)
+  await f.db.careLink.updateMany({
+    where: { patientId: d.patientId },
+    data: { endsAt: new Date(Date.now() - 1) },
+  })
+  await list(d.patientId).expect(404)
+})
+test('BE-038/FE-024: lista verifica integridade de emitidos antes de entregar metadados', async () => {
+  const d = await draft()
+  await issue(d.documentId).expect(200)
+  const original = await f.db.clinicalDocument.findUniqueOrThrow({
+    where: { id: d.documentId },
+  })
+  await f.db.$executeRawUnsafe(
+    'ALTER TABLE "ClinicalDocument" DISABLE TRIGGER "ClinicalDocument_integrity"',
+  )
+  try {
+    await f.db.clinicalDocument.update({
+      where: { id: d.documentId },
+      data: {
+        payloadEncrypted: new AesSecretBox(
+          f.config.encryptionKey,
+          'clinical-document',
+        ).seal(
+          JSON.stringify({ body: 'Conteúdo não íntegro reservado' }),
+          `document_payload:${d.documentId}`,
+        ),
+      },
+    })
+    const result = await list(d.patientId).expect(503)
+    assert.ok(!JSON.stringify(result.body).includes('Conteúdo não íntegro'))
+    assert.ok(
+      await f.db.auditEvent.findFirst({
+        where: {
+          action: 'clinical.integrity_failed',
+          resourceId: d.documentId,
+        },
+      }),
+    )
+  } finally {
+    await f.db.clinicalDocument.update({
+      where: { id: d.documentId },
+      data: { payloadEncrypted: original.payloadEncrypted },
+    })
+    await f.db.$executeRawUnsafe(
+      'ALTER TABLE "ClinicalDocument" ENABLE TRIGGER "ClinicalDocument_integrity"',
+    )
+  }
 })

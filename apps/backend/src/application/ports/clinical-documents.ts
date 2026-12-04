@@ -19,6 +19,12 @@ export const documentTypeCodes = [
   'referral',
 ] as const
 export type DocumentTypeCode = (typeof documentTypeCodes)[number]
+export type ClinicalDocumentQuery = {
+  typeCode?: DocumentTypeCode
+  status?: 'draft' | 'issued_dev' | 'issued_valid' | 'voided'
+  encounterId?: string
+  cursor?: string
+}
 export type DocumentTypeVersion = {
   id: string
   typeId: string
@@ -116,6 +122,12 @@ export interface ClinicalDocumentTransaction
   ): Promise<DocumentTypeVersion>
   documentSubject(id: string): Promise<DocumentSubject | null>
   document(id: string): Promise<ClinicalDocument | null>
+  documentPage(
+    patientId: string,
+    professionalId: string,
+    includeOwnDrafts: boolean,
+    query: ClinicalDocumentQuery,
+  ): Promise<{ ids: string[]; nextCursor: string | null }>
   documentByVerificationHash(hash: string): Promise<string | null>
   documentEncounter(id: string): Promise<DocumentEncounter | null>
   documentSigner(id: string): Promise<DocumentSigner | null>

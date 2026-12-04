@@ -295,3 +295,5 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 **FE-022 implementada em03/12/2026:**16/16 específicas e30/30 no lote com FE-021/MFA,35/35 integrações de evolução/drafts/publicações,31/31 Node,2/2 Vitest e lint. Restam9 FE para implementar (FE-023–029/040/041); urgência FE-028 e homologações continuam explícitas. M2 integral ativa.
 
 **FE-023 fechada localmente em03/12/2026:**13/13 próprias e39/39 no lote FE-021/022/023, revisão visual1/1 e lint114.8 FE ainda a implementar; assinatura real/catálogos/homologação humana permanecem nos portões, sem conformidade global declarada.
+
+**Dependência FE-024/P-73 verificada em03/12/2026:** BE-038 acrescenta lista paginada de metadados/documentos autorizados e drafts próprios, com integridade/selo/estado e auditoria.18/18 específicas e59/59 consumidores,31/31 Node,2/2 Vitest e lint344.8 FE ainda sem fechamento; UI FE-024 permanece em andamento, não confundir endpoint/contrato com tela implementada.

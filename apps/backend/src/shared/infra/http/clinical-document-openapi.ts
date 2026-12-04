@@ -1,8 +1,11 @@
 import type { z } from 'zod'
 import {
+  clinicalDocumentPageResponse,
+  clinicalDocumentQuery,
   clinicalDocumentResponse,
   documentIssueBody,
   documentParams,
+  documentPatientParams,
   documentTypeChange,
   documentTypeQuery,
   documentTypeResponse,
@@ -45,6 +48,18 @@ const common = {
   requestParams: { path: documentParams },
 }
 export const clinicalDocumentOpenApiPaths = {
+  '/clinical/records/{patientId}/documents': {
+    get: {
+      operationId: 'listClinicalDocuments',
+      tags: common.tags,
+      security: common.security,
+      requestParams: {
+        path: documentPatientParams,
+        query: clinicalDocumentQuery,
+      },
+      responses: { '200': response(clinicalDocumentPageResponse), ...errors },
+    },
+  },
   '/clinical/encounters/{id}/document-context': {
     get: {
       operationId: 'readClinicalDocumentContext',
