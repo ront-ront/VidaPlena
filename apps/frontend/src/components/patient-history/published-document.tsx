@@ -5,9 +5,10 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/components/auth-provider'
 import { ClinicalConfirmation } from '@/components/clinical/evolution-controls'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
+import { cn } from '@/lib/utils'
 import { clinicalFileBlob } from '@/services/clinical-files'
 import {
   type PublishedDocument,
@@ -155,6 +156,18 @@ function DocumentContent({ publicationId }: { publicationId: string }) {
               Código de verificação: {data.verificationCode}
             </p>
           )}
+          {data.resourceType === 'ClinicalDocument' &&
+            data.type === 'exam_order' && (
+              <Link
+                className={cn(
+                  buttonVariants({ variant: 'outline' }),
+                  'h-auto min-h-11 max-w-full whitespace-normal',
+                )}
+                href={`/meu-historico/exames/enviar?patientId=${data.patientId}&orderDocumentId=${data.resourceId}`}
+              >
+                Enviar resultado deste pedido
+              </Link>
+            )}
           {data.files.map((file, index) => (
             <div
               key={file.id}

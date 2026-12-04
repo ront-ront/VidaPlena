@@ -45,6 +45,11 @@ export const navigationDestinations: readonly NavigationDestination[] = [
     roles: ['receptionist', 'manager', 'admin'],
   },
   { href: '/meu-historico', label: 'Meu histórico', roles: ['patient'] },
+  {
+    href: '/recepcao/exames/enviar',
+    label: 'Receber resultados',
+    roles: ['receptionist'],
+  },
   { href: '/minhas-consultas', label: 'Minhas consultas', roles: ['patient'] },
   { href: '/agendar', label: 'Agendar atendimento', roles: ['patient'] },
   {

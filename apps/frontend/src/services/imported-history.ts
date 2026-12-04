@@ -61,28 +61,8 @@ const policySchema = z.object({
   parameterKey: z.literal('file.attachment_max_mb'),
 })
 export type HistoryUploadPolicy = z.infer<typeof policySchema>
-export function validateHistoryFile(
-  file: File | null,
-  policy: HistoryUploadPolicy,
-) {
-  if (!file) return 'Selecione um arquivo.'
-  const mimeByExtension: Record<string, string> = {
-    pdf: 'application/pdf',
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    png: 'image/png',
-  }
-  const mime = mimeByExtension[file.name.split('.').at(-1)?.toLowerCase() ?? '']
-  if (
-    !mime ||
-    !policy.formats.some((format) => format === mime) ||
-    (file.type && file.type !== mime)
-  )
-    return 'Selecione um PDF, JPG ou PNG com extensão e tipo correspondentes.'
-  if (!file.size || file.size > policy.maxBytes)
-    return 'O arquivo está vazio ou ultrapassa o limite informado pela clínica.'
-  return ''
-}
+export { validateClinicalUploadFile as validateHistoryFile } from '@/lib/clinical-upload'
+
 async function parsed<T>(
   schema: z.ZodType<T>,
   path: `/v1/${string}`,

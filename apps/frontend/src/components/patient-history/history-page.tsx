@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { Label, TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { selectClass } from '@/components/ui/select'
+import { cn } from '@/lib/utils'
 import { ApiError, apiClient } from '@/services/api-client'
 import {
   type PublicSpecialty,
@@ -94,6 +95,15 @@ function HistorySubjects({ self }: { self: Subject | null }) {
           Consulte os documentos, resultados e orientações que a equipe
           disponibilizou para você ou seus dependentes.
         </p>
+        <Link
+          className={cn(
+            buttonVariants({ variant: 'outline' }),
+            'h-auto min-h-11 max-w-full whitespace-normal',
+          )}
+          href={`/meu-historico/exames/enviar${patientId ? `?patientId=${patientId}` : ''}`}
+        >
+          Enviar resultado de exame
+        </Link>
       </header>
       {failed ? (
         <ErrorState
@@ -389,12 +399,28 @@ function HistoryItems({
               <p className="text-sm font-semibold">
                 {publishedStatus(item.publishedDocument)}
               </p>
-              <Link
-                className={buttonVariants({ variant: 'outline' })}
-                href={`/meu-historico/documentos/${item.id}`}
-              >
-                Abrir documento publicado
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  className={cn(
+                    buttonVariants({ variant: 'outline' }),
+                    'h-auto min-h-11 max-w-full whitespace-normal',
+                  )}
+                  href={`/meu-historico/documentos/${item.id}`}
+                >
+                  Abrir documento publicado
+                </Link>
+                {item.publishedDocument.type === 'exam_order' && (
+                  <Link
+                    className={cn(
+                      buttonVariants({ variant: 'outline' }),
+                      'h-auto min-h-11 max-w-full whitespace-normal',
+                    )}
+                    href={`/meu-historico/exames/enviar?patientId=${patientId}&orderDocumentId=${item.publishedDocument.resourceId}`}
+                  >
+                    Enviar resultado deste pedido
+                  </Link>
+                )}
+              </div>
             </div>
           )}
         </article>

@@ -24,6 +24,7 @@ const availableRoutes = new Set<string>([
   '/admin/usuarios',
   '/admin/termos',
   '/recepcao/pacientes/novo',
+  '/recepcao/exames/enviar',
 ])
 
 // FE-004 supplies the authenticated viewer and implemented routes.
