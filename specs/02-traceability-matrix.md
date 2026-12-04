@@ -288,6 +288,8 @@ A cobertura documental está completa. Ao implementar, atualizar por requisito s
 | FE-029 | RF-016/RF-022/RNF-005 parcial | Entrada cega, limites efetivos/recibo, troca de contexto limpa arquivo, leitura/timeline/preview, conferência única e adendos imutáveis com recuperação autorizada;17/17 próprias,42/42 regressão anterior,28/28 integrações P-77,lint166/354 | P-11 resolvida/implementada; P-07 e validação clínica/humana/fonte real pendentes. Não publica histórico integral nem cria consentimento/conta |
 | FE-040 | RF-020/RNF-021 parcial | Upload próprio/dependente/recepção, pedidos mínimos/publicados, política efetiva de arquivos, progresso/protocolo e limpeza de contexto/negação;19/19 próprias,65/65 regressão anterior,41/41 integrações P-78,18 casos P-79 e2/2 arquivos separados,lint174/354 | Não libera arquivo ao remetente/recepção nem publica automaticamente; scanner real/P-01/P-09 e ensaios humanos/produção continuam pendentes |
 
+| FE-041 | RN-009/RNF-017 parcial | Catálogo/histórico com ator, origem, versão e nível efetivos, justificativa/confirmação, comparação CAS, reconciliação sem PUT automático e negação limpa;14/14 Firefox com API simulada,lint179 e visual820/360px | Assinatura/níveis/modelos reais P-02 e revisão humana de acessibilidade antes de produção; configuração não certifica documentos |
+
 P-06/P-11 resolvidas para implementação conforme respostas de24/11/2026; P-13 limitado a testes simples de desenvolvimento. Não afirmar cobertura global M2 por entrega de fundação; objetivo integral continua25 specs.
 
 
@@ -328,3 +330,6 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 **FE-029 fechada localmente (04/12/2026):**17/17 específicas na fonte final;42/42 regressão antes do último caso de troca de contexto. P-77 com28/28 integrações e lint. Restam FE-040/041; M2 integral ativa, sem M3.
 
 **FE-040 fechada localmente (04/12/2026):**19/19 próprias na fonte final e65/65 regressão anterior (18 próprias). P-78/P-79 e arquivos verificados separadamente; não presumir novo full global. Resta FE-041 para M2; sem M3.
+
+
+**FE-041 fechada localmente (04/12/2026):**14/14 próprias e lint179 aprovados.25/25 specs M2 têm implementação local; auditoria final e regressões globais ainda em andamento. Nenhuma declaração de homologação jurídica/produção.

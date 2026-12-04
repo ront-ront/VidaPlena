@@ -23,6 +23,7 @@ const availableRoutes = new Set<string>([
   '/minha-conta',
   '/admin/usuarios',
   '/admin/termos',
+  '/admin/documentos/tipos',
   '/recepcao/pacientes/novo',
   '/recepcao/exames/enviar',
 ])

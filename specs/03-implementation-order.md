@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | M0 — Fundação | Ambiente, identidade, cadastro, consentimento, autorização, auditoria, arquivos e base operacional. | 26/26 specs redigidas (incluindo FE-042 complementar) e escopo implementável de M0 concluído localmente; API, front, worker e PostgreSQL integrados; 24/24 integrações, 20/20 testes Node, 2/2 Vitest, 3/3 front API, lint e build aprovados. Portões jurídicos/operacionais P-01/P-03/P-07/P-08 e revisão manual de acessibilidade permanecem antes de produção; arquivo genérico P-20 só ativa com recurso M2/M3. |
 | M1 — Agenda | Catálogo, grade, salas, reserva concorrente, consultas, lista de espera, lembretes, recepção e CSV. |25/25 specs com implementação local concluída em24/11/2026 (14 BE e11 FE).160/160 integrações HTTP/PostgreSQL,26/26 Node,2/2 Vitest; regressão Firefox124/124 e revisão posterior52/52; cliente7/7, nonce3/3, fuso3/3, lint do escopo e build aprovados. Ensaios RNF-001/004 com pessoas/leitor de tela, carga formal BE-051, jurídico e homologação permanecem explicitamente pendentes. Auditoria em `_work/11-m1-completion-audit.md`; nenhuma implementação M2 iniciada. |
-| M2 — Prontuário | Vínculo, histórico, evolução/adendo, alertas, documentos, acesso de urgência e projeção do paciente. | Retomada em03/12/2026;14 BE verificadas localmente (155/155 integrações e restore1/1), FE-021–029 e FE-040 implementadas (101/101 Firefox no lote mais18/18 exames separadamente,35/35 integrações da dependência FE-022 e lint). Resta FE-041 para implementar, além do ensaio RNF-004 explícito. Jurídico/catálogos reais/produção permanecem pendentes. |
+| M2 — Prontuário | Vínculo, histórico, evolução/adendo, alertas, documentos, acesso de urgência e projeção do paciente. | Retomada em03/12/2026;14 BE verificadas localmente (155/155 integrações e restore1/1), FE-021–029 e FE-040 implementadas (101/101 Firefox no lote mais18/18 exames separadamente,35/35 integrações da dependência FE-022 e lint). FE-041 também implementada (14/14 Firefox e lint179); auditoria final/regressões globais em andamento, além do ensaio RNF-004 explícito. Jurídico/catálogos reais/produção permanecem pendentes. |
 | M3 — Teleconsulta | Termo, vídeo P2P, arquivos e gravação revogável. | 11/11 specs redigidas; RNF-014 parcial e portões P-03/P-04/P-10 pendentes. |
 | M4 — Gestão | Indicadores, relatórios, auditoria consultável e ensaios de desempenho. | 9/9 specs redigidas; produção depende de P-07/P-14. |
 
@@ -111,7 +111,7 @@ flowchart LR
 | 73 | M2 | [FE-028](frontend/FE-028-acesso-urgencia.md) | Solicitação de acesso de urgência | front | FE-021, BE-031 | Implementada localmente (dev) |
 | 74 | M2 | [FE-029](frontend/FE-029-historico-importado.md) | Entrada e conferência de histórico importado | front | FE-021, BE-033 | Implementada localmente (dev) |
 | 75 | M2 | [FE-040](frontend/FE-040-envio-resultados.md) | Envio de resultados pelo paciente e recepção | front | FE-003, FE-004, FE-027, BE-041 | Implementada localmente (dev) |
-| 76 | M2 | [FE-041](frontend/FE-041-tipos-documentais.md) | Configuração de tipos documentais | front | FE-003, FE-004, BE-038 | Redigida |
+| 76 | M2 | [FE-041](frontend/FE-041-tipos-documentais.md) | Configuração de tipos documentais | front | FE-003, FE-004, BE-038 | Implementada localmente;14/14 Firefox,lint179; P-02 pendente |
 | 77 | M3 | [BE-044](backend/BE-044-consentimento-teleconsulta.md) | Consentimento específico de teleconsulta | back | BE-011, BE-021, BE-004 | Redigida |
 | 78 | M3 | [BE-045](backend/BE-045-sinalizacao-video.md) | Sessão, autorização e sinalização WebSocket | back | BE-044, BE-030, BE-006 | Redigida |
 | 79 | M3 | [BE-046](backend/BE-046-arquivos-sessao.md) | Compartilhamento de arquivos na sessão | back | BE-045, BE-013, BE-041 | Redigida |
@@ -194,3 +194,6 @@ O plano contém **96 IDs únicos** (54 BE, 42 FE). Cada dependência declarada a
 **FE-029 verificada em04/12/2026:**17/17 específicas após correção de troca de paciente,42/42 regressão FE-021/022/029 anterior,28/28 integrações P-77 e lint. Entrada cega/original/conferência/adendo integrados; restam FE-040/041. M2 integral ativa, sem M3.
 
 **FE-040 verificada em04/12/2026:**19/19 próprias finais,65/65 regressão anterior e lint174; P-78 com41/41 integrações e P-79 com formatos efetivos/31 Node/arquivos separados. Upload integrado ao portal e recepção, sem leitura administrativa/publicação automática. Resta FE-041; M2 integral ativa, sem M3.
+
+
+**FE-041 verificada em04/12/2026:**14/14 próprias,lint179 e visual820/360px.25/25 specs M2 têm código local; auditoria e regressões finais ainda necessárias antes do fechamento do marco. P-02/homologação humana preservadas; sem M3.

@@ -102,7 +102,7 @@ const documentPage = z.object({
   items: z.array(metadata),
   nextCursor: z.uuid().nullable(),
 })
-const type = z.object({
+export const documentTypeSchema = z.object({
   id: z.uuid(),
   code: z.enum(documentTypeCodes),
   label: z.string(),
@@ -115,7 +115,7 @@ const type = z.object({
   changedAt: z.iso.datetime(),
 })
 export const documentTypesSchema = z.object({
-  items: z.array(type),
+  items: z.array(documentTypeSchema),
   provider: z.object({
     kind: z.string(),
     developmentOnly: z.boolean(),
@@ -125,7 +125,7 @@ export const documentTypesSchema = z.object({
 export type ClinicalDocument = z.infer<typeof clinicalDocumentSchema>
 export type ClinicalDocumentMetadata = z.infer<typeof metadata>
 export type ClinicalDocumentPage = z.infer<typeof documentPage>
-export type DocumentType = z.infer<typeof type>
+export type DocumentType = z.infer<typeof documentTypeSchema>
 async function request<T>(
   path: `/v1/${string}`,
   schema: z.ZodType<T>,

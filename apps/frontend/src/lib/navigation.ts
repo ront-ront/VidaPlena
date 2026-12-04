@@ -73,6 +73,11 @@ export const navigationDestinations: readonly NavigationDestination[] = [
     roles: ['manager', 'admin'],
   },
   {
+    href: '/admin/documentos/tipos',
+    label: 'Tipos documentais',
+    roles: ['admin'],
+  },
+  {
     href: '/admin/termos',
     label: 'Termos de consentimento',
     roles: ['admin'],
