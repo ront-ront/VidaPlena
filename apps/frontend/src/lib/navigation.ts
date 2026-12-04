@@ -18,6 +18,11 @@ export const navigationDestinations: readonly NavigationDestination[] = [
     label: 'Acesso de urgência',
     roles: ['professional'],
   },
+  {
+    href: '/importacoes/historico',
+    label: 'Importar histórico',
+    roles: ['admin', 'manager'],
+  },
   { href: '/clinico/agenda', label: 'Agenda clínica', roles: ['professional'] },
   {
     href: '/importacoes/agenda',

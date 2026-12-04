@@ -11,6 +11,7 @@ const availableRoutes = new Set<string>([
   '/clinico/agenda',
   '/prontuarios/acesso-urgente',
   '/importacoes/pacientes',
+  '/importacoes/historico',
   '/importacoes/agenda',
   '/agendar',
   '/agenda',

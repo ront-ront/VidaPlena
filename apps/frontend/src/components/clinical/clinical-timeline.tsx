@@ -278,6 +278,14 @@ export function ClinicalTimelineView() {
                     Ler evolução e adendos
                   </Link>
                 )}
+                {item.type === 'imported_history' && (
+                  <Link
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline focus-visible:ring-2 focus-visible:ring-ring"
+                    href={`/prontuarios/${header.patient.id}/historico-importado/${item.resourceId}`}
+                  >
+                    Abrir histórico importado
+                  </Link>
+                )}
                 <p className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
                   {item.summary}
                 </p>

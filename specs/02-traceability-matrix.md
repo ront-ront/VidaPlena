@@ -285,6 +285,7 @@ A cobertura documental está completa. Ao implementar, atualizar por requisito s
 | FE-026 | RF-021/RN-009 parcial | Quatro modelos textuais/atendimentos próprios, draft/conflito/preview/emissão dev/PDF, anulação/cópia/substituição;94/94 Firefox clínicos,21/21 específicas após correção,12/12 HTTP/arquivos,lint148 e75/75 integrações P-75 | Assinatura/modelos reais e validação jurídica P-02 pendentes; publicação FE-027 separada, homologação humana antes de produção |
 | FE-027 | RF-022/RNF-003/RNF-019 parcial | Portal allowlist, sujeito/dependente, filtros no fuso clínico, blocos, selo/anulação e arquivo publicado autenticado;12/12 Firefox,9/9 consultas existentes,lint154;360px escuro revisado | Sem evolução interna; publicação explícita BE-043. P-01 e leitor de tela/homologação humana pendentes; upload FE-040 separado |
 | FE-028 | RF-023/RNF-015 parcial | Identificação mínima/prazo, justificativa/confirmação, aviso enfileirado, relógio do servidor, leitura excepcional/encerramento/limpeza;13/13 próprias,101/101 lote mais18/18 exames separados,63/63 integrações P-76,lint159/354 | Responsável pela revisão/P-08 e homologação humana/produção continuam pendentes; grant/revisão originais preservados |
+| FE-029 | RF-016/RF-022/RNF-005 parcial | Entrada cega, limites efetivos/recibo, troca de contexto limpa arquivo, leitura/timeline/preview, conferência única e adendos imutáveis com recuperação autorizada;17/17 próprias,42/42 regressão anterior,28/28 integrações P-77,lint166/354 | P-11 resolvida/implementada; P-07 e validação clínica/humana/fonte real pendentes. Não publica histórico integral nem cria consentimento/conta |
 
 P-06/P-11 resolvidas para implementação conforme respostas de24/11/2026; P-13 limitado a testes simples de desenvolvimento. Não afirmar cobertura global M2 por entrega de fundação; objetivo integral continua25 specs.
 
@@ -322,3 +323,5 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 **FE-027 fechada localmente (04/12/2026):**12/12 próprias,9/9 regressão de consultas e lint154. Quatro FE M2 sem fechamento (028/029/040/041); jurídico/acessibilidade humana/produção permanecem parciais.
 
 **FE-028 fechada localmente (04/12/2026):**101/101 Firefox no lote e18/18 exames em execução separada;13 casos próprios e integração FE-021 aprovados. P-76 com63/63 integrações. Três FE M2 sem fechamento (029/040/041); sem M3.
+
+**FE-029 fechada localmente (04/12/2026):**17/17 específicas na fonte final;42/42 regressão antes do último caso de troca de contexto. P-77 com28/28 integrações e lint. Restam FE-040/041; M2 integral ativa, sem M3.
