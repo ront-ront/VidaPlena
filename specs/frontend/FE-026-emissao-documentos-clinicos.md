@@ -38,3 +38,6 @@ P-02 exige validação jurídica dos níveis e provider real antes de produção
 Quatro tipos com seleção explícita de atendimento próprio durante/pós, modelo vazio, corpo/período, rascunho/conflito/recuperação, prévia/emissão, PDF autenticado, anulação e cópia/substituição preservando o original. Anulação verifica elegibilidade do atendimento independentemente da disponibilidade do modelo atual. P-75 define a consulta paginada compartilhada.
 
 94/94 Firefox FE-021–026; após ajuste da conferência de substituição, 21/21 FE-026. 12/12 HTTP/arquivos, lint frontend148; dependência P-75:75/75 integrações documentais,31/31 Node,2/2 Vitest,lint354 versionados. Nova asserção de anulação com modelo indisponível:12/12 BE-042. Ver `_work/12-m2-implementation-progress.md`. Validade jurídica/modelos reais e homologação humana permanecem pendentes; publicação FE-027 não é automática.
+
+
+**Auditoria final M2 —04/12/2026:** regressão global303/304 teve1 falha de strict mode em seletor sem escopo durante fechamento do modal de substituição. Teste agora aguarda o diálogo fechar e verifica o alerta no main, mantendo conferência do original/substituto.21/21 FE-026 depois da primeira correção e2/2 casos finais após alinhar o segundo seletor; lint179 aprovado. Sem alteração de produção e sem alegar nova rodada global304/304. Auditoria em `../_work/14-m2-completion-audit.md`.

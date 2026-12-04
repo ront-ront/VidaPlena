@@ -348,9 +348,10 @@ test('FE-026: cópia cria nova emissão e substituição explícita preserva ori
       exact: true,
     })
     .click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(
-    page.getByText('Original anulado com a nova emissão vinculada', {
-      exact: false,
+    page.getByRole('main').getByRole('alert').filter({
+      hasText: 'Original anulado com a nova emissão vinculada',
     }),
   ).toBeVisible()
   expect(state.docs.get(id(201))?.voidEvent?.replacementDocumentId).toBe(
@@ -576,9 +577,10 @@ test('FE-026: correção com substituto independe do modelo atual e preserva o o
       exact: true,
     })
     .click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(
-    page.getByText('Original anulado com a nova emissão vinculada', {
-      exact: false,
+    page.getByRole('main').getByRole('alert').filter({
+      hasText: 'Original anulado com a nova emissão vinculada',
     }),
   ).toBeVisible()
   expect(
