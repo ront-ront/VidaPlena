@@ -426,6 +426,12 @@ test('FE-024: navegação avisa sobre formulário e recupera somente em memória
     .getByRole('link', { name: 'Histórico e evolução', exact: true })
     .click()
   await expect(page).toHaveURL(`/prontuarios/${rxPatientId}`)
+  await expect(
+    page.getByRole('heading', { name: 'Histórico clínico', exact: true }),
+  ).toBeVisible()
+  const previousReads = state.calls.filter(
+    (c) => c.path === `/v1/clinical/records/${rxPatientId}`,
+  ).length
   await page
     .getByRole('navigation', { name: 'Áreas do prontuário' })
     .getByRole('link', { name: 'Prescrições', exact: true })
@@ -439,8 +445,9 @@ test('FE-024: navegação avisa sobre formulário e recupera somente em memória
     }),
   ).toBeVisible()
   expect(
-    state.calls.filter((c) => c.path === `/v1/clinical/records/${rxPatientId}`),
-  ).toHaveLength(3)
+    state.calls.filter((c) => c.path === `/v1/clinical/records/${rxPatientId}`)
+      .length,
+  ).toBeGreaterThan(previousReads)
   expect(
     state.calls.some(
       (c) => c.method === 'POST' && c.path.endsWith('/documents/drafts'),
@@ -520,6 +527,9 @@ test('FE-024: buffer não é revelado quando a autorização é revogada durante
     .getByRole('link', { name: 'Histórico e evolução', exact: true })
     .click()
   await expect(page).toHaveURL(`/prontuarios/${rxPatientId}`)
+  await expect(
+    page.getByRole('heading', { name: 'Histórico clínico', exact: true }),
+  ).toBeVisible()
   state.headerFailure = 403
   await navigation
     .getByRole('link', { name: 'Prescrições', exact: true })

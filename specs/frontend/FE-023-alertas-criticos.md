@@ -2,7 +2,7 @@
 
 - **Software:** front
 - **Milestone:** M2 Prontuário
-- **Status:** implementada localmente; integração FE-024 e ensaio manual com leitor de tela pendentes
+- **Status:** implementada localmente; integração FE-024 concluída; ensaio manual com leitor de tela pendente
 - **Depende de:** FE-021, BE-037
 - **Requisitos cobertos:** RF-018, UI-010, UI-012
 
@@ -42,3 +42,6 @@ Vocabulário/associação de substância com medicamentos dependem P-13; alerta 
 13/13 Firefox específicas e39/39 no lote com FE-021/022, revisão visual1/1 e lint114 aprovados. APIs simuladas; contrato/autorização/persistência de alertas têm evidência separada de BE-037. Casos cobrem criação com header/autoria/relato, manutenção de texto da evolução durante renovação, confirmação explícita, motivo obrigatório/sem DELETE, histórico preservado, resposta perdida sem reenvio,400/retry/409/versionamento, pré/pós/urgência sem escrita, filtros/paginação, negativa sem dados anteriores e falha de renovar resumo sem perder formulário.
 
 360px em tema escuro/escala de cinza, estados por texto/ícone, foco e nomes acessíveis verificados; screenshots de viewport, pois filtro CSS no HTML causa captura full-page truncada no Firefox. O quarto aceite permanece aberto para ensaio manual com leitor de tela, sem declarar WCAG integral por automação. Ligação ao fluxo de prescrição integra FE-024 depois da rota existir; nada de compatibilidade farmacológica só no cliente.
+
+
+Integração FE-024 concluída em04/12/2026: navegação para prescrições, conferência/ciência de alergias no servidor e regressão clínica55/55 Firefox. Ensaio manual com leitor de tela permanece aberto.
