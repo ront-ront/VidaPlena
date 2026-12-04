@@ -236,3 +236,12 @@ Fontes lidas integralmente, em blocos sequenciais do disco: `apps/frontend/AGENT
 ## FE-021 iniciada em26/11/2026 — decisões de UI antes do código
 
 Preparação integral registrada acima. Agenda clínica usa `/agenda/day` e `/professionals/me/queue` com escopo próprio decidido no servidor, sem filtros de outro profissional. Header/timeline usam BE-032 e alertas BE-037, validados por Zod no cliente central. Rotas novas só entram no shell quando implementadas. Componentes de paciente são remontados por patientId, limpam conteúdo em erro/negação, ignoram respostas obsoletas e removem dados ao expirar a base; pré-consulta tem identificação/alertas e mensagem de histórico restrito. Filtros e paginação ficam no servidor; não carregar todo acervo. Idade/data civil respeitam fuso da clínica. Editor/edição de alerta/publicação documental permanecem para specs seguintes; caminho de urgência integra FE-028. Layout segue §§18/32 e estados de base FE-002. Ensaio RNF-004 com pessoas segue futuro com FE-022, não pode ser marcado como executado por testes de browser.
+
+
+## Retomada M2 e fechamento local FE-021 —03/12/2026
+
+Usuário reativou o objetivo integral M2, com commits por entrega. Worktree limpa em b5b4955, que contém código FE-021; preservar commit existente. Constituição48, overview47, ordem174, matriz288, AGENTS frontend76, DS operacional70 e mapa61 lidos diretamente da primeira à última; fonte DS1484 já lida integralmente na preparação acima, §§18/32 relidos. FE-02139, serviço189, agenda249, shell297, timeline317 e teste348 lidos integralmente em blocos sequenciais até o fim. Docs locais Next16.3.6 use-client123 consultadas; Context7 indisponível no catálogo, usando documentação oficial instalada.
+
+Revisão reproduzida:21/21 Firefox com saída0 (10 FE-021,7 agenda,4 MFA), `/tmp/vidaplena-fe021-resume-regression.log`, lint102 sem alterações. Screenshots desktop claro,820/360px escuros gerados; desktop/360 revisados visualmente, teclado/overflow/foco testados. Sem tsc/build, banco/.env/caixa reais, push ou deploy. APIs de navegador simuladas; persistência/auditoria backend têm evidência155/155 separada, sem pretender teste integrado de browser/API real.
+
+Fechamento registra código implementado, sem concluir ensaio RNF-004 com pessoas ou leitor de tela; terceiro aceite de urgência fica aberto até FE-028. Nenhum dado anterior após negação/expiração, pré-consulta limitada e IDs trocados recusados. Restam10 FE a implementar, objetivo integral M2 continua ativo. Próxima FE-022.
