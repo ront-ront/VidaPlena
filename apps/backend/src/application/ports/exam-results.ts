@@ -37,6 +37,13 @@ export type ExamResultRecord = {
     scanStatus: string
   }
 }
+export type ResultOrderCandidate = {
+  id: string
+  documentId: string
+  issuedAt: Date
+  requester: { id: string; name: string }
+  signatureStatus: 'issued_dev' | 'issued_valid'
+}
 export interface ExamResultTransaction extends ClinicalRecordTransaction {
   uploadSubject(
     userId: string,
@@ -46,6 +53,11 @@ export interface ExamResultTransaction extends ClinicalRecordTransaction {
     owns: boolean
     consentState: 'active' | 'pending' | 'revoked'
   }>
+  resultOrderCandidates(
+    patientId: string,
+    publishedOnly: boolean,
+    query: { cursor?: string; documentId?: string },
+  ): Promise<{ items: ResultOrderCandidate[]; nextCursor: string | null }>
   resultOrder(id: string): Promise<ResultOrder | null>
   lockResultOrder(id: string): Promise<void>
   resultSubject(

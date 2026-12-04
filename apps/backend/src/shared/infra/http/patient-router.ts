@@ -7,6 +7,7 @@ import type { PatientRegistrationStore } from '../../../application/ports/patien
 import type { Authorize } from '../../../application/use-cases/authorize'
 import type { ProvisionAccounts } from '../../../application/use-cases/provision-accounts'
 import { normalizeCpf } from '../../../domain/rules/patient-identity'
+import { examPatientCandidateQuery } from './contracts/exam-results'
 import { importedPatientQuery } from './contracts/imported-history'
 import { idSchema } from './contracts/m0'
 import {
@@ -26,6 +27,31 @@ export function createPatientRouter(
   provisioning: ProvisionAccounts,
 ) {
   const router = Router()
+  router.get(
+    '/patients/exam-result-candidate',
+    accessGuard(tokens, authorize, 'upload_exam_result_reception'),
+    async (req, res) => {
+      const cpf = normalizeCpf(
+        parseInput(examPatientCandidateQuery, req.query).cpf,
+      )
+      if (!cpf) throw new ApplicationError('VALIDATION_ERROR')
+      const actor = principalOf(res),
+        patient = await store.findPatient(cpf)
+      await audit.append({
+        ...auditContext(req, res),
+        actorUserId: actor.userId,
+        actorRoles: actor.roles,
+        action: 'patient.exam_result_lookup',
+        resourceType: 'PatientCandidate',
+        resourceId: patient?.patientId ?? actor.userId,
+        subjectPatientId: patient?.patientId,
+        metadata: { found: !!patient },
+      })
+      if (!patient) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+      res.setHeader('Cache-Control', 'no-store')
+      res.json({ patientId: patient.patientId, fullName: patient.fullName })
+    },
+  )
   router.get(
     '/patients/import-candidate',
     accessGuard(tokens, authorize, 'import_patients'),

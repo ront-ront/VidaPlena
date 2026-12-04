@@ -3,8 +3,9 @@ import type {
   ExamResultRecord,
   ExamResultStore,
   ExamResultTransaction,
+  ResultOrderCandidate,
 } from '../../../application/ports/exam-results'
-import type { Prisma, PrismaClient } from '../../../generated/prisma/client'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client'
 import type { PrismaClinicalRecordStore } from './clinical-record-store'
 import { dataConsentState } from './consent-state'
 import { enqueueNotification } from './notification-store'
@@ -91,6 +92,44 @@ export class PrismaExamResultStore implements ExamResultStore {
           consentState: patient
             ? await dataConsentState(tx, patientId)
             : 'pending',
+        }
+      },
+      resultOrderCandidates: async (patientId, publishedOnly, query) => {
+        const { cursor } = query
+        const source = Prisma.sql`"ExamOrder" e JOIN "ClinicalDocument" d ON d."id"=e."documentId" JOIN "ClinicalRecord" r ON r."id"=d."recordId" JOIN "ProfessionalProfile" pro ON pro."id"=d."authorProfessionalId" JOIN "User" u ON u."id"=pro."userId"`
+        const visible = publishedOnly
+          ? Prisma.sql`AND EXISTS(SELECT 1 FROM "PatientPublication" pub WHERE pub."patientId"=r."patientId" AND pub."resourceType"='ClinicalDocument' AND pub."resourceId"=d."id" AND pub."visibilityKind"='document' AND pub."revokedAt" IS NULL)`
+          : Prisma.empty
+        const where = Prisma.sql`r."patientId"=${patientId}::uuid ${query.documentId ? Prisma.sql`AND d."id"=${query.documentId}::uuid` : Prisma.empty} AND d."status" IN ('issued_dev','issued_valid') AND d."issuedAt" IS NOT NULL AND NOT EXISTS(SELECT 1 FROM "ClinicalDocumentVoid" v WHERE v."documentId"=d."id") ${visible}`
+        let seek = Prisma.sql`TRUE`
+        if (cursor) {
+          const [entry] = await tx.$queryRaw<{ id: string; issuedAt: Date }[]>(
+            Prisma.sql`SELECT e."id",d."issuedAt" FROM ${source} WHERE ${where} AND e."id"=${cursor}::uuid LIMIT 1`,
+          )
+          if (!entry) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+          seek = Prisma.sql`(d."issuedAt",e."id")<(${entry.issuedAt},${entry.id}::uuid)`
+        }
+        const rows = await tx.$queryRaw<
+          {
+            id: string
+            documentId: string
+            issuedAt: Date
+            professionalId: string
+            name: string
+            signatureStatus: ResultOrderCandidate['signatureStatus']
+          }[]
+        >(
+          Prisma.sql`SELECT e."id",d."id" AS "documentId",d."issuedAt",pro."id" AS "professionalId",u."fullName" AS "name",d."status" AS "signatureStatus" FROM ${source} WHERE ${where} AND ${seek} ORDER BY d."issuedAt" DESC,e."id" DESC LIMIT 31`,
+        )
+        return {
+          items: rows.slice(0, 30).map((row) => ({
+            id: row.id,
+            documentId: row.documentId,
+            issuedAt: row.issuedAt,
+            requester: { id: row.professionalId, name: row.name },
+            signatureStatus: row.signatureStatus,
+          })),
+          nextCursor: rows.length > 30 ? rows[29].id : null,
         }
       },
       resultOrder: async (id) => {

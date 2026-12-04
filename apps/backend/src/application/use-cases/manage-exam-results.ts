@@ -87,6 +87,57 @@ export class ManageExamResults {
       throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
     return order
   }
+  uploadContext(actor: Principal, patientId: string, context: AuditContext) {
+    return this.run(actor, patientId, context, async (tx) => {
+      const current = await this.uploader(tx, actor, patientId)
+      await tx.audit.append({
+        ...context,
+        actorUserId: current.userId,
+        actorRoles: current.roles,
+        action: 'exam_result.upload_context_read',
+        resourceType: 'PatientProfile',
+        resourceId: patientId,
+        subjectPatientId: patientId,
+        authorizationBasis: current.roles.includes('receptionist')
+          ? 'blind_reception_upload'
+          : 'patient_or_guardian',
+      })
+      return { patientId }
+    })
+  }
+  orderCandidates(
+    actor: Principal,
+    patientId: string,
+    query: { cursor?: string; documentId?: string },
+    context: AuditContext,
+  ) {
+    return this.run(actor, patientId, context, async (tx) => {
+      const current = await this.uploader(tx, actor, patientId),
+        publishedOnly = !current.roles.includes('receptionist'),
+        page = await tx.resultOrderCandidates(patientId, publishedOnly, query)
+      await tx.audit.append({
+        ...context,
+        actorUserId: current.userId,
+        actorRoles: current.roles,
+        action: 'exam_result.order_candidates_read',
+        resourceType: 'PatientProfile',
+        resourceId: patientId,
+        subjectPatientId: patientId,
+        authorizationBasis: publishedOnly
+          ? 'patient_or_guardian_published'
+          : 'blind_reception_upload',
+        metadata: { count: page.items.length },
+      })
+      return {
+        patientId,
+        items: page.items.map((item) => ({
+          ...item,
+          issuedAt: item.issuedAt.toISOString(),
+        })),
+        nextCursor: page.nextCursor,
+      }
+    })
+  }
   prepare(actor: Principal, input: ExamResultInput, context: AuditContext) {
     return this.run(actor, input.patientId, context, async (tx) => {
       await this.uploader(tx, actor, input.patientId)

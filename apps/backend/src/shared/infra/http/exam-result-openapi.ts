@@ -1,5 +1,9 @@
 import { z } from 'zod'
 import {
+  examOrderCandidatePage,
+  examOrderCandidateQuery,
+  examPatientCandidateQuery,
+  examPatientCandidateResponse,
   examResultDetail,
   examResultId,
   examResultMetadata,
@@ -7,6 +11,8 @@ import {
   examResultPatient,
   examResultQuery,
   examResultReceipt,
+  examUploadContextQuery,
+  examUploadContextResponse,
 } from './contracts/exam-results'
 import { errorResponse } from './contracts/m0'
 
@@ -22,6 +28,30 @@ const errors = Object.fromEntries(
   ]),
 )
 export const examResultOpenApiPaths = {
+  '/patients/exam-result-candidate': {
+    get: {
+      ...common,
+      operationId: 'identifyExamResultPatient',
+      requestParams: { query: examPatientCandidateQuery },
+      responses: { '200': response(examPatientCandidateResponse), ...errors },
+    },
+  },
+  '/clinical/exam-results/upload-context': {
+    get: {
+      ...common,
+      operationId: 'readExamUploadContext',
+      requestParams: { query: examUploadContextQuery },
+      responses: { '200': response(examUploadContextResponse), ...errors },
+    },
+  },
+  '/clinical/exam-results/order-candidates': {
+    get: {
+      ...common,
+      operationId: 'listExamUploadOrderCandidates',
+      requestParams: { query: examOrderCandidateQuery },
+      responses: { '200': response(examOrderCandidatePage), ...errors },
+    },
+  },
   '/clinical/exam-results': {
     post: {
       ...common,

@@ -15,6 +15,7 @@ export interface Principal {
   consentState?: 'active' | 'pending' | 'revoked'
 }
 export type Capability =
+  | 'upload_exam_result_reception'
   | 'document_types'
   | 'clinical_actor'
   | 'grant_substitution'
@@ -65,6 +66,8 @@ export function mayAccess(
     actor.permissions.includes('privacy.dpo') &&
     actor.roles.some((role) => role === 'admin' || role === 'manager')
   switch (capability) {
+    case 'upload_exam_result_reception':
+      return actor.roles.includes('receptionist')
     case 'document_types':
       return actor.roles.some(
         (role) => role === 'admin' || role === 'professional',

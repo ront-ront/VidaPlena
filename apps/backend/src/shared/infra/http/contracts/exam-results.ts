@@ -49,3 +49,35 @@ export const examResultPage = z.object({
   items: z.array(examResultDetail),
   nextCursor: z.uuid().nullable(),
 })
+
+export const examUploadContextQuery = z.object({ patientId: z.uuid() }).strict()
+export const examUploadContextResponse = z.object({
+  patientId: z.uuid(),
+  formats: z.array(z.enum(['application/pdf', 'image/jpeg', 'image/png'])),
+  maxBytes: z.number().int().positive(),
+  maxFiles: z.literal(1),
+  parameterKey: z.literal('file.result_max_mb'),
+})
+export const examOrderCandidateQuery = examUploadContextQuery
+  .extend({ cursor: z.uuid().optional(), documentId: z.uuid().optional() })
+  .strict()
+export const examOrderCandidatePage = z.object({
+  patientId: z.uuid(),
+  items: z.array(
+    z.object({
+      id: z.uuid(),
+      documentId: z.uuid(),
+      issuedAt: z.iso.datetime(),
+      requester: z.object({ id: z.uuid(), name: z.string() }),
+      signatureStatus: z.enum(['issued_dev', 'issued_valid']),
+    }),
+  ),
+  nextCursor: z.uuid().nullable(),
+})
+export const examPatientCandidateQuery = z
+  .object({ cpf: z.string().trim().min(11).max(14) })
+  .strict()
+export const examPatientCandidateResponse = z.object({
+  patientId: z.uuid(),
+  fullName: z.string(),
+})

@@ -17,9 +17,11 @@ import type { PrismaExamOrderStore } from '../../src/infrastructure/persistence/
 import { services } from '../../src/shared/composition/container'
 import { clinicalDocumentPageResponse } from '../../src/shared/infra/http/contracts/clinical-documents'
 import {
+  examOrderCandidatePage,
   examResultDetail,
   examResultPage,
   examResultReceipt,
+  examUploadContextResponse,
 } from '../../src/shared/infra/http/contracts/exam-results'
 import { createClinicalFixture } from '../support/m2-clinical'
 
@@ -796,4 +798,293 @@ test('BE-041: paginação/filtro/cursor não escapam do prontuário e OpenAPI us
     ],
   )
   assert.ok(spec.paths['/clinical/records/{patientId}/exam-results'].get)
+})
+
+test('P-78: contexto e identificação da recepção expõem limites e metadados mínimos', async () => {
+  const p = await f.patient(),
+    profile = await f.db.patientProfile.findUniqueOrThrow({
+      where: { id: p.patientId },
+      select: { cpf: true, fullName: true },
+    })
+  for (const token of [p.token, f.reception.token]) {
+    const body = (
+      await request(f.app)
+        .get(
+          `/v1/clinical/exam-results/upload-context?patientId=${p.patientId}`,
+        )
+        .set('Authorization', token)
+        .expect(200)
+    ).body
+    examUploadContextResponse.parse(body)
+    assert.equal(body.parameterKey, 'file.result_max_mb')
+    assert.equal(body.maxBytes, f.config.fileResultMaxMb * 1024 * 1024)
+    assert.equal(body.maxFiles, 1)
+  }
+  const candidate = (
+    await request(f.app)
+      .get(`/v1/patients/exam-result-candidate?cpf=${profile.cpf}`)
+      .set('Authorization', f.reception.token)
+      .expect(200)
+  ).body
+  assert.deepEqual(candidate, {
+    patientId: p.patientId,
+    fullName: profile.fullName,
+  })
+  for (const token of [f.admin.token, auth(), p.token])
+    await request(f.app)
+      .get(`/v1/patients/exam-result-candidate?cpf=${profile.cpf}`)
+      .set('Authorization', token)
+      .expect(403)
+  for (const token of [
+    f.admin.token,
+    auth(),
+    (await f.account('manager')).token,
+  ])
+    await request(f.app)
+      .get(`/v1/clinical/exam-results/upload-context?patientId=${p.patientId}`)
+      .set('Authorization', token)
+      .expect(403)
+  await request(f.app)
+    .get('/v1/patients/exam-result-candidate?cpf=11111111111')
+    .set('Authorization', f.reception.token)
+    .expect(400)
+  const event = await f.db.auditEvent.findFirstOrThrow({
+    where: {
+      action: 'patient.exam_result_lookup',
+      subjectPatientId: p.patientId,
+    },
+  })
+  assert.ok(!JSON.stringify(event).includes(profile.cpf))
+})
+test('P-78: seleção publicada limita portal e recepção nunca recebe payload ou arquivo', async () => {
+  const v = await order(),
+    path = `/v1/clinical/exam-results/order-candidates?patientId=${v.patientId}`
+  const before = (
+    await request(f.app)
+      .get(path)
+      .set('Authorization', v.patient.token)
+      .expect(200)
+  ).body
+  assert.equal(before.items.length, 0)
+  const reception = (
+    await request(f.app)
+      .get(path)
+      .set('Authorization', f.reception.token)
+      .expect(200)
+  ).body
+  examOrderCandidatePage.parse(reception)
+  assert.deepEqual(Object.keys(reception.items[0]).sort(), [
+    'documentId',
+    'id',
+    'issuedAt',
+    'requester',
+    'signatureStatus',
+  ])
+  assert.equal(reception.items[0].id, v.orderId)
+  assert.ok(!JSON.stringify(reception).includes('Indicação fictícia'))
+  assert.ok(!JSON.stringify(reception).includes('Exame fictício'))
+  const pub = (
+    await request(f.app)
+      .post('/v1/clinical/publications')
+      .set('Authorization', auth())
+      .send({
+        patientId: v.patientId,
+        resourceType: 'ClinicalDocument',
+        resourceId: v.documentId,
+        visibilityKind: 'document',
+        reviewedForPatient: true,
+      })
+      .expect(201)
+  ).body
+  const portal = (
+    await request(f.app)
+      .get(path)
+      .set('Authorization', v.patient.token)
+      .expect(200)
+  ).body
+  assert.equal(portal.items[0].documentId, v.documentId)
+  assert.equal(portal.items[0].signatureStatus, 'issued_dev')
+  const filtered = (
+    await request(f.app)
+      .get(`${path}&documentId=${v.documentId}`)
+      .set('Authorization', v.patient.token)
+      .expect(200)
+  ).body
+  assert.equal(filtered.items[0].id, v.orderId)
+  await request(f.app)
+    .post(`/v1/clinical/publications/${pub.publicationId}/revoke`)
+    .set('Authorization', auth())
+    .send({ reason: 'Revisão fictícia' })
+    .expect(200)
+  assert.equal(
+    (
+      await request(f.app)
+        .get(path)
+        .set('Authorization', v.patient.token)
+        .expect(200)
+    ).body.items.length,
+    0,
+  )
+  await request(f.app)
+    .get(`${path}&cursor=${v.orderId}`)
+    .set('Authorization', v.patient.token)
+    .expect(404)
+  await request(f.app)
+    .post(`/v1/clinical/documents/${v.documentId}/void`)
+    .set('Authorization', auth())
+    .send({ reason: 'Correção fictícia' })
+    .expect(200)
+  assert.equal(
+    (
+      await request(f.app)
+        .get(path)
+        .set('Authorization', f.reception.token)
+        .expect(200)
+    ).body.items.length,
+    0,
+  )
+})
+test('P-78: representação, consentimento e MFA são reavaliados antes da seleção', async () => {
+  const v = await order(),
+    guardian = await f.patient(),
+    outsider = await f.patient(),
+    path = `/v1/clinical/exam-results/order-candidates?patientId=${v.patientId}`
+  const link = await f.db.guardianLink.create({
+    data: {
+      guardianUserId: guardian.user.id,
+      patientId: v.patientId,
+      relationship: 'responsável',
+    },
+  })
+  await request(f.app)
+    .get(path)
+    .set('Authorization', guardian.token)
+    .expect(200)
+  await request(f.app)
+    .get(path)
+    .set('Authorization', outsider.token)
+    .expect(404)
+  await f.db.guardianLink.update({
+    where: { id: link.id },
+    data: { endedAt: new Date(), status: 'ended' },
+  })
+  await request(f.app)
+    .get(path)
+    .set('Authorization', guardian.token)
+    .expect(404)
+  await f.db.session.update({
+    where: { id: f.reception.session.id },
+    data: { mfaVerifiedAt: null },
+  })
+  try {
+    await request(f.app)
+      .get(path)
+      .set('Authorization', f.reception.token)
+      .expect(401)
+  } finally {
+    await f.db.session.update({
+      where: { id: f.reception.session.id },
+      data: { mfaVerifiedAt: new Date() },
+    })
+  }
+  await request(f.app)
+    .post('/v1/me/consents/revoke')
+    .set('Authorization', v.patient.token)
+    .send({ patientId: v.patientId, versionId: f.documentId })
+    .expect(201)
+  await request(f.app)
+    .get(path)
+    .set('Authorization', f.reception.token)
+    .expect(409)
+  await request(f.app)
+    .get(`/v1/clinical/exam-results/upload-context?patientId=${v.patientId}`)
+    .set('Authorization', f.reception.token)
+    .expect(409)
+})
+test('P-78: filtros antes do LIMIT e cursor no mesmo paciente/visibilidade/documento', async () => {
+  const v = await order(),
+    path = `/v1/clinical/exam-results/order-candidates?patientId=${v.patientId}`
+  await request(f.app)
+    .post('/v1/clinical/publications')
+    .set('Authorization', auth())
+    .send({
+      patientId: v.patientId,
+      resourceType: 'ClinicalDocument',
+      resourceId: v.documentId,
+      visibilityKind: 'document',
+      reviewedForPatient: true,
+    })
+    .expect(201)
+  for (let i = 0; i < 31; i++) {
+    const draft = (
+      await request(f.app)
+        .post(`/v1/clinical/encounters/${v.encounterId}/documents/drafts`)
+        .set('Authorization', auth())
+        .send({
+          typeCode: 'exam_order',
+          payload: {
+            privateVisit: true,
+            exams: [
+              {
+                description: 'Exame fictício adicional',
+                indication: 'Indicação privada',
+              },
+            ],
+          },
+        })
+        .expect(201)
+    ).body
+    await request(f.app)
+      .post(`/v1/clinical/documents/${draft.documentId}/issue`)
+      .set('Authorization', auth())
+      .send({ expectedVersion: 1 })
+      .expect(200)
+  }
+  const first = (
+    await request(f.app)
+      .get(path)
+      .set('Authorization', f.reception.token)
+      .expect(200)
+  ).body
+  assert.equal(first.items.length, 30)
+  assert.ok(first.nextCursor)
+  const next = (
+    await request(f.app)
+      .get(`${path}&cursor=${first.nextCursor}`)
+      .set('Authorization', f.reception.token)
+      .expect(200)
+  ).body
+  assert.equal(next.items.length, 2)
+  assert.equal(next.nextCursor, null)
+  assert.ok(
+    next.items.every(
+      (x: { id: string }) =>
+        !first.items.some((y: { id: string }) => x.id === y.id),
+    ),
+  )
+  const portal = (
+    await request(f.app)
+      .get(path)
+      .set('Authorization', v.patient.token)
+      .expect(200)
+  ).body
+  assert.deepEqual(
+    portal.items.map((x: { id: string }) => x.id),
+    [v.orderId],
+  )
+  await request(f.app)
+    .get(`${path}&cursor=${first.nextCursor}`)
+    .set('Authorization', v.patient.token)
+    .expect(404)
+  const other = await f.patient()
+  await request(f.app)
+    .get(
+      `/v1/clinical/exam-results/order-candidates?patientId=${other.patientId}&cursor=${first.nextCursor}`,
+    )
+    .set('Authorization', f.reception.token)
+    .expect(404)
+  await request(f.app)
+    .get(`${path}&documentId=${v.documentId}&cursor=${first.nextCursor}`)
+    .set('Authorization', f.reception.token)
+    .expect(404)
 })
