@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { Label, TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { selectClass } from '@/components/ui/select'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import { cn } from '@/lib/utils'
 import { ApiError, apiClient } from '@/services/api-client'
 import {
@@ -26,13 +27,18 @@ import {
 } from '@/services/patient-history'
 
 type Subject = { patientId: string; fullName: string }
-export function PatientHistoryPage() {
+export function PatientHistoryPage({
+  initialPatientId = '',
+}: {
+  initialPatientId?: string
+}) {
   const { user } = useAuth()
   if (!user) return <LoadingState />
   if (!user.roles.includes('patient')) return <ForbiddenState />
   return (
     <HistorySubjects
       key={user.id}
+      hintPatientId={initialPatientId}
       self={
         user.patientId
           ? { patientId: user.patientId, fullName: user.profile.fullName }
@@ -41,7 +47,13 @@ export function PatientHistoryPage() {
     />
   )
 }
-function HistorySubjects({ self }: { self: Subject | null }) {
+function HistorySubjects({
+  self,
+  hintPatientId,
+}: {
+  self: Subject | null
+  hintPatientId: string
+}) {
   const [subjects, setSubjects] = useState<Subject[] | null>(null),
     [patientId, setPatientId] = useState(''),
     [zone, setZone] = useState(''),
@@ -68,9 +80,15 @@ function HistorySubjects({ self }: { self: Subject | null }) {
         for (const item of page.items)
           if (item.status === 'active') values.set(item.patientId, item)
         const available = [...values.values()]
+        if (hintPatientId && !values.has(hintPatientId)) {
+          setFailed(true)
+          return
+        }
         setSubjects(available)
-        setPatientId((old) =>
-          values.has(old) ? old : (available[0]?.patientId ?? ''),
+        setPatientId(
+          (old) =>
+            hintPatientId ||
+            (values.has(old) ? old : available[0]?.patientId || ''),
         )
         setZone(context.clinicTimeZone)
         setSpecialties(catalog)
@@ -81,15 +99,15 @@ function HistorySubjects({ self }: { self: Subject | null }) {
     return () => {
       active = false
     }
-  }, [selfId, selfName, reload])
+  }, [selfId, selfName, hintPatientId, reload])
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-8">
       <header className="space-y-2">
         <div className="flex items-center gap-3">
           <HeartPulse aria-hidden="true" className="size-7 text-primary" />
-          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">
+          <PanelHeading className="font-heading text-2xl font-semibold sm:text-3xl">
             Meu histórico
-          </h1>
+          </PanelHeading>
         </div>
         <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
           Consulte os documentos, resultados e orientações que a equipe

@@ -1,4 +1,5 @@
 'use client'
+
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { z } from 'zod'
@@ -11,6 +12,8 @@ import {
 } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import { commandNonce } from '@/lib/booking-command'
 import { ApiError } from '@/services/api-client'
 import {
@@ -48,6 +51,7 @@ export function CsvImport({ kind }: { kind: ImportKind }) {
   const [acknowledged, setAcknowledged] = useState(false)
   const [notice, setNotice] = useState('')
   const [blockedBatch, setBlockedBatch] = useState<string | null>(null)
+  usePanelGuard(!!(source || file) && report?.status !== 'confirmed', busy)
   const gate = useRef(false)
   function invalidate() {
     setReport(null)
@@ -141,9 +145,9 @@ export function CsvImport({ kind }: { kind: ImportKind }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header className="space-y-2">
-        <h2 className="font-heading text-3xl font-semibold">
+        <PanelHeading className="font-heading text-3xl font-semibold">
           Importar {appointments ? 'agenda' : 'pacientes'}
-        </h2>
+        </PanelHeading>
         <p className="text-sm text-muted-foreground">
           Demonstração com dados fictícios. A prévia não cria{' '}
           {appointments ? 'consultas' : 'pacientes'}; a confirmação não cria

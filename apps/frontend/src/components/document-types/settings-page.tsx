@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/feedback'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { StatusBadge } from '@/components/ui/status-badge'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import { ApiError } from '@/services/api-client'
 import { clinicalRecords } from '@/services/clinical-records'
 import {
@@ -66,13 +67,13 @@ function Settings({ userId }: { userId: string }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
       <header className="space-y-2">
-        <h1 className="flex items-center gap-3 font-heading text-2xl font-semibold">
+        <PanelHeading className="flex items-center gap-3 font-heading text-2xl font-semibold">
           <ShieldCheck
             aria-hidden="true"
             className="size-7 shrink-0 text-primary"
           />
           Tipos documentais
-        </h1>
+        </PanelHeading>
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
           Configure o nível de assinatura exigido por tipo. Cada alteração gera
           uma versão com responsável, data e justificativa; documentos

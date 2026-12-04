@@ -8,6 +8,7 @@ import { ClinicalConfirmation } from '@/components/clinical/evolution-controls'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import { cn } from '@/lib/utils'
 import { clinicalFileBlob } from '@/services/clinical-files'
 import {
@@ -116,12 +117,15 @@ function DocumentContent({ publicationId }: { publicationId: string }) {
   }
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
-      <Link className="text-sm text-primary underline" href="/meu-historico">
+      <Link
+        className="text-sm text-primary underline"
+        href={`/meu-historico${data?.patientId ? `?patientId=${data.patientId}` : ''}`}
+      >
         Voltar ao meu histórico
       </Link>
-      <h1 className="font-heading text-2xl font-semibold">
+      <PanelHeading className="font-heading text-2xl font-semibold">
         Documento publicado
-      </h1>
+      </PanelHeading>
       {error || fileError ? (
         <ErrorState
           title="Documento indisponível"

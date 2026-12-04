@@ -20,6 +20,8 @@ import {
 import { FieldError, FieldHelp, TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { Textarea } from '@/components/ui/textarea'
+import { usePanelFormGuard } from '@/components/workspaces/panel-guard'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import {
   checkSignedTerm,
   minorAt,
@@ -108,6 +110,23 @@ export function OnsiteConsentForm({ mode, patientId }: Props) {
   const [receipts, setReceipts] = useState<Receipt[] | null>(null)
   const [receiptError, setReceiptError] = useState(false)
 
+  usePanelFormGuard(
+    {
+      patient,
+      representing,
+      guardianIdentifier,
+      relationship,
+      consentingPersonName,
+      accepted,
+      file: file && {
+        name: file.name,
+        size: file.size,
+        lastModified: file.lastModified,
+      },
+    },
+    result,
+    busy || lookupBusy || invitationBusy,
+  )
   const allowed = !!user?.roles.some(
     (role) => role === 'receptionist' || role === 'admin',
   )
@@ -386,11 +405,11 @@ export function OnsiteConsentForm({ mode, patientId }: Props) {
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
           Recepção · Cadastro assistido
         </p>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
+        <PanelHeading className="font-heading text-3xl font-semibold tracking-tight">
           {mode === 'new'
             ? 'Cadastrar paciente presencialmente'
             : 'Registrar novo termo presencial'}
-        </h1>
+        </PanelHeading>
         <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
           Confira a identidade da pessoa, registre quem assinou e anexe o termo
           antes de confirmar.

@@ -7,6 +7,7 @@ import { useAuth } from '@/components/auth-provider'
 import { Button } from '@/components/ui/button'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { StatusBadge } from '@/components/ui/status-badge'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import {
   attachClinicalForm,
   confirmLeavingEvolution,
@@ -48,6 +49,7 @@ import {
 } from './exam-order-fields'
 import { ExamResultsList } from './exam-results-list'
 import { PendingExamOrders } from './pending-exam-orders'
+import { useClinicalToolNavigation } from './tool-navigation'
 
 const comparison = (form: ExamForm) => JSON.stringify(examFormPayload(form))
 export function ExamOrdersPage({ documentId }: { documentId?: string }) {
@@ -55,6 +57,7 @@ export function ExamOrdersPage({ documentId }: { documentId?: string }) {
     { header, clinicTimeZone, fail } = useClinicalRecord(),
     router = useRouter(),
     current = header.currentEncounter
+  const toolHref = useClinicalToolNavigation(header.patient.id)
   const during =
     header.linkBasis.kind === 'care_link' &&
     header.linkBasis.scope === 'during' &&
@@ -77,6 +80,7 @@ export function ExamOrdersPage({ documentId }: { documentId?: string }) {
     [confirmIssue, setConfirmIssue] = useState(false),
     [epoch, setEpoch] = useState(0),
     [collectionsEpoch, setCollectionsEpoch] = useState(0)
+  usePanelGuard(false, busy)
   const dirty = comparison(form) !== saved
   useEffect(() => attachClinicalForm(key), [key])
   useEffect(() => {
@@ -227,9 +231,7 @@ export function ExamOrdersPage({ documentId }: { documentId?: string }) {
       setCollectionsEpoch((v) => v + 1)
       setMessage('Rascunho do pedido salvo. Ainda sem validade jurídica.')
       if (!documentId)
-        router.replace(
-          `/prontuarios/${header.patient.id}/exames?documentId=${value.documentId}`,
-        )
+        router.replace(toolHref('exams', { documentId: value.documentId }))
     } catch (cause) {
       if (deny(cause)) return
       if (cause instanceof ApiError && cause.status === 409 && document) {
@@ -378,8 +380,7 @@ export function ExamOrdersPage({ documentId }: { documentId?: string }) {
             <Button
               variant="outline"
               onClick={() => {
-                if (confirmLeavingEvolution())
-                  router.push(`/prontuarios/${header.patient.id}/exames`)
+                if (confirmLeavingEvolution()) router.push(toolHref('exams'))
               }}
             >
               <Plus aria-hidden="true" className="size-4" />

@@ -9,6 +9,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { Label } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import { confirmLeavingEvolution } from '@/lib/evolution-workspace'
 import { ApiError } from '@/services/api-client'
 import {
@@ -40,6 +41,7 @@ import {
   TextDocumentSummary,
 } from './text-document-fields'
 import { TextDocumentWorkspace } from './text-document-workspace'
+import { useClinicalToolNavigation } from './tool-navigation'
 
 export function TextDocumentsPage({
   documentId,
@@ -50,6 +52,7 @@ export function TextDocumentsPage({
 }) {
   const { header, clinicTimeZone, fail } = useClinicalRecord(),
     router = useRouter()
+  const toolHref = useClinicalToolNavigation(header.patient.id)
   const hint = z
       .enum(textDocumentCodes)
       .safeParse(typeCodeHint ?? 'certificate'),
@@ -76,6 +79,7 @@ export function TextDocumentsPage({
     [replaceOpen, setReplaceOpen] = useState(false),
     [replaceReason, setReplaceReason] = useState(''),
     [eligibleOriginal, setEligibleOriginal] = useState<string | null>(null)
+  usePanelGuard(false, busy || more)
   const generation = useRef(0),
     typeCode: TextDocumentCode =
       document?.typeCode ?? requestedType ?? 'certificate',
@@ -300,7 +304,10 @@ export function TextDocumentsPage({
     setCollectionsEpoch((v) => v + 1)
     if (created)
       router.replace(
-        `/prontuarios/${header.patient.id}/documentos?documentId=${value.documentId}&typeCode=${value.typeCode}`,
+        toolHref('documents', {
+          documentId: value.documentId,
+          typeCode: value.typeCode,
+        }),
       )
   }
   async function copy() {
@@ -430,7 +437,7 @@ export function TextDocumentsPage({
           onRetry={() => setEpoch((v) => v + 1)}
         />
         <Link
-          href={`/prontuarios/${header.patient.id}/documentos`}
+          href={toolHref('documents')}
           className={buttonVariants({ variant: 'outline' })}
         >
           Voltar à seleção de documento
@@ -474,9 +481,7 @@ export function TextDocumentsPage({
               variant="outline"
               onClick={() => {
                 if (confirmLeavingEvolution())
-                  router.push(
-                    `/prontuarios/${header.patient.id}/documentos?typeCode=${typeCode}`,
-                  )
+                  router.push(toolHref('documents', { typeCode }))
               }}
             >
               Novo documento
@@ -519,9 +524,7 @@ export function TextDocumentsPage({
           disabled={busy}
           onChange={(e) => {
             if (confirmLeavingEvolution())
-              router.push(
-                `/prontuarios/${header.patient.id}/documentos?typeCode=${e.target.value}`,
-              )
+              router.push(toolHref('documents', { typeCode: e.target.value }))
           }}
         >
           {textDocumentCodes.map((code) => (
@@ -545,7 +548,10 @@ export function TextDocumentsPage({
           </p>
           {document.copiedFromDocumentId && (
             <Link
-              href={`/prontuarios/${header.patient.id}/documentos?documentId=${document.copiedFromDocumentId}&typeCode=${document.typeCode}`}
+              href={toolHref('documents', {
+                documentId: document.copiedFromDocumentId,
+                typeCode: document.typeCode,
+              })}
               className={buttonVariants({ variant: 'outline' })}
             >
               Consultar documento original da cópia

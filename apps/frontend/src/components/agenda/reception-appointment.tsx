@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
+import { usePanelFormGuard } from '@/components/workspaces/panel-guard'
 import { commandNonce } from '@/lib/booking-command'
 import { ApiError, type AppointmentAlternative } from '@/services/api-client'
 import {
@@ -73,6 +74,19 @@ export function ReceptionAppointment({
     [volatile, setVolatile] = useState(false),
     gate = useRef(false),
     clock = useRef(performance.now())
+  usePanelFormGuard(
+    {
+      selection,
+      cpf,
+      patientId: patient?.patientId,
+      roomId,
+      origin,
+      reason,
+      ack,
+    },
+    null,
+    busy || lookupBusy,
+  )
   const key = selection
     ? `${selection.professional.id}:${selection.specialty.id}:${selection.slot.startsAt}:${selection.visitType}:${selection.modality}`
     : ''

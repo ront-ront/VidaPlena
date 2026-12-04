@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@/components/auth-provider'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from '@/components/ui/status-badge'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import {
   attachClinicalForm,
   readClinicalFormBuffer,
@@ -77,6 +78,7 @@ export function TextDocumentWorkspace({
     [errors, setErrors] = useState<Record<string, string>>({}),
     [preview, setPreview] = useState(false),
     [confirmIssue, setConfirmIssue] = useState(false)
+  usePanelGuard(false, busy)
   const dirty = comparison(form) !== saved,
     locked = busy || !!conflict || unknown,
     catalogChanged = !!document && document.typeVersion !== context.type.version

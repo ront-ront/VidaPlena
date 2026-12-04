@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/feedback'
 import { Label, TextField } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import {
   clinicalUploadAccept,
   clinicalUploadFormatsLabel,
@@ -58,6 +59,7 @@ export function UploadEditor({
     [errors, setErrors] = useState<Record<string, string>>({}),
     [receipt, setReceipt] = useState<ExamUploadReceipt | null>(null),
     seenCursors = useRef(new Set<string>())
+  usePanelGuard(!receipt && (!!file || unknown), busy)
   const patientId = subject.patientId,
     selected = orders?.items.find((item) => item.id === selectedId),
     locked = busy || unknown
@@ -231,7 +233,7 @@ export function UploadEditor({
           {audience === 'patient' && (
             <Link
               className={buttonVariants({ variant: 'outline' })}
-              href="/meu-historico"
+              href={`/meu-historico?patientId=${patientId}`}
             >
               Ver histórico publicado
             </Link>

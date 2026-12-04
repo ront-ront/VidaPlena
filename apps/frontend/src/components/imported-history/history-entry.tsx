@@ -1,4 +1,5 @@
 'use client'
+
 import { Archive, Upload } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/components/auth-provider'
@@ -11,6 +12,8 @@ import {
 } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
+import { usePanelFormGuard } from '@/components/workspaces/panel-guard'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import { ApiError } from '@/services/api-client'
 import {
   type HistoryUploadPolicy,
@@ -45,6 +48,21 @@ function Entry() {
     [receipt, setReceipt] = useState<ImportedHistoryReceipt | null>(null),
     [unknown, setUnknown] = useState(false),
     [fileKey, setFileKey] = useState(0)
+  usePanelFormGuard(
+    {
+      cpf,
+      origin,
+      date,
+      author,
+      file: file && {
+        name: file.name,
+        size: file.size,
+        lastModified: file.lastModified,
+      },
+    },
+    receipt,
+    busy,
+  )
   // biome-ignore lint/correctness/useExhaustiveDependencies: reload revalida política antes de permitir novo envio.
   useEffect(() => {
     let active = true
@@ -130,13 +148,13 @@ function Entry() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
       <header className="space-y-2">
-        <h1 className="flex items-center gap-3 font-heading text-2xl font-semibold">
+        <PanelHeading className="flex items-center gap-3 font-heading text-2xl font-semibold">
           <Archive
             aria-hidden="true"
             className="size-7 shrink-0 text-primary"
           />
           Importar histórico
-        </h1>
+        </PanelHeading>
         <p className="text-sm leading-6 text-muted-foreground">
           Registre um documento legado identificado pela origem. O conteúdo será
           conferido pela equipe clínica, preservando o original.

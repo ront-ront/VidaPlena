@@ -9,6 +9,7 @@ import {
   SuccessNotice,
 } from '@/components/ui/feedback'
 import { selectClass } from '@/components/ui/select'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import { bookingCommand } from '@/lib/booking-command'
 import { ApiError, type AppointmentAlternative } from '@/services/api-client'
 import {
@@ -51,6 +52,7 @@ export function BookingReview({
     gate = useRef(false),
     heading = useRef<HTMLHeadingElement>(null),
     notice = useRef<HTMLDivElement>(null)
+  usePanelGuard(!receipt, busy)
   // biome-ignore lint/correctness/useExhaustiveDependencies: reload é o comando explícito de nova leitura.
   useEffect(() => {
     let active = true

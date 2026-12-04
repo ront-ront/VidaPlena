@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { FieldError, FieldHelp, Label, TextField } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
+import { usePanelFormGuard } from '@/components/workspaces/panel-guard'
 import { adminUsers, type InternalUser } from '@/services/admin-users'
 import { ApiError } from '@/services/api-client'
 import {
@@ -136,6 +137,15 @@ export function CatalogForm({
   )
   const [specialtyIds, setSpecialtyIds] = useState<string[]>(
     professional?.specialtyIds ?? [],
+  )
+  usePanelFormGuard(
+    {
+      draft,
+      modalities: [...modalities].sort(),
+      specialtyIds: [...specialtyIds].sort(),
+    },
+    null,
+    busy,
   )
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [confirmation, setConfirmation] = useState<CatalogInput | null>(null)

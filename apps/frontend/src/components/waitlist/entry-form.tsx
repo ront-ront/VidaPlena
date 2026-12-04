@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { ErrorState } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
+import { usePanelFormGuard } from '@/components/workspaces/panel-guard'
 import { weekdayNames } from '@/lib/schedule-validation'
 import { ApiError } from '@/services/api-client'
 import type { PublicSpecialty } from '@/services/availability'
@@ -45,6 +46,20 @@ export function WaitlistEntryForm({
     [busy, setBusy] = useState(false),
     [error, setError] = useState<ApiError | null>(null),
     [validation, setValidation] = useState('')
+  const [savedRevision, setSavedRevision] = useState(0)
+  usePanelFormGuard(
+    {
+      patientId: patient?.patientId,
+      specialtyId,
+      modality,
+      visitType,
+      from,
+      to,
+      preferences,
+    },
+    savedRevision,
+    busy,
+  )
   const gate = useRef(false)
   const specialty = specialties.find((s) => s.id === specialtyId)
   async function submit() {
@@ -76,6 +91,7 @@ export function WaitlistEntryForm({
     setError(null)
     try {
       await waitlist.enter(parsed.data)
+      setSavedRevision((value) => value + 1)
       onDone()
     } catch (cause) {
       setError(

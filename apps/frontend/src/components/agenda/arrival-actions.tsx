@@ -6,6 +6,7 @@ import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { FieldError, Label } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import { ApiError } from '@/services/api-client'
 import { type AbsenceKind, arrivals } from '@/services/arrivals'
 import type { OperationalAppointment } from '@/services/operational-agenda'
@@ -40,6 +41,10 @@ export function ArrivalActions({
   > | null>(null)
   const [historyError, setHistoryError] = useState(false)
   const [historyReload, setHistoryReload] = useState(0)
+  usePanelGuard(
+    editing && (!!explanation || kind !== (row.absence?.kind ?? 'unjustified')),
+    busy,
+  )
   const gate = useRef(false)
   const canDecideLate =
     receptionist && row.status === 'waiting' && row.checkIn?.lateFlag

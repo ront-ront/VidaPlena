@@ -16,6 +16,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { Label } from '@/components/ui/field'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { Textarea } from '@/components/ui/textarea'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import {
   attachClinicalForm,
   confirmLeavingEvolution,
@@ -56,6 +57,7 @@ import {
   prescriptionRows,
   prescriptionRowsSchema,
 } from './prescription-items'
+import { useClinicalToolNavigation } from './tool-navigation'
 
 const comparison = (rows: PrescriptionRow[]) =>
   JSON.stringify(prescriptionPayload(rows))
@@ -70,6 +72,7 @@ export function PrescriptionPage({ documentId }: { documentId?: string }) {
   const { user } = useAuth(),
     { header, clinicTimeZone, fail } = useClinicalRecord(),
     router = useRouter()
+  const toolHref = useClinicalToolNavigation(header.patient.id)
   const current = header.currentEncounter
   const during =
     header.linkBasis.kind === 'care_link' &&
@@ -97,6 +100,7 @@ export function PrescriptionPage({ documentId }: { documentId?: string }) {
     [substitute, setSubstitute] = useState<PrescriptionDocument | null>(null),
     [replaceOpen, setReplaceOpen] = useState(false),
     [replaceReason, setReplaceReason] = useState('')
+  usePanelGuard(false, busy)
   const dirty = comparison(rows) !== saved
   useEffect(() => attachClinicalForm(key), [key])
   useEffect(() => {
@@ -274,7 +278,7 @@ export function PrescriptionPage({ documentId }: { documentId?: string }) {
       setMessage('Rascunho salvo. Ainda sem validade jurídica.')
       if (!documentId)
         router.replace(
-          `/prontuarios/${header.patient.id}/prescricao?documentId=${value.documentId}`,
+          toolHref('prescription', { documentId: value.documentId }),
         )
     } catch (cause) {
       if (
@@ -423,9 +427,7 @@ export function PrescriptionPage({ documentId }: { documentId?: string }) {
         await clinicalDocuments.reuse(header.patient.id, current.id, document),
       )
       setListEpoch((v) => v + 1)
-      router.replace(
-        `/prontuarios/${header.patient.id}/prescricao?documentId=${value.documentId}`,
-      )
+      router.replace(toolHref('prescription', { documentId: value.documentId }))
     } catch (cause) {
       setMessage(
         cause instanceof ApiError
@@ -540,7 +542,7 @@ export function PrescriptionPage({ documentId }: { documentId?: string }) {
         <div className="flex flex-wrap gap-3">
           <Link
             className={buttonVariants({ variant: 'outline' })}
-            href={`/prontuarios/${header.patient.id}`}
+            href={toolHref('evolution')}
           >
             Histórico e evolução
           </Link>
@@ -549,7 +551,7 @@ export function PrescriptionPage({ documentId }: { documentId?: string }) {
               variant="outline"
               onClick={() => {
                 if (confirmLeavingEvolution())
-                  router.push(`/prontuarios/${header.patient.id}/prescricao`)
+                  router.push(toolHref('prescription'))
               }}
             >
               Nova prescrição

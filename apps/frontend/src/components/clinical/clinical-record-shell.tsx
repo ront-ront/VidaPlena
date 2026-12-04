@@ -2,6 +2,7 @@
 import { Temporal } from '@js-temporal/polyfill'
 import { AlertTriangle, ArrowLeft, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
   createContext,
   type ReactNode,
@@ -78,6 +79,7 @@ export function ClinicalRecordShell({
   patientId: string
   children: ReactNode
 }) {
+  const pathname = usePathname()
   const { user } = useAuth(),
     allowed = !!user?.roles.includes('professional'),
     valid = z.uuid().safeParse(patientId).success
@@ -233,6 +235,7 @@ export function ClinicalRecordShell({
       }}
     >
       <div className="space-y-6">
+        <h1 className="sr-only">Prontuário clínico</h1>
         <Link
           href="/clinico/agenda"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -240,38 +243,43 @@ export function ClinicalRecordShell({
           <ArrowLeft aria-hidden="true" className="size-4" />
           Agenda clínica
         </Link>
-        <nav aria-label="Áreas do prontuário" className="flex flex-wrap gap-3">
-          <Link
-            className={buttonVariants({ variant: 'outline' })}
-            href={`/prontuarios/${h.patient.id}`}
+        {pathname !== `/prontuarios/${h.patient.id}` && (
+          <nav
+            aria-label="Áreas do prontuário"
+            className="flex flex-wrap gap-3"
           >
-            Histórico e evolução
-          </Link>
-          {h.linkBasis.scope !== 'pre' && (
             <Link
               className={buttonVariants({ variant: 'outline' })}
-              href={`/prontuarios/${h.patient.id}/prescricao`}
+              href={`/prontuarios/${h.patient.id}`}
             >
-              Prescrições
+              Histórico e evolução
             </Link>
-          )}
-          {h.linkBasis.scope !== 'pre' && (
-            <Link
-              className={buttonVariants({ variant: 'outline' })}
-              href={`/prontuarios/${h.patient.id}/exames`}
-            >
-              Exames
-            </Link>
-          )}
-          {h.linkBasis.scope !== 'pre' && (
-            <Link
-              className={buttonVariants({ variant: 'outline' })}
-              href={`/prontuarios/${h.patient.id}/documentos`}
-            >
-              Documentos clínicos
-            </Link>
-          )}
-        </nav>
+            {h.linkBasis.scope !== 'pre' && (
+              <Link
+                className={buttonVariants({ variant: 'outline' })}
+                href={`/prontuarios/${h.patient.id}/prescricao`}
+              >
+                Prescrições
+              </Link>
+            )}
+            {h.linkBasis.scope !== 'pre' && (
+              <Link
+                className={buttonVariants({ variant: 'outline' })}
+                href={`/prontuarios/${h.patient.id}/exames`}
+              >
+                Exames
+              </Link>
+            )}
+            {h.linkBasis.scope !== 'pre' && (
+              <Link
+                className={buttonVariants({ variant: 'outline' })}
+                href={`/prontuarios/${h.patient.id}/documentos`}
+              >
+                Documentos clínicos
+              </Link>
+            )}
+          </nav>
+        )}
         <section
           aria-label="Identificação do paciente"
           className="relative z-10 space-y-4 rounded-2xl border border-border bg-card p-5 shadow-(--shadow-1) min-[761px]:sticky min-[761px]:top-3"
@@ -289,9 +297,9 @@ export function ClinicalRecordShell({
                 .join('')}
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="break-words text-xl font-semibold">
+              <h2 className="break-words text-xl font-semibold">
                 {h.patient.name}
-              </h1>
+              </h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 {age} anos · Nascimento:{' '}
                 {h.patient.birthDate.split('-').reverse().join('/')}

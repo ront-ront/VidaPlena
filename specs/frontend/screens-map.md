@@ -4,7 +4,21 @@
 
 ## Shell e rotas públicas
 
-`/` redireciona a `/login` como proposta técnica; a página atual em `/` já contém layout de login, mas validação é simulada. FE-005 conecta a autenticação e mantém o padrão visual útil. Rotas protegidas ficam sob shell por perfil; `/(app)` é grupo de diretório Next sem aparecer na URL. Sidebar operacional cita Agenda, Pacientes, Prontuários, Teleconsulta, Relatórios e Configurações no Design System §17.2; itens só aparecem com permissão, mas servidor revalida cada ação.
+`/` redireciona a `/inicio`, que resolve a sessão e a área atribuída; sem sessão, solicita login preservando o destino local permitido. FE-043 complementa FE-003/005 sem alterar autenticação/MFA. Rotas protegidas ficam sob shell por perfil; `/(app)` é grupo de diretório Next sem aparecer na URL. Sidebar operacional cita Agenda, Pacientes, Prontuários, Teleconsulta, Relatórios e Configurações no Design System §17.2; itens só aparecem quando implementados e com permissão, e o servidor revalida cada ação.
+
+## Consolidação por perfil — FE-043–046
+
+Proposta de UX autorizada em04/12/2026: tarefas funcionais na mesma área, com painéis na URL e carregamento sob demanda. As rotas das tabelas M0–M2 abaixo continuam válidas para links antigos; os componentes são compartilhados, sem duas implementações da mesma regra.
+
+| Área / rota | Organização e navegação | Specs |
+| --- | --- | --- |
+| `/inicio` | Encaminha admin/gestor a `/administracao`, profissional a `/clinico`, recepção a `/agenda` e paciente a `/paciente`. Multipapel alterna somente áreas atribuídas; destino de login local autorizado mantém query. | FE-043 |
+| `/administracao?section=...` | Quatro grupos: Equipe e serviços (contas/convites, catálogo, horários); Agenda (dia, espera/encaixe, CSV); Pacientes (cadastro/acesso, CSV, histórico anterior); Configurações (termo, assinaturas). Gestor recebe somente os painéis já permitidos. | FE-044 |
+| `/paciente?section=...` | Três grupos: Consultas (lista/agendar/espera), Documentos e exames (histórico, detalhe publicado, envio) e Meus dados e privacidade. CTA de agendar leva ao recibo e às consultas no próprio portal. IDs de paciente/dependente/pedido são revalidados, inclusive no retorno. Termo pendente direciona à conta. | FE-045 |
+| `/clinico?section=...`, `/clinico/agenda` | Agenda/fila e horários próprios. Abrir o paciente leva ao atendimento; urgência fica contextual. A rota antiga usa a mesma área clínica. | FE-046 |
+| `/prontuarios/[patientId]?appointmentId=...&tool=...` | Identificação/alertas persistentes e ferramentas histórico/evolução, prescrição, exames e documentos no mesmo prontuário. Evolução aberta continua montada e com autosave; demais formulários recuperam buffers em memória após nova autorização. | FE-046 |
+
+Painéis desconhecidos/proibidos não consultam módulos protegidos. Saídas com alterações não salvas pedem confirmação; operações pendentes dos painéis bloqueiam a troca. No prontuário, o autosave da evolução continua em segundo plano ao alternar ferramentas, mantendo o editor montado; início/finalização e operações documentais permanecem bloqueantes. Back/Forward, teclado e reload respeitam os mesmos guards. Sair/trocar usuário ou paciente não reutiliza dados sem validar o novo contexto. Conteúdo clínico não vai para histórico de navegação nem localStorage/sessionStorage. A recepção permanece na agenda operacional; separação de áreas preserva os cinco perfis e não concede acesso clínico a admin/gestor.
 
 | Rota proposta / tela | Objetivo, seções e componentes | Fluxo principal / estados | Origem / FE |
 | --- | --- | --- | --- |

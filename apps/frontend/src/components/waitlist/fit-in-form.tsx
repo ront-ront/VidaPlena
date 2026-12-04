@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ErrorState, LoadingState } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
+import { usePanelFormGuard } from '@/components/workspaces/panel-guard'
 import { commandNonce } from '@/lib/booking-command'
 import { ApiError } from '@/services/api-client'
 import type { BookingReceipt } from '@/services/appointments'
@@ -53,6 +54,22 @@ export function FitInForm({
     [proError, setProError] = useState(false),
     [proRetry, setProRetry] = useState(0),
     [proBusy, setProBusy] = useState(false)
+  const [savedRevision, setSavedRevision] = useState(0)
+  usePanelFormGuard(
+    {
+      patientId: patient?.patientId,
+      specialtyId,
+      professionalId,
+      modality,
+      visitType,
+      local,
+      reason,
+      ack,
+      roomId,
+    },
+    savedRevision,
+    busy,
+  )
   const gate = useRef(false)
   const specialty = specialties.find((s) => s.id === specialtyId)
   let startsAt = ''
@@ -166,6 +183,7 @@ export function FitInForm({
         JSON.stringify(input),
       ])
       onDone(await waitlist.fitIn(input, command.key))
+      setSavedRevision((value) => value + 1)
     } catch (cause) {
       setError(
         cause instanceof ApiError

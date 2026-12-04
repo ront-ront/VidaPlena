@@ -1,10 +1,12 @@
 'use client'
+
 import { useState } from 'react'
 import { ClinicalConfirmation } from '@/components/clinical/evolution-controls'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import { ApiError } from '@/services/api-client'
 import {
   type AdminDocumentType,
@@ -40,6 +42,7 @@ export function DocumentTypeEditor({
     [invalid, setInvalid] = useState(false),
     [conflict, setConflict] = useState<AdminDocumentType | null>(null),
     [unknown, setUnknown] = useState(false)
+  usePanelGuard(level !== base.requiredSignatureLevel || !!reason, busy)
   const locked = busy || !!conflict || unknown
   function deny(cause: unknown) {
     if (cause instanceof ApiError && [401, 403, 404].includes(cause.status)) {

@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { StatusBadge, type StatusTone } from '@/components/ui/status-badge'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import {
   type ClinicalAppointment,
   clinicalRecords,
@@ -123,10 +124,10 @@ export function ClinicalAgendaView() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold">
+          <PanelHeading className="flex items-center gap-2 text-2xl font-semibold">
             <CalendarDays aria-hidden="true" className="size-6 text-primary" />
             Agenda clínica
-          </h1>
+          </PanelHeading>
           <p className="mt-2 text-sm text-muted-foreground">
             Seus atendimentos e pacientes aguardando cuidado.
           </p>

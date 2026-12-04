@@ -1,13 +1,17 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { type ReactNode, useEffect } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 import { AppShell } from '@/components/app-shell'
 import { useAuth } from '@/components/auth-provider'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { destinationForPath } from '@/lib/navigation'
 
 const availableRoutes = new Set<string>([
+  '/inicio',
+  '/administracao',
+  '/paciente',
+  '/clinico',
   '/clinico/agenda',
   '/prontuarios/acesso-urgente',
   '/importacoes/pacientes',
@@ -30,13 +34,18 @@ const availableRoutes = new Set<string>([
 
 // FE-004 supplies the authenticated viewer and implemented routes.
 export default function ProtectedLayout({ children }: { children: ReactNode }) {
-  const { status, user } = useAuth()
+  const { status, user, signOut } = useAuth()
   const router = useRouter()
   const pathname = usePathname()
+  const logoutRequested = useRef(false)
 
   useEffect(() => {
     if (status === 'anonymous')
-      router.replace(`/login?next=${encodeURIComponent(pathname)}`)
+      router.replace(
+        logoutRequested.current
+          ? '/login'
+          : `/login?next=${encodeURIComponent(pathname + window.location.search)}`,
+      )
   }, [status, pathname, router])
 
   if (status !== 'authenticated' || !user)
@@ -55,8 +64,13 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
 
   return (
     <AppShell
+      key={user.id}
       availableRoutes={availableRoutes}
       viewer={{ name: user.profile.fullName, roles: user.roles }}
+      onSignOut={async () => {
+        logoutRequested.current = true
+        await signOut()
+      }}
     >
       {children}
     </AppShell>

@@ -17,8 +17,8 @@ import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/components/auth-provider'
 import { Button } from '@/components/ui/button'
 import { FieldError, FieldHelp, TextField } from '@/components/ui/field'
-import { type AppRole, destinationForPath } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
+import { safeDestination } from '@/lib/work-areas'
 import { ApiError } from '@/services/api-client'
 import { enrollMfa, type LoginResult, login, verifyMfa } from '@/services/auth'
 
@@ -30,18 +30,9 @@ type FieldErrors = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function safeDestination(roles: readonly AppRole[]) {
-  const next = new URLSearchParams(window.location.search).get('next')
-  if (next === '/cadastro' && roles.includes('patient')) return next
-  const match = next ? destinationForPath(next) : undefined
-  return match && roles.some((role) => match.roles.includes(role)) && next
-    ? next
-    : '/minha-conta'
-}
-
 export default function LoginPage() {
   const router = useRouter()
-  const { status, activateSession } = useAuth()
+  const { status, user, activateSession } = useAuth()
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -60,6 +51,16 @@ export default function LoginPage() {
   const challengeHeading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
+    if (status === 'authenticated' && user)
+      router.replace(
+        safeDestination(
+          user.roles,
+          new URLSearchParams(window.location.search).get('next'),
+        ),
+      )
+  }, [status, user, router])
+
+  useEffect(() => {
     if (challenge) challengeHeading.current?.focus()
   }, [challenge])
 
@@ -67,8 +68,7 @@ export default function LoginPage() {
     accessToken: string
     expiresAt: string
   }) {
-    const user = await activateSession(tokens)
-    router.replace(safeDestination(user.roles))
+    await activateSession(tokens)
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {

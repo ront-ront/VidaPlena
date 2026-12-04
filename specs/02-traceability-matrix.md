@@ -338,3 +338,26 @@ RF-001: BE-010/FE-039 complementadas com reenvio autorizado e auditado para cont
 
 
 **Verificação final M2 —04/12/2026:**85/85 IDs do inventário na matriz,26 IDs M2 com implementação mapeada; nenhuma spec M2 sem código.96 specs mantêm template, IDs únicos e dependências existentes/sem ciclo/na ordem.143/146 itens de aceite/DoD M2 com conclusão local; BE-039 aprovação real, FE-021 treinamento RNF-004 e FE-023 leitor de tela humano continuam abertos. Demais portões produtivos continuam em `04-open-questions.md`; cobertura documental Total nunca equivale a conformidade jurídica/operacional. Auditoria `_work/14-m2-completion-audit.md`. Sem M3.
+
+
+## Complemento UX autorizado em04/12/2026 — plano e histórico
+
+FE-043: UI-001/008/011/015 e RNF-018/019/020; FE-044: RF-001/004/028/029 e UI-001/008; FE-045: RF-004/006/007/009/010/012/020/022 e RNF-003/019; FE-046: RF-016–021/023, RNF-004/008 e UI-010/012. Reorganização de funcionalidades existentes por solicitação do usuário, sem requisito clínico novo. Cobertura de execução permanece pendente até evidência por entrega; plano `_work/16-ux-role-consolidation.md`.
+
+**FE-043 verificada localmente (04/12/2026):** áreas por perfil/login/shell,44/44 Firefox no lote e18/18 na fonte final,lint186. UI-001/008/011/015 e RNF-018/019/020 reorganizados sem ampliação de privilégios. FE-044/045/046 ainda pendentes; meta integral de consolidação permanece ativa.
+
+**FE-044 verificada localmente (04/12/2026):** administração com quatro grupos/11 painéis funcionais reutilizados e permissões atuais.16 casos próprios na regressão148/148 Firefox;33/33 anterior com áreas/MFA;lint199. RF-001/004/028/029 e UI-001/008 reorganizados; regras de agenda e importação preservadas pela regressão, sem requisitos novos. FE-045/046 ainda pendentes.
+
+**FE-045 verificada localmente (04/12/2026):** portal com consultas/agendamento/espera, documentos/publicações/envio e dados/privacidade consolidados.72/72 Firefox (10 próprios),lint206; parâmetros de paciente/pedido preservados e revalidados, consentimento pendente e negações mantidos. RF-004/006/007/009/010/012/020/022 e RNF-003/019 reorganizados, sem publicação automática nem novo privilégio. FE-046 permanece pendente.
+
+
+## Fechamento local do complemento UX — 04/12/2026
+
+| Spec | Requisitos reorganizados | Entrega efetiva e evidência |
+| --- | --- | --- |
+| FE-043 | UI-001, UI-008, UI-011, UI-015, RNF-018, RNF-019, RNF-020 | Entrada por perfil, next seguro, áreas multipapel, menu responsivo/tema/saída;14 casos próprios e4 MFA aprovados na revisão final. |
+| FE-044 | RF-001, RF-004, RF-028, RF-029, UI-001, UI-008 | Administração com4 grupos e11 painéis compartilhados, convites→catálogo→horários e termo→cadastro;16 casos próprios aprovados, com permissões e guards. |
+| FE-045 | RF-004, RF-006, RF-007, RF-009, RF-010, RF-012, RF-020, RF-022, RNF-003, RNF-019 | Portal com consultas/agendar/espera, documentos/envio e dados/privacidade;10 próprios aprovados, preservando dependente, consentimento e projeção publicada. |
+| FE-046 | RF-016, RF-017, RF-018, RF-019, RF-020, RF-021, RF-023, RNF-004, RNF-008, UI-010, UI-012 | Agenda/horários próprios e atendimento integrado;15 próprios aprovados, autosave/rascunhos, emissão, Back, autorização e cancelamento de leitura tardia. |
+
+Quatro specs UX implementadas/verificadas localmente.173 casos distintos aprovados na fonte final em execuções separadas; conjunto conferido contra a listagem do Playwright. Duas rodadas interrompidas por SIGTERM não são declaradas como execuções completas. Lint210 e diff--check aprovados; sem backend/migrations/contratos/commits.100 specs (54BE/46FE),85 IDs de requisitos com cobertura documental, metadados/oito seções/checklist e DAG/ordem conferidos. M3/M4 continuam com20 specs de implementação pendentes. Ensaios humanos de usabilidade/acessibilidade e portões jurídicos/operacionais permanecem nos documentos originais; RNF-004 não recebe conformidade plena por testes automatizados. Auditoria detalhada: `_work/17-ux-completion-audit.md`.

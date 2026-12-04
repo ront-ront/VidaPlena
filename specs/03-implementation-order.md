@@ -199,3 +199,17 @@ O plano contém **96 IDs únicos** (54 BE, 42 FE). Cada dependência declarada a
 **FE-041 verificada em04/12/2026:**14/14 próprias,lint179 e visual820/360px.25/25 specs M2 têm código local; auditoria e regressões finais ainda necessárias antes do fechamento do marco. P-02/homologação humana preservadas; sem M3.
 
 **Fechamento local M2 —04/12/2026:**25/25 specs com implementação,26 requisitos/diretrizes M2 rastreados,96 IDs/ordem topológica/template conferidos.335/335 integrações completas M0/M1/M2,31/31 Node,2/2 Vitest,restore1/1,HTTP12/12,fuso3/3,nonce3/3 e lint354/179 aprovados. A rodada Firefox global teve303/304; único seletor ambíguo corrigido e FE-02621/21 mais2/2 casos finais aprovados depois, sem nova rodada única304/304. Permanecem3 itens externos/humanos de aceite/DoD (BE-039/FE-021/FE-023) e portões clínicos/jurídicos/operacionais. Ver auditoria `_work/14-m2-completion-audit.md`. Sem M3/push/deploy.
+
+
+## Complemento UX — prioridade solicitada em04/12/2026
+
+Antes de iniciar M3, executar FE-043 (áreas/shell), FE-044 (administração), FE-045 (portal) e FE-046 (clínica), uma por vez. São quatro complementos ao plano original96, sem renumerar seu histórico. Escopo, dependências e critérios em `frontend/FE-043-areas-por-perfil.md` e seguintes; plano/checkpoints em `_work/16-ux-role-consolidation.md`. Status inicial: pendentes, FE-043 iniciando. Nenhuma cobertura de implementação nova presumida.
+
+**Complemento UX:** FE-043 concluída/verificada localmente (44/44 lote,18/18 final,lint186). Próxima FE-044; FE-045/046 pendentes. Sem iniciar M3.
+
+**Complemento UX —FE-044:** administração consolidada/verificada em148/148 Firefox (16 próprios),33/33 anterior e lint199. Próxima FE-045, depois FE-046; M3 não iniciada.
+
+**Complemento UX —FE-045:** portal consolidado/verificado em72/72 Firefox (10 próprios) e lint206. Próxima FE-046, ainda sem conclusão global ou M3.
+
+
+**Fechamento do complemento UX — 04/12/2026:** FE-043→FE-044→FE-045→FE-046 implementadas e verificadas localmente, uma por vez. A consolidação usa funções reais nas áreas `/administracao`, `/paciente`, `/clinico` e no prontuário integrado.173 casos distintos aprovados em lotes (duas execuções interrompidas por SIGTERM, sem alegação de rodada única completa);lint210 aprovado.100 IDs únicos, dependências existentes/sem ciclo e template preservado. Matriz, mapa de telas e design system atualizados. Auditoria `_work/17-ux-completion-audit.md`. Objetivo de reorganização concluído localmente; M3/M4 e validações humanas/jurídicas continuam pendentes. Sem staging/commit/push/deploy.

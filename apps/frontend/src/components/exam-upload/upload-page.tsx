@@ -9,6 +9,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import { Label, TextField } from '@/components/ui/field'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
 import { selectClass } from '@/components/ui/select'
+import { PanelHeading } from '@/components/workspaces/panel-heading'
 import { myAccount } from '@/services/my-account'
 import { UploadScope } from './upload-scope'
 
@@ -39,10 +40,10 @@ export function ExamUploadPage({
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
       <header className="space-y-2">
-        <h1 className="flex items-center gap-3 font-heading text-2xl font-semibold">
+        <PanelHeading className="flex items-center gap-3 font-heading text-2xl font-semibold">
           <FileUp aria-hidden="true" className="size-7 shrink-0 text-primary" />
           Enviar resultado de exame
-        </h1>
+        </PanelHeading>
         <p className="text-sm leading-6 text-muted-foreground">
           Envie um resultado externo ou associe-o a um pedido da clínica. O
           arquivo é registrado para avaliação da equipe autorizada.
@@ -61,14 +62,6 @@ export function ExamUploadPage({
         />
       ) : (
         <ReceptionSubject key={user.id} />
-      )}
-      {audience === 'patient' && (
-        <Link
-          className="inline-flex min-h-11 items-center text-sm text-primary underline"
-          href="/meu-historico"
-        >
-          Voltar ao meu histórico
-        </Link>
       )}
     </div>
   )
@@ -162,6 +155,12 @@ function PatientSubjects({
           onLockedChange={setLocked}
         />
       )}
+      <Link
+        className="inline-flex min-h-11 items-center text-sm text-primary underline"
+        href={`/meu-historico?patientId=${patientId}`}
+      >
+        Voltar ao meu histórico
+      </Link>
     </>
   )
 }

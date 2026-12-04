@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/field'
 import { selectClass } from '@/components/ui/select'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { Textarea } from '@/components/ui/textarea'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import {
   EVOLUTION_AUTOSAVE_MS,
   evolutionWorkspace,
@@ -41,6 +42,7 @@ function StartEncounter({ appointmentId }: { appointmentId?: string }) {
     [busy, setBusy] = useState(false),
     [confirm, setConfirm] = useState(false),
     [epoch, setEpoch] = useState(0)
+  usePanelGuard(false, busy)
   useEffect(() => {
     void epoch
     let active = true
@@ -200,6 +202,7 @@ function DraftEditor({ encounterId }: { encounterId: string }) {
     workspace.snapshot,
     workspace.snapshot,
   )
+  usePanelGuard(false, state.phase === 'finalizing')
   const [context, setContext] = useState<{
       professionalId: string
       requiredFields: EvolutionField[]

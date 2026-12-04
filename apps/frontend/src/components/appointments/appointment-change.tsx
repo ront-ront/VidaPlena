@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { ErrorState } from '@/components/ui/feedback'
 import { TextField } from '@/components/ui/field'
+import { usePanelGuard } from '@/components/workspaces/panel-guard'
 import { commandNonce } from '@/lib/booking-command'
 import { ApiError, type AppointmentAlternative } from '@/services/api-client'
 import {
@@ -40,6 +41,7 @@ export function AppointmentChange({
     [error, setError] = useState<ApiError | null>(null),
     [volatile, setVolatile] = useState(false),
     gate = useRef(false)
+  usePanelGuard(!!selection || !!reason, busy)
   const format = (value: string) =>
     new Intl.DateTimeFormat('pt-BR', {
       dateStyle: 'long',

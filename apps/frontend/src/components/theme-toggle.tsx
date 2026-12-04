@@ -1,7 +1,10 @@
 'use client'
 
 import { Moon, Sun } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { destinationForPath } from '@/lib/navigation'
+import { cn } from '@/lib/utils'
 
 type Theme = 'light' | 'dark'
 
@@ -9,7 +12,14 @@ function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark')
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({
+  placement = 'floating',
+  publicOnly = false,
+}: {
+  placement?: 'floating' | 'inline'
+  publicOnly?: boolean
+}) {
+  const pathname = usePathname()
   const [theme, setTheme] = useState<Theme | null>(null)
 
   useEffect(() => {
@@ -24,12 +34,21 @@ export function ThemeToggle() {
       setTheme(nextTheme)
     }
     window.addEventListener('storage', syncFromStorage)
-    return () => window.removeEventListener('storage', syncFromStorage)
+    const sync = () =>
+      setTheme(
+        document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+      )
+    window.addEventListener('vp-theme-change', sync)
+    return () => {
+      window.removeEventListener('storage', syncFromStorage)
+      window.removeEventListener('vp-theme-change', sync)
+    }
   }, [])
 
   const select = (nextTheme: Theme) => {
     applyTheme(nextTheme)
     setTheme(nextTheme)
+    window.dispatchEvent(new Event('vp-theme-change'))
     try {
       localStorage.setItem('vp-theme', nextTheme)
     } catch {
@@ -37,8 +56,15 @@ export function ThemeToggle() {
     }
   }
 
+  if (publicOnly && destinationForPath(pathname)) return null
   return (
-    <fieldset className="fixed right-4 top-4 z-50 flex items-center gap-1 rounded-xl border border-border bg-card/95 p-1 shadow-(--shadow-1) backdrop-blur-sm sm:right-6 sm:top-6">
+    <fieldset
+      className={cn(
+        'flex w-fit items-center gap-1 rounded-xl border border-border bg-card p-1',
+        placement === 'floating' &&
+          'fixed right-4 top-4 z-50 shadow-(--shadow-1) sm:right-6 sm:top-6',
+      )}
+    >
       <legend className="sr-only">Tema da interface</legend>
       <button
         aria-label="Tema claro"

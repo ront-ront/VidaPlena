@@ -6,6 +6,7 @@ import {
   hasUnsavedEvolutions,
   subscribeEvolutionBuffers,
 } from '@/lib/evolution-workspace'
+import { preservesClinicalWorkspace } from './tool-navigation'
 
 export function EvolutionRecoveryGuard({
   userId,
@@ -48,6 +49,7 @@ export function EvolutionRecoveryGuard({
       )
         return
       const url = new URL(anchor.href, window.location.href)
+      if (preservesClinicalWorkspace(anchor, url)) return
       if (
         url.pathname === window.location.pathname &&
         url.search === window.location.search

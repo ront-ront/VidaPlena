@@ -1,4 +1,1 @@
-import { ClinicalAgendaView } from '@/components/clinical/clinical-agenda'
-export default function ClinicalAgendaPage() {
-  return <ClinicalAgendaView />
-}
+export { ClinicalWorkspace as default } from '@/components/workspaces/clinical-workspace'

@@ -566,7 +566,11 @@ test('FE-025: tablet/mobile escuros preservam labels, foco e formulário sem ove
     await page.setViewportSize({ width, height: 900 })
     await open(page)
     await manual(page)
+    if (width <= 760)
+      await page.getByRole('button', { name: 'Abrir navegação' }).click()
     await page.getByRole('button', { name: 'Tema escuro', exact: true }).click()
+    if (width <= 760)
+      await page.getByRole('button', { name: 'Fechar navegação' }).click()
     await page.getByLabel('Indicação clínica (obrigatória)').focus()
     await expect(
       page.getByLabel('Indicação clínica (obrigatória)'),

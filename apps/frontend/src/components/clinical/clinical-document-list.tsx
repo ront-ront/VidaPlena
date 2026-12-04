@@ -14,6 +14,7 @@ import {
   documentLegalLabel,
 } from '@/services/clinical-documents'
 import { clinicalDate, useClinicalRecord } from './clinical-record-shell'
+import { useClinicalToolNavigation } from './tool-navigation'
 
 const statusLabels = {
   draft: 'Rascunho',
@@ -31,6 +32,7 @@ export function ClinicalDocumentList({
   typeCode?: ClinicalDocument['typeCode']
 }) {
   const { header, clinicTimeZone, fail } = useClinicalRecord()
+  const toolHref = useClinicalToolNavigation(header.patient.id)
   const exam = typeCode === 'exam_order'
   const textual = typeCode !== 'prescription' && !exam
   const plural = textual
@@ -244,7 +246,13 @@ export function ClinicalDocumentList({
                 aria-current={
                   selectedId === item.documentId ? 'true' : undefined
                 }
-                href={`/prontuarios/${header.patient.id}/${textual ? 'documentos' : exam ? 'exames' : 'prescricao'}?documentId=${item.documentId}${textual ? `&typeCode=${item.typeCode}` : ''}`}
+                href={toolHref(
+                  textual ? 'documents' : exam ? 'exams' : 'prescription',
+                  {
+                    documentId: item.documentId,
+                    ...(textual ? { typeCode: item.typeCode } : {}),
+                  },
+                )}
                 className={buttonVariants({ variant: 'outline' })}
               >
                 {item.status === 'draft'
