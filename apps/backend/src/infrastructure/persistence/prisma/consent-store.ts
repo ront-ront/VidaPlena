@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { ApplicationError } from '../../../application/errors/application-error'
 import type { AuditContext } from '../../../application/ports/audit-writer'
 import type {
+  ConsentDocumentKind,
   ConsentInput,
   ConsentStore,
   ConsentTransaction,
@@ -85,6 +86,7 @@ export class PrismaConsentStore implements ConsentStore {
   }
 
   async publish(input: {
+    kind?: ConsentDocumentKind
     version: string
     bodyReference: string
     effectiveAt: Date
@@ -94,12 +96,22 @@ export class PrismaConsentStore implements ConsentStore {
     try {
       return await this.db.$transaction(async (tx) => {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(775001)`
-        const current = await currentDataDocument(tx)
+        const current = await tx.consentDocumentVersion.findFirst({
+          where: {
+            kind: input.kind ?? 'data',
+            effectiveAt: { lte: new Date() },
+          },
+          orderBy: [
+            { effectiveAt: 'desc' },
+            { publishedAt: 'desc' },
+            { id: 'desc' },
+          ],
+        })
         if (current && input.effectiveAt <= current.effectiveAt)
           throw new ApplicationError('CONFLICT')
         const document = await tx.consentDocumentVersion.create({
           data: {
-            kind: 'data',
+            kind: input.kind ?? 'data',
             version: input.version,
             bodyReference: input.bodyReference,
             effectiveAt: input.effectiveAt,
@@ -112,6 +124,7 @@ export class PrismaConsentStore implements ConsentStore {
           requestId: input.requestId,
           authorizationBasis: 'role:admin',
           action: 'consent.document_published',
+          metadata: { category: input.kind ?? 'data', version: input.version },
           resourceType: 'ConsentDocumentVersion',
           resourceId: document.id,
         })

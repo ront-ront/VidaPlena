@@ -90,7 +90,12 @@ import { evolutionDraftOpenApiPaths } from './evolution-draft-openapi'
 import { examResultOpenApiPaths } from './exam-result-openapi'
 import { importedHistoryOpenApiPaths } from './imported-history-openapi'
 import { patientPublicationOpenApiPaths } from './patient-publication-openapi'
+import { recordingConsentOpenApiPaths } from './recording-consent-openapi'
+import { recordingOpenApiPaths } from './recording-openapi'
+import { sessionFileOpenApiPaths } from './session-file-openapi'
+import { teleconsultConsentOpenApiPaths } from './teleconsult-consent-openapi'
 import { terminologyOpenApiPaths } from './terminology-openapi'
+import { videoSessionOpenApiPaths } from './video-session-openapi'
 
 const response = (schema: z.ZodType) => ({
   description: 'Resposta do catalogo',
@@ -125,6 +130,11 @@ const command = (
   responses: { [patch ? '200' : '201']: response(result), ...errors },
 })
 export const catalogOpenApiPaths = {
+  ...teleconsultConsentOpenApiPaths,
+  ...videoSessionOpenApiPaths,
+  ...sessionFileOpenApiPaths,
+  ...recordingConsentOpenApiPaths,
+  ...recordingOpenApiPaths,
   ...careLinkOpenApiPaths,
   ...evolutionDraftOpenApiPaths,
   ...clinicalEvolutionOpenApiPaths,

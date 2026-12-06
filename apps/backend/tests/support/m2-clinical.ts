@@ -9,8 +9,10 @@ import {
   services,
 } from '../../src/shared/composition/container'
 import { createBookingFixture } from './m1-bookings'
-export async function createClinicalFixture() {
-  const f = await createBookingFixture(),
+export async function createClinicalFixture(
+  overrides: Record<string, string> = {},
+) {
+  const f = await createBookingFixture(overrides),
     scope = createServiceContainer(f.config, f.db)
   const cid = JSON.parse(
     await readFile(

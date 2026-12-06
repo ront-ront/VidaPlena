@@ -146,6 +146,7 @@ export async function readPrincipal(
   sessionId: string,
   idlePolicy = { internalMinutes: 30, patientMinutes: 60 },
   now = new Date(),
+  touchActivity = true,
 ) {
   const session = await db.session.findFirst({
     where: {
@@ -180,16 +181,18 @@ export async function readPrincipal(
   const cutoff = new Date(now.getTime() - idleMinutes * 60_000)
   if (session.lastActivityAt <= cutoff || (internal && !session.mfaVerifiedAt))
     return null
-  const touched = await db.session.updateMany({
-    where: {
-      id: sessionId,
-      userId,
-      revokedAt: null,
-      lastActivityAt: { gt: cutoff },
-    },
-    data: { lastActivityAt: now },
-  })
-  if (touched.count !== 1) return null
+  if (touchActivity) {
+    const touched = await db.session.updateMany({
+      where: {
+        id: sessionId,
+        userId,
+        revokedAt: null,
+        lastActivityAt: { gt: cutoff },
+      },
+      data: { lastActivityAt: now },
+    })
+    if (touched.count !== 1) return null
+  }
   return {
     userId,
     sessionId,

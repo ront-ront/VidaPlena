@@ -2,6 +2,12 @@ import type { Principal } from '../../domain/rules/access'
 import type { AuditContext, AuditWriter } from './audit-writer'
 
 export type ConsentAction = 'accept' | 'refuse' | 'revoke'
+export const consentDocumentKinds = [
+  'data',
+  'teleconsultation',
+  'recording',
+] as const
+export type ConsentDocumentKind = (typeof consentDocumentKinds)[number]
 export interface ConsentInput {
   eventId?: string
   patientId: string
@@ -40,6 +46,7 @@ export interface ConsentStore {
     effectiveAt: Date
   } | null>
   publish(input: {
+    kind?: ConsentDocumentKind
     version: string
     bodyReference: string
     effectiveAt: Date

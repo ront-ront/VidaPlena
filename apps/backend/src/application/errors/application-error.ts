@@ -1,5 +1,6 @@
 import type { ImportReport } from '../ports/patient-imports'
 export type ErrorCode =
+  | 'VIDEO_SESSION_GONE'
   | 'IMPORT_TOO_LARGE'
   | 'ACCOUNT_LOCKED'
   | 'TOKEN_EXPIRED'

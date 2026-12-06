@@ -11,6 +11,7 @@ export const timelineTypes = [
   'exam_result',
   'document',
   'imported_history',
+  'session_file',
 ] as const
 export type TimelineType = (typeof timelineTypes)[number]
 export type TimelineQuery = {

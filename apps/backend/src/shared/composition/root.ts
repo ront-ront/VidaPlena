@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { Server } from 'node:http'
 import { Router } from 'express'
 import type { AccessStore } from '../../application/ports/access-store'
 import type { AuditWriter } from '../../application/ports/audit-writer'
@@ -9,6 +10,7 @@ import type {
 import type { NotificationStore } from '../../application/ports/notifications'
 import type { PatientRegistrationStore } from '../../application/ports/patient-registration'
 import type { ProvisioningStore } from '../../application/ports/provisioning-store'
+import type { RecordingSuppression } from '../../application/ports/recording-deletion'
 import type { AcceptWaitlistOffer } from '../../application/use-cases/accept-waitlist-offer'
 import type { AdministerAccess } from '../../application/use-cases/administer-access'
 import type { Authenticate } from '../../application/use-cases/authenticate'
@@ -38,10 +40,16 @@ import type { ManageImportedHistory } from '../../application/use-cases/manage-i
 import type { ManageMaintenance } from '../../application/use-cases/manage-maintenance'
 import type { ManageMedications } from '../../application/use-cases/manage-medications'
 import type { ManagePatientPublications } from '../../application/use-cases/manage-patient-publications'
+import type { ManageRecordingConsent } from '../../application/use-cases/manage-recording-consent'
+import type { ManageRecordingDeletion } from '../../application/use-cases/manage-recording-deletion'
+import type { ManageRecordings } from '../../application/use-cases/manage-recordings'
 import type { ManageRooms } from '../../application/use-cases/manage-rooms'
 import type { ManageSchedule } from '../../application/use-cases/manage-schedule'
+import type { ManageSessionFiles } from '../../application/use-cases/manage-session-files'
 import type { ManageSubjectRequests } from '../../application/use-cases/manage-subject-requests'
+import type { ManageTeleconsultConsent } from '../../application/use-cases/manage-teleconsult-consent'
 import type { ManageTerminologies } from '../../application/use-cases/manage-terminologies'
+import type { ManageVideoSessions } from '../../application/use-cases/manage-video-sessions'
 import type { ManageWaitlist } from '../../application/use-cases/manage-waitlist'
 import type { ProcessReminders } from '../../application/use-cases/process-reminders'
 import type { ProcessWaitlist } from '../../application/use-cases/process-waitlist'
@@ -53,10 +61,14 @@ import type { RescheduleAppointment } from '../../application/use-cases/reschedu
 import type { RespondAttendance } from '../../application/use-cases/respond-attendance'
 import { ConsentEvidenceReconciler } from '../../infrastructure/jobs/consent-evidence-reconciler'
 import { startNotificationWorker } from '../../infrastructure/jobs/notification-worker'
+import { startRecordingDeletionWorker } from '../../infrastructure/jobs/recording-deletion-worker'
+import { RecordingOrphanReconciler } from '../../infrastructure/jobs/recording-orphan-reconciler'
 import { startReminderWorker } from '../../infrastructure/jobs/reminder-worker'
 import { startWaitlistWorker } from '../../infrastructure/jobs/waitlist-worker'
 import { OperationalTelemetry } from '../../infrastructure/observability/operational-telemetry'
+import { PrismaAuditWriter } from '../../infrastructure/persistence/prisma/audit-writer'
 import { createPrismaClient } from '../../infrastructure/persistence/prisma/client'
+import type { WsVideoSessionProvider } from '../../infrastructure/video/ws-video-session-provider'
 import type { AppConfig } from '../config/environment'
 import { createAbsenceRouter } from '../infra/http/absence-router'
 import { createAccessRouter } from '../infra/http/access-router'
@@ -92,13 +104,22 @@ import { parseInput } from '../infra/http/parse-input'
 import { createPatientPublicationRouter } from '../infra/http/patient-publication-router'
 import { createPatientRouter } from '../infra/http/patient-router'
 import { createProvisioningRouter } from '../infra/http/provisioning-router'
+import { createRecordingConsentRouter } from '../infra/http/recording-consent-router'
+import { createRecordingRouter } from '../infra/http/recording-router'
 import { createRecoveryRouter } from '../infra/http/recovery-router'
 import { createRoomRouter } from '../infra/http/room-router'
 import { createScheduleRouter } from '../infra/http/schedule-router'
+import { createSessionFileRouter } from '../infra/http/session-file-router'
 import { createSubjectRequestRouter } from '../infra/http/subject-request-router'
+import { createTeleconsultConsentRouter } from '../infra/http/teleconsult-consent-router'
 import { createTerminologyRouter } from '../infra/http/terminology-router'
+import { createVideoSessionRouter } from '../infra/http/video-session-router'
 import { createWaitlistRouter } from '../infra/http/waitlist-router'
 import { createServiceContainer, services } from './container'
+import {
+  registerTeleconsultationServices,
+  teleconsultationServices,
+} from './teleconsultations'
 
 export interface ManagedResource {
   close(): Promise<void>
@@ -110,8 +131,13 @@ export function composeApplication(
   routes?: Router,
   telemetry?: OperationalTelemetry,
   readinessCheck?: () => Promise<boolean>,
+  realtime?: { attach(server: Server): void; close(): Promise<void> },
 ) {
   return {
+    attachRealtime: (server: Server) => realtime?.attach(server),
+    stopRealtime: async () => {
+      await realtime?.close()
+    },
     app: createApp(
       config,
       routes,
@@ -120,6 +146,7 @@ export function composeApplication(
       readinessCheck,
     ),
     async close() {
+      await realtime?.close()
       const results = await Promise.allSettled(
         resources.map((resource) => resource.close()),
       )
@@ -134,6 +161,11 @@ export async function composeBackendApplication(config: AppConfig) {
   try {
     await db.$connect()
     const scope = createServiceContainer(config, db)
+    registerTeleconsultationServices(scope, config, db)
+    if (config.video.enabled)
+      await scope
+        .resolve<RecordingSuppression>(teleconsultationServices.suppression)
+        .initialize()
     const tokens = scope.resolve<AccessTokens>(services.accessTokens)
     const authorize = scope.resolve<Authorize>(services.authorize)
     const accessStore = scope.resolve<AccessStore>(services.accessStore)
@@ -158,6 +190,54 @@ export async function composeBackendApplication(config: AppConfig) {
       throw error
     }
     const routes = Router()
+    routes.use(
+      createRecordingRouter(
+        tokens,
+        authorize,
+        scope.resolve<ManageRecordings>(teleconsultationServices.recordings),
+        scope.resolve<ManageFiles>(services.manageFiles),
+        config.fileRecordingMaxMb * 1024 * 1024,
+        scope.resolve<ManageRecordingDeletion>(
+          teleconsultationServices.deletion,
+        ),
+      ),
+    )
+    routes.use(
+      createRecordingConsentRouter(
+        tokens,
+        authorize,
+        scope.resolve<ManageRecordingConsent>(
+          teleconsultationServices.recordingConsent,
+        ),
+      ),
+    )
+    routes.use(
+      createSessionFileRouter(
+        tokens,
+        authorize,
+        scope.resolve<ManageSessionFiles>(teleconsultationServices.files),
+        scope.resolve<ManageFiles>(services.manageFiles),
+        config.fileAttachmentMaxMb * 1024 * 1024,
+      ),
+    )
+    routes.use(
+      createVideoSessionRouter(
+        tokens,
+        authorize,
+        scope.resolve<ManageVideoSessions>(teleconsultationServices.video),
+        config.video,
+        new PrismaAuditWriter(db),
+      ),
+    )
+    routes.use(
+      createTeleconsultConsentRouter(
+        tokens,
+        authorize,
+        scope.resolve<ManageTeleconsultConsent>(
+          teleconsultationServices.consent,
+        ),
+      ),
+    )
     registerApiDocumentation(routes)
     routes.use(
       createPatientPublicationRouter(
@@ -477,6 +557,28 @@ export async function composeBackendApplication(config: AppConfig) {
       )
     }, 15 * 60_000)
     timer.unref()
+    const recordingOrphans = new RecordingOrphanReconciler(
+      config.fileStoragePath,
+      async (storageKey) =>
+        !!(await db.fileObject.findFirst({
+          where: { category: 'recording', storageKey },
+          select: { id: true },
+        })),
+      config.fileOrphanReconcileMinutes,
+    )
+    const recordingWorker = config.video.enabled
+      ? startRecordingDeletionWorker(
+          scope.resolve<ManageRecordingDeletion>(
+            teleconsultationServices.deletion,
+          ),
+          config.recordingPurge.pollSeconds,
+          (status, count) =>
+            telemetry.jobResult('recording_deletion', status, count),
+          config.recordingPurge.enabled
+            ? () => recordingOrphans.runOnce()
+            : undefined,
+        )
+      : undefined
     const notificationWorker = startNotificationWorker(
       scope.resolve<DispatchNotifications>(services.dispatcher),
       config.notificationPollSeconds,
@@ -498,6 +600,7 @@ export async function composeBackendApplication(config: AppConfig) {
         { close: async () => clearInterval(timer) },
         {
           close: async () => {
+            await recordingWorker?.close()
             await reminderWorker.close()
             await waitlistWorker.close()
             await notificationWorker.close()
@@ -523,6 +626,7 @@ export async function composeBackendApplication(config: AppConfig) {
           if (timeout) clearTimeout(timeout)
         }
       },
+      scope.resolve<WsVideoSessionProvider>(teleconsultationServices.transport),
     )
   } catch (error) {
     await db.$disconnect()

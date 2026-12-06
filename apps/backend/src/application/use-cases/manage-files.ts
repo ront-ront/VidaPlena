@@ -119,9 +119,13 @@ export class ManageFiles {
     const file = await this.repository.get(fileId)
     if (
       !file ||
-      !['ConsentEvent', 'ImportedHistory', 'ExamResult'].includes(
-        file.linkedResourceType,
-      )
+      ![
+        'ConsentEvent',
+        'ImportedHistory',
+        'ExamResult',
+        'SharedSessionFile',
+        'Recording',
+      ].includes(file.linkedResourceType)
     )
       return
     if (await this.repository.discardUnlinked(fileId))

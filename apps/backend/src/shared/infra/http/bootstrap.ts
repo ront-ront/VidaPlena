@@ -11,13 +11,19 @@ export async function startServer(
 ) {
   const runtime = composition ?? (await composeBackendApplication(config))
   const server = createServer(runtime.app)
-  await new Promise<void>((resolve, reject) => {
-    server.once('error', reject)
-    server.listen(config.port, config.host, () => {
-      server.off('error', reject)
-      resolve()
+  try {
+    runtime.attachRealtime(server)
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject)
+      server.listen(config.port, config.host, () => {
+        server.off('error', reject)
+        resolve()
+      })
     })
-  })
+  } catch (error) {
+    await runtime.close()
+    throw error
+  }
   let closing: Promise<void> | undefined
   const close = () => {
     closing ??= (async () => {
@@ -27,6 +33,7 @@ export async function startServer(
       )
       timer.unref()
       try {
+        await runtime.stopRealtime()
         await new Promise<void>((resolve, reject) => {
           server.close((error) => (error ? reject(error) : resolve()))
           server.closeIdleConnections()

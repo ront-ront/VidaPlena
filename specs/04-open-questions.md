@@ -537,3 +537,54 @@ Nome exibido no envio é o nome do arquivo/paciente e identificação do pedido;
 ## P-79 — formatos de resultado configuráveis (FE-040,04/12/2026)
 
 Revisão de Q-17/file.result_formats identificou allowlist fixa no scanner de desenvolvimento. Concretização conservadora: FILE_RESULT_FORMATS, CSV de MIME types validado por Zod, permite subconjunto não vazio de PDF/JPEG/PNG (defaults preservados). ManageFiles aplica a política depois da detecção real, independente do scanner, e o contexto FE-040 expõe a mesma lista. DICOM/WebM não podem ser habilitados como resultado por configuração. Não altera formatos de documentos gerados/anexos ou gravações; respectivas políticas permanecem nas specs próprias. Sem mudança de arquitetura ou migração; limites/valores definitivos ainda P-09.
+
+
+## P-10 — decisão de implementação M3 (06/12/2026)
+
+Usuário aprovou coturn próprio via Docker para STUN/TURN, configuração por ambiente e medição de conexão/banda no pré-teste por endpoints autenticados da própria API. Desenvolvimento usa WebRTC P2P; em falha, nova tentativa e orientação para alternativa presencial. Sem provedor externo de vídeo. BE-045/FE-030 concretizarão limites/credenciais e método de medição; infraestrutura real e RNF-014 integral continuam sujeitos aos portões originais. Esta decisão libera a implementação de vídeo/preparo; não declara rede/qualidade já homologadas.
+
+## P-80 — concretização técnica de consentimento remoto (BE-044)
+
+Proposta derivada de RF-024/RN-010/Q-05/Q-12 e publicação admin aprovada em P-12: reutilizar publicação de termos com kind=teleconsultation, guardar manifestações append-only por consulta e emitir pedido persistido de encerramento em revogação/recusa. API/modelo compartilhados detalham respostas e concorrência. Não presume texto clínico/jurídico aprovado nem habilita gravação. Conteúdo final dos termos continua P-01; desenvolvimento permite publicação manual de texto demonstrativo claramente identificado pelo operador.
+
+
+## P-03 — defaults de desenvolvimento aprovados (06/12/2026)
+
+Usuário aprovou, somente para desenvolvimento/testes, `recording.delete_after_revocation_days=7` e `backup.revoked_content_rotation_days=30`, ambos configuráveis. A decisão permite implementar BE-054 e seus testes; não é aprovação jurídica para produção. P-03 permanece como portão pré-produção e não autoriza restaurar conteúdo revogado.
+
+
+## P-81 — contrato técnico de sessão/sinalização (BE-045)
+
+Concretização da decisão P-10 aprovada, RF-025/RN-010 e RNF-008/011/014/025. Usar ws apenas no adaptador de servidor, WebSocket nativo no navegador; coturn próprio com credenciais temporárias HMAC, sem provedor de vídeo externo. Parâmetros técnicos provisórios ficam em shared/parameters.md. Ticket de uso único é vinculado à sessão/participante e ao cookie vp_csrf (hash vigente da sessão), com Origin exato no upgrade; o refresh HttpOnly continua restrito a /v1/auth. O cookie não autentica sozinho: ticket e autorização corrente continuam necessários. Nenhum bearer access token ou SDP/ICE é persistido em URL/log.
+
+V1 utiliza um processo de sinalização por implantação; não presumir broadcast entre instâncias. Sockets e SDP/ICE ficam em memória; sessão/participantes/tickets/auditoria são persistidos. Reinício exige ticket novo e renegociação dentro da janela de reconexão. Encerrar vídeo não finaliza evolução nem assina documentos; o registro clínico mantém seu fluxo explícito M2. Servidor P2P encerra autorização/sinalização e clientes oficiais param tracks; não controla mídia de clientes deliberadamente modificados após uma conexão P2P já estabelecida. Essa limitação acompanha P-04, sem promessa de conformidade E2E plena.
+
+## P-82 — arquivos de sessão e incorporação explícita (BE-046)
+
+Concretização técnica de RF-026/Q-17 e spec BE-046 já aprovada no plano: compartilhamento apenas entre participantes conectados em sala ativa, visibility=participants; incorporação é ato explícito do profissional em encontro clínico da mesma consulta, com vínculo pleno e auditoria, sem editar evolução finalizada. DRS§3.4.3 fala em arquivamento automático; esta diferença permanece expressa, seguindo a spec que separa compartilhamento de registro clínico. O vínculo incorporado é imutável, com retenção RN-012 e timeline própria. Acesso posterior pelo prontuário não publica o arquivo ao paciente.
+
+Pendência pré-produção: clínica/responsável técnico/encarregado devem definir destinação e prazo de retenção para arquivo compartilhado que não foi incorporado. Não há valor documentado: em desenvolvimento não implementar expurgo automático desses arquivos nem presumir RN-012 para todos. Limites/tipos definitivos continuam P-09. Preparação/commit separados usam compensação/reconciliação de órfãos, nunca download de arquivo provisório.
+
+## P-83 — manifestação de gravação (BE-047)
+
+Concretização técnica RF-027/RN-011/Q-11/Q-12: termo kind=recording independente, publicação admin/MFA reutilizada, eventos grant/reject append-only e representação ativa sob lock da consulta/consentimento. GET de estado na sala e projeção mínima em terms; recusa inicial preserva vídeo. Retirar grant deve usar revogação BE-054, não accepted=false, para preservar o fluxo de bloqueio/expurgo. BE-047 não recebe mídia nem declara captura/upload implementados; integração desses portões depende BE-053/FE-034. Texto legal/P-03/P-04 permanecem pré-produção.
+
+## P-84 — recebimento e metadados de WebM (BE-053)
+
+Concretização técnica RF-027/Q-11/Q-12/Q-17: ts-ebml3.0.2/MIT em adaptador de inspeção de container, sem decode/transcode, streaming com limites de buffer/trabalho e verificação de hash/duração. A escolha evita parser de EBML artesanal e não adiciona processamento de mídia ao servidor; câmera/MediaRecorder permanecem FE-034. Valores técnicos novos configuráveis/status aguardando decisão em shared/parameters.md; prazo produtivo continua P-03.
+
+Upload em duas etapas revalida autorização/consentimentos no commit e compensa órfão. Fechamento normal permite breve conclusão de envio; encerramento por revogação/mudança de autorização não. Encerramento clínico fica após upload no cliente. Conteúdo auxiliar não é prontuário nem publicado a pacientes; acesso só ao profissional atribuído, com consentimento ativo. BE-054 ainda deve implementar bloqueio lógico/expurgo/supressão. Fixtures sintéticas WebM podem ser geradas por ffmpeg exclusivamente nos testes/preparação; aplicação não executa ffmpeg nem grava temporário decifrado.
+
+## P-85 — revogação/expurgo de material auxiliar (BE-054, 06/12/2026)
+
+Decisão técnica no escopo Q-11/P-03: retirada pelo titular adulto/responsável ativo funciona após encerrar sala/consulta, sem exigir consentimento de teleconsulta ainda ativo. Sem grant anterior retorna409. POST sem corpo (ou `{reason?}` legado, motivo não persistido) é idempotente enquanto o último evento for revoke; usa a versão do grant retirado, mesmo se o termo foi substituído. Um job por manifestação/sessão pode ter zero ou vários Recording; reaceite não restaura conteúdo anterior. Retirada de dados ou teleconsulta também bloqueia conteúdo e enfileira descarte com motivo técnico, sem fabricar manifestação do paciente. Expiração normal usa retentionUntil. Derivados auxiliares vinculados explicitamente entram no mesmo ciclo; nenhum dado clínico é apagado.
+
+Bloqueio lógico e fila são atômicos sob o mesmo lock de consulta/consentimento do upload. Evento WS exclusivo do servidor `recording-consent` avisa `{recordingAllowed:false,status:"revoked"}` após commit; reconciliação repete enquanto retirada vigente. Cliente deve interromper e descartar buffers (FE-034). Links consultam estado e ledger de supressão corrente fora do backup do banco. Job persiste supressão cifrada primária e réplica antes de remover bytes, usa lease/retry e só conclui após rotação direcionada no prazo parametrizado. Falhas ficam pendentes e geram alerta técnico sem conteúdo.
+
+Default aprovado somente development/test: até7dias para bytes locais e até30dias para bytes de backup. A remoção local pode ocorrer imediatamente. Em staging/produção o expurgo físico fica bloqueado por configuração enquanto P-03 não for validada; isso não é autorização de uso clínico com retenção vencida. Ledger primário deve sobreviver à restauração do banco, com réplica atual e chave segregada. Em dev pode-se derivar chave distinta via HKDF e usar diretórios irmãos ao storage; em produção isso é vedado. Homologação da réplica em outro domínio de falha e restauração operacional permanece P-07. Rotação nunca remove snapshot misto: apaga somente blobs suprimidos sem referência não revogada. Sem transcrição/resumo na V1; modelo de derivados é apenas vínculo de expurgo.
+
+Complemento P-85: confirmação200 de revoke exige ledger primário/réplica duráveis com marcador recording-grant e chaves dos arquivos, depois do commit lógico. Falha de persistência externa retorna503, preservando bloqueio/job e idempotência. Esse marcador também nega novo upload se um DB antigo ainda apresentar o aceite retirado. Ledgers são mesclados por união em dev/test no startup, nunca substituídos por estado antigo; ambiente implantado exige ledgers atuais provisionados e portões P-03/P-07.
+
+## P-86 — pré-teste antes da reserva (dependência FE-030/BE-045)
+
+Concretização técnica do pré-teste P-10 já autorizado: GET `/v1/teleconsultations/device-check` retorna `{policy}`; GET/POST `/v1/teleconsultations/network-probe` usam o mesmo protocolo de bytes nulos/limite de tamanho/taxa do probe com appointmentId. Sessão ativa de paciente/profissional obrigatória, MFA interno preservado; admin/gestor/recepção sem outro papel elegível403. Não informa paciente/consulta, não cria sala/consentimento/reserva, não armazena bytes nem fornece credencial TURN. Serve somente para validar dispositivos/rede antes da confirmação FE-013, quando ainda não existe appointmentId. Preparação de consulta existente continua usando endpoints autorizados por consulta; entrar em sala exige nova medição e consentimento remoto específico. DRS RF024 mantém atendimento remoto já agendado como pré-condição do termo. Sem mudança na transação de agendamento M1.

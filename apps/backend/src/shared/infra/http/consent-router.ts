@@ -57,6 +57,7 @@ export function createConsentRouter(
         principalOf(res).userId,
         {
           version: input.version,
+          kind: input.kind,
           bodyReference: input.bodyReference,
           effectiveAt: input.effectiveAt
             ? new Date(input.effectiveAt)

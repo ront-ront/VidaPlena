@@ -6,6 +6,11 @@ import {
 } from '../../../../application/errors/application-error'
 
 const errors: Record<ErrorCode, { status: number; message: string }> = {
+  VIDEO_SESSION_GONE: {
+    status: 410,
+    message:
+      'Esta chamada foi encerrada ou expirou. Volte à consulta e confira se pode entrar novamente.',
+  },
   IMPORT_TOO_LARGE: {
     status: 413,
     message:

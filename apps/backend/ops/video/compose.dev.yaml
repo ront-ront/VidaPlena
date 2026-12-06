@@ -1,0 +1,31 @@
+name: vida-plena-video-dev
+services:
+  coturn:
+    image: coturn/coturn:4.19.2-r0-alpine@sha256:974824bdefa8759b7aa4508daf5066fdd9f5411e925055b6132fb2904aecca01
+    restart: unless-stopped
+    # Linux: relay addresses must be reachable directly by both browsers.
+    network_mode: host
+    command:
+      - -n
+      - --listening-port=${VIDEO_TURN_PORT:-3478}
+      - --min-port=${VIDEO_TURN_RELAY_MIN_PORT:-49160}
+      - --max-port=${VIDEO_TURN_RELAY_MAX_PORT:-49200}
+      - --realm=vidaplena.dev
+      - --use-auth-secret
+      - --static-auth-secret=${VIDEO_TURN_SECRET:?Defina o mesmo segredo da API, com pelo menos 32 bytes}
+      - --fingerprint
+      - --no-cli
+      - --no-tls
+      - --no-multicast-peers
+      - --no-tcp-relay
+      - --relay-threads=1
+      - --simple-log
+      - --no-stdout-log
+      - --log-file=/dev/null
+    tmpfs:
+      - /var/lib/coturn
+    cap_drop:
+      - ALL
+    # The official turnserver executable requires this file capability.
+    cap_add:
+      - NET_BIND_SERVICE

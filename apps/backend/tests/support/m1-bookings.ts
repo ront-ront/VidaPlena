@@ -9,8 +9,10 @@ import { PrismaBookingStore } from '../../src/infrastructure/persistence/prisma/
 import { composeBackendApplication } from '../../src/shared/composition/root'
 import { createM1Database, fictitiousCpf } from './m1-database'
 
-export async function createBookingFixture() {
-  const ctx = await createM1Database()
+export async function createBookingFixture(
+  overrides: Record<string, string> = {},
+) {
+  const ctx = await createM1Database(overrides)
   let runtime: Awaited<ReturnType<typeof composeBackendApplication>> | undefined
   try {
     const admin = await ctx.account('admin'),
@@ -166,6 +168,7 @@ export async function createBookingFixture() {
     return {
       ...ctx,
       app,
+      runtime: running,
       admin,
       reception,
       professionalAccounts,

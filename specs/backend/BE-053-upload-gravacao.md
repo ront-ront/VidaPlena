@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M3 Teleconsulta
-- **Status:** pendente
+- **Status:** implementada e verificada localmente
 - **Depende de:** BE-047, BE-013
 - **Requisitos cobertos:** RF-027, RN-011, RNF-014
 
@@ -20,18 +20,28 @@ Ler DRS §3.4.4, Q-11/Q-12/Q-17, `specs/shared/api-contracts.md#m3` (recordings)
 POST recordings aceita somente profissional da consulta e RecordingConsentEvent grant vigente, revalidado no commit; rejeita upload iniciado antes do aceite ou após revogação. Validar WebM pelo conteúdo real, hash SHA-256, duração/tamanho por chaves file.recording_max_minutes/file.recording_max_mb; FileStorage categoria gravação cifra em repouso. Recording guarda autor, sessionId, startedAt/stoppedAt e retentionUntil por recording.retention_days. GET retorna metadados/link autenticado apenas ao profissional que atendeu com consentimento ainda ativo; paciente não tem acesso V1 até P-09. Não transcrever/processar mídia no servidor nem vincular à ClinicalEvolution. Auditoria registra acesso e metadados, nunca conteúdo.
 
 ## 5. Critérios de aceite
-- [ ] Dado aceite específico ausente, quando enviar WebM, então 403 e nenhum objeto persiste.
-- [ ] Dado arquivo acima de file.recording_max_mb ou duração acima de file.recording_max_minutes, quando enviar, então 422.
-- [ ] Dada extensão WebM falsificada, quando enviar, então 422 após validação por conteúdo.
-- [ ] Dado profissional diferente do que atendeu, quando consultar/download, então 403/404.
-- [ ] Dado arquivo válido, quando guardar, então retentionUntil segue recording.retention_days e download é auditado.
+- [x] Dado aceite específico ausente, quando enviar WebM, então 403 e nenhum objeto persiste.
+- [x] Dado arquivo acima de file.recording_max_mb ou duração acima de file.recording_max_minutes, quando enviar, então 422.
+- [x] Dada extensão WebM falsificada, quando enviar, então 422 após validação por conteúdo.
+- [x] Dado profissional diferente do que atendeu, quando consultar/download, então 403/404.
+- [x] Dado arquivo válido, quando guardar, então retentionUntil segue recording.retention_days e download é auditado.
 
 ## 6. Testes esperados
 Autorização, consentimento no commit, MIME real, hash, tamanho/duração, retenção, isolamento de acesso e auditoria; lint.
 
 ## 7. Definition of Done
-- [ ] Migração e portas/adaptadores corretos; testes/lint passam, sem `tsc`.
-- [ ] Gravação não integra prontuário e MediaRecorder não roda no servidor.
+- [x] Migração e portas/adaptadores corretos; testes/lint passam, sem `tsc`.
+- [x] Gravação não integra prontuário e MediaRecorder não roda no servidor.
 
 ## 8. Suposições e pontos em aberto
 Retenção definitiva P-03; acesso do paciente P-09; RNF-014 continua parcial P-04.
+
+## Evidência local — 06/12/2026
+
+7/7 HTTP próprias e58/58 lote final (M3, auth/acesso e prontuário),38/38 Node (inclui3 do inspector),lint398/diff--check. WebM sintético real VP8/Opus de1s; parser ts-ebml3.0.2 em stream verifica estrutura/timecodes/hash/duração e limites, sem decode/transcode/temporário em claro. Fixtures usam limites menores configurados com Zod para testar excesso sem alocar500MiB. Migração202612060049/Recording com âncora grant/autor/arquivo imutáveis aplicada somente em bases descartáveis.
+
+Consentimento real, papel/IDOR, antes do aceite, futuro/duração/hash, MIME/extensão/tamanho/quantidade, cifragem, prazo e download auditado, corrida upload/revogação, fechamento normal e conclusão clínica com vídeo ativo exercitados. Deadlock detectado/corrigido: autenticação em transação de teleconsulta é snapshot somente de leitura; renovação de atividade WS ocorre fora do lock de consulta, validada novamente no commit. Compartilhamento clínico também usa principal sem escrita nessa transação; comportamento padrão M0/M1/M2 preservado.
+
+BE-047 agora tem gate real verificado. Retenção bloqueia leitura por estado/prazo; o job físico, revogação específica por API e supressão de restauração são BE-054, ainda pendente. Front/MediaRecorder FE-034 pendente. Fonte P-84 e ledger `_work/18-m3-implementation-progress.md`.
+
+Verificação adicional de compatibilidade MediaRecorder: Segment de tamanho desconhecido/sem Duration aceito por timecodes;39/39 Node finais (4 do inspector),lint398. O fixture de teste usa APIs públicas e buffers exatos; não altera a evidência58/58 de integração nem declara captura frontend.

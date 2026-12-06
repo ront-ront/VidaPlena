@@ -80,8 +80,8 @@ Todos os defaults deste quadro foram autorizados como **provisórios e aguardand
 | `file.signed_url_ttl_seconds` | 120 | Q-17 | Equipe técnica; aguardando decisão |
 | `file.orphan_reconcile_minutes` | 60 | BE-011/033/041, evidência/histórico/resultado | Equipe técnica; padrão operacional provisório para limpar upload sem associação após interrupção |
 | `recording.retention_days` | 30 | Q-11 | Jurídico/clínica; provisório |
-| `recording.delete_after_revocation_days` | — | Q-11 | Jurídico/responsável técnico; pendente P-03 |
-| `backup.revoked_content_rotation_days` | — | Q-11 | Jurídico/operações; pendente P-03 |
+| `recording.delete_after_revocation_days` | 7 em development/test | Q-11, decisão06/12/2026 | Usuário aprovou default técnico; jurídico/responsável técnico valida produção P-03 |
+| `backup.revoked_content_rotation_days` | 30 em development/test | Q-11, decisão06/12/2026 | Usuário aprovou default técnico; jurídico/operações valida produção P-03 |
 | `access.link_pre_hours` | 24 | Q-21 | Default provisório aprovado para implementação em24/11/2026; validação clínica pré-produção pendente P-06 |
 | `access.link_post_days` | 30 | Q-21 | Default provisório aprovado para implementação em24/11/2026; validação clínica pré-produção pendente P-06 |
 | `access.link_noshow_days` | 1 | Q-21 | Default provisório aprovado para implementação em24/11/2026; validação clínica pré-produção pendente P-06 |
@@ -186,3 +186,57 @@ BE-040: `EXAM_PENDING_RESULT_ALERT_DAYS` mapeia `exam.pending_result_alert_days`
 ### Mapeamento operacional FE-040/P-79
 
 `file.result_formats` → `FILE_RESULT_FORMATS`: CSV de MIME types; default `application/pdf,image/jpeg,image/png`, subconjunto não vazio validado por Zod. A API de contexto expõe os formatos efetivos e ManageFiles revalida após detectar o conteúdo. Não habilita tipos fora da V1. Decisor/status da tabela Arquivos permanecem inalterados; esta configuração técnica não resolve os limites definitivos P-09.
+
+
+## Teleconsulta — BE-045/P-81
+
+Defaults técnicos provisórios de desenvolvimento, configuráveis e aguardando medição/validação da clínica; P-10 permite a implementação. Limites derivados do DRS são preservados. As chaves são o contrato de política, exposto no pré-teste para o front.
+
+| Chave | Default | Origem / dono / estado |
+| --- | --- | --- |
+| `video.enabled` | true em development/test; false em staging/production | RF-025/P-10; equipe técnica, ativação explícita com rede configurada em ambiente implantado |
+| `video.ticket_ttl_seconds` | 60 | RN-010/P-81; equipe técnica, provisório |
+| `video.session_ttl_minutes` | 120 | RF-025/P-81; clínica/técnica, provisório |
+| `video.pretest_max_age_seconds` | 600 | RNF-025/P-81; equipe técnica, provisório |
+| `video.min_upload_mbps` | 2, mínimo2 | RNF-025; fonte DRS |
+| `video.min_download_mbps` | 2, mínimo2 | RNF-025; fonte DRS |
+| `video.reconnect_seconds` | 60, mínimo60 | RNF-008; fonte DRS |
+| `video.heartbeat_seconds` | 10 | RF-025/P-81; equipe técnica, provisório |
+| `video.revalidate_interval_ms` | 1000 | RN-010/P-81; equipe técnica, provisório, sem SLA produtivo presumido |
+| `video.signal_max_bytes` | 65536 | RNF-014/P-81; equipe técnica, provisório |
+| `video.signal_messages_per_second` | 30 | RNF-014/P-81; equipe técnica, provisório |
+| `video.signal_max_buffered_bytes` | 262144 | RNF-014/P-81; equipe técnica, provisório |
+| `video.probe_bytes` | 1048576 | RNF-025/P-10; equipe técnica, provisório; conteúdo sintético, sem mídia |
+| `video.probe_requests_per_minute` | 12 | RNF-025/P-81; equipe técnica, provisório |
+| `video.turn_credential_ttl_seconds` | 7200 | P-10/P-81; equipe técnica, provisório; cobre o prazo máximo da sessão |
+| `video.ice_urls` | [] em development/test | P-10; operação fornece STUN/TURN próprios; configuração obrigatória ao ativar vídeo em ambiente implantado |
+
+Ambiente: `VIDEO_ENABLED`, `VIDEO_TICKET_TTL_SECONDS`, `VIDEO_SESSION_TTL_MINUTES`, `VIDEO_PRETEST_MAX_AGE_SECONDS`, `VIDEO_MIN_UPLOAD_MBPS`, `VIDEO_MIN_DOWNLOAD_MBPS`, `VIDEO_RECONNECT_SECONDS`, `VIDEO_HEARTBEAT_SECONDS`, `VIDEO_REVALIDATE_INTERVAL_MS`, `VIDEO_SIGNAL_MAX_BYTES`, `VIDEO_SIGNAL_MESSAGES_PER_SECOND`, `VIDEO_SIGNAL_MAX_BUFFERED_BYTES`, `VIDEO_PROBE_BYTES`, `VIDEO_PROBE_REQUESTS_PER_MINUTE`, `VIDEO_TURN_CREDENTIAL_TTL_SECONDS`, `VIDEO_ICE_URLS` (JSON de URLs stun/stuns/turn/turns). `VIDEO_TURN_SECRET` é segredo de pelo menos32bytes, compartilhado apenas entre API/coturn e nunca enviado ao front. Zod valida a política e as relações entre TTLs. TURN com credenciais temporárias evita credenciais estáticas no navegador; validação jurídica e metas reais continuam P-03/P-04/P-07.
+
+## Gravação auxiliar — limites técnicos BE-053/P-84
+
+Todos configuráveis, aguardando decisão da equipe técnica/clínica; defaults de desenvolvimento, sem mudar P-03/P-09. Critérios/testes usam as chaves. `recording.retention_days`/`file.recording_max_mb`/`file.recording_max_minutes` continuam nas seções anteriores.
+
+| Chave | Default provisório | Origem / responsável |
+| --- | --- | --- |
+| `recording.container_max_buffer_mb` | 8 MiB | RF-027/RNF-014; equipe técnica; limitar elemento EBML incompleto em memória |
+| `recording.container_max_elements` | 2000000 | RF-027/RNF-014; equipe técnica; limite de trabalho do parser |
+| `recording.container_max_depth` | 32 | RF-027/RNF-014; equipe técnica; limite de aninhamento EBML |
+| `recording.duration_tolerance_seconds` | 2 s | RF-027; equipe técnica; tolerância entre timestamps declarados e duração inferida do container, sem ampliar file.recording_max_minutes |
+| `recording.upload_grace_minutes` | 10 min | RF-027/Q-12; clínica/técnica; envio após fechamento normal da sala, mantendo aceite e autorização atuais |
+
+Ambiente Zod: `RECORDING_RETENTION_DAYS`, `RECORDING_CONTAINER_MAX_BUFFER_MB`, `RECORDING_CONTAINER_MAX_ELEMENTS`, `RECORDING_CONTAINER_MAX_DEPTH`, `RECORDING_DURATION_TOLERANCE_SECONDS`, `RECORDING_UPLOAD_GRACE_MINUTES`. A duração real é inspecionada nos metadados/timecodes do container; nenhuma decodificação/transcodificação de áudio/vídeo no servidor. Sem arquivo completo em memória ou temporário em claro.
+
+## Expurgo auxiliar BE-054/P-85
+
+| Chave | Default dev/test | Origem/decisor | Ambiente |
+|---|---|---|---|
+| recording.delete_after_revocation_days | 7 | Q-11/P-03, usuário; jurídico valida produção | RECORDING_DELETE_AFTER_REVOCATION_DAYS |
+| backup.revoked_content_rotation_days | 30 | Q-11/P-03, usuário; operações/jurídico | BACKUP_REVOKED_CONTENT_ROTATION_DAYS |
+| recording.purge_enabled | true dev/test; false staging/produção | P-03/P-85, portão técnico | RECORDING_PURGE_ENABLED |
+| recording.purge_poll_seconds | 30 | BE-054, equipe técnica | RECORDING_PURGE_POLL_SECONDS |
+| recording.purge_lease_seconds | 300 | BE-054, equipe técnica | RECORDING_PURGE_LEASE_SECONDS |
+| recording.purge_retry_seconds | 60 | BE-054, equipe técnica | RECORDING_PURGE_RETRY_SECONDS |
+| recording.suppression_path | diretório irmão `<FILE_STORAGE_PATH>.suppression` dev/test | P-85, operações | RECORDING_SUPPRESSION_PATH |
+
+Prazos aprovados somente para desenvolvimento/testes; P-03 bloqueia habilitar expurgo em ambiente implantado. Chave BACKUP_FILE_KEY base64 de32bytes, distinta de FILE_ENCRYPTION_KEY; fallback HKDF somente dev/test. BACKUP_FILE_REPO_PATH recebe réplica e rotação; default dev/test `<FILE_STORAGE_PATH>.recording-backups`. Diretórios de supressão/backup não podem conter/estar dentro de FileStorage nem um dentro do outro. Dev/test não equivalem a réplica independente homologada P-07.

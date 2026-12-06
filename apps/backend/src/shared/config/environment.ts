@@ -1,3 +1,5 @@
+import { hkdfSync } from 'node:crypto'
+import { resolve, sep } from 'node:path'
 import { z } from 'zod'
 import { evolutionTextFields } from '../../application/ports/evolution-drafts'
 import { civilDate } from '../../domain/rules/patient-identity'
@@ -42,6 +44,45 @@ export const environmentSchema = z
         }
       })
       .default('America/Fortaleza'),
+    VIDEO_ENABLED: z.enum(['true', 'false']).optional(),
+    VIDEO_TICKET_TTL_SECONDS: integer(60, 5, 300),
+    VIDEO_SESSION_TTL_MINUTES: integer(120, 1, 720),
+    VIDEO_PRETEST_MAX_AGE_SECONDS: integer(600, 10, 3600),
+    VIDEO_MIN_UPLOAD_MBPS: integer(2, 2, 100000),
+    VIDEO_MIN_DOWNLOAD_MBPS: integer(2, 2, 100000),
+    VIDEO_RECONNECT_SECONDS: integer(60, 60, 600),
+    VIDEO_HEARTBEAT_SECONDS: integer(10, 1, 30),
+    VIDEO_REVALIDATE_INTERVAL_MS: integer(1000, 100, 10000),
+    VIDEO_SIGNAL_MAX_BYTES: integer(65536, 1024, 262144),
+    VIDEO_SIGNAL_MESSAGES_PER_SECOND: integer(30, 1, 1000),
+    VIDEO_SIGNAL_MAX_BUFFERED_BYTES: integer(262144, 65536, 1048576),
+    VIDEO_PROBE_BYTES: integer(1048576, 65536, 4194304),
+    VIDEO_PROBE_REQUESTS_PER_MINUTE: integer(12, 2, 120),
+    VIDEO_TURN_CREDENTIAL_TTL_SECONDS: integer(7200, 60, 86400),
+    VIDEO_ICE_URLS: requiredText
+      .transform((value): unknown => {
+        try {
+          return JSON.parse(value)
+        } catch {
+          return null
+        }
+      })
+      .pipe(
+        z
+          .array(
+            z
+              .string()
+              .max(300)
+              .regex(
+                /^(?:stun|stuns|turn|turns):(?:[a-zA-Z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::[0-9]{1,5})?(?:\?transport=(?:udp|tcp))?$/,
+              ),
+          )
+          .max(16),
+      )
+      .default([]),
+    VIDEO_TURN_SECRET: requiredText
+      .refine((value) => Buffer.byteLength(value) >= 32)
+      .optional(),
     SCHEDULE_MAX_WINDOW_DAYS: integer(93, 1, 366),
     AVAILABILITY_MAX_WINDOW_DAYS: integer(31, 1, 93),
     AVAILABILITY_LOOKAHEAD_DAYS: integer(30, 0, 93),
@@ -171,6 +212,27 @@ export const environmentSchema = z
       .default(['application/pdf', 'image/jpeg', 'image/png']),
     FILE_RECORDING_MAX_MB: integer(500, 1, 2048),
     FILE_RECORDING_MAX_MINUTES: integer(60, 1, 720),
+    RECORDING_PURGE_ENABLED: z.enum(['true', 'false']).optional(),
+    RECORDING_DELETE_AFTER_REVOCATION_DAYS: integer(7, 1, 365),
+    BACKUP_REVOKED_CONTENT_ROTATION_DAYS: integer(30, 1, 365),
+    RECORDING_PURGE_POLL_SECONDS: integer(30, 1, 3600),
+    RECORDING_PURGE_LEASE_SECONDS: integer(300, 30, 3600),
+    RECORDING_PURGE_RETRY_SECONDS: integer(60, 1, 3600),
+    RECORDING_SUPPRESSION_PATH: requiredText.optional(),
+    BACKUP_FILE_REPO_PATH: requiredText.optional(),
+    BACKUP_FILE_KEY: z
+      .base64()
+      .refine((value) => {
+        const key = Buffer.from(value, 'base64')
+        return key.length === 32 && key.toString('base64') === value
+      })
+      .optional(),
+    RECORDING_RETENTION_DAYS: integer(30, 1, 3650),
+    RECORDING_CONTAINER_MAX_BUFFER_MB: integer(8, 1, 64),
+    RECORDING_CONTAINER_MAX_ELEMENTS: integer(2000000, 1000, 10000000),
+    RECORDING_CONTAINER_MAX_DEPTH: integer(32, 4, 128),
+    RECORDING_DURATION_TOLERANCE_SECONDS: integer(2, 0, 30),
+    RECORDING_UPLOAD_GRACE_MINUTES: integer(10, 1, 120),
     FILE_MAX_PER_RECORD: integer(10, 1, 100),
     FILE_SIGNED_URL_TTL_SECONDS: integer(120, 1, 3600),
     FILE_ORPHAN_RECONCILE_MINUTES: integer(60, 5, 10080),
@@ -193,6 +255,49 @@ export const environmentSchema = z
         message: 'Configuração incompatível com o ambiente.',
       })
     const deployed = env.APP_ENV === 'staging' || env.APP_ENV === 'production'
+    const videoEnabled = env.VIDEO_ENABLED
+      ? env.VIDEO_ENABLED === 'true'
+      : !deployed
+    const hasTurn = env.VIDEO_ICE_URLS.some((url) => /^turns?:/.test(url))
+    if (deployed && videoEnabled) {
+      for (const field of [
+        'BACKUP_FILE_KEY',
+        'BACKUP_FILE_REPO_PATH',
+        'RECORDING_SUPPRESSION_PATH',
+      ] as const)
+        if (!env[field]) reject(field)
+    }
+    if (deployed && env.RECORDING_PURGE_ENABLED === 'true')
+      reject('RECORDING_PURGE_ENABLED')
+    if (
+      env.BACKUP_FILE_KEY &&
+      Buffer.from(env.BACKUP_FILE_KEY, 'base64').equals(env.FILE_ENCRYPTION_KEY)
+    )
+      reject('BACKUP_FILE_KEY')
+    const directories = [
+      env.FILE_STORAGE_PATH,
+      env.RECORDING_SUPPRESSION_PATH ?? `${env.FILE_STORAGE_PATH}.suppression`,
+      env.BACKUP_FILE_REPO_PATH ?? `${env.FILE_STORAGE_PATH}.recording-backups`,
+    ].map((p) => resolve(p))
+    if (
+      directories.some((a, i) =>
+        directories.some(
+          (b, j) => i !== j && (a === b || a.startsWith(`${b}${sep}`)),
+        ),
+      )
+    )
+      reject('RECORDING_SUPPRESSION_PATH')
+    if (hasTurn && !env.VIDEO_TURN_SECRET) reject('VIDEO_TURN_SECRET')
+    if (videoEnabled && deployed && !hasTurn) reject('VIDEO_ICE_URLS')
+    if (
+      env.VIDEO_TURN_CREDENTIAL_TTL_SECONDS <
+      env.VIDEO_SESSION_TTL_MINUTES * 60
+    )
+      reject('VIDEO_TURN_CREDENTIAL_TTL_SECONDS')
+    if (env.VIDEO_HEARTBEAT_SECONDS * 2 > env.VIDEO_RECONNECT_SECONDS)
+      reject('VIDEO_HEARTBEAT_SECONDS')
+    if (env.VIDEO_SIGNAL_MAX_BUFFERED_BYTES < env.VIDEO_SIGNAL_MAX_BYTES)
+      reject('VIDEO_SIGNAL_MAX_BUFFERED_BYTES')
     if (env.ENVIRONMENT_ID && !env.ENVIRONMENT_ID.startsWith(`${env.APP_ENV}-`))
       reject('ENVIRONMENT_ID')
     if (env.FRONTEND_ORIGIN && !env.CORS_ORIGINS.includes(env.FRONTEND_ORIGIN))
@@ -219,6 +324,25 @@ export const environmentSchema = z
       host: env.HOST,
       port: env.PORT,
       clinicTimeZone: env.CLINIC_TIME_ZONE,
+      video: {
+        enabled: env.VIDEO_ENABLED ? env.VIDEO_ENABLED === 'true' : !deployed,
+        ticketTtlSeconds: env.VIDEO_TICKET_TTL_SECONDS,
+        sessionTtlMinutes: env.VIDEO_SESSION_TTL_MINUTES,
+        pretestMaxAgeSeconds: env.VIDEO_PRETEST_MAX_AGE_SECONDS,
+        minUploadMbps: env.VIDEO_MIN_UPLOAD_MBPS,
+        minDownloadMbps: env.VIDEO_MIN_DOWNLOAD_MBPS,
+        reconnectSeconds: env.VIDEO_RECONNECT_SECONDS,
+        heartbeatSeconds: env.VIDEO_HEARTBEAT_SECONDS,
+        revalidateIntervalMs: env.VIDEO_REVALIDATE_INTERVAL_MS,
+        signalMaxBytes: env.VIDEO_SIGNAL_MAX_BYTES,
+        signalMessagesPerSecond: env.VIDEO_SIGNAL_MESSAGES_PER_SECOND,
+        signalMaxBufferedBytes: env.VIDEO_SIGNAL_MAX_BUFFERED_BYTES,
+        probeBytes: env.VIDEO_PROBE_BYTES,
+        probeRequestsPerMinute: env.VIDEO_PROBE_REQUESTS_PER_MINUTE,
+        turnCredentialTtlSeconds: env.VIDEO_TURN_CREDENTIAL_TTL_SECONDS,
+        iceUrls: env.VIDEO_ICE_URLS,
+        turnSecret: env.VIDEO_TURN_SECRET ?? null,
+      },
       scheduleMaxWindowDays: env.SCHEDULE_MAX_WINDOW_DAYS,
       availabilityMaxWindowDays: env.AVAILABILITY_MAX_WINDOW_DAYS,
       availabilityLookaheadDays: env.AVAILABILITY_LOOKAHEAD_DAYS,
@@ -295,6 +419,39 @@ export const environmentSchema = z
       fileResultFormats: env.FILE_RESULT_FORMATS,
       fileRecordingMaxMb: env.FILE_RECORDING_MAX_MB,
       fileRecordingMaxMinutes: env.FILE_RECORDING_MAX_MINUTES,
+      recordingPurge: {
+        enabled: !deployed && env.RECORDING_PURGE_ENABLED !== 'false',
+        deleteDays: env.RECORDING_DELETE_AFTER_REVOCATION_DAYS,
+        backupDays: env.BACKUP_REVOKED_CONTENT_ROTATION_DAYS,
+        pollSeconds: env.RECORDING_PURGE_POLL_SECONDS,
+        leaseSeconds: env.RECORDING_PURGE_LEASE_SECONDS,
+        retrySeconds: env.RECORDING_PURGE_RETRY_SECONDS,
+        suppressionPath:
+          env.RECORDING_SUPPRESSION_PATH ??
+          `${env.FILE_STORAGE_PATH}.suppression`,
+        backupPath:
+          env.BACKUP_FILE_REPO_PATH ??
+          `${env.FILE_STORAGE_PATH}.recording-backups`,
+        key: env.BACKUP_FILE_KEY
+          ? Buffer.from(env.BACKUP_FILE_KEY, 'base64')
+          : Buffer.from(
+              hkdfSync(
+                'sha256',
+                env.FILE_ENCRYPTION_KEY,
+                'vidaplena',
+                'recording-suppression-dev',
+                32,
+              ),
+            ),
+      },
+      recording: {
+        retentionDays: env.RECORDING_RETENTION_DAYS,
+        containerMaxBufferMb: env.RECORDING_CONTAINER_MAX_BUFFER_MB,
+        containerMaxElements: env.RECORDING_CONTAINER_MAX_ELEMENTS,
+        containerMaxDepth: env.RECORDING_CONTAINER_MAX_DEPTH,
+        durationToleranceSeconds: env.RECORDING_DURATION_TOLERANCE_SECONDS,
+        uploadGraceMinutes: env.RECORDING_UPLOAD_GRACE_MINUTES,
+      },
       fileMaxPerRecord: env.FILE_MAX_PER_RECORD,
       fileSignedUrlTtlSeconds: env.FILE_SIGNED_URL_TTL_SECONDS,
       fileOrphanReconcileMinutes: env.FILE_ORPHAN_RECONCILE_MINUTES,

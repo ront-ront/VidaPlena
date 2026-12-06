@@ -95,6 +95,11 @@ export class PrismaFileRepository implements FileRepository {
       where: {
         id,
         OR: [
+          { linkedResourceType: 'Recording', recording: { is: null } },
+          {
+            linkedResourceType: 'SharedSessionFile',
+            sharedSessionFile: { is: null },
+          },
           { linkedResourceType: 'ExamResult', examResult: { is: null } },
           { linkedResourceType: 'ConsentEvent', consentEvidence: { is: null } },
           {

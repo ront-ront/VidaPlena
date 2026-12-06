@@ -49,6 +49,11 @@ model User {
   uploadedFiles FileObject[]
   publishedConsentDocuments ConsentDocumentVersion[] @relation("ConsentPublisher")
   recordedConsentEvents ConsentEvent[] @relation("ConsentActor")
+  teleconsultConsents TeleconsultConsent[]
+  videoParticipants VideoParticipant[]
+  sharedSessionFiles SharedSessionFile[]
+  recordingConsents RecordingConsentEvent[]
+  recordings Recording[]
   submittedSubjectRequests DataSubjectRequest[] @relation("SubjectRequester")
   handledSubjectRequests DataSubjectRequest[] @relation("SubjectHandler")
   maintenanceWindows MaintenanceWindow[]
@@ -145,6 +150,9 @@ model PatientProfile {
   files FileObject[]
   consentEvents ConsentEvent[]
   subjectRequests DataSubjectRequest[]
+  teleconsultConsents TeleconsultConsent[]
+  recordingConsents RecordingConsentEvent[]
+  recordings Recording[]
 
   @@index([status])
   auditEvents AuditEvent[]
@@ -163,6 +171,8 @@ model GuardianLink {
   guardian       User           @relation(fields: [guardianUserId], references: [id], onDelete: Restrict)
   patient        PatientProfile @relation(fields: [patientId], references: [id], onDelete: Restrict)
   consentEvents ConsentEvent[]
+  teleconsultConsents TeleconsultConsent[]
+  recordingConsents RecordingConsentEvent[]
 
   @@index([guardianUserId, status])
   @@index([patientId])
@@ -211,6 +221,8 @@ model Session {
 
   @@index([userId, revokedAt])
   mfaVerifiedAt DateTime? @db.Timestamptz(3)
+  videoParticipants VideoParticipant[]
+  videoTickets VideoSessionTicket[]
 }
 
 model PasswordHistory {
@@ -323,6 +335,9 @@ model FileObject {
   consentEvidence ConsentEvent?
   importedHistory ImportedHistory?
   examResult ExamResult?
+  sharedSessionFile SharedSessionFile?
+  recordingDerivative RecordingDerivative?
+  recording Recording?
   @@index([ownerPatientId,createdAt])
   @@index([linkedResourceType,linkedResourceId,revokedAt])
 }
@@ -337,6 +352,8 @@ model ConsentDocumentVersion {
   publishedAt DateTime @default(now()) @db.Timestamptz(3)
   publisher User @relation("ConsentPublisher",fields:[publishedBy],references:[id],onDelete:Restrict)
   events ConsentEvent[]
+  teleconsultConsents TeleconsultConsent[]
+  recordingConsents RecordingConsentEvent[]
   @@unique([kind,version])
   @@index([kind,effectiveAt,publishedAt])
 }
@@ -448,6 +465,7 @@ model ProfessionalProfile {
   clinicalEncounters ClinicalEncounter[]
   importedHistoryChecks ImportedHistoryCheck[]
   clinicalDocuments ClinicalDocument[]
+  sessionFileIncorporations SessionFileIncorporation[]
   prescriptionAcknowledgements PrescriptionAllergyAcknowledgement[]
   clinicalDocumentVoids ClinicalDocumentVoid[]
   clinicalEvolutions ClinicalEvolution[]
@@ -598,6 +616,9 @@ model Appointment {
   checkIns CheckIn[]
   careLinks CareLink[]
   clinicalEncounter ClinicalEncounter?
+  teleconsultConsents TeleconsultConsent[]
+  teleconsultTerminationRequests TeleconsultTerminationRequest[]
+  videoSessions VideoSession[]
   absence Absence?
   importIdentity ImportIdentity?
   importRows ImportRow[]
@@ -913,6 +934,7 @@ model ClinicalRecord {
   retentionEvents ClinicalRetentionEvent[]
   examResults ExamResult[]
   timelineEntries ClinicalTimelineEntry[]
+  sessionFileIncorporations SessionFileIncorporation[]
 }
 model ClinicalEncounter {
   id String @id @default(uuid()) @db.Uuid
@@ -926,6 +948,7 @@ model ClinicalEncounter {
   documents ClinicalDocument[]
   evolution ClinicalEvolution?
   retentionEvent ClinicalRetentionEvent?
+  sessionFileIncorporations SessionFileIncorporation[]
   record ClinicalRecord @relation(fields:[recordId],references:[id],onDelete:Restrict)
   professional ProfessionalProfile @relation(fields:[professionalId],references:[id],onDelete:Restrict)
   @@index([recordId,status,startedAt,id])
@@ -1072,6 +1095,7 @@ model ClinicalRetentionEvent {
   encounterId String? @unique @db.Uuid
   examResultId String? @unique @db.Uuid
   clinicalDocumentId String? @unique @db.Uuid
+  sessionFileIncorporationId String? @unique @db.Uuid
   anchorAt DateTime @db.Timestamptz(3)
   retentionYears Int
   retainUntil DateTime @db.Timestamptz(3)
@@ -1080,6 +1104,7 @@ model ClinicalRetentionEvent {
   encounter ClinicalEncounter? @relation(fields:[encounterId],references:[id],onDelete:Restrict)
   examResult ExamResult? @relation(fields:[examResultId],references:[id],onDelete:Restrict)
   clinicalDocument ClinicalDocument? @relation(fields:[clinicalDocumentId],references:[id],onDelete:Restrict)
+  sessionFileIncorporation SessionFileIncorporation? @relation(fields:[sessionFileIncorporationId],references:[id],onDelete:Restrict)
   @@index([recordId,retainUntil])
 }
 
@@ -1268,4 +1293,203 @@ model PatientPublication {
   specialty Specialty? @relation(fields:[specialtyId],references:[id],onDelete:Restrict)
   @@index([patientId,occurredAt,id])
   @@index([resourceType,resourceId,visibilityKind])
+}
+
+
+model TeleconsultConsent {
+  id String @id @default(uuid()) @db.Uuid
+  sequence BigInt @unique @default(autoincrement())
+  appointmentId String @db.Uuid
+  appointmentVersion Int
+  patientId String @db.Uuid
+  actorUserId String @db.Uuid
+  guardianLinkId String? @db.Uuid
+  documentVersionId String @db.Uuid
+  action String
+  occurredAt DateTime @default(now()) @db.Timestamptz(3)
+  appointment Appointment @relation(fields:[appointmentId],references:[id],onDelete:Restrict)
+  patient PatientProfile @relation(fields:[patientId],references:[id],onDelete:Restrict)
+  actor User @relation(fields:[actorUserId],references:[id],onDelete:Restrict)
+  guardian GuardianLink? @relation(fields:[guardianLinkId],references:[id],onDelete:Restrict)
+  documentVersion ConsentDocumentVersion @relation(fields:[documentVersionId],references:[id],onDelete:Restrict)
+  terminationRequest TeleconsultTerminationRequest?
+  videoSessions VideoSession[]
+  @@index([appointmentId,sequence])
+  @@index([patientId,occurredAt])
+}
+
+model TeleconsultTerminationRequest {
+  id String @id @default(uuid()) @db.Uuid
+  consentEventId String @unique @db.Uuid
+  appointmentId String @db.Uuid
+  requestedAt DateTime @default(now()) @db.Timestamptz(3)
+  consentEvent TeleconsultConsent @relation(fields:[consentEventId],references:[id],onDelete:Restrict)
+  appointment Appointment @relation(fields:[appointmentId],references:[id],onDelete:Restrict)
+  @@index([appointmentId,requestedAt])
+}
+
+
+model VideoSession {
+  id String @id @default(uuid()) @db.Uuid
+  appointmentId String @db.Uuid
+  appointmentVersion Int
+  consentEventId String @db.Uuid
+  providerKind String @default("p2p_dev")
+  status String @default("waiting")
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  startedAt DateTime? @db.Timestamptz(3)
+  endedAt DateTime? @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  closedReason String?
+  appointment Appointment @relation(fields:[appointmentId],references:[id],onDelete:Restrict)
+  consentEvent TeleconsultConsent @relation(fields:[consentEventId],references:[id],onDelete:Restrict)
+  participants VideoParticipant[]
+  sharedFiles SharedSessionFile[]
+  recordingConsents RecordingConsentEvent[]
+  recordings Recording[]
+  @@index([appointmentId,createdAt])
+  @@index([status,expiresAt])
+  deletionJobs RecordingDeletionJob[]
+}
+
+model VideoParticipant {
+  id String @id @default(uuid()) @db.Uuid
+  sessionId String @db.Uuid
+  userId String @db.Uuid
+  authSessionId String? @db.Uuid
+  role String
+  connectionState String @default("pending")
+  connectionId String? @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  joinedAt DateTime? @db.Timestamptz(3)
+  lastSeenAt DateTime? @db.Timestamptz(3)
+  leftAt DateTime? @db.Timestamptz(3)
+  reconnectUntil DateTime? @db.Timestamptz(3)
+  session VideoSession @relation(fields:[sessionId],references:[id],onDelete:Restrict)
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  authSession Session? @relation(fields:[authSessionId],references:[id],onDelete:Restrict)
+  tickets VideoSessionTicket[]
+  @@unique([sessionId,userId])
+  @@index([sessionId,role,leftAt])
+}
+
+model VideoSessionTicket {
+  hash String @id
+  participantId String @db.Uuid
+  authSessionId String @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  consumedAt DateTime? @db.Timestamptz(3)
+  participant VideoParticipant @relation(fields:[participantId],references:[id],onDelete:Restrict)
+  authSession Session @relation(fields:[authSessionId],references:[id],onDelete:Restrict)
+  @@index([expiresAt,consumedAt])
+}
+
+model SharedSessionFile {
+  id String @id @db.Uuid
+  sessionId String @db.Uuid
+  fileId String @unique @db.Uuid
+  uploadedBy String @db.Uuid
+  sharedAt DateTime @db.Timestamptz(3)
+  visibility String @default("participants")
+  revokedAt DateTime? @db.Timestamptz(3)
+  session VideoSession @relation(fields:[sessionId],references:[id],onDelete:Restrict)
+  file FileObject @relation(fields:[fileId],references:[id],onDelete:Restrict)
+  uploader User @relation(fields:[uploadedBy],references:[id],onDelete:Restrict)
+  incorporation SessionFileIncorporation?
+  @@index([sessionId,sharedAt,id])
+}
+
+model SessionFileIncorporation {
+  id String @id @default(uuid()) @db.Uuid
+  sharedFileId String @unique @db.Uuid
+  recordId String @db.Uuid
+  encounterId String @db.Uuid
+  incorporatedByProfessionalId String @db.Uuid
+  reasonEncrypted String
+  incorporatedAt DateTime @db.Timestamptz(3)
+  sharedFile SharedSessionFile @relation(fields:[sharedFileId],references:[id],onDelete:Restrict)
+  record ClinicalRecord @relation(fields:[recordId],references:[id],onDelete:Restrict)
+  encounter ClinicalEncounter @relation(fields:[encounterId],references:[id],onDelete:Restrict)
+  professional ProfessionalProfile @relation(fields:[incorporatedByProfessionalId],references:[id],onDelete:Restrict)
+  retentionEvent ClinicalRetentionEvent?
+  @@index([recordId,incorporatedAt,id])
+}
+
+model RecordingConsentEvent {
+  id String @id @default(uuid()) @db.Uuid
+  sequence BigInt @unique @default(autoincrement())
+  sessionId String @db.Uuid
+  patientId String @db.Uuid
+  actorId String @db.Uuid
+  guardianLinkId String? @db.Uuid
+  documentVersionId String @db.Uuid
+  kind String
+  at DateTime @db.Timestamptz(3)
+  session VideoSession @relation(fields:[sessionId],references:[id],onDelete:Restrict)
+  patient PatientProfile @relation(fields:[patientId],references:[id],onDelete:Restrict)
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  guardian GuardianLink? @relation(fields:[guardianLinkId],references:[id],onDelete:Restrict)
+  documentVersion ConsentDocumentVersion @relation(fields:[documentVersionId],references:[id],onDelete:Restrict)
+  recordings Recording[]
+  @@index([sessionId,sequence])
+  @@index([patientId,at])
+  deletionJob RecordingDeletionJob?
+}
+
+model Recording {
+  id String @id @db.Uuid
+  sessionId String @db.Uuid
+  patientId String @db.Uuid
+  consentEventId String @db.Uuid
+  fileId String? @unique @db.Uuid
+  createdBy String @db.Uuid
+  startedAt DateTime @db.Timestamptz(3)
+  stoppedAt DateTime @db.Timestamptz(3)
+  receivedAt DateTime @db.Timestamptz(3)
+  durationMs Int
+  status String @default("stopped")
+  retentionUntil DateTime @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  deletedAt DateTime? @db.Timestamptz(3)
+  session VideoSession @relation(fields:[sessionId],references:[id],onDelete:Restrict)
+  patient PatientProfile @relation(fields:[patientId],references:[id],onDelete:Restrict)
+  consentEvent RecordingConsentEvent @relation(fields:[consentEventId],references:[id],onDelete:Restrict)
+  file FileObject? @relation(fields:[fileId],references:[id],onDelete:Restrict)
+  creator User @relation(fields:[createdBy],references:[id],onDelete:Restrict)
+  @@index([sessionId,receivedAt,id])
+  @@index([status,retentionUntil])
+  deletionJobId String? @db.Uuid
+  deletionJob RecordingDeletionJob? @relation(fields:[deletionJobId],references:[id],onDelete:Restrict)
+  derivatives RecordingDerivative[]
+}
+
+model RecordingDeletionJob {
+  id String @id @default(uuid()) @db.Uuid
+  sessionId String @db.Uuid
+  consentEventId String? @unique @db.Uuid
+  reason String
+  requestedAt DateTime @db.Timestamptz(3)
+  dueAt DateTime @db.Timestamptz(3)
+  backupDueAt DateTime @db.Timestamptz(3)
+  state String @default("queued")
+  nextAttemptAt DateTime @db.Timestamptz(3)
+  leaseUntil DateTime? @db.Timestamptz(3)
+  leaseToken String? @db.Uuid
+  attempts Int @default(0)
+  localDeletedAt DateTime? @db.Timestamptz(3)
+  completedAt DateTime? @db.Timestamptz(3)
+  failureCode String?
+  session VideoSession @relation(fields:[sessionId],references:[id],onDelete:Restrict)
+  consentEvent RecordingConsentEvent? @relation(fields:[consentEventId],references:[id],onDelete:Restrict)
+  recordings Recording[]
+  @@index([state,nextAttemptAt,leaseUntil])
+}
+
+model RecordingDerivative {
+  id String @id @default(uuid()) @db.Uuid
+  recordingId String @db.Uuid
+  fileId String @unique @db.Uuid
+  recording Recording @relation(fields:[recordingId],references:[id],onDelete:Restrict)
+  file FileObject @relation(fields:[fileId],references:[id],onDelete:Restrict)
 }

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { consentDocumentKinds } from '../../../../application/ports/consent'
 import { idSchema } from './m0'
 
 export const patientInput = z.object({
@@ -26,7 +27,7 @@ export const revokeConsentBody = z.object({
   reason: z.string().max(500).optional(),
 })
 export const publishConsentDocumentBody = z.object({
-  kind: z.literal('data'),
+  kind: z.enum(consentDocumentKinds),
   version: z.string().trim().min(1).max(50),
   bodyReference: z.string().trim().min(1).max(200_000),
   effectiveAt: z.iso

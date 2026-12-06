@@ -9,7 +9,7 @@ import { createPrismaClient } from '../../src/infrastructure/persistence/prisma/
 import { JwtAccessTokens } from '../../src/infrastructure/security/access-tokens'
 import { loadConfig } from '../../src/shared/config/environment'
 
-export async function createM1Database() {
+export async function createM1Database(overrides: Record<string, string> = {}) {
   const base = process.env.TEST_DATABASE_URL
   if (!base || !new URL(base).pathname.endsWith('_test'))
     throw new Error('Use TEST_DATABASE_URL de banco isolado _test.')
@@ -19,8 +19,6 @@ export async function createM1Database() {
   url.pathname = `/${databaseName}`
   const directory = await mkdtemp(join(tmpdir(), 'vida-m1-'))
   const config = loadConfig({
-    APP_ENV: 'test',
-    DATABASE_URL: url.toString(),
     CORS_ORIGINS: 'http://localhost:3000',
     JWT_SECRET: randomBytes(32).toString('hex'),
     FILE_ENCRYPTION_KEY: randomBytes(32).toString('base64'),
@@ -29,6 +27,9 @@ export async function createM1Database() {
     NOTIFICATION_POLL_SECONDS: '3600',
     WAITLIST_POLL_SECONDS: '3600',
     REMINDER_POLL_SECONDS: '3600',
+    ...overrides,
+    APP_ENV: 'test',
+    DATABASE_URL: url.toString(),
   })
   const db = createPrismaClient(config.databaseUrl)
   let created = false

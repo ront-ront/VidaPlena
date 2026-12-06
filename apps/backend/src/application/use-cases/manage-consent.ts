@@ -1,7 +1,11 @@
 import type { Principal } from '../../domain/rules/access'
 import { ApplicationError } from '../errors/application-error'
 import type { AuditContext } from '../ports/audit-writer'
-import type { ConsentAction, ConsentStore } from '../ports/consent'
+import type {
+  ConsentAction,
+  ConsentDocumentKind,
+  ConsentStore,
+} from '../ports/consent'
 import type { OpaqueTokens, Passwords } from '../ports/passwords'
 import type { PatientRegistrationStore } from '../ports/patient-registration'
 import type { PreparePatientRegistration } from './prepare-patient-registration'
@@ -22,7 +26,12 @@ export class ManageConsent {
 
   publish(
     actorId: string,
-    input: { version: string; bodyReference: string; effectiveAt: Date },
+    input: {
+      kind?: ConsentDocumentKind
+      version: string
+      bodyReference: string
+      effectiveAt: Date
+    },
     context: AuditContext,
   ) {
     return this.consents.publish({
