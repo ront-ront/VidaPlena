@@ -19,6 +19,7 @@ import {
   type TeleconsultTerms,
   teleconsultations,
 } from '@/services/teleconsultations'
+import { type VideoRole, videoSessions } from '@/services/video-sessions'
 import { DeviceCheck } from './device-check'
 import { type PreparedVideoEntry, useVideoEntry } from './video-entry-provider'
 
@@ -53,7 +54,7 @@ export function PreparationPage({
 }
 function Preparation({
   appointmentId,
-  canConsent,
+  canConsent: patientRoleAvailable,
   onEnter,
 }: {
   appointmentId: string
@@ -63,12 +64,17 @@ function Preparation({
   const handoff = useVideoEntry(),
     router = useRouter()
   const [terms, setTerms] = useState<TeleconsultTerms | null>(null),
+    [participantRole, setParticipantRole] = useState<VideoRole | null>(null),
     [loading, setLoading] = useState(true),
     [reload, setReload] = useState(0),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [accepted, setAccepted] = useState(false),
     [check, setCheck] = useState<DeviceCheckResult | null>(null)
+  const canConsent =
+    participantRole === null
+      ? patientRoleAvailable
+      : participantRole === 'patient'
   const returnTo = canConsent ? '/minhas-consultas' : '/clinico/agenda'
   const gate = useRef(false),
     generation = useRef(0)
@@ -80,10 +86,15 @@ function Preparation({
     setLoading(true)
     setError('')
     setAccepted(false)
-    teleconsultations
-      .terms(appointmentId, controller.signal)
-      .then((value) => {
-        if (current === generation.current) setTerms(value)
+    Promise.all([
+      teleconsultations.terms(appointmentId, controller.signal),
+      videoSessions.role(appointmentId, controller.signal),
+    ])
+      .then(([value, role]) => {
+        if (current === generation.current) {
+          setTerms(value)
+          setParticipantRole(role)
+        }
       })
       .catch((cause) => {
         if (current === generation.current)
@@ -238,10 +249,19 @@ function Preparation({
                 </>
               )}
               {!canConsent && terms.teleconsultConsentStatus !== 'accepted' && (
-                <p role="status" className="text-sm">
-                  O paciente ou responsável legal precisa registrar o aceite na
-                  própria conta antes de entrar na chamada.
-                </p>
+                <div className="space-y-3">
+                  <p role="status" className="text-sm">
+                    O paciente ou responsável legal precisa registrar o aceite
+                    na própria conta antes de entrar na chamada.
+                  </p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setReload((value) => value + 1)}
+                  >
+                    Verificar aceite do paciente
+                  </Button>
+                </div>
               )}
               {refused && (
                 <p
@@ -269,29 +289,27 @@ function Preparation({
                 title="Preparo concluído"
                 description="Consentimento registrado e dispositivos verificados."
               />
-              {canConsent && (
-                <Button
-                  type="button"
-                  onClick={() => {
-                    if (
-                      !check ||
-                      !currentDeviceCheck(check) ||
-                      !terms ||
-                      terms.teleconsultConsentStatus !== 'accepted'
-                    )
-                      return
-                    const value = {
-                      check,
-                      termVersion: terms.teleconsultTerm.version,
-                    }
-                    handoff.save(value)
-                    if (onEnter) onEnter(value)
-                    else router.push(`/teleconsultas/${appointmentId}/sala`)
-                  }}
-                >
-                  Entrar na chamada
-                </Button>
-              )}
+              <Button
+                type="button"
+                onClick={() => {
+                  if (
+                    !check ||
+                    !currentDeviceCheck(check) ||
+                    !terms ||
+                    terms.teleconsultConsentStatus !== 'accepted'
+                  )
+                    return
+                  const value = {
+                    check,
+                    termVersion: terms.teleconsultTerm.version,
+                  }
+                  handoff.save(value)
+                  if (onEnter) onEnter(value)
+                  else router.push(`/teleconsultas/${appointmentId}/sala`)
+                }}
+              >
+                Entrar na chamada
+              </Button>
             </div>
           )}
         </>

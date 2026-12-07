@@ -33,6 +33,8 @@ export type VideoSnapshot = {
   camera: boolean
   reconnectUntil: number | null
   endPending: boolean
+  clinicalPatientId: string | null
+  audioPriority: boolean
 }
 export const initialVideoSnapshot = (): VideoSnapshot => ({
   phase: 'joining',
@@ -45,6 +47,8 @@ export const initialVideoSnapshot = (): VideoSnapshot => ({
   camera: true,
   reconnectUntil: null,
   endPending: false,
+  clinicalPatientId: null,
+  audioPriority: false,
 })
 export interface VideoSessionProvider {
   start(check: DeviceCheckResult, termVersion: string): Promise<void>
@@ -141,7 +145,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
     for (const track of this.local?.getTracks() ?? []) track.stop()
     for (const track of this.state.remote?.getTracks() ?? []) track.stop()
     this.local = null
-    this.update({ local: null, remote: null })
+    this.update({ local: null, remote: null, audioPriority: false })
   }
   private terminal(phase: 'ended' | 'error', message: string) {
     this.closed = true
@@ -278,6 +282,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
     this.lastSent = 0
     this.update({
       sessionId: grant.sessionId,
+      clinicalPatientId: grant.clinicalContext?.patientId ?? null,
       phase: grant.status === 'waiting' ? 'waiting' : 'connecting',
       message:
         grant.status === 'waiting'
@@ -331,6 +336,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
           reconnectUntil: null,
         })
         this.send('connection-state', { state: 'connected' })
+        void this.sampleQuality(epoch)
       } else if (['failed', 'disconnected'].includes(pc.connectionState))
         this.recover()
     }
@@ -346,6 +352,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
     )
     this.watchdog = setInterval(() => {
       void this.watch(epoch)
+      void this.sampleQuality(epoch)
     }, grant.policy.heartbeatSeconds * 1000)
   }
   private openSocket(grant: VideoGrant, epoch: number) {
@@ -614,6 +621,35 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
       this.recover()
   }
   private watchController: AbortController | null = null
+  private async sampleQuality(epoch: number) {
+    const pc = this.pc,
+      grant = this.grant
+    if (!pc || !grant || pc.connectionState !== 'connected') return
+    try {
+      const report = await pc.getStats()
+      if (!this.active(epoch) || this.pc !== pc) return
+      const rates: number[] = []
+      report.forEach((item) => {
+        if (
+          item.type === 'candidate-pair' &&
+          item.state === 'succeeded' &&
+          item.nominated &&
+          typeof item.availableOutgoingBitrate === 'number' &&
+          Number.isFinite(item.availableOutgoingBitrate) &&
+          item.availableOutgoingBitrate >= 0
+        )
+          rates.push(item.availableOutgoingBitrate)
+      })
+      if (!rates.length) return
+      const audioPriority =
+        Math.min(...rates) < grant.policy.minUploadMbps * 1000000
+      for (const track of this.local?.getVideoTracks() ?? [])
+        track.enabled = this.state.camera && !audioPriority
+      this.update({ audioPriority })
+    } catch {
+      // Optional native estimate: never invent a metric or interrupt audio.
+    }
+  }
   private watching = false
   private async watch(epoch: number) {
     if (this.watching || !this.active(epoch) || !this.grant) return
@@ -732,7 +768,8 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
   }
   toggleCamera() {
     const enabled = !this.state.camera
-    for (const t of this.local?.getVideoTracks() ?? []) t.enabled = enabled
+    for (const t of this.local?.getVideoTracks() ?? [])
+      t.enabled = enabled && !this.state.audioPriority
     this.update({ camera: enabled })
   }
   async leave(reason: VideoEndReason = 'user_left') {

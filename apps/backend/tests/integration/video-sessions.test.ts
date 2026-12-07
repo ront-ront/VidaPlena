@@ -197,6 +197,18 @@ test('BE-045: pré-teste autorizado sem aceite; consentimento e capacidades bloq
   const grant = await create(v, v.patient).expect(201)
   assert.equal(videoSessionCreatedResponse.safeParse(grant.body).success, true)
   assert.equal(grant.body.status, 'waiting')
+  assert.equal(grant.body.clinicalContext, null)
+  const professionalGrant = await create(v, f.professionalAccounts[0]).expect(
+    201,
+  )
+  assert.deepEqual(professionalGrant.body.clinicalContext, {
+    patientId: v.patient.patientId,
+  })
+  const professionalPreflight = await request(f.app)
+    .get(`${v.base}/preflight`)
+    .set('Authorization', f.professionalAccounts[0].token)
+    .expect(200)
+  assert.equal(professionalPreflight.body.role, 'professional')
   await publish('video-2')
   await create(v, v.patient).expect(409)
   await request(f.app)

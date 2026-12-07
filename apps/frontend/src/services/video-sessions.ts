@@ -17,23 +17,28 @@ export const videoSummarySchema = z.object({
   participants: z.array(videoMemberSchema),
   policy: videoPolicySchema,
 })
-export const videoGrantSchema = z.object({
-  sessionId: z.uuid(),
-  participantId: z.uuid(),
-  role: z.enum(['patient', 'professional']),
-  status: z.enum(['waiting', 'active', 'reconnecting', 'ended']),
-  wsTicket: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-  expiresAt: z.iso.datetime(),
-  ticketExpiresAt: z.iso.datetime(),
-  iceServers: z.array(
-    z.object({
-      urls: z.array(z.string()),
-      username: z.string().optional(),
-      credential: z.string().optional(),
-    }),
-  ),
-  policy: videoPolicySchema,
-})
+export const videoGrantSchema = z
+  .object({
+    sessionId: z.uuid(),
+    participantId: z.uuid(),
+    role: z.enum(['patient', 'professional']),
+    status: z.enum(['waiting', 'active', 'reconnecting', 'ended']),
+    clinicalContext: z.object({ patientId: z.uuid() }).nullable(),
+    wsTicket: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    expiresAt: z.iso.datetime(),
+    ticketExpiresAt: z.iso.datetime(),
+    iceServers: z.array(
+      z.object({
+        urls: z.array(z.string()),
+        username: z.string().optional(),
+        credential: z.string().optional(),
+      }),
+    ),
+    policy: videoPolicySchema,
+  })
+  .refine(
+    (value) => (value.role === 'professional') === !!value.clinicalContext,
+  )
 export type VideoGrant = z.infer<typeof videoGrantSchema>
 export type VideoSummary = z.infer<typeof videoSummarySchema>
 export type VideoRole = VideoGrant['role']
@@ -60,6 +65,21 @@ function parse<T>(schema: z.ZodType<T>, value: unknown): T {
 const path = (id: string): `/v1/${string}` =>
   `/v1/teleconsultations/${z.uuid().parse(id)}/sessions`
 export const videoSessions = {
+  async role(id: string, signal?: AbortSignal) {
+    const result = parse(
+      z.object({
+        appointmentId: z.uuid(),
+        role: z.enum(['patient', 'professional']),
+      }),
+      await apiClient.request(
+        `/v1/teleconsultations/${z.uuid().parse(id)}/preflight`,
+        { signal },
+      ),
+    )
+    if (result.appointmentId !== id)
+      throw new ApiError(502, 'SERVICE_UNAVAILABLE')
+    return result.role
+  },
   async create(id: string, check: DeviceCheckResult, signal?: AbortSignal) {
     const { camera, microphone, downloadMbps, uploadMbps, testedAt } = check
     return parse(

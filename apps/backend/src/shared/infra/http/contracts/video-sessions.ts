@@ -91,6 +91,7 @@ export const videoSessionCreatedResponse = z.object({
   sessionId: idSchema,
   participantId: idSchema,
   role: z.enum(['patient', 'professional']),
+  clinicalContext: z.object({ patientId: idSchema }).nullable(),
   status: z.enum(['waiting', 'active', 'reconnecting', 'ended']),
   wsTicket: z.string(),
   expiresAt: z.iso.datetime(),
@@ -122,5 +123,6 @@ export const videoSessionResponse = z.object({
 })
 export const videoPreflightResponse = z.object({
   appointmentId: idSchema,
+  role: z.enum(['patient', 'professional']),
   policy: videoPolicyResponse,
 })

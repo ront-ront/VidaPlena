@@ -1,6 +1,12 @@
 import { expect, type Page, type WebSocketRoute } from '@playwright/test'
 import { videoId, videoPolicy } from './teleconsultation-api'
-export async function setupVideoWire(page: Page, policy = videoPolicy) {
+export async function setupVideoWire(
+  page: Page,
+  policy = videoPolicy,
+  ownRole: 'patient' | 'professional' = 'patient',
+) {
+  const selfId = videoId(ownRole === 'patient' ? 30 : 31),
+    peerId = videoId(ownRole === 'patient' ? 31 : 30)
   const sockets: WebSocketRoute[] = [],
     sent: Array<Record<string, unknown>> = [],
     tickets: string[] = []
@@ -21,12 +27,14 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
       {
         participantId: videoId(30),
         role: 'patient',
-        connectionState: 'connected',
+        connectionState:
+          ownRole === 'patient' || active ? 'connected' : 'pending',
       },
       {
         participantId: videoId(31),
         role: 'professional',
-        connectionState: active ? 'connected' : 'pending',
+        connectionState:
+          ownRole === 'professional' || active ? 'connected' : 'pending',
       },
     ],
     policy,
@@ -47,7 +55,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
         JSON.stringify({
           type: 'join',
           sessionId: videoId(40),
-          participantId: videoId(30),
+          participantId: selfId,
           seq: 0,
           at: new Date().toISOString(),
           payload: summary(active),
@@ -56,6 +64,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
     },
   )
   return {
+    ownRole,
     sockets,
     sent,
     tickets,
@@ -65,7 +74,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
         JSON.stringify({
           type: 'join',
           sessionId: videoId(40),
-          participantId: videoId(30),
+          participantId: selfId,
           seq: 0,
           at: new Date().toISOString(),
           payload: summary(true),
@@ -77,7 +86,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
         JSON.stringify({
           type,
           sessionId: videoId(40),
-          participantId: videoId(31),
+          participantId: peerId,
           seq: ++remoteSeq,
           at: new Date().toISOString(),
           payload,
@@ -89,7 +98,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
         JSON.stringify({
           type: 'leave',
           sessionId: videoId(40),
-          participantId: videoId(30),
+          participantId: selfId,
           seq: 0,
           at: new Date().toISOString(),
           payload: { reason },
@@ -101,7 +110,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
         JSON.stringify({
           type: 'join',
           sessionId: videoId(999),
-          participantId: videoId(30),
+          participantId: selfId,
           seq: 0,
           payload: summary(active),
         }),
@@ -114,7 +123,7 @@ export async function setupVideoWire(page: Page, policy = videoPolicy) {
 }
 const peerBindings = new WeakSet<Page>()
 /** Native remote peer; only signaling is mocked. Real SDP/ICE/DTLS/RTP run in the browser. */
-export async function connectNativeProfessional(
+export async function connectNativePeer(
   page: Page,
   wire: Awaited<ReturnType<typeof setupVideoWire>>,
 ) {
@@ -134,7 +143,6 @@ export async function connectNativeProfessional(
       ).__vpPeerReceive(value)
     }, message)
   })
-  wire.activate()
   await page.evaluate(async () => {
     const exposed = window as typeof window & {
       __vpPeerSend: (m: { type: string; payload: unknown }) => Promise<void>
@@ -170,12 +178,19 @@ export async function connectNativeProfessional(
     let chain = Promise.resolve()
     exposed.__vpPeerReceive = (value) => {
       chain = chain.then(async () => {
-        if (value.type === 'answer') {
+        if (value.type === 'answer' || value.type === 'offer') {
           await pc.setRemoteDescription(
             value.payload as RTCSessionDescriptionInit,
           )
           for (const candidate of candidates.splice(0))
             await pc.addIceCandidate(candidate)
+          if (value.type === 'offer') {
+            await pc.setLocalDescription(await pc.createAnswer())
+            await exposed.__vpPeerSend({
+              type: 'answer',
+              payload: { type: 'answer', sdp: pc.localDescription?.sdp },
+            })
+          }
         }
         if (value.type === 'ice-candidate') {
           if (pc.remoteDescription)
@@ -185,11 +200,15 @@ export async function connectNativeProfessional(
       })
     }
     pc.onicecandidate = (event) => {
-      if (event.candidate)
+      if (event.candidate) {
+        const candidate = event.candidate.toJSON()
+        if (candidate.usernameFragment === null)
+          delete candidate.usernameFragment
         void exposed.__vpPeerSend({
           type: 'ice-candidate',
-          payload: event.candidate.toJSON(),
+          payload: candidate,
         })
+      }
     }
     exposed.__vpStopPeer = () => {
       clearInterval(frame)
@@ -198,10 +217,20 @@ export async function connectNativeProfessional(
       oscillator.stop()
       void audio.close()
     }
-    await pc.setLocalDescription(await pc.createOffer())
-    await exposed.__vpPeerSend({
-      type: 'offer',
-      payload: { type: 'offer', sdp: pc.localDescription?.sdp },
-    })
   })
+  wire.activate()
+  if (wire.ownRole === 'patient')
+    await page.evaluate(async () => {
+      const exposed = window as typeof window & {
+        __vpPeer: RTCPeerConnection
+        __vpPeerSend: (m: { type: string; payload: unknown }) => Promise<void>
+      }
+      const pc = exposed.__vpPeer
+      await pc.setLocalDescription(await pc.createOffer())
+      await exposed.__vpPeerSend({
+        type: 'offer',
+        payload: { type: 'offer', sdp: pc.localDescription?.sdp },
+      })
+    })
 }
+export const connectNativeProfessional = connectNativePeer

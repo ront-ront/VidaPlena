@@ -1,9 +1,9 @@
-import { PatientVideoRoomPage } from '@/components/teleconsultations/patient-video-room'
+import { TeleconsultationRoomPage } from '@/components/teleconsultations/teleconsultation-room'
 export default async function Page({
   params,
 }: {
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  return <PatientVideoRoomPage appointmentId={id} />
+  return <TeleconsultationRoomPage appointmentId={id} />
 }

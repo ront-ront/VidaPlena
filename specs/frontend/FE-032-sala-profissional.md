@@ -2,8 +2,8 @@
 
 - **Software:** front
 - **Milestone:** M3 Teleconsulta
-- **Status:** pendente
-- **Depende de:** FE-021, FE-030, BE-045
+- **Status:** implementada/verificada localmente; qualidade e produtos/versões RNF-023 aguardam homologação
+- **Depende de:** FE-021, FE-022, FE-030, FE-031, BE-045
 - **Requisitos cobertos:** RF-025, RN-007, RNF-011, RNF-023
 
 ## 1. Objetivo
@@ -19,17 +19,21 @@ Ler DRS §3.4.2, RN-007, Design System §§18/32, shared/access-policy.md, share
 Layout proposto Q-14: vídeo com self-view/controle lateral e painel FE-021 com identificação, alertas e timeline; em tablet painéis alternam sem perder chamada. Entrada exige profissional da consulta e vínculo clínico ativo; a API revalida leitura do prontuário, grava auditoria com linkId. Sinalização segue VideoSessionProvider; nunca registrar SDP/ICE em UI de auditoria. Estados de paciente aguardando, conexão instável, áudio prioritário, painel negado, expiração e encerramento. Qualidade RNF-011 é alvo mensurado BE-052.
 
 ## 5. Critérios de aceite
-- [ ] Dado profissional de outra consulta, quando entrar, então 403 e nenhuma mídia clínica.
-- [ ] Dado vínculo expirado mas sessão ativa, quando abrir prontuário, então API nega leitura.
-- [ ] Dado painel clínico negado, quando chamada continuar, então dado anterior não permanece.
-- [ ] Dada perda de banda, quando adaptar, então áudio é priorizado e estado aparece.
-- [ ] Dado dispositivo móvel/tablet, quando alternar painéis, então chamada permanece.
+- [x] Dado profissional de outra consulta, quando entrar, então 403 e nenhuma mídia clínica.
+- [x] Dado vínculo expirado mas sessão ativa, quando abrir prontuário, então API nega leitura.
+- [x] Dado painel clínico negado, quando chamada continuar, então dado anterior não permanece.
+- [x] Dada perda de banda, quando adaptar, então áudio é priorizado e estado aparece.
+- [x] Dado dispositivo móvel/tablet, quando alternar painéis, então chamada permanece.
 
 ## 6. Testes esperados
 Isolamento de sessão/vínculo, estados, adaptação, responsividade e navegadores RNF-023; lint.
 
 ## 7. Definition of Done
-- [ ] Sem duplicar editor FE-022; testes/lint passam, sem tsc.
+- [x] Sem duplicar editor FE-022; testes/lint passam, sem tsc.
 
 ## 8. Suposições e pontos em aberto
 Campos entre especialidades P-06; conectividade P-10.
+
+Verificação local em06/12/2026:8/8 Firefox iniciais, depois regressão M3 com97/99 casos (33 por engine), seguida por9/9 entradas/aceite com rotas preparadas,9/9 repetições de cleanup com tracks nativas e3/3 negativas clínicas durante RTC conectado. Os dois casos da rodada global foram exercitados novamente; não alegar rodada única99/99. Inclui papel por consulta em conta multiperfil, negação antes da mídia, painel removido em404, editor FE-022/rascunho preservado ao alternar820px e áudio mantido sob baixa banda sem religar câmera manual.14/14 probes/WS backend com contexto autorizado,13/13 HTTP/probe e lint235 frontend/408 fontes backend aprovados. Screenshot820px inspecionado.
+
+API/sinalização UI são simuladas; peer RTC e tracks são nativos/sintéticos. Auditoria/vínculo/terceiros são exercitados separadamente na API real isolada e dependências M2. RNF-011 ainda exige medição BE-052; RNF-023 exige produtos/versões reais. A estimativa getStats é opcional, sem afirmar SLA/compatibilidade de produção. P-88 e ledger registram decisão e limites.

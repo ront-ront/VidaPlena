@@ -143,8 +143,8 @@ export class ManageVideoSessions {
   preflight(actor: Principal, appointmentId: string) {
     this.enabled()
     return this.store.transaction({ appointmentId }, actor, async (tx) => {
-      this.authority(tx)
-      return { appointmentId, policy: this.publicPolicy() }
+      const { role } = this.authority(tx)
+      return { appointmentId, role, policy: this.publicPolicy() }
     })
   }
   async create(
@@ -244,6 +244,10 @@ export class ManageVideoSessions {
           status: room.status,
           participantId: participant.id,
           role: participant.role,
+          clinicalContext:
+            participant.role === 'professional'
+              ? { patientId: authority.appointment.patientId }
+              : null,
           wsTicket: raw,
           expiresAt: room.expiresAt,
           ticketExpiresAt,

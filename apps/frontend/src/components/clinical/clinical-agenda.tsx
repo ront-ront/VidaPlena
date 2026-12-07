@@ -225,6 +225,21 @@ export function ClinicalAgendaView() {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-3">
+                    {row.modality === 'remote' &&
+                      ['confirmed', 'waiting', 'in_service'].includes(
+                        row.status,
+                      ) && (
+                        <Link
+                          className={buttonVariants({ variant: 'outline' })}
+                          href={`/teleconsultas/${row.id}/preparo`}
+                        >
+                          Preparar teleconsulta
+                          <span className="sr-only">
+                            {' '}
+                            de {row.patient.name}
+                          </span>
+                        </Link>
+                      )}
                     <Link
                       className={buttonVariants()}
                       href={`/prontuarios/${row.patient.id}?appointmentId=${row.id}`}

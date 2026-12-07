@@ -58,6 +58,7 @@ function finalized(value: Omit<ReturnType<typeof draft>, 'status'> = draft()) {
 }
 export async function setupEvolutionApi(page: Page) {
   const state = {
+    appointmentId: id(1),
     value: draft() as ReturnType<typeof draft> | ReturnType<typeof finalized>,
     role: 'professional',
     scope: 'during',
@@ -167,7 +168,7 @@ export async function setupEvolutionApi(page: Page) {
             currentEncounter: state.current
               ? {
                   id: encounterId,
-                  appointmentId: id(1),
+                  appointmentId: state.appointmentId,
                   status:
                     state.value.status === 'finalized'
                       ? 'completed'
@@ -202,7 +203,7 @@ export async function setupEvolutionApi(page: Page) {
         {
           encounter: {
             id: encounterId,
-            appointmentId: id(1),
+            appointmentId: state.appointmentId,
             status: 'in_progress',
             startedAt: stamp,
             endedAt: null,

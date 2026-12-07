@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 import base from './playwright.config'
 export default defineConfig({
   ...base,
+  globalSetup: './tests/support/warm-video-routes.ts',
   testMatch: /((teleconsultation-preparation)|(video-.*))\.spec\.ts/,
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

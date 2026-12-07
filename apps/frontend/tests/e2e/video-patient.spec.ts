@@ -25,9 +25,10 @@ async function enter(page: Page) {
   await page
     .getByRole('button', { name: 'Entrar na chamada', exact: true })
     .click()
+  await page.waitForURL(`${base}/sala`, { timeout: 20000 })
   await expect(
     page.getByRole('heading', { name: 'Sala da teleconsulta', exact: true }),
-  ).toBeVisible()
+  ).toBeVisible({ timeout: 20000 })
   await expect(page.getByText('Sala de espera', { exact: true })).toBeVisible()
 }
 const stats = (page: Page) =>

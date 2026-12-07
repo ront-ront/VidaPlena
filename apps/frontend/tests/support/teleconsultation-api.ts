@@ -23,9 +23,11 @@ export async function mockDevices(
       const stats = { requested: 0, stopped: 0 }
       const exposed = window as typeof window & {
         __vpDevices: typeof stats
+        __vpTracks: MediaStreamTrack[]
         __vpAllowDevices?: () => void
       }
       exposed.__vpDevices = stats
+      exposed.__vpTracks = []
       // WebKit replaces the MediaDevices wrapper after document initialization.
       Object.defineProperty(
         Object.getPrototypeOf(navigator.mediaDevices),
@@ -48,8 +50,11 @@ export async function mockDevices(
               ...canvas.captureStream(10).getVideoTracks(),
               ...destination.stream.getAudioTracks(),
             ])
+            // Retain native wrappers: WebKit may otherwise collect JS overrides.
+            const tracks = stream.getTracks()
+            exposed.__vpTracks.push(...tracks)
             let stopped = 0
-            for (const track of stream.getTracks()) {
+            for (const track of tracks) {
               const stop = track.stop.bind(track)
               track.stop = () => {
                 if (track.readyState !== 'ended') {
@@ -80,6 +85,8 @@ export async function setupTeleconsultation(
   page: Page,
   options: {
     role?: string
+    roles?: string[]
+    clinicalPatientId?: string
     status?: string
     forbidden?: boolean
     authenticate?: boolean
@@ -96,6 +103,8 @@ export async function setupTeleconsultation(
     reads: 0,
     videoStatus: 'waiting' as 'waiting' | 'active' | 'reconnecting' | 'ended',
     sessionDenied: 0,
+    preflightDenied: 0,
+    malformedClinicalContext: false,
     sessionReadsDenied: 0,
     creates: [] as Record<string, unknown>[],
     ends: [] as unknown[],
@@ -133,7 +142,7 @@ export async function setupTeleconsultation(
       return json({
         id: videoId(1),
         patientId: videoId(3),
-        roles: [options.role ?? 'patient'],
+        roles: options.roles ?? [options.role ?? 'patient'],
         permissions: [],
         profile: {
           fullName: 'Pessoa Fictícia',
@@ -144,8 +153,14 @@ export async function setupTeleconsultation(
       })
     if (!path.startsWith('/v1/teleconsultations/')) return route.fallback()
     if (path.endsWith('/device-check') || path.endsWith('/preflight')) {
+      if (state.preflightDenied)
+        return json({ error: { code: 'FORBIDDEN' } }, state.preflightDenied)
       state.preflights.push(path)
-      return json({ appointmentId: videoId(8), policy })
+      return json({
+        appointmentId: videoId(8),
+        role: options.role === 'professional' ? 'professional' : 'patient',
+        policy,
+      })
     }
     if (path.endsWith('/network-probe')) {
       expect(req.headers().authorization).toBe('Bearer test-only')
@@ -190,6 +205,10 @@ export async function setupTeleconsultation(
           sessionId: videoId(40),
           participantId: videoId(options.role === 'professional' ? 31 : 30),
           role: options.role === 'professional' ? 'professional' : 'patient',
+          clinicalContext:
+            options.role === 'professional' && !state.malformedClinicalContext
+              ? { patientId: options.clinicalPatientId ?? videoId(3) }
+              : null,
           status: state.videoStatus,
           wsTicket: String(state.creates.length).padStart(43, 'a'),
           expiresAt: new Date(

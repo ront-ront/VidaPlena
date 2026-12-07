@@ -4,7 +4,7 @@ Início autorizado em 06/12/2026. Objetivo integral:11 specs M3, uma por vez, se
 
 ## Estado
 
-8/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030/031. Próxima FE-032, depois FE-033/034 pendentes. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
+9/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030/031/032. Próxima FE-033, depois FE-034 pendente. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
 
 ## Decisões
 
@@ -198,3 +198,21 @@ Pontos de integração futuros, ainda sem implementação: FE-033 precisa inclui
 ### FE-031 — fechamento coletado
 
 60202 exit0,24/24 WebKit finais;8495 exit0,2/2 transporte Chromium/Firefox. Fonte com cleanup remoto e helper de prototype já tinha23/23 Chromium+23/23 Firefox aprovados na92141 (rodada interrompida por falha do mock de Blob somente WebKit). Portanto72 casos de engine aprovados em execuções separadas, não rodada única. Nenhum processo pendente.14/14 backend e13/13 HTTP/probe da dependência,lint229 frontend/408 fontes backend,diff--check aprovados. Spec/matriz/ordem/mapa atualizados;8/11 M3. Próximo commit FE-031 autorizado, depois FE-032 sem pausar a meta integral. Runtime/mailbox não foram alterados.
+
+## FE-032 — em implementação
+
+FE-031 commitf4c2a82; worktree limpo ao iniciar. P-88/contrato e dependências FE-022/031 registrados antes do código. Contexto autorizado de papel no preflight evita inferência errada em contas multiperfil; grant inclui patientId clínico só profissional. Docs MDN getStats/availableOutgoingBitrate consultadas; métrica tem disponibilidade limitada, não fingir banda conhecida nem SLA. Componentes clínicos existentes reutilizados. Nenhuma implementação FE-033/034 ainda.
+
+### FE-032 — evidências e estado de retomada
+
+Implementação em andamento, não concluída/commitada: frame e hook da chamada compartilhados por papel, dispatcher preflight role, grant com clinicalContext só pro, painel com ClinicalRecordShell/Timeline/EncounterEvolutionPanel existentes, guard de encounter da consulta, painel ocultável sem desmontagem de RTC/editor, busy/dirty no encerramento e links da agenda clínica. GetStats opcional pausa vídeo abaixo de video.min_upload_mbps e preserva áudio/preferência manual; sem métrica não inventa banda. Preparação também usa role por consulta e oferece verificar aceite do paciente (sem consentir por ele). P-88 e contratos registrados antes do código.
+
+82155 coletado exit0,14/14 backend probes/WS com novo contexto e negativa de terceiros; log era /tmp/vidaplena-m3-fe032-backend.log. Ambiente de ferramentas foi reiniciado na continuação: arquivos /tmp e container de teste próprio desapareceram; nenhum processo anterior ficou ativo, não tocar containers do usuário. Leitura de estado confirmou worktree/commits preservados. Não alegar nova execução backend nesta continuação sem executá-la.53209 exit0,1/1 entrada profissional após await de navegação (falha inicial era cold compile antes do timeout de5s);4799 exit0,8/8 Firefox incluindo editor real reutilizado/painéis820px/negações/peer nativo/adaptação/preferência manual/multiperfil/contexto inválido.58232 exit0,13/13 HTTP/probe;lint234 aprovado. Imagem /tmp/vidaplena-fe032-tablet.png inspecionada, sem overflow.
+
+Após acrescentar atualização do aceite e usar role também no preparo, processo5753 em execução com99 casos (33 por engine:13FE030+10FE031+9FE032+1transporte), /tmp/vidaplena-m3-fe032-regression.log,workers2. Coletar antes de concluir. Uma falha no primeiro caso Chromium paciente: timeout30s/20s heading, trace mostrou Fast Refresh/remount AuthProvider durante compilação fria (create201 seguido refresh/me, tela loading); demais casos estavam passando até a última inspeção. Não alterar fonte enquanto a rodada roda. Próximo ajuste previsto somente no runner: globalSetup aquecer via HTTP as rotas de preparo/sala antes de iniciar mídia, preservando asserções. Docs Playwright globalSetup e docs Next lazy-loading306 lidas; nenhum lazy-load novo implementado. Depois repetir o primeiro caso e entradas/aceite por engine; não declarar rodada única99/99 se não ocorrer.
+
+Leituras completas preparatórias para próxima FE-033 (sem código): ManageSessionFiles379 em1–200/201–379, final350–379 relido após truncamento; contracts/session-files47, router104 e OpenAPI69. API list ainda não projeta limite de arquivo; extensão mínima deve ser registrada antes de código. Timeline frontend não aceita session_file ainda; resolver no escopo FE-033. Publicação admin frontend está hardcoded kind=data (service linha41), embora API aceite termos M3; documentar configuração via API no roteiro operacional da M3, sem implementar outra spec silenciosamente. PostgreSQL próprio deverá ser recriado quando necessário; nenhum container chamado vidaplena-m3-test-20261206 existe atualmente. Bibliotecas WebKit oficiais foram reextraídas em /tmp/vidaplena-m3-webkit-deps após reinício, links no cache voltaram a funcionar, smoke WebKit passou. Nenhum pacote do sistema alterado.
+
+### FE-032 — fechamento coletado
+
+5753 exit1,97/99: primeiro Chromium paciente teve remount AuthProvider/Fast Refresh de cold compile; primeiro WebKit pro teve contador de mock2 em vez de4.80803 exit0,9/9 entradas/aceite com globalSetup HTTP preparando rotas (sem mudança de autenticação/mídia).83783 exit0,9/9 cleanup repetido3x por engine após reter wrappers nativos no helper (WebKit pode coletar overrides JS sem referência forte); teste verifica também4 tracks com readyState ended.1223 exit0,3/3 caso reforçado de negativa clínica com mídia RTC já conectada, nenhum dado anterior visível e call preservada. Não afirmar rodada única99/99. Fonte final tem99 casos de engine distintos, aprovados em lotes;14/14 backend já observados,13/13 HTTP/probe,lint235/408 e diff--check aprovados. Nenhum processo pendente. Spec/matriz/ordem/mapa atualizados,9/11 M3. Commit FE-032 a seguir; próxima FE-033, sem iniciar034 antes de verificá-la. Nenhum container de teste próprio ativo atualmente.
