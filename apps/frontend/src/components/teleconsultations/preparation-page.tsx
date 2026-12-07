@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { useAuth } from '@/components/auth-provider'
@@ -19,8 +20,15 @@ import {
   teleconsultations,
 } from '@/services/teleconsultations'
 import { DeviceCheck } from './device-check'
+import { type PreparedVideoEntry, useVideoEntry } from './video-entry-provider'
 
-export function PreparationPage({ appointmentId }: { appointmentId: string }) {
+export function PreparationPage({
+  appointmentId,
+  onEnter,
+}: {
+  appointmentId: string
+  onEnter?: (entry: PreparedVideoEntry) => void
+}) {
   const { user } = useAuth()
   const allowed = !!user?.roles.some(
     (role) => role === 'patient' || role === 'professional',
@@ -39,16 +47,21 @@ export function PreparationPage({ appointmentId }: { appointmentId: string }) {
       key={`${user.id}:${appointmentId}`}
       appointmentId={appointmentId}
       canConsent={user.roles.includes('patient')}
+      onEnter={onEnter}
     />
   )
 }
 function Preparation({
   appointmentId,
   canConsent,
+  onEnter,
 }: {
   appointmentId: string
   canConsent: boolean
+  onEnter?: (entry: PreparedVideoEntry) => void
 }) {
+  const handoff = useVideoEntry(),
+    router = useRouter()
   const [terms, setTerms] = useState<TeleconsultTerms | null>(null),
     [loading, setLoading] = useState(true),
     [reload, setReload] = useState(0),
@@ -251,10 +264,35 @@ function Preparation({
             />
           )}
           {ready && (
-            <SuccessNotice
-              title="Preparo concluído"
-              description="Consentimento registrado e dispositivos verificados. Mantenha esta página aberta para acompanhar o atendimento."
-            />
+            <div className="space-y-4">
+              <SuccessNotice
+                title="Preparo concluído"
+                description="Consentimento registrado e dispositivos verificados."
+              />
+              {canConsent && (
+                <Button
+                  type="button"
+                  onClick={() => {
+                    if (
+                      !check ||
+                      !currentDeviceCheck(check) ||
+                      !terms ||
+                      terms.teleconsultConsentStatus !== 'accepted'
+                    )
+                      return
+                    const value = {
+                      check,
+                      termVersion: terms.teleconsultTerm.version,
+                    }
+                    handoff.save(value)
+                    if (onEnter) onEnter(value)
+                    else router.push(`/teleconsultas/${appointmentId}/sala`)
+                  }}
+                >
+                  Entrar na chamada
+                </Button>
+              )}
+            </div>
           )}
         </>
       )}

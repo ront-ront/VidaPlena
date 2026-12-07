@@ -10,6 +10,8 @@ export const videoPolicy = {
   reconnectSeconds: 60,
   heartbeatSeconds: 10,
   signalMaxBytes: 65536,
+  signalMessagesPerSecond: 30,
+  signalMaxBufferedBytes: 262144,
   probeBytes: 65536,
 }
 export async function mockDevices(
@@ -24,47 +26,52 @@ export async function mockDevices(
         __vpAllowDevices?: () => void
       }
       exposed.__vpDevices = stats
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: async () => {
-          stats.requested++
-          if (mode === 'denied')
-            throw new DOMException('permission denied', 'NotAllowedError')
-          const canvas = document.createElement('canvas')
-          canvas.width = 1280
-          canvas.height = 720
-          canvas.getContext('2d')?.fillRect(0, 0, 1280, 720)
-          const context = new AudioContext(),
-            destination = context.createMediaStreamDestination(),
-            oscillator = context.createOscillator()
-          oscillator.connect(destination)
-          oscillator.start()
-          const stream = new MediaStream([
-            ...canvas.captureStream(10).getVideoTracks(),
-            ...destination.stream.getAudioTracks(),
-          ])
-          let stopped = 0
-          for (const track of stream.getTracks()) {
-            const stop = track.stop.bind(track)
-            track.stop = () => {
-              if (track.readyState !== 'ended') {
-                stats.stopped++
-                stopped++
-                if (stopped === stream.getTracks().length) {
-                  oscillator.stop()
-                  void context.close()
+      // WebKit replaces the MediaDevices wrapper after document initialization.
+      Object.defineProperty(
+        Object.getPrototypeOf(navigator.mediaDevices),
+        'getUserMedia',
+        {
+          value: async () => {
+            stats.requested++
+            if (mode === 'denied')
+              throw new DOMException('permission denied', 'NotAllowedError')
+            const canvas = document.createElement('canvas')
+            canvas.width = 1280
+            canvas.height = 720
+            canvas.getContext('2d')?.fillRect(0, 0, 1280, 720)
+            const context = new AudioContext(),
+              destination = context.createMediaStreamDestination(),
+              oscillator = context.createOscillator()
+            oscillator.connect(destination)
+            oscillator.start()
+            const stream = new MediaStream([
+              ...canvas.captureStream(10).getVideoTracks(),
+              ...destination.stream.getAudioTracks(),
+            ])
+            let stopped = 0
+            for (const track of stream.getTracks()) {
+              const stop = track.stop.bind(track)
+              track.stop = () => {
+                if (track.readyState !== 'ended') {
+                  stats.stopped++
+                  stopped++
+                  if (stopped === stream.getTracks().length) {
+                    oscillator.stop()
+                    void context.close()
+                  }
                 }
+                stop()
               }
-              stop()
             }
-          }
-          if (mode === 'pending')
-            await new Promise<void>((resolve) => {
-              exposed.__vpAllowDevices = resolve
-            })
-          return stream
+            if (mode === 'pending')
+              await new Promise<void>((resolve) => {
+                exposed.__vpAllowDevices = resolve
+              })
+            return stream
+          },
+          configurable: true,
         },
-        configurable: true,
-      })
+      )
     },
     { mode },
   )
@@ -87,6 +94,11 @@ export async function setupTeleconsultation(
     forbidden: options.forbidden ?? false,
     termError: false,
     reads: 0,
+    videoStatus: 'waiting' as 'waiting' | 'active' | 'reconnecting' | 'ended',
+    sessionDenied: 0,
+    sessionReadsDenied: 0,
+    creates: [] as Record<string, unknown>[],
+    ends: [] as unknown[],
     probeGets: 0,
     probePosts: 0,
     preflights: [] as string[],
@@ -150,9 +162,82 @@ export async function setupTeleconsultation(
       state.probePosts++
       expect(req.headers()['content-type']).toBe('application/octet-stream')
       const bytes = req.postDataBuffer()
-      expect(bytes?.length).toBe(policy.probeBytes)
-      expect(bytes?.every((b) => b === 0)).toBe(true)
+      if (bytes) {
+        expect(bytes.length).toBe(policy.probeBytes)
+        expect(bytes.every((b) => b === 0)).toBe(true)
+      } else {
+        // WebKit's interception omits Blob bodies; native HTTP is covered separately.
+        expect(page.context().browser()?.browserType().name()).toBe('webkit')
+      }
       return json({ bytes: policy.probeBytes })
+    }
+    if (path.endsWith('/sessions') && req.method() === 'POST') {
+      const body = req.postDataJSON()
+      state.creates.push(body)
+      expect(Object.keys(body.clientCapabilities).sort()).toEqual(
+        [
+          'camera',
+          'microphone',
+          'downloadMbps',
+          'uploadMbps',
+          'testedAt',
+        ].sort(),
+      )
+      if (state.sessionDenied)
+        return json({ error: { code: 'FORBIDDEN' } }, state.sessionDenied)
+      return json(
+        {
+          sessionId: videoId(40),
+          participantId: videoId(options.role === 'professional' ? 31 : 30),
+          role: options.role === 'professional' ? 'professional' : 'patient',
+          status: state.videoStatus,
+          wsTicket: String(state.creates.length).padStart(43, 'a'),
+          expiresAt: new Date(
+            Date.now() + policy.sessionTtlMinutes * 60000,
+          ).toISOString(),
+          ticketExpiresAt: new Date(
+            Date.now() + policy.ticketTtlSeconds * 1000,
+          ).toISOString(),
+          iceServers: [],
+          policy,
+        },
+        201,
+      )
+    }
+    if (path.endsWith(`/sessions/${videoId(40)}`)) {
+      if (state.sessionReadsDenied)
+        return json({ error: { code: 'FORBIDDEN' } }, state.sessionReadsDenied)
+      return json({
+        sessionId: videoId(40),
+        status: state.videoStatus,
+        startedAt:
+          state.videoStatus === 'waiting' ? null : new Date().toISOString(),
+        endedAt:
+          state.videoStatus === 'ended' ? new Date().toISOString() : null,
+        expiresAt: new Date(
+          Date.now() + policy.sessionTtlMinutes * 60000,
+        ).toISOString(),
+        reconnectUntil: null,
+        participants: [
+          {
+            participantId: videoId(30),
+            role: 'patient',
+            connectionState: 'connected',
+          },
+          {
+            participantId: videoId(31),
+            role: 'professional',
+            connectionState:
+              state.videoStatus === 'active' ? 'connected' : 'pending',
+          },
+        ],
+        policy,
+      })
+    }
+    if (path.endsWith('/end')) {
+      state.ends.push(req.postDataJSON())
+      state.videoStatus = 'ended'
+      return json({ status: 'ended', endedAt: new Date().toISOString() })
     }
     if (path.endsWith('/terms')) {
       state.reads++

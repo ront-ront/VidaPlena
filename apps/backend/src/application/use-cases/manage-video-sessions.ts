@@ -44,6 +44,8 @@ export class ManageVideoSessions {
       reconnectSeconds: p.reconnectSeconds,
       heartbeatSeconds: p.heartbeatSeconds,
       signalMaxBytes: p.signalMaxBytes,
+      signalMessagesPerSecond: p.signalMessagesPerSecond,
+      signalMaxBufferedBytes: p.signalMaxBufferedBytes,
       probeBytes: p.probeBytes,
     }
   }

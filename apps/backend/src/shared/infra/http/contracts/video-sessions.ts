@@ -83,6 +83,8 @@ export const videoPolicyResponse = z.object({
   reconnectSeconds: z.number(),
   heartbeatSeconds: z.number(),
   signalMaxBytes: z.number(),
+  signalMessagesPerSecond: z.number(),
+  signalMaxBufferedBytes: z.number(),
   probeBytes: z.number(),
 })
 export const videoSessionCreatedResponse = z.object({

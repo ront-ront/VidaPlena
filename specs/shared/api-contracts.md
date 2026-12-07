@@ -589,3 +589,5 @@ Complemento P-85: confirmação200 de revoke exige ledger primário/réplica dur
 ### Complemento BE-045 — P-86 (pré-reserva FE-030)
 
 GET `/v1/teleconsultations/device-check` →200 `{policy}` conforme videoPolicyResponse; GET/POST `/v1/teleconsultations/network-probe` → bytes sintéticos / `{bytes}`, mesmo protocolo/tamanho/rate limit por usuário dos probes vinculados. Exige sessão ativa de paciente ou profissional (MFA interno vigente),403 para outros perfis,401 sem sessão,503 com vídeo desabilitado. Não depende de appointmentId e não concede acesso a consulta/sala/termo/mídia. `Cache-Control:no-store,no-transform`, resposta binária sem compressão; upload octet-stream com tamanho exato e bytes zero. Nenhum FileObject ou VideoSession criado. Métodos não permitidos405. Medição estima conexão com API, sem garantia de banda P2P.
+
+Complemento de política P-87: projeção `policy` de preflight/device-check/grant/GET inclui também `signalMessagesPerSecond` e `signalMaxBufferedBytes`, derivados das mesmas chaves video.* do servidor. Cliente espaça sinais/limita fila conforme política, sem copiar defaults ou expor segredos. Mídia continua exclusivamente em WebRTC.

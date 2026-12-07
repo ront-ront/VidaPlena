@@ -11,6 +11,7 @@
     "lint:fix": "biome check --write",
     "format": "biome format --write",
     "test:e2e": "playwright test",
+    "test:e2e:video": "playwright test --config=playwright.video.config.ts",
     "test:schedule": "tsx --test src/lib/schedule-validation.test.ts",
     "test:booking": "tsx --test src/lib/booking-command.test.ts"
   },

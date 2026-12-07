@@ -119,10 +119,12 @@ export function isCurrentDestination(pathname: string, href: string): boolean {
 export function destinationForPath(
   pathname: string,
 ): NavigationDestination | undefined {
-  if (/^\/teleconsultas\/[0-9a-f-]{36}\/preparo$/i.test(pathname))
+  if (/^\/teleconsultas\/[0-9a-f-]{36}\/(?:preparo|sala)$/i.test(pathname))
     return {
       href: pathname,
-      label: 'Preparo da teleconsulta',
+      label: pathname.endsWith('/sala')
+        ? 'Sala da teleconsulta'
+        : 'Preparo da teleconsulta',
       roles: ['patient', 'professional'],
     }
   if (pathname === '/prontuarios/acesso-urgente')

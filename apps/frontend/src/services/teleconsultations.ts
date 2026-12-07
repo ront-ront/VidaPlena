@@ -11,6 +11,8 @@ export const videoPolicySchema = z.object({
   reconnectSeconds: z.number().positive(),
   heartbeatSeconds: z.number().positive(),
   signalMaxBytes: z.number().positive(),
+  signalMessagesPerSecond: z.number().int().positive(),
+  signalMaxBufferedBytes: z.number().int().positive(),
   probeBytes: z.number().int().positive().max(4194304),
 })
 const status = z.enum(['pending', 'accepted', 'refused', 'revoked', 'outdated'])
