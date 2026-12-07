@@ -595,3 +595,7 @@ Complemento de política P-87: projeção `policy` de preflight/device-check/gra
 ### Complemento BE-045/FE-032 — P-88
 
 Preflight de consulta inclui role:"patient"|"professional" calculado por authorizeTeleconsultParticipant (device-check sem consulta não tem role). POST sessions inclui clinicalContext:null|{patientId}; null para patient, ID da própria consulta para professional autorizado. Não amplia acesso ao prontuário; GET clinical/records/timeline mantém guard e auditoria próprios. Campos apenas identificadores de contexto; nenhum SDP/ICE/conteúdo clínico em auditoria.
+
+### Complemento BE-046/FE-033 — P-89
+
+GET files retorna também policy:{maxBytes,maxFiles,formats:[{contentType,extensions:[".pdf",...]}]}; limites e formatos têm fonte única no servidor. Mesmos guards/auditoria de listagem, sem acesso prévio à sala ativa. Front usa policy para accept/feedback; extensão/MIME do browser não substituem inspeção real. Item session_file da timeline aponta SessionFileIncorporation; detalhe clínico deve corresponder ao recordId do header autorizado, sem criar publicação ao portal.

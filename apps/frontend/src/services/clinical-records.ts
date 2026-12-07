@@ -10,6 +10,7 @@ export const clinicalTimelineTypes = [
   'exam_result',
   'document',
   'imported_history',
+  'session_file',
 ] as const
 const named = z.object({ id: z.uuid(), name: z.string() })
 const encounter = z.object({

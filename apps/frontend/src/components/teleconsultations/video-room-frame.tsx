@@ -8,6 +8,7 @@ import type {
   VideoSnapshot,
 } from '@/lib/video/session-provider'
 import type { VideoRole } from '@/services/video-sessions'
+import { SessionFilesPanel } from './session-files-panel'
 import { VideoElement } from './video-element'
 export function VideoRoomFrame({
   appointmentId,
@@ -239,6 +240,11 @@ export function VideoRoomFrame({
           </Link>
         </div>
       )}
+      <SessionFilesPanel
+        appointmentId={appointmentId}
+        participantRole={role}
+        snapshot={snapshot}
+      />
       <p className="text-xs leading-5 text-muted-foreground">
         Converse em um local reservado. Se a conexão cair, o sistema tentará
         recuperar a chamada.

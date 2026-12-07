@@ -28,6 +28,7 @@ export const timelineLabels = {
   exam_result: 'Resultado de exame',
   document: 'Documento clínico',
   imported_history: 'Histórico importado',
+  session_file: 'Arquivo da teleconsulta',
 }
 const filterSchema = z
   .object({
@@ -284,6 +285,14 @@ export function ClinicalTimelineView() {
                     href={`/prontuarios/${header.patient.id}/historico-importado/${item.resourceId}`}
                   >
                     Abrir histórico importado
+                  </Link>
+                )}
+                {item.type === 'session_file' && (
+                  <Link
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline focus-visible:ring-2 focus-visible:ring-ring"
+                    href={`/prontuarios/${header.patient.id}/arquivos-sessao/${item.resourceId}`}
+                  >
+                    Abrir arquivo da teleconsulta
                   </Link>
                 )}
                 <p className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-muted-foreground">

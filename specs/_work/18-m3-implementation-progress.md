@@ -4,7 +4,7 @@ Início autorizado em 06/12/2026. Objetivo integral:11 specs M3, uma por vez, se
 
 ## Estado
 
-9/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030/031/032. Próxima FE-033, depois FE-034 pendente. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
+10/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030–033. Próxima e última spec: FE-034, depois revisão integrada da M3. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
 
 ## Decisões
 
@@ -216,3 +216,17 @@ Leituras completas preparatórias para próxima FE-033 (sem código): ManageSess
 ### FE-032 — fechamento coletado
 
 5753 exit1,97/99: primeiro Chromium paciente teve remount AuthProvider/Fast Refresh de cold compile; primeiro WebKit pro teve contador de mock2 em vez de4.80803 exit0,9/9 entradas/aceite com globalSetup HTTP preparando rotas (sem mudança de autenticação/mídia).83783 exit0,9/9 cleanup repetido3x por engine após reter wrappers nativos no helper (WebKit pode coletar overrides JS sem referência forte); teste verifica também4 tracks com readyState ended.1223 exit0,3/3 caso reforçado de negativa clínica com mídia RTC já conectada, nenhum dado anterior visível e call preservada. Não afirmar rodada única99/99. Fonte final tem99 casos de engine distintos, aprovados em lotes;14/14 backend já observados,13/13 HTTP/probe,lint235/408 e diff--check aprovados. Nenhum processo pendente. Spec/matriz/ordem/mapa atualizados,9/11 M3. Commit FE-032 a seguir; próxima FE-033, sem iniciar034 antes de verificá-la. Nenhum container de teste próprio ativo atualmente.
+
+## FE-033 — em implementação
+
+FE-032 commit8590528; worktree limpo ao iniciar. P-89/contrato registrados antes do código. Leituras integrais: ManageSessionFiles379 (registrada acima), ManageFiles218 em1–200/201–218, composição teleconsultations177 em1–100/101–177, DevMalwareScanner51, testes session-files444 em1–150/151–300/301–444, m1-database98 inteiro; ClinicalConfirmation lido completo na seção de evolution-controls. Constantes de formato serão compartilhadas no domínio sem alterar validação; lista projeta limites atuais para feedback. Container próprio será recriado em25435 para integrações. Sem código FE-034 ainda.
+
+### FE-033 — fechamento coletado (07/12/2026)
+
+63122 exit0,47/47 integrações M3 (arquivos/vídeo/consentimento/gravação/expurgo) após centralizar formatos e projetar policy;5331 exit0,43/43 Node.76078 exit0,10/10 Firefox próprios.14132 exit1 antes de testes: erro de variável no novo aquecimento da rota clínica; corrigido imediatamente, sem alteração de regra de aplicação.95667 exit0,132/132 na regressão completa de três engines, incluindo multipart/Blob reais em HTTP efêmero e RTC nativo.6250 exit0,3/3 ajuste posterior de seleção limpa após negativa/restauração.13/13 HTTP/probe,lint243/409 e diff--check aprovados; formatter pediu segundo passe num encadeamento do teste, última rodada lint243 exit0. Imagem360px /tmp/vidaplena-fe033-mobile.png inspecionada. Nenhum processo pendente.
+
+Fontes finais: painel391 relido integralmente em1–200/201–391; serviço149, download94, incorporação156 e viewer94 escritos/conferidos. Limites/MIME vêm do servidor; scanner usa constantes puras do domínio com comportamento preservado. Root pro fornece PanelGuard também para operações dos arquivos. Timeline reconhece session_file e viewer compara incorporation.recordId com header, revalida por download. Aborts/geração impedem respostas tardias e seleção antiga reaparecer após perda de acesso. Spec/matriz/ordem/mapa atualizados:10/11 M3 locais. Commit FE-033 a seguir.
+
+Próxima FE-034 somente em preparação/leitura: ManageRecordingConsent166 e porta34 lidos completos; ManageRecordings385 em1–200/201–385. GET recording-consent só funciona na sala ativa; list recordings do profissional permite fechamento normal e retorna fileId, mas ainda não expõe metadados de arquivo para cliente. Não há estado de captura/início/parada nem solicitação de gravação no contrato atual. Concretizar extensão mínima P-90 antes do código para indicador nos dois lados, parâmetros do recorder e controle de lease/consentimento sem enviar mídia por WS. Leitura de consentimento/captura também deve consultar supressão externa para DB antigo, como BE-053 já faz. Preparação ainda não leu schema/adapter completos; fazê-lo antes de editar. Não iniciar outro milestone nem marcar meta completa.
+
+Container próprio vidaplena-m3-test-20261206 recriado (ID74f220be4a4e) com PostgreSQL17,127.0.0.1:25435,controle vidaplena_m3_test. Fixtures criam/dropam bancos aleatórios _test. Controle não foi migrado; testes M0 files requerem migrations explícitas só nessa base descartável antes de rodar. Manter para FE-034 e remover somente esse container/volumes ao concluir a meta. Nenhum banco/caixa de e-mail do usuário tocado.

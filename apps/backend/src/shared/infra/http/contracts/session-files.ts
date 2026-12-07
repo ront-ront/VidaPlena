@@ -26,6 +26,13 @@ export const sessionFileIncorporationResponse = z.object({
   incorporatedAt: z.iso.datetime(),
 })
 export const sessionFileListResponse = z.object({
+  policy: z.object({
+    maxBytes: z.number().int().positive(),
+    maxFiles: z.number().int().positive(),
+    formats: z.array(
+      z.object({ contentType: z.string(), extensions: z.array(z.string()) }),
+    ),
+  }),
   items: z.array(
     sessionFileReceipt.extend({
       visibility: z.literal('participants'),

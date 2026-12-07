@@ -100,6 +100,8 @@ export function registerTeleconsultationServices(
       adultAgeYears: config.patientLegalAdultAgeYears,
       retentionYears: config.clinicalRetentionYears,
       environment: config.environment,
+      maxBytes: config.fileAttachmentMaxMb * 1024 * 1024,
+      maxFiles: config.fileMaxPerRecord,
     },
     randomUUID,
   )

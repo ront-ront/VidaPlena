@@ -1,5 +1,6 @@
 import { Temporal } from '@js-temporal/polyfill'
 import type { Principal } from '../../domain/rules/access'
+import { attachmentFormats } from '../../domain/rules/file-formats'
 import { ApplicationError } from '../errors/application-error'
 import type { AuditContext, AuditWriter } from '../ports/audit-writer'
 import type { FileRecord } from '../ports/files'
@@ -26,6 +27,8 @@ export class ManageSessionFiles {
       adultAgeYears: number
       retentionYears: number
       environment: string
+      maxBytes: number
+      maxFiles: number
     },
     private readonly nextId: () => string,
     private readonly now = () => new Date(),
@@ -206,7 +209,14 @@ export class ManageSessionFiles {
         authorizationBasis: 'teleconsult:participant',
         metadata: { count: items.length },
       })
-      return { items }
+      return {
+        items,
+        policy: {
+          maxBytes: this.policy.maxBytes,
+          maxFiles: this.policy.maxFiles,
+          formats: attachmentFormats,
+        },
+      }
     })
   }
   attach(

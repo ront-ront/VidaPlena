@@ -41,96 +41,96 @@ export function ProfessionalVideoRoom({
     return <PreparationPage appointmentId={appointmentId} onEnter={setEntry} />
   const readable = !['ended', 'error'].includes(snapshot.phase)
   return (
-    <div
-      className="min-w-0 space-y-5"
-      onClickCapture={(event) => {
-        if (
-          event.target instanceof Element &&
-          event.target.closest('a[href]') &&
-          busy()
-        ) {
-          event.preventDefault()
-          event.stopPropagation()
-          setNotice('Aguarde a operação clínica terminar antes de sair.')
-        }
-      }}
-    >
-      <nav
-        aria-label="Painéis da teleconsulta"
-        className="flex flex-wrap gap-2"
-      >
-        {(
-          [
-            ['both', 'Vídeo e prontuário'],
-            ['video', 'Só vídeo'],
-            ['record', 'Só prontuário'],
-          ] as const
-        ).map(([value, label]) => (
-          <Button
-            key={value}
-            variant={view === value ? 'default' : 'outline'}
-            aria-pressed={view === value}
-            onClick={() => setView(value)}
-          >
-            {label}
-          </Button>
-        ))}
-      </nav>
-      {notice && (
-        <p role="status" className="rounded-xl bg-muted p-3 text-sm">
-          {notice}
-        </p>
-      )}
+    <PanelGuardContext.Provider value={register}>
       <div
-        className={`grid min-w-0 gap-6 ${view === 'both' ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}`}
+        className="min-w-0 space-y-5"
+        onClickCapture={(event) => {
+          if (
+            event.target instanceof Element &&
+            event.target.closest('a[href]') &&
+            busy()
+          ) {
+            event.preventDefault()
+            event.stopPropagation()
+            setNotice('Aguarde a operação clínica terminar antes de sair.')
+          }
+        }}
       >
+        <nav
+          aria-label="Painéis da teleconsulta"
+          className="flex flex-wrap gap-2"
+        >
+          {(
+            [
+              ['both', 'Vídeo e prontuário'],
+              ['video', 'Só vídeo'],
+              ['record', 'Só prontuário'],
+            ] as const
+          ).map(([value, label]) => (
+            <Button
+              key={value}
+              variant={view === value ? 'default' : 'outline'}
+              aria-pressed={view === value}
+              onClick={() => setView(value)}
+            >
+              {label}
+            </Button>
+          ))}
+        </nav>
+        {notice && (
+          <p role="status" className="rounded-xl bg-muted p-3 text-sm">
+            {notice}
+          </p>
+        )}
         <div
-          hidden={view === 'record'}
-          inert={view === 'record' || undefined}
-          className="min-w-0"
+          className={`grid min-w-0 gap-6 ${view === 'both' ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}`}
         >
-          <VideoRoomFrame
-            appointmentId={appointmentId}
-            participantRole="professional"
-            snapshot={snapshot}
-            call={call}
-            beforeLeave={() => {
-              if (busy()) {
-                setNotice(
-                  'Aguarde a operação clínica terminar antes de encerrar.',
-                )
-                return false
-              }
-              return confirmLeavingEvolution()
-            }}
-          />
-        </div>
-        <section
-          hidden={view === 'video'}
-          inert={view === 'video' || undefined}
-          aria-label="Prontuário durante a teleconsulta"
-          className="min-w-0"
-        >
-          {!readable ? (
-            <p role="status" className="rounded-xl bg-muted p-4 text-sm">
-              A chamada terminou. Abra o prontuário pela agenda para continuar o
-              registro, com nova verificação de acesso.
-            </p>
-          ) : snapshot.clinicalPatientId ? (
-            <PanelGuardContext.Provider value={register}>
+          <div
+            hidden={view === 'record'}
+            inert={view === 'record' || undefined}
+            className="min-w-0"
+          >
+            <VideoRoomFrame
+              appointmentId={appointmentId}
+              participantRole="professional"
+              snapshot={snapshot}
+              call={call}
+              beforeLeave={() => {
+                if (busy()) {
+                  setNotice(
+                    'Aguarde a operação clínica terminar antes de encerrar.',
+                  )
+                  return false
+                }
+                return confirmLeavingEvolution()
+              }}
+            />
+          </div>
+          <section
+            hidden={view === 'video'}
+            inert={view === 'video' || undefined}
+            aria-label="Prontuário durante a teleconsulta"
+            className="min-w-0"
+          >
+            {!readable ? (
+              <p role="status" className="rounded-xl bg-muted p-4 text-sm">
+                A chamada terminou. Abra o prontuário pela agenda para continuar
+                o registro, com nova verificação de acesso.
+              </p>
+            ) : snapshot.clinicalPatientId ? (
               <ClinicalRecordShell
                 key={snapshot.clinicalPatientId}
                 patientId={snapshot.clinicalPatientId}
               >
                 <ClinicalCallContent appointmentId={appointmentId} />
               </ClinicalRecordShell>
-            </PanelGuardContext.Provider>
-          ) : (
-            <LoadingState label="Conferindo o paciente desta consulta…" />
-          )}
-        </section>
+            ) : (
+              <LoadingState label="Conferindo o paciente desta consulta…" />
+            )}
+          </section>
+        </div>
       </div>
-    </div>
+    </PanelGuardContext.Provider>
   )
 }
 function ClinicalCallContent({ appointmentId }: { appointmentId: string }) {

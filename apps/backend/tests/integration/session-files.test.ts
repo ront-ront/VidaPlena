@@ -144,6 +144,17 @@ test('BE-046: compartilha original cifrado e permite leitura auditada apenas aos
         .expect(200)
     ).body
     assert.ok(sessionFileListResponse.safeParse(list).success)
+    assert.equal(
+      list.policy.maxBytes,
+      f.config.fileAttachmentMaxMb * 1024 * 1024,
+    )
+    assert.equal(list.policy.maxFiles, f.config.fileMaxPerRecord)
+    assert.ok(
+      list.policy.formats.some(
+        (item: { contentType: string }) =>
+          item.contentType === 'application/pdf',
+      ),
+    )
     assert.equal(list.items.length, 1)
     assert.equal(list.items[0].incorporation, null)
     assert.ok(!JSON.stringify(list).includes(stored.storageKey))
