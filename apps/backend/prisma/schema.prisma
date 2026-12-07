@@ -1341,6 +1341,8 @@ model VideoSession {
   endedAt DateTime? @db.Timestamptz(3)
   expiresAt DateTime @db.Timestamptz(3)
   closedReason String?
+  recordingRequestedAt DateTime? @db.Timestamptz(3)
+  recordingCapture Json?
   appointment Appointment @relation(fields:[appointmentId],references:[id],onDelete:Restrict)
   consentEvent TeleconsultConsent @relation(fields:[consentEventId],references:[id],onDelete:Restrict)
   participants VideoParticipant[]

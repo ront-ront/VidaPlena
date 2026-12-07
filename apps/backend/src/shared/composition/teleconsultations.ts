@@ -78,13 +78,6 @@ export function registerTeleconsultationServices(
   scope.registerInstance(teleconsultationServices.video, video)
   scope.registerInstance(teleconsultationServices.transport, transport)
   const recordingConsentStore = new PrismaRecordingConsentStore(videoStore)
-  scope.registerInstance(
-    teleconsultationServices.recordingConsent,
-    new ManageRecordingConsent(recordingConsentStore, audit, {
-      enabled: config.video.enabled,
-      adultAgeYears: config.patientLegalAdultAgeYears,
-    }),
-  )
   const files = new ManageSessionFiles(
     new PrismaSessionFileStore(
       db,
@@ -121,6 +114,29 @@ export function registerTeleconsultationServices(
     !['staging', 'production'].includes(config.environment),
   )
   scope.registerInstance(teleconsultationServices.suppression, suppression)
+  scope.registerInstance(
+    teleconsultationServices.recordingConsent,
+    new ManageRecordingConsent(
+      recordingConsentStore,
+      audit,
+      {
+        enabled: config.video.enabled,
+        adultAgeYears: config.patientLegalAdultAgeYears,
+        maxBytes: config.fileRecordingMaxMb * 1024 * 1024,
+        maxMinutes: config.fileRecordingMaxMinutes,
+        maxFiles: config.fileMaxPerRecord,
+        heartbeatSeconds: config.video.heartbeatSeconds,
+        captureLeaseSeconds:
+          config.recording.captureLeaseHeartbeats *
+          config.video.heartbeatSeconds,
+        uploadGraceMinutes: config.recording.uploadGraceMinutes,
+        durationToleranceSeconds: config.recording.durationToleranceSeconds,
+        retrySeconds: config.recordingPurge.retrySeconds,
+      },
+      suppression,
+      transport,
+    ),
+  )
   scope.registerInstance(
     teleconsultationServices.deletion,
     new ManageRecordingDeletion(

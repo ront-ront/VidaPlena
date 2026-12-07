@@ -515,7 +515,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
         )
         return
       }
-      if (m.type === 'recording-consent') {
+      if (m.type === 'recording-consent' || m.type === 'recording-state') {
         this.auxiliary({ type: m.type, payload: m.payload })
         return
       }

@@ -1,13 +1,22 @@
+import { z } from 'zod'
 import type {
   RecordingConsentEvent,
   RecordingConsentStore,
   RecordingConsentTransaction,
 } from '../../../application/ports/recording-consent'
 import type { VideoProof } from '../../../application/ports/video-sessions'
-import type { Prisma } from '../../../generated/prisma/client'
+import { Prisma } from '../../../generated/prisma/client'
 import type { PrismaVideoSessionStore } from './video-session-store'
 
 const include = { documentVersion: true } as const
+const captureSchema = z.strictObject({
+  captureId: z.uuid(),
+  consentEventId: z.uuid(),
+  participantId: z.uuid(),
+  connectionId: z.uuid(),
+  startedAt: z.iso.datetime().transform((value) => new Date(value)),
+  expiresAt: z.iso.datetime().transform((value) => new Date(value)),
+})
 function event(
   row: Prisma.RecordingConsentEventGetPayload<{ include: typeof include }>,
 ): RecordingConsentEvent {
@@ -73,13 +82,56 @@ export class PrismaRecordingConsentStore implements RecordingConsentStore {
         run(
           {
             ...video,
+            recordingControl: async (sessionId) => {
+              const row = await tx.videoSession.findFirstOrThrow({
+                where: { id: sessionId, appointmentId },
+                select: { recordingRequestedAt: true, recordingCapture: true },
+              })
+              const capture = captureSchema.safeParse(row.recordingCapture)
+              return {
+                requestedAt: row.recordingRequestedAt,
+                capture: capture.success ? capture.data : null,
+              }
+            },
+            updateRecordingControl: async (sessionId, input) => {
+              await tx.videoSession.updateMany({
+                where: {
+                  id: sessionId,
+                  appointmentId,
+                  status: { not: 'ended' },
+                },
+                data: {
+                  ...(input.requestedAt !== undefined
+                    ? { recordingRequestedAt: input.requestedAt }
+                    : {}),
+                  ...(input.capture !== undefined
+                    ? {
+                        recordingCapture: input.capture
+                          ? JSON.parse(JSON.stringify(input.capture))
+                          : Prisma.DbNull,
+                      }
+                    : {}),
+                },
+              })
+            },
             recordingTerm: () => currentRecordingTerm(tx, this.now()),
             latestRecordingConsent: (sessionId) =>
               latestRecordingConsent(tx, appointmentId, sessionId),
-            appendRecordingConsent: async (input) =>
-              event(
+            appendRecordingConsent: async (input) => {
+              const result = event(
                 await tx.recordingConsentEvent.create({ data: input, include }),
-              ),
+              )
+              if (input.kind === 'revoke')
+                await tx.videoSession.updateMany({
+                  where: {
+                    id: input.sessionId,
+                    appointmentId,
+                    status: { not: 'ended' },
+                  },
+                  data: { recordingCapture: Prisma.DbNull },
+                })
+              return result
+            },
           },
           tx,
         ),

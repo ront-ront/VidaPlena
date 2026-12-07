@@ -29,4 +29,40 @@ export const recordingConsentResponse = z.object({
   status: recordingConsentStatusSchema,
   recordingAllowed: z.boolean(),
   consent: recordingConsentEventSchema.nullable(),
+  serverNow: z.iso.datetime(),
+  policy: z.object({
+    maxBytes: z.number().int().positive(),
+    maxMinutes: z.number().positive(),
+    maxFiles: z.number().int().positive(),
+    heartbeatSeconds: z.number().positive(),
+    captureLeaseSeconds: z.number().positive(),
+    uploadGraceMinutes: z.number().positive(),
+    durationToleranceSeconds: z.number().nonnegative(),
+    retrySeconds: z.number().positive(),
+  }),
+  control: z.object({
+    requestedAt: z.iso.datetime().nullable(),
+    capture: z
+      .object({
+        captureId: z.uuid(),
+        consentEventId: z.uuid(),
+        startedAt: z.iso.datetime(),
+        expiresAt: z.iso.datetime(),
+      })
+      .nullable(),
+  }),
 })
+export const recordingControlResponse = recordingConsentResponse.pick({
+  serverNow: true,
+  control: true,
+})
+export const recordingControlBody = z.discriminatedUnion('action', [
+  z.strictObject({ action: z.literal('request') }),
+  ...(['start', 'renew', 'stop'] as const).map((action) =>
+    z.strictObject({
+      action: z.literal(action),
+      captureId: z.uuid(),
+      consentEventId: z.uuid(),
+    }),
+  ),
+])

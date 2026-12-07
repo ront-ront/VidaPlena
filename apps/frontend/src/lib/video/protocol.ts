@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import {
+  recordingConsentNoticeSchema,
+  recordingControlSchema,
+} from '@/services/recordings'
 import { videoSummarySchema } from '@/services/video-sessions'
 
 const envelope = {
@@ -64,10 +68,13 @@ export const incomingSignal = z.union([
     ...envelope,
     type: z.literal('recording-consent'),
     seq: z.literal(0),
-    payload: z.object({
-      recordingAllowed: z.literal(false),
-      status: z.literal('revoked'),
-    }),
+    payload: recordingConsentNoticeSchema,
+  }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal('recording-state'),
+    seq: z.literal(0),
+    payload: z.object({ control: recordingControlSchema }),
   }),
 ])
 export type IncomingSignal = z.infer<typeof incomingSignal>

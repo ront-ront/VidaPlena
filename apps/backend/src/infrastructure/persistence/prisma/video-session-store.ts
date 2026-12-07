@@ -10,7 +10,7 @@ import type {
   VideoStatus,
   VideoTransaction,
 } from '../../../application/ports/video-sessions'
-import type { Prisma, PrismaClient } from '../../../generated/prisma/client'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client'
 import { readPrincipal } from './access-store'
 import { PrismaAuditWriter } from './audit-writer'
 import {
@@ -200,7 +200,12 @@ export class PrismaVideoSessionStore implements VideoSessionStore {
             return room(
               await tx.videoSession.update({
                 where: { id: roomId },
-                data: input,
+                data: {
+                  ...input,
+                  ...(input.status === 'ended'
+                    ? { recordingCapture: Prisma.DbNull }
+                    : {}),
+                },
                 include: anchor,
               }),
             )

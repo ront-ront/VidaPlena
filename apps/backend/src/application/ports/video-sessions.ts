@@ -163,7 +163,12 @@ export interface VideoSessionProvider {
   relay(identity: VideoIdentity, signal: VideoSignal): void
   notify(
     sessionId: string,
-    event: 'join' | 'connection-state' | 'leave' | 'recording-consent',
+    event:
+      | 'join'
+      | 'connection-state'
+      | 'leave'
+      | 'recording-consent'
+      | 'recording-state',
     data: Record<string, unknown>,
   ): void
   closeSession(sessionId: string, reason: string): void

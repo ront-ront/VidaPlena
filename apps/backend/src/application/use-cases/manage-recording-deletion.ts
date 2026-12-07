@@ -30,7 +30,7 @@ export class ManageRecordingDeletion {
       status: 'revoked'
       revokedAt: Date
       deletionJobId: string
-      grantId: string
+      grantIds: string[]
     }
     try {
       result = await this.store.transaction(
@@ -68,7 +68,7 @@ export class ManageRecordingDeletion {
               status: 'revoked' as const,
               revokedAt: last.at,
               deletionJobId: job.id,
-              grantId: await tx.withdrawnGrant(last.eventId),
+              grantIds: await tx.withdrawnGrants(last.eventId),
             }
           }
           const at = this.now(),
@@ -103,7 +103,7 @@ export class ManageRecordingDeletion {
             status: 'revoked' as const,
             revokedAt: at,
             deletionJobId: job.id,
-            grantId: last.eventId,
+            grantIds: await tx.withdrawnGrants(event.eventId),
           }
         },
       )
@@ -127,13 +127,14 @@ export class ManageRecordingDeletion {
     // Acknowledged withdrawal must outlive a DB restore. Failed replication leaves the
     // logical block/job committed and returns503; an identical retry repairs the ledger.
     try {
-      await this.suppression.suppressGrant(result.grantId)
+      for (const grantId of result.grantIds)
+        await this.suppression.suppressGrant(grantId)
       for (const file of await this.store.files(result.deletionJobId))
         await this.suppression.suppress(file)
     } catch {
       throw new ApplicationError('SERVICE_UNAVAILABLE')
     }
-    const { grantId: _grantId, ...response } = result
+    const { grantIds: _grantIds, ...response } = result
     return response
   }
   async runOnce() {

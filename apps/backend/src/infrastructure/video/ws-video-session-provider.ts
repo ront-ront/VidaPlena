@@ -291,7 +291,12 @@ export class WsVideoSessionProvider implements VideoSessionProvider {
   }
   notify(
     sessionId: string,
-    event: 'join' | 'connection-state' | 'leave' | 'recording-consent',
+    event:
+      | 'join'
+      | 'connection-state'
+      | 'leave'
+      | 'recording-consent'
+      | 'recording-state',
     data: Record<string, unknown>,
   ) {
     for (const peer of this.peers.values())

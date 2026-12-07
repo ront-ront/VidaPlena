@@ -211,10 +211,14 @@ test('BE-045: pré-teste autorizado sem aceite; consentimento e capacidades bloq
   assert.equal(professionalPreflight.body.role, 'professional')
   await publish('video-2')
   await create(v, v.patient).expect(409)
-  await request(f.app)
+  const invalidated = await request(f.app)
     .get(`${v.base}/sessions/${grant.body.sessionId}`)
     .set('Authorization', v.patient.token)
-    .expect(410)
+  // Reconciliation may already have ended the room: reading its final metadata is 200,
+  // while a still-open but outdated room is 410. Neither response authorizes media.
+  assert.ok([200, 410].includes(invalidated.status))
+  if (invalidated.status === 200) assert.equal(invalidated.body.status, 'ended')
+  await assert.rejects(connect(grant.body, v.patient), /upgrade:401/)
 })
 
 test('BE-045: ticket hash/uso único vincula Origin, usuário e sessão; erro não consome ticket alheio', async () => {

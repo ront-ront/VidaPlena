@@ -10,7 +10,31 @@ export type RecordingConsentEvent = {
   at: Date
 }
 export type RecordingTerm = { id: string; version: string; text: string }
+export type RecordingCapture = {
+  captureId: string
+  consentEventId: string
+  participantId: string
+  connectionId: string
+  startedAt: Date
+  expiresAt: Date
+}
+export type RecordingControl = {
+  requestedAt: Date | null
+  capture: RecordingCapture | null
+}
+export type RecordingControlCommand =
+  | { action: 'request' }
+  | {
+      action: 'start' | 'renew' | 'stop'
+      captureId: string
+      consentEventId: string
+    }
 export interface RecordingConsentTransaction extends VideoTransaction {
+  recordingControl(sessionId: string): Promise<RecordingControl>
+  updateRecordingControl(
+    sessionId: string,
+    input: Partial<RecordingControl>,
+  ): Promise<void>
   recordingTerm(): Promise<RecordingTerm | null>
   latestRecordingConsent(
     sessionId: string,

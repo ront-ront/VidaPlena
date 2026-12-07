@@ -319,15 +319,27 @@ export class ManageRecordings {
         metadata: { count: rows.length },
       })
       return {
-        items: rows.map((row) => ({
-          recordingId: row.id,
-          status: row.status,
-          startedAt: row.startedAt,
-          stoppedAt: row.stoppedAt,
-          durationMs: row.durationMs,
-          retentionUntil: row.retentionUntil,
-          fileId: row.fileId,
-        })),
+        items: rows.flatMap((row) =>
+          row.file
+            ? [
+                {
+                  recordingId: row.id,
+                  status: row.status,
+                  startedAt: row.startedAt,
+                  stoppedAt: row.stoppedAt,
+                  durationMs: row.durationMs,
+                  retentionUntil: row.retentionUntil,
+                  fileId: row.fileId,
+                  file: {
+                    id: row.file.id,
+                    contentType: row.file.contentTypeDetected,
+                    size: row.file.size,
+                    sha256: row.file.sha256,
+                  },
+                },
+              ]
+            : [],
+        ),
       }
     })
   }

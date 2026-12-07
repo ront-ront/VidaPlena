@@ -240,3 +240,11 @@ Ambiente Zod: `RECORDING_RETENTION_DAYS`, `RECORDING_CONTAINER_MAX_BUFFER_MB`, `
 | recording.suppression_path | diretório irmão `<FILE_STORAGE_PATH>.suppression` dev/test | P-85, operações | RECORDING_SUPPRESSION_PATH |
 
 Prazos aprovados somente para desenvolvimento/testes; P-03 bloqueia habilitar expurgo em ambiente implantado. Chave BACKUP_FILE_KEY base64 de32bytes, distinta de FILE_ENCRYPTION_KEY; fallback HKDF somente dev/test. BACKUP_FILE_REPO_PATH recebe réplica e rotação; default dev/test `<FILE_STORAGE_PATH>.recording-backups`. Diretórios de supressão/backup não podem conter/estar dentro de FileStorage nem um dentro do outro. Dev/test não equivalem a réplica independente homologada P-07.
+
+### Captura no navegador — P-90/FE-034
+
+| Chave | Padrão provisório | Origem / responsável / status | Ambiente |
+| --- | --- | --- | --- |
+| recording.capture_lease_heartbeats | 2 | RF-027/RN-011; equipe técnica; aguardando decisão | RECORDING_CAPTURE_LEASE_HEARTBEATS |
+
+Lease = chave acima × video.heartbeat_seconds, limitado pela expiração da sala. Sem renovação válida, parar/descartar; não retomar automaticamente. Demais limites do cliente reutilizam chaves existentes.

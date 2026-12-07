@@ -17,6 +17,12 @@ export const recordingListResponse = z.object({
       stoppedAt: z.iso.datetime(),
       durationMs: z.number().int().positive(),
       fileId: z.uuid(),
+      file: z.object({
+        id: z.uuid(),
+        contentType: z.literal('video/webm'),
+        size: z.number().int().positive(),
+        sha256: z.string().regex(/^[a-f0-9]{64}$/),
+      }),
     }),
   ),
 })

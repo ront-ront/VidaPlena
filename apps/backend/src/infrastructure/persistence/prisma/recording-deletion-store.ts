@@ -99,12 +99,12 @@ export class PrismaRecordingDeletionStore implements RecordingDeletionStore {
           })
           return row ? project(row) : null
         },
-        withdrawnGrant: async (id) => {
+        withdrawnGrants: async (id) => {
           const revoke = await tx.recordingConsentEvent.findUniqueOrThrow({
             where: { id },
           })
           return (
-            await tx.recordingConsentEvent.findFirstOrThrow({
+            await tx.recordingConsentEvent.findMany({
               where: {
                 sessionId: revoke.sessionId,
                 kind: 'grant',
@@ -112,7 +112,7 @@ export class PrismaRecordingDeletionStore implements RecordingDeletionStore {
               },
               orderBy: { sequence: 'desc' },
             })
-          ).id
+          ).map((event) => event.id)
         },
         termForEvent: async (id) =>
           (await tx.recordingConsentEvent.findUniqueOrThrow({ where: { id } }))

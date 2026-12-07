@@ -36,7 +36,7 @@ export interface RecordingDeletionTransaction
   extends RecordingConsentTransaction {
   deletionForEvent(id: string): Promise<DeletionJob | null>
   termForEvent(id: string): Promise<string>
-  withdrawnGrant(id: string): Promise<string>
+  withdrawnGrants(id: string): Promise<string[]>
   enqueue(
     sessionId: string,
     reason: DeletionReason,

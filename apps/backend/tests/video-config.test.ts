@@ -70,3 +70,18 @@ test('BE-045: ativar vídeo implantado exige TURN próprio e segredo; erro nunca
     assert.ok(!error.message.includes('segredo-curto-nao-expor'))
   }
 })
+
+test('FE-034/P-90: lease configurável exige ao menos dois heartbeats e rejeita valores inválidos', () => {
+  assert.equal(loadConfig(base).recording.captureLeaseHeartbeats, 2)
+  assert.equal(
+    loadConfig({ ...base, RECORDING_CAPTURE_LEASE_HEARTBEATS: '3' }).recording
+      .captureLeaseHeartbeats,
+    3,
+  )
+  for (const value of ['0', '1', '7', '2.5', 'invalid']) {
+    assert.throws(
+      () => loadConfig({ ...base, RECORDING_CAPTURE_LEASE_HEARTBEATS: value }),
+      ConfigurationError,
+    )
+  }
+})

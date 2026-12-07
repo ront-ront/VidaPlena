@@ -4,6 +4,8 @@ import {
   recordingConsentBody,
   recordingConsentReceipt,
   recordingConsentResponse,
+  recordingControlBody,
+  recordingControlResponse,
 } from './contracts/recording-consent'
 import { videoParams } from './contracts/video-sessions'
 
@@ -23,6 +25,16 @@ const common = {
   requestParams: { path: videoParams },
 }
 export const recordingConsentOpenApiPaths = {
+  '/teleconsultations/{appointmentId}/sessions/{id}/recording-control': {
+    post: {
+      ...common,
+      operationId: 'controlRecordingCapture',
+      requestBody: {
+        content: { 'application/json': { schema: recordingControlBody } },
+      },
+      responses: { '200': response(recordingControlResponse), ...errors },
+    },
+  },
   '/teleconsultations/{appointmentId}/sessions/{id}/recording-consent': {
     get: {
       ...common,
