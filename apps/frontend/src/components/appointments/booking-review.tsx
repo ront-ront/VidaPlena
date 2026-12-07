@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { DeviceCheck } from '@/components/teleconsultations/device-check'
 import { Button } from '@/components/ui/button'
 import {
   ErrorState,
@@ -24,6 +25,10 @@ import {
 } from '@/services/availability'
 import { myAccount } from '@/services/my-account'
 import type { CurrentUser } from '@/services/session'
+import {
+  currentDeviceCheck,
+  type DeviceCheckResult,
+} from '@/services/teleconsultations'
 
 type Subject = { patientId: string; fullName: string }
 export function BookingReview({
@@ -49,9 +54,22 @@ export function BookingReview({
     [acknowledged, setAcknowledged] = useState(false),
     [receipt, setReceipt] = useState<BookingReceipt | null>(null),
     [volatile, setVolatile] = useState(false),
+    [device, setDevice] = useState<{
+      scope: string
+      result: DeviceCheckResult
+    } | null>(null),
     gate = useRef(false),
     heading = useRef<HTMLHeadingElement>(null),
     notice = useRef<HTMLDivElement>(null)
+  const deviceScope = `${user.id}:${patientId}:${selection.slot.startsAt}:${selection.professional.id}:${selection.modality}`
+  const onDeviceResult = useCallback(
+    (result: DeviceCheckResult | null) =>
+      setDevice(result ? { scope: deviceScope, result } : null),
+    [deviceScope],
+  )
+  const deviceReady =
+    selection.modality !== 'remote' ||
+    (device?.scope === deviceScope && currentDeviceCheck(device.result))
   usePanelGuard(!receipt, busy)
   // biome-ignore lint/correctness/useExhaustiveDependencies: reload é o comando explícito de nova leitura.
   useEffect(() => {
@@ -116,6 +134,7 @@ export function BookingReview({
   async function confirm() {
     if (
       gate.current ||
+      !deviceReady ||
       !subjects.some((s) => s.patientId === patientId) ||
       (error?.code === 'DUPLICATE_SPECIALTY_WARNING' && !acknowledged)
     )
@@ -269,10 +288,16 @@ export function BookingReview({
               : 'Não foi possível alcançar um canal externo. Consulte o portal e confirme seus contatos com a recepção.'}
           </p>
           {receipt.appointment.modality === 'remote' && (
-            <p className="text-sm">
-              O preparo e a entrada na videochamada serão disponibilizados em
-              uma próxima etapa.
-            </p>
+            <Button
+              nativeButton={false}
+              render={
+                <Link
+                  href={`/teleconsultas/${receipt.appointment.id}/preparo`}
+                />
+              }
+            >
+              Preparar teleconsulta
+            </Button>
           )}
           <Button
             nativeButton={false}
@@ -422,6 +447,16 @@ export function BookingReview({
                 )}
             </div>
           )}
+          {selection.modality === 'remote' &&
+            !loading &&
+            !loadError &&
+            patientId && (
+              <DeviceCheck
+                key={deviceScope}
+                onResult={onDeviceResult}
+                disabled={busy}
+              />
+            )}
           {volatile && (
             <p role="status" className="text-sm text-muted-foreground">
               O navegador bloqueou o armazenamento desta aba. Antes de
@@ -434,6 +469,7 @@ export function BookingReview({
               type="button"
               disabled={
                 busy ||
+                !deviceReady ||
                 loading ||
                 loadError ||
                 !patientId ||

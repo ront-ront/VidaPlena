@@ -247,7 +247,11 @@ export class ApiClient {
     const headers = new Headers(init.headers)
     headers.set('X-Request-Id', crypto.randomUUID())
     if (token) headers.set('Authorization', `Bearer ${token}`)
-    if (init.body && !(init.body instanceof FormData))
+    if (
+      init.body &&
+      !(init.body instanceof FormData) &&
+      !headers.has('Content-Type')
+    )
       headers.set('Content-Type', 'application/json')
     try {
       return await this.fetcher(`${this.baseUrl}${path}`, {

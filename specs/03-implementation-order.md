@@ -118,7 +118,7 @@ flowchart LR
 | 80 | M3 | [BE-047](backend/BE-047-consentimento-gravacao.md) | Consentimento específico de gravação | back | BE-045, BE-004 | Redigida |
 | 81 | M3 | [BE-053](backend/BE-053-upload-gravacao.md) | Recebimento e guarda de gravação auxiliar | back | BE-047, BE-013 | Redigida |
 | 82 | M3 | [BE-054](backend/BE-054-revogacao-gravacao.md) | Revogação e expurgo de gravação | back | BE-053, BE-004 | Implementada/verificada localmente |
-| 83 | M3 | [FE-030](frontend/FE-030-preparo-teleconsulta.md) | Termo, preparo e teste de dispositivos | front | FE-014, BE-044, BE-045 | Redigida |
+| 83 | M3 | [FE-030](frontend/FE-030-preparo-teleconsulta.md) | Termo, preparo e teste de dispositivos | front | FE-014, BE-044, BE-045 | Implementada/verificada localmente |
 | 84 | M3 | [FE-031](frontend/FE-031-sala-paciente.md) | Sala de espera e vídeo do paciente | front | FE-030, BE-045 | Redigida |
 | 85 | M3 | [FE-032](frontend/FE-032-sala-profissional.md) | Sala de vídeo e prontuário do profissional | front | FE-021, FE-030, BE-045 | Redigida |
 | 86 | M3 | [FE-033](frontend/FE-033-arquivos-teleconsulta.md) | Compartilhamento de arquivos em teleconsulta | front | FE-031, FE-032, BE-046 | Redigida |
@@ -226,3 +226,5 @@ Antes de iniciar M3, executar FE-043 (áreas/shell), FE-044 (administração), F
 **BE-047→BE-053 verificadas —06/12/2026:**5/11 M3 com escopo local cumprido;58/58 integrações finais (M3/auth/acesso/prontuário),38/38 Node,lint398. Gate real sem grant, gravação auxiliar cifrada/validada e download restrito, sem transcrição ou evolução automática. Snapshot de autorização remove inversão de locks com clínica; atividade WS renovada fora da transação. Próxima BE-054→FE-030→031→032→033→034. Meta M3 ainda ativa; sem staging/commit/deploy.
 
 **BE-054 verificada localmente —06/12/2026:**6/11 M3 com backend concluído no escopo local.12/12 próprias finais; lote ampliado69/70 (import de teste corrigido, caso e arquivo repetidos nas12/12; nenhuma falha de aplicação nessa rodada),2/2 arquivos,43/43 Node,lint408. Supressão cifrada corrente/replicada, revogação tardia/idempotente, corrida de upload, expurgo/derivados/backup e preservação clínica; P-03/P-07 e RNF-014/P-04 permanecem limites de produção. Próxima FE-030→031→032→033→034. Frontend M3 ainda pendente; M4 não iniciada.
+
+**FE-030 verificada localmente —06/12/2026:**7/11 M3. Preparo versionado/aceite/recusa, pré-teste reutilizado na confirmação e na nova entrada, negações/fallback presencial, cleanup de mídia/cancelamento/expiração, probes pelo clienteHTTP e navegação por perfil.13/13 próprias finais,13/13 HTTP/probe,lint217;39/40 no lote ampliado, único caso corrigido/repetido nas13/13 (sem alegação de rodada única40/40). Próxima FE-031→032→033→034; sala real ainda pendente. Backend commit00ad1d6; frontend em commit específico autorizado pelo usuário.

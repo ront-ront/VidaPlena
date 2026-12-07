@@ -1,4 +1,8 @@
 import { expect, type Page, test } from '@playwright/test'
+import {
+  mockDevices,
+  setupTeleconsultation,
+} from '../support/teleconsultation-api'
 
 const id = (n: number) =>
   `40000000-0000-4000-8000-${String(n).padStart(12, '0')}`
@@ -373,11 +377,20 @@ test('FE-013: online, teclado e360px sem seletor de sala nem entrada de vídeo s
   page,
 }) => {
   await setup(page, { remote: true })
+  await setupTeleconsultation(page)
+  await mockDevices(page)
   await page.setViewportSize({ width: 360, height: 800 })
   await choose(page)
   await expect(
     page.getByRole('heading', { name: 'Horário selecionado' }),
   ).toBeFocused()
+  await expect(confirm(page)).toBeDisabled()
+  await page
+    .getByRole('button', { name: 'Testar câmera, microfone e conexão' })
+    .click()
+  await expect(
+    page.getByText('Dispositivos e conexão verificados', { exact: true }),
+  ).toBeVisible()
   await confirm(page).focus()
   await page.keyboard.press('Enter')
   await expect(
@@ -385,7 +398,7 @@ test('FE-013: online, teclado e360px sem seletor de sala nem entrada de vídeo s
   ).toBeVisible()
   await expect(page.getByText('Sala atribuída', { exact: true })).toHaveCount(0)
   await expect(
-    page.getByText(/O preparo e a entrada na videochamada/),
+    page.getByRole('button', { name: 'Preparar teleconsulta', exact: true }),
   ).toBeVisible()
   expect(
     await page.evaluate(

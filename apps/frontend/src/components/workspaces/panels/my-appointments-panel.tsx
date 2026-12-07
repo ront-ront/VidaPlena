@@ -352,12 +352,6 @@ export default function MyAppointmentsPage() {
                       ) : (
                         <p>Nenhuma remarcação ou cancelamento registrado.</p>
                       )}
-                      {row.modality === 'remote' && (
-                        <p>
-                          Preparo e acesso à videochamada serão disponibilizados
-                          em uma próxima etapa.
-                        </p>
-                      )}
                     </div>
                   </details>
                   {view === 'upcoming' && (
@@ -368,6 +362,21 @@ export default function MyAppointmentsPage() {
                           : 'Para alterar este atendimento, procure a recepção da clínica.'}
                       </p>
                       <div className="flex flex-wrap gap-3">
+                        {row.modality === 'remote' &&
+                          ['confirmed', 'waiting', 'in_service'].includes(
+                            row.status,
+                          ) && (
+                            <Button
+                              nativeButton={false}
+                              render={
+                                <Link
+                                  href={`/teleconsultas/${row.id}/preparo`}
+                                />
+                              }
+                            >
+                              Preparar teleconsulta
+                            </Button>
+                          )}
                         {canReschedule && (
                           <Button
                             type="button"

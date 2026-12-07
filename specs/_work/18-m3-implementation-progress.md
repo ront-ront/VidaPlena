@@ -4,7 +4,7 @@ Início autorizado em 06/12/2026. Objetivo integral:11 specs M3, uma por vez, se
 
 ## Estado
 
-6/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053 e BE-054. Próxima FE-030, depois FE-031/032/033/034 pendentes. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
+7/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030. Próxima FE-031, depois FE-032/033/034 pendentes. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
 
 ## Decisões
 
@@ -148,3 +148,21 @@ Leituras preparatórias adicionais completas: ApiClient284 em1–200/201–284, 
 ## Autorização de commits —06/12/2026
 
 Usuário: “Faça os commits quando for terminando partes do software”. Autorização substitui a preferência anterior de não commitar. Backend M3 BE-044/045/046/047/053/054 e P-86 constituem primeiro entregável verificado; commit específico com docs/migrations/testes/dependências, sem os dois arquivos novos FE-030 ainda não verificados. Próximos commits por spec/frontend concluída. Nenhum push/deploy solicitado.
+
+## FE-030 — preparo em implementação
+
+Backend M3 registrado no commit00ad1d6 após autorização explícita de commits por entregável. Nenhum arquivo frontend entrou nesse commit. Skill Playwright lida e anunciada; spec pede testes funcionais, então foram adicionados arquivos no framework já adotado, além de inspeção visual prevista. npx disponível; Node22 prefixado. Context7 skill relida/anunciada; ferramentas continuam indisponíveis, docs Next instaladas/MDN primárias consultadas.
+
+Leituras completas: BookingReview461 em1–200/201–400/401–461; ApiClient284 em1–200/201–284; MyAppointments429 em1–200/201–400/401–429; booking.spec399 em1–200/201–399; portal-booking-api inteiro; protectedLayout86, navigation146, work-areas140 e AuthProvider103 inteiros; Next dynamic-routes382 em1–200/201–382. AGENTS frontend76 relido integralmente. Fonte MDN getUserMedia/MediaStreamTrack.stop consultada para permissão pendente, contexto seguro e cleanup de tracks.
+
+Código novo ainda NÃO concluído: services/teleconsultations (Zod/projeções/política/termos/aceite/probe binário), DeviceCheck reutilizado na confirmação online e preparo, rota /teleconsultas/[id]/preparo, termo/aceite/recusa/fallback para presencial e links no recibo/listagem. ApiClient respeita Content-Type explícito no probe Blob, mantém refresh/cookies/no-store/signal; teste de transporte próprio. Limites/vencimento vêm da política da API. Câmera/mic locais não gravam nem enviam mídia; repetir/cancelar/desmontar/expirar limpa tracks e rejeita retorno tardio. Payload de teste não vira consentimento de gravação. Nenhuma sala fake ou link funcional de sala anunciado antes de FE-031/032.
+
+13/13 clienteHTTP/arquivos/probe passaram; lint217 passou. Processo17202 em execução, log /tmp/vidaplena-m3-fe030-browser.log (20:12 próprias+8booking). Preliminar:7booking passaram, último esperava role=link mas o Button/BaseUI renderiza role=button no anchor (corrigir seletor ou uso de anchor consistente antes de repetir). Primeiro teste de preparo teve NS_ERROR_ABORT durante navegação na janela em que navigation.ts/retorno profissional foram editados e Next fez HMR; não declarar causa externa sem repetir na fonte estável. Demais testes em andamento. Nenhuma cobertura FE-030 marcada na matriz/spec, nenhum commit frontend ainda. Meta M3 permanece6/11.
+
+### FE-030 — fechamento local verificado
+
+17202 exit1,17/20: dois seletores esperavam link em Button/BaseUI com role=button; corrigidos. Primeira navegação no preparo teve NS_ERROR_ABORT durante HMR; na fonte estável passou.69174 exit1,39/40 (8booking+9consultas+10portal+13próprias). Único teste falhou lendo stats de câmera imediatamente após click de navegação, antes de URL/desmontagem. Teste corrigido para aguardar URL/poll; markup do preparo ajustado de main aninhado para div e teste semântico de main único incluído.86587 coletado exit0,13/13 próprias finais, `/tmp/vidaplena-m3-fe030-browser-verified.log`.13/13 clienteHTTP/probe e lint217/diff--check passaram; imagem360px inspecionada com view_image, sem overflow (não equivale homologação WCAG/hardware). Nenhum processo pendente. Spec/matriz/ordem/mapa atualizados,7/11 M3. Commit próprio a seguir conforme autorização do usuário; nenhum push/deploy/tsc/build.
+
+Fontes finais: DeviceCheck337, Preparation278, serviço146, tests próprios275/helper209, alterações pequenas de integração em BookingReview/MyAppointments/navigation/ApiClient. Todos novos foram escritos/conferidos; leituras originais completas registradas acima. Não inventar papel DPO ou termo legal para testes. Apenas dados/capturas sintéticos. Próxima FE-031, sem iniciar outras antes de verificá-la.
+
+Para FE-031: ler spec/contratos WS completos, docs primárias WebRTC; implementar sessão/mídia real e estados. Não enviar DeviceCheckResult inteiro a createSession: backend clientCapabilities é strict e não aceita checkedAt/policy. Contexto de preparo deve ficar apenas em memória e por usuário/consulta; não usar query/localStorage para caps/termos/mídia. Se necessário, handoff efêmero em layout de teleconsultas evita terceiro teste desnecessário imediatamente após preparo; recarregar/entrar depois exige novo teste. Câmera/RTC/WebSocket precisam encerrar em saída/perda de autorização, com reconexão no prazo da política e sem dispensar vínculo/consentimento. FE-032 integrará profissional/prontuário; suporte técnico de peer no FE-031 pode ter adaptador reutilizável, sem declarar sala profissional pronta antes da spec. Dev em localhost é contexto seguro; dois PCs exigem HTTPS/origens/configuração corretos. BE-052 continua para ensaios reais de NAT/qualidade.

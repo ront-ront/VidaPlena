@@ -116,7 +116,15 @@ export function isCurrentDestination(pathname: string, href: string): boolean {
   return destinationForPath(pathname)?.href === href
 }
 
-export function destinationForPath(pathname: string) {
+export function destinationForPath(
+  pathname: string,
+): NavigationDestination | undefined {
+  if (/^\/teleconsultas\/[0-9a-f-]{36}\/preparo$/i.test(pathname))
+    return {
+      href: pathname,
+      label: 'Preparo da teleconsulta',
+      roles: ['patient', 'professional'],
+    }
   if (pathname === '/prontuarios/acesso-urgente')
     return navigationDestinations.find((d) => d.href === pathname)
   if (
