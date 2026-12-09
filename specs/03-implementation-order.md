@@ -10,7 +10,7 @@
 | M1 — Agenda | Catálogo, grade, salas, reserva concorrente, consultas, lista de espera, lembretes, recepção e CSV. |25/25 specs com implementação local concluída em24/11/2026 (14 BE e11 FE).160/160 integrações HTTP/PostgreSQL,26/26 Node,2/2 Vitest; regressão Firefox124/124 e revisão posterior52/52; cliente7/7, nonce3/3, fuso3/3, lint do escopo e build aprovados. Ensaios RNF-001/004 com pessoas/leitor de tela, carga formal BE-051, jurídico e homologação permanecem explicitamente pendentes. Auditoria histórica em `_work/11-m1-completion-audit.md`; estado da M2 na linha seguinte. |
 | M2 — Prontuário | Vínculo, histórico, evolução/adendo, alertas, documentos, acesso de urgência e projeção do paciente. |25/25 specs implementadas/verificadas localmente (14 BE+11 FE).335/335 integrações completas,31/31 Node,2/2 Vitest,restore1/1 e lint. Firefox303/304 na rodada global inicial (1 seletor corrigido), depois21/21 FE-026 e2/2 casos finais.143/146 aceites/DoD locais;3 portões externos/humanos permanecem. Auditoria em `_work/14-m2-completion-audit.md`. |
 | M3 — Teleconsulta | Termo, vídeo P2P, arquivos e gravação revogável. | 11/11 specs implementadas/verificadas localmente (seis BE e cinco FE).71/71 integrações,45/45 Node,23/23 cliente/fila;171 casos de engine aprovados em rodadas separadas e9 skips por MediaRecorder ausente no WebKit;lint410/255. Auditoria `_work/19-m3-completion-audit.md`. RNF-014/P-04 parciais, P-03/P-07/RNF-023 e BE-052 permanecem nos portões próprios. |
-| M4 — Gestão | Indicadores, relatórios, auditoria consultável e ensaios de desempenho. | 9/9 specs redigidas; produção depende de P-07/P-14. |
+| M4 — Gestão | Indicadores, relatórios, auditoria consultável e ensaios de desempenho. | 9/9 specs redigidas;1/9 implementada/verificada localmente (BE-048). Indicadores com14 cenários HTTP/PostgreSQL aprovados em lotes,47/47 Node e lint421. Próxima BE-049; produção depende de P-07/P-14. |
 
 ## Regra de execução
 
@@ -123,7 +123,7 @@ flowchart LR
 | 85 | M3 | [FE-032](frontend/FE-032-sala-profissional.md) | Sala de vídeo e prontuário do profissional | front | FE-021, FE-022, FE-030, FE-031, BE-045 | Implementada/verificada localmente |
 | 86 | M3 | [FE-033](frontend/FE-033-arquivos-teleconsulta.md) | Compartilhamento de arquivos em teleconsulta | front | FE-031, FE-032, BE-046 | Implementada/verificada localmente |
 | 87 | M3 | [FE-034](frontend/FE-034-gravacao-revogacao.md) | Controles e aviso de gravação/revogação | front | FE-031, FE-032, BE-054 | Implementada/verificada localmente |
-| 88 | M4 | [BE-048](backend/BE-048-indicadores-agregados.md) | Indicadores agregados e proteção contra reidentificação | back | BE-021, BE-027, BE-030 | Redigida |
+| 88 | M4 | [BE-048](backend/BE-048-indicadores-agregados.md) | Indicadores agregados e proteção contra reidentificação | back | BE-021, BE-027, BE-030 | Implementada/verificada localmente; P-14 bloqueia produção |
 | 89 | M4 | [BE-049](backend/BE-049-relatorios-exportacao.md) | Relatórios e exportação síncrona/assíncrona | back | BE-048, BE-006, BE-004 | Redigida |
 | 90 | M4 | [BE-050](backend/BE-050-consulta-auditoria.md) | Consulta/exportação auditada da trilha | back | BE-004, BE-005, BE-031 | Redigida |
 | 91 | M4 | [BE-051](backend/BE-051-ensaios-carga.md) | Massa reprodutível e ensaios de carga/concorrência da API | back | BE-020, BE-032, BE-048, BE-049 | Redigida |
@@ -239,3 +239,6 @@ Antes de iniciar M3, executar FE-043 (áreas/shell), FE-044 (administração), F
 
 
 **Fechamento local M3 —09/12/2026:**11/11 specs (BE-044/045/046/047/053/054 e FE-030–034) concluídas no escopo local. Gravação revogável FE-034 completa;71/71 integrações M3,45/45 Node,23/23 cliente/fila e lint410/255 aprovados. Regressão frontend164 aprovadas/1 falha de massa/9 skips, seguida por9/9 finais após corrigir o probe do caso;171 casos distintos aprovados em rodadas separadas,9 de captura não executados no WebKit WPE sem MediaRecorder. Auditoria `_work/19-m3-completion-audit.md` registra cobertura/limites e68 itens de aceite/DoD. Sem declarar homologação de produção ou iniciar M4.
+
+
+**M4/BE-048 verificada localmente —09/12/2026:**1/9 specs. RF-030/RNF-016 cobertos no escopo backend de agregação/supressão/filtros, sem conteúdo clínico ou cache, e fórmula de ocupação por minutos explicitada em P-91.13/13 integrações completas +1/1 adicional de duração,47/47 Node e lint421. Usuário aprovou mínimo5 apenas dev/testes; P-14 continua portão de produção. Próxima BE-049→050→051→052→FE-035→036→037→038, uma por vez; objetivo M4 integral ativo.

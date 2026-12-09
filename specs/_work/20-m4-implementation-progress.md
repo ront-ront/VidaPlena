@@ -1,0 +1,62 @@
+# Implementação M4 — Gestão e medição
+
+Início autorizado09/12/2026. Objetivo integral: nove specs M4, uma por vez, com commits por entrega. M3 concluída no commit2ed3291; repositório limpo no início. Não executar tsc/build, ler .env/caixa de e-mail ou usar banco de usuário. Testes usam PostgreSQL17 descartável `_test`.
+
+## Estado
+
+1/9 concluída localmente: BE-048. Próxima BE-049; ordem BE-048→049→050→051→052→FE-035→036→037→038. O objetivo continua a M4 integral, não somente esta fundação. Auditoria final deve conferir cobertura, telas, dependências e todos os aceites/DoD antes de concluir.
+
+## Leitura confirmada
+
+Da primeira à última linha: Constituição48;AGENTS raiz56;overview47;ordem241 (1–100/101–200/201–241);matriz426 (1–100/101–200/201–300/301–400/401–426). BE-048 e BE-049–052 lidas integralmente; FE futuras ainda não lidas. Contexto BE-048: DRS§3.5.3 e§4.4.5; API§M4; modelo§M4; parâmetros de agenda/report.aggregation_min_subjects; política de acesso45 e P-14. Trecho de leitura ampla do modelo foi truncado, então contexto§M4 foi relido isoladamente; não presumir leitura nova integral do modelo. Os documentos originais completos já têm leitura histórica da Fase1.
+
+Fontes completas antes de alteração: root635 em blocos sequenciais;environment482 (1–200/201–400/401–482);schema Prisma1497 (blocos200 até1497);teleconsultations195;schedule-store153;schedule-snapshot32;catalog-router149;catalog-openapi508 (1–200/201–400/401–508, após truncamento inicial). m1-database98 e m1-bookings195 completos. Access/Authorize/AuditWriter/middleware e erros completos; contagens adicionais a conferir. OpenAPI916/container1203 apenas identificados, não lidos nem alterados; integração seguirá módulo de composição separado como teleconsultations.
+
+## Decisões
+
+Usuário aprovou nesta sessão mínimo provisório5 pacientes distintos para desenvolvimento/testes, configurável; produção continua bloqueada P-14. Context7 skill lida/aplicada, ferramentas indisponíveis; documentação oficial Prisma7/raw queries e PostgreSQL17/ranges consultada. Sem bibliotecas novas nesta spec: SQL parametrizado e Zod já instalados.
+
+P-91 deve registrar antes do código: datas civis inclusivas no fuso da clínica, janela máxima configurável, indicadores administrativos sem Patient/Evolution no payload. Ocupação por minutos reservados/grade elegível (ajuste explícito da fórmula provisória por haver durações diferentes), grade conforme publicação/versionamento, bloqueios e histórico insuficiente. Métricas restantes por estado administrativo de Appointment; cancelamentos e consentimentos retirados fora dos dados agregados. Agrupamentos pequenos e totais complementares suprimidos conservadoramente; sem cache/snapshot. Política não prova anonimização contra toda sequência de consultas; produção bloqueada até P-14. Rota, parâmetros e formatos compartilhados devem ser concretizados antes de implementação.
+
+## BE-048 — código e verificação em andamento
+
+P-91/API/parâmetros registrados antes do código. Composição TSyringe em módulo próprio management.ts, sem alterar container1203/OpenAPI916; paths integrados pelo agregador catalog-openapi508 já lido. Zod valida env/query/resposta; capability management_indicators para admin/manager+MFA, guard HTTP e principal fresco após leitura. SQL Prisma parametrizado agrega no banco, snapshot RepeatableRead; sem objetos Patient/Evolution/IDs de sujeitos no retorno. Publicação de grade histórica, blocos, timezone e duração real compõem ocupação em minutos. Ausência clinic_fault excluída de absenteísmo; dimensão/status/célula e complementos avaliados antes de filtros. Nenhum cache/snapshot/tabela nova. Auditoria guarda filtros técnicos permitidos e ator, sem quantidades/paciente/conteúdo clínico.
+
+Fontes adicionais completas: access-store204;Access145 original (147 após patch);Authorize43;AuditWriter57 original (61 após novos campos técnicos);middleware43;availability-contracts35;consent-state43;AesSecretBox42;prisma.config.ts14;video-config87. .env.example106 lida integralmente antes de acrescentar knobs, não .env real. Novos arquivos revistos após formatação, contagens finais no fechamento. Leituras de migrations de Appointment e Absence explicaram constraints das fixtures. Skill Context7 (53 linhas) lida; referências oficiais Prisma7/raw queries e PostgreSQL17/functions-range, sem biblioteca nova.
+
+Container próprio03df8898cd90/vidaplena-m4-test-20261209,PostgreSQL17,127.0.0.1:25436,base controlevidaplena_m4_test. Fixtures criam/removem bases aleatórias com migrations completas, sem usar banco de usuário. Manter esse recurso até fim da M4.
+
+52982 exit1: primeiro caso não chegou à rota por councilNumber não numérico na fixture. Corrigido CRM sintético e sala presencial obrigatória. Comando via yarn exec foi malformado (CLI removeu flags do Node); repetido corretamente em cwd backend com --import tsx e TEST_DATABASE_URL.30826 exit0: fórmula HTTP/DB real1/1, sem modificar política para passar.1784 exit0:47/47 Node (inclui dois novos de Zod/portão de produção);lint421 aprovado. Busca inicial de migrations usou prefixo de raiz no cwd backend e falhou; corrigida, sem mutação.
+
+34835 exit1:10/12 integrações passaram; falhas só nas fixtures de grade sem histórico (minuto60 gerava Invalid Date) e ausência clinic_fault (recordedAt/revisão/cifra obrigatórios).9133 exit1: grade sem histórico e novo fuso passaram2/3; o caso clinic_fault confirmou constraints da fixture, não falha da aplicação. Corrigidos factory de instantes e criação atômica da ausência/revisão com motivo cifrado.35193 em execução: rodada completa13 casos em /tmp/vidaplena-m4-be048-final.log. Não presumir resultado até coletar. Nenhuma outra spec implementada ainda.
+
+
+## Fechamento local BE-048
+
+35193 exit0,13/13 integrações na rodada completa.32482 exit0,1/1 adicional com primeira consulta30min e retorno15min, confirmando ocupação por minutos (14 cenários distintos em lotes, sem alegação de rodada única14/14). Nenhuma fonte de produção mudou depois da rodada completa; somente helper/teste de duração e documentação.47/47 Node e lint421 exit0;diff--check. UI/exportação permanecem sem implementação; P-14 produtiva preservada. Spec/ordem/matriz atualizadas para1/9 M4; próximo BE-049.
+
+Critérios BE-048: vazio/denominador0 e grade insuficiente comprovados; célula pequena/sujeitos distintos e complementos com filtros suprimidos; recepção/paciente/profissional403 e MFA401; gestor/admin só agregado, sem ID/CPF/nome de paciente ou nota administrativa; contratos Zod/OpenAPI/auditoria/produção bloqueada conferidos. Todos os cinco itens locais de aceite/DoD fechados. Sem schema/migration necessária nesta leitura; não implementar snapshot opcional sem medição.
+
+Contagens finais de fontes novas abaixo são obtidas diretamente do disco (sem estimativas); todas lidas até o fim após escrita/formatação. Teste grande lido em1–200/201–330 e acréscimo final conferido; .env.example lida antes de editar. container1203/openapi916 não alterados. Recursos de testes permanecem próprios/isolados até fim da M4. Referências: https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries e https://www.postgresql.org/docs/17/functions-range.html.
+
+- `apps/backend/src/domain/rules/management-indicators.ts`: 70 linhas.
+
+- `apps/backend/src/application/ports/management-indicators.ts`: 26 linhas.
+
+- `apps/backend/src/application/use-cases/read-management-indicators.ts`: 134 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/management-indicator-store.ts`: 192 linhas.
+
+- `apps/backend/src/shared/composition/management.ts`: 25 linhas.
+
+- `apps/backend/src/shared/infra/http/contracts/management-indicators.ts`: 54 linhas.
+
+- `apps/backend/src/shared/infra/http/management-indicator-router.ts`: 32 linhas.
+
+- `apps/backend/src/shared/infra/http/management-indicator-openapi.ts`: 31 linhas.
+
+- `apps/backend/tests/support/m4-indicators.ts`: 201 linhas.
+
+- `apps/backend/tests/integration/management-indicators.test.ts`: 346 linhas.
+
+- `apps/backend/tests/management-config.test.ts`: 56 linhas.

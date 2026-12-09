@@ -35,6 +35,10 @@ export function safeAuditMetadata(input: Record<string, unknown> = {}) {
     'scope',
     'fileCategory',
     'scanStatus',
+    'from',
+    'to',
+    'specialtyId',
+    'professionalId',
   ]) {
     const value = input[key]
     if (

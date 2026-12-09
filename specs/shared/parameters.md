@@ -62,7 +62,7 @@ Todos os defaults deste quadro foram autorizados como **provisórios e aguardand
 | `account.inactivity_review_days` | 90 | RF-029 | Admin/gestor; revisão, nunca exclusão automática |
 | `report.sync_max_rows` | 5000 | RF-031 | Equipe técnica; excedente assíncrono |
 | `report.sync_timeout_seconds` | 10 | RF-031 | Equipe técnica; timeout assíncrono |
-| `report.aggregation_min_subjects` | — | RF-030, RNF-016 | Clínica/DPO; pendente P-14; sem valor, suprimir células pequenas e não exibir filtros que permitam reidentificação |
+| `report.aggregation_min_subjects` | 5 somente dev/test | RF-030, RNF-016 | Usuário aprovou09/12/2026; configurável; Clínica/DPO validam produção P-14; aguardando decisão final |
 | `migration.cutoff_date` | — | Q-19 | Clínica/gestor; pendente P-07 |
 
 ## Arquivos, gravação e acesso clínico
@@ -248,3 +248,12 @@ Prazos aprovados somente para desenvolvimento/testes; P-03 bloqueia habilitar ex
 | recording.capture_lease_heartbeats | 2 | RF-027/RN-011; equipe técnica; aguardando decisão | RECORDING_CAPTURE_LEASE_HEARTBEATS |
 
 Lease = chave acima × video.heartbeat_seconds, limitado pela expiração da sala. Sem renovação válida, parar/descartar; não retomar automaticamente. Demais limites do cliente reutilizam chaves existentes.
+
+
+## Indicadores BE-048/P-91
+
+| Chave | Default provisório | Origem / decisão | Ambiente |
+| --- | --- | --- | --- |
+| `report.aggregation_min_subjects` | 5 | RF-030/RNF-016; usuário aprovou dev/test09/12/2026; clínica/DPO validam definitivo P-14 | REPORT_AGGREGATION_MIN_SUBJECTS, inteiro2–100000 |
+| `report.max_window_days` | 366 | RF-030; equipe técnica, limite técnico provisório; aguardando medição/decisão | REPORT_MAX_WINDOW_DAYS, inteiro1–366 |
+| `management.indicators_enabled` | true em dev/test; false em staging/production | RF-030/RNF-016/P-14; portão produtivo até validação, não é aprovação por variável | MANAGEMENT_INDICATORS_ENABLED; true em ambiente implantado é configuração recusada |

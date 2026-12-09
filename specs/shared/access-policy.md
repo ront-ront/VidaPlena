@@ -16,6 +16,7 @@ Cinco papéis: `patient`, `receptionist`, `professional`, `manager`, `admin`. A 
 | Evolução/adendo | Nunca | Nunca | Atendimento corrente e autoria para adendo | Nunca | Nunca |
 | Salas/profissionais/especialidades | Consulta pública do catálogo | Leitura operacional | Leitura operacional | Criar/editar/inativar | Criar/editar/inativar |
 | Contas internas/permissões | Nunca | Nunca | Nunca | Convidar recepção/profissional | Gerir contas/papéis e `privacy.dpo` |
+| Indicadores gerenciais agregados | Nunca | Nunca | Nunca pelo papel profissional | Leitura com MFA, supressão P-14 | Admin com MFA; privacy.dpo isoladamente não amplia papéis |
 | Auditoria e solicitações do titular | Solicitar acesso aos próprios dados; consulta limitada ao próprio pedido | Nunca | Seus atos quando necessário ao fluxo | Apenas com `privacy.dpo` | Admin consulta auditoria; DPO consulta fila/consentimentos |
 
 O admin pode consultar metadados de auditoria, sem payload clínico. A própria consulta/exportação de auditoria é auditada. Consentimentos/revogações e tela do DPO exigem `privacy.dpo`, inclusive para admin; se ninguém detiver a permissão, a fila de solicitações fica acessível ao admin como fallback limitado. `privacy.dpo` vê apenas metadados, consentimentos/revogações e solicitações; nunca evolução, anexos ou gravação.

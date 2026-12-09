@@ -84,6 +84,9 @@ export const environmentSchema = z
       .refine((value) => Buffer.byteLength(value) >= 32)
       .optional(),
     SCHEDULE_MAX_WINDOW_DAYS: integer(93, 1, 366),
+    MANAGEMENT_INDICATORS_ENABLED: z.enum(['true', 'false']).optional(),
+    REPORT_AGGREGATION_MIN_SUBJECTS: integer(5, 2, 100000),
+    REPORT_MAX_WINDOW_DAYS: integer(366, 1, 366),
     AVAILABILITY_MAX_WINDOW_DAYS: integer(31, 1, 93),
     AVAILABILITY_LOOKAHEAD_DAYS: integer(30, 0, 93),
     RESERVATION_TX_TIMEOUT_MS: integer(10000, 1000, 60000),
@@ -256,6 +259,8 @@ export const environmentSchema = z
         message: 'Configuração incompatível com o ambiente.',
       })
     const deployed = env.APP_ENV === 'staging' || env.APP_ENV === 'production'
+    if (deployed && env.MANAGEMENT_INDICATORS_ENABLED === 'true')
+      reject('MANAGEMENT_INDICATORS_ENABLED')
     const videoEnabled = env.VIDEO_ENABLED
       ? env.VIDEO_ENABLED === 'true'
       : !deployed
@@ -345,6 +350,11 @@ export const environmentSchema = z
         turnSecret: env.VIDEO_TURN_SECRET ?? null,
       },
       scheduleMaxWindowDays: env.SCHEDULE_MAX_WINDOW_DAYS,
+      managementIndicators: {
+        enabled: !deployed && env.MANAGEMENT_INDICATORS_ENABLED !== 'false',
+        minimum: env.REPORT_AGGREGATION_MIN_SUBJECTS,
+        maxWindowDays: env.REPORT_MAX_WINDOW_DAYS,
+      },
       availabilityMaxWindowDays: env.AVAILABILITY_MAX_WINDOW_DAYS,
       availabilityLookaheadDays: env.AVAILABILITY_LOOKAHEAD_DAYS,
       reservationTxTimeoutMs: env.RESERVATION_TX_TIMEOUT_MS,

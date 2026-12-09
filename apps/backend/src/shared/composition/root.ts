@@ -55,6 +55,7 @@ import type { ProcessReminders } from '../../application/use-cases/process-remin
 import type { ProcessWaitlist } from '../../application/use-cases/process-waitlist'
 import type { ProvisionAccounts } from '../../application/use-cases/provision-accounts'
 import type { ReadClinicalRecord } from '../../application/use-cases/read-clinical-record'
+import type { ReadManagementIndicators } from '../../application/use-cases/read-management-indicators'
 import type { ReadPendingExamOrders } from '../../application/use-cases/read-pending-exam-orders'
 import type { RecoverAccess } from '../../application/use-cases/recover-access'
 import type { RescheduleAppointment } from '../../application/use-cases/reschedule-appointment'
@@ -91,6 +92,7 @@ import { createExamResultRouter } from '../infra/http/exam-result-router'
 import { createFileRouter } from '../infra/http/file-router'
 import { createImportRouter } from '../infra/http/import-router'
 import { createImportedHistoryRouter } from '../infra/http/imported-history-router'
+import { createManagementIndicatorRouter } from '../infra/http/management-indicator-router'
 import { createMedicationRouter } from '../infra/http/medication-router'
 import {
   accessGuard,
@@ -116,6 +118,7 @@ import { createTerminologyRouter } from '../infra/http/terminology-router'
 import { createVideoSessionRouter } from '../infra/http/video-session-router'
 import { createWaitlistRouter } from '../infra/http/waitlist-router'
 import { createServiceContainer, services } from './container'
+import { managementServices, registerManagementServices } from './management'
 import {
   registerTeleconsultationServices,
   teleconsultationServices,
@@ -161,6 +164,7 @@ export async function composeBackendApplication(config: AppConfig) {
   try {
     await db.$connect()
     const scope = createServiceContainer(config, db)
+    registerManagementServices(scope, config, db)
     registerTeleconsultationServices(scope, config, db)
     if (config.video.enabled)
       await scope
@@ -190,6 +194,13 @@ export async function composeBackendApplication(config: AppConfig) {
       throw error
     }
     const routes = Router()
+    routes.use(
+      createManagementIndicatorRouter(
+        tokens,
+        authorize,
+        scope.resolve<ReadManagementIndicators>(managementServices.indicators),
+      ),
+    )
     routes.use(
       createRecordingRouter(
         tokens,

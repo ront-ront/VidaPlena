@@ -89,6 +89,7 @@ import { emergencyAccessOpenApiPaths } from './emergency-access-openapi'
 import { evolutionDraftOpenApiPaths } from './evolution-draft-openapi'
 import { examResultOpenApiPaths } from './exam-result-openapi'
 import { importedHistoryOpenApiPaths } from './imported-history-openapi'
+import { managementIndicatorOpenApiPaths } from './management-indicator-openapi'
 import { patientPublicationOpenApiPaths } from './patient-publication-openapi'
 import { recordingConsentOpenApiPaths } from './recording-consent-openapi'
 import { recordingOpenApiPaths } from './recording-openapi'
@@ -130,6 +131,7 @@ const command = (
   responses: { [patch ? '200' : '201']: response(result), ...errors },
 })
 export const catalogOpenApiPaths = {
+  ...managementIndicatorOpenApiPaths,
   ...teleconsultConsentOpenApiPaths,
   ...videoSessionOpenApiPaths,
   ...sessionFileOpenApiPaths,

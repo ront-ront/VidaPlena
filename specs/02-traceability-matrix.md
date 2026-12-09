@@ -424,3 +424,17 @@ Complemento de verificação desse checkpoint:39/39 Node finais, incluindo WebM 
 | RNF-025 | FE-030, BE-045 | Teste sintético autenticado de upload/download e dispositivos antes da reserva/entrada; estimativa com API não garante conectividade entre peers. |
 
 Evidências finais:71/71 integração HTTP/PostgreSQL/WS de todos os módulos M3;45/45 Node backend;23/23 clienteHTTP/fila;lint410/255. Browser:164 aprovadas/1 falha de probe mock/9 skips na rodada global, depois9/9 finais;171 casos de engine distintos aprovados em execuções separadas, sem alegar rodada única180/180.68/68 itens locais de aceite/DoD conferidos; nenhum requisito M3 sem spec/código no escopo aprovado, preservados os limites acima.100 IDs de spec únicos,85/85 IDs do inventário mapeados, dependências existentes/sem ciclos e template conferidos. M4 continua com9 specs sem implementação. Runbook de demonstração: `../apps/backend/ops/video/README.md`.
+
+
+## M4 — início autorizado09/12/2026
+
+BE-048 em implementação, sem cobertura de código concluída ainda. P-91 registra mínimo5 aprovado pelo usuário somente dev/test, ocupação provisória por minutos (evita ambiguidade por durações distintas), supressão conservadora inclusive complementos e portão de produção P-14.0/9 M4 concluídas; objetivo integral continua ativo. Ledger `_work/20-m4-implementation-progress.md`.
+
+
+### M4 — BE-048 implementada/verificada localmente09/12/2026
+
+| Spec | Requisitos | Entrega efetiva / prova | Limite |
+| --- | --- | --- | --- |
+| BE-048 | RF-030, RNF-016 parciais | Indicadores agregados por período/especialidade/profissional, minutos reservados/grade publicada versionada, denominadores, vazio/sem histórico, supressão de células e complementos antes de filtros; consentimento/perfil atual e auditoria, sem cache/Patient/Evolution/CPF no payload.13/13 integrações +1/1 duração variável,47/47 Node e lint421. | Painel FE-035/exportação BE-049 ainda pendentes. P-91/mínimo5 só dev/test, produção bloqueada P-14; risco residual de inferência temporal/externa continua para DPO. |
+
+1/9 M4 implementada; nenhuma cobertura global de produção presumida. Próxima BE-049. Ledger `_work/20-m4-implementation-progress.md` mantém resultados e leituras completos. Demais oito specs ainda sem implementação.

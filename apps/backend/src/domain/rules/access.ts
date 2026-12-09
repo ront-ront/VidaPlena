@@ -15,6 +15,7 @@ export interface Principal {
   consentState?: 'active' | 'pending' | 'revoked'
 }
 export type Capability =
+  | 'management_indicators'
   | 'upload_exam_result_reception'
   | 'document_types'
   | 'clinical_actor'
@@ -125,6 +126,7 @@ export function mayAccess(
       return actor.roles.includes('admin')
     case 'invite_users':
     case 'manage_catalog':
+    case 'management_indicators':
       return actor.roles.some((role) => role === 'admin' || role === 'manager')
     case 'onsite_registration':
       return actor.roles.some(
