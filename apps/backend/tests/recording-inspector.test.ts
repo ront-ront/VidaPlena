@@ -120,3 +120,38 @@ test('BE-053: WebM em stream com Segment desconhecido e sem Duration usa timecod
   assert.equal(result.tracks, 2)
   assert.ok(result.durationMs >= 1000 && result.durationMs <= 1100)
 })
+
+test('FE-034/P-90: WebM nativo multicluster lê Timestamp/Scale e continua impondo duração', async () => {
+  const data = await readFile(
+    resolve(__dirname, 'fixtures/video/firefox-mediarecorder.webm'),
+  )
+  const elements = new Decoder().decode(new Uint8Array(data).buffer)
+  assert.ok(
+    elements.filter(
+      (element) =>
+        element.name === 'Timestamp' &&
+        element.type === 'u' &&
+        element.value > 0,
+    ).length >= 2,
+  )
+  const result = await inspectWebm(stream(data), policy, {
+    size: data.length,
+    sha256: createHash('sha256').update(data).digest('hex'),
+  })
+  assert.equal(result.tracks, 2)
+  assert.ok(result.durationMs > 2000 && result.durationMs < 4000)
+  await assert.rejects(
+    inspectWebm(stream(data), { ...policy, maxMinutes: 2 / 60 }),
+    { code: 'UNPROCESSABLE_FILE' },
+  )
+  const scale = elements.find((element) => element.name === 'TimestampScale')
+  assert.ok(scale)
+  const changed = Buffer.from(data)
+  changed.writeUIntBE(2000000, scale.dataStart, scale.dataSize)
+  const doubled = await inspectWebm(stream(changed), policy)
+  assert.ok(Math.abs(doubled.durationMs - result.durationMs * 2) <= 1)
+  changed.writeUIntBE(0, scale.dataStart, scale.dataSize)
+  await assert.rejects(inspectWebm(stream(changed), policy), {
+    code: 'UNPROCESSABLE_FILE',
+  })
+})

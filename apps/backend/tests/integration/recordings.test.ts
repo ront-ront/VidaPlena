@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import { createHash, randomUUID } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { PassThrough } from 'node:stream'
+import { PassThrough, Readable } from 'node:stream'
 import { after, afterEach, before, test } from 'node:test'
 import request from 'supertest'
+import { inspectWebm } from '../../src/infrastructure/files/webm-recording-inspector'
 import {
   recordingListResponse,
   recordingReceipt,
@@ -341,4 +342,57 @@ test('BE-053: finalização clínica sem end explícito encerra sinalização co
     (await list(v).expect(200)).body.items[0].recordingId,
     stored.recordingId,
   )
+})
+
+test('FE-034/P-90: arquivo nativo multicluster passa no HTTP real e download permanece exclusivo do autor', async () => {
+  const v = await open()
+  const native = await readFile(
+    resolve(__dirname, '../fixtures/video/firefox-mediarecorder.webm'),
+  )
+  const inspected = await inspectWebm(Readable.from([native]), {
+    maxBytes: f.config.fileRecordingMaxMb * 1024 * 1024,
+    maxMinutes: f.config.fileRecordingMaxMinutes,
+    maxBufferMb: f.config.recording.containerMaxBufferMb,
+    maxElements: f.config.recording.containerMaxElements,
+    maxDepth: f.config.recording.containerMaxDepth,
+  })
+  assert.ok(inspected.durationMs > 0 && inspected.durationMs < 4000)
+  const stoppedAt = new Date(
+    Date.parse(v.metadata.startedAt) + inspected.durationMs,
+  )
+  await new Promise((resolve) =>
+    setTimeout(resolve, Math.max(0, +stoppedAt - Date.now())),
+  )
+  await request(f.app)
+    .post(`${v.base}/sessions/${v.grant.sessionId}/end`)
+    .set('Authorization', v.professional.token)
+    .send({ reason: 'professional_ended' })
+    .expect(200)
+  const count = await f.db.clinicalEvolution.count()
+  const response = await upload(
+    v,
+    v.professional,
+    {
+      stoppedAt: stoppedAt.toISOString(),
+      sha256: createHash('sha256').update(native).digest('hex'),
+    },
+    native,
+  ).expect(201)
+  const page = (await list(v).expect(200)).body
+  assert.ok(recordingListResponse.safeParse(page).success)
+  const recording = page.items.find(
+    (item: { recordingId: string }) =>
+      item.recordingId === response.body.recordingId,
+  )
+  assert.ok(recording)
+  assert.equal(recording.durationMs, inspected.durationMs)
+  const url = (await link(recording.fileId, v.professional).expect(200)).body
+    .url
+  const download = await request(f.app)
+    .get(url)
+    .set('Authorization', v.professional.token)
+    .expect(200)
+  assert.deepEqual(download.body, native)
+  await link(recording.fileId, v.actor).expect(404)
+  assert.equal(await f.db.clinicalEvolution.count(), count)
 })

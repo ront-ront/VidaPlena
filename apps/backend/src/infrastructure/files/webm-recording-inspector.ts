@@ -152,7 +152,10 @@ export async function inspectWebm(
           consumed = Math.max(consumed, element.dataEnd)
           if (element.name === 'DocType' && element.type === 's')
             docType = element.value
-          if (element.name === 'TimecodeScale' && element.type === 'u') {
+          if (
+            ['TimecodeScale', 'TimestampScale'].includes(element.name) &&
+            element.type === 'u'
+          ) {
             if (!Number.isSafeInteger(element.value) || element.value <= 0)
               throw invalid()
             scale = element.value
@@ -172,7 +175,10 @@ export async function inspectWebm(
             if (element.name === 'DefaultDuration' && element.type === 'u')
               currentTrack.defaultNs = element.value
           }
-          if (element.name === 'Timecode' && element.type === 'u')
+          if (
+            ['Timecode', 'Timestamp'].includes(element.name) &&
+            element.type === 'u'
+          )
             cluster = element.value
           if (
             ['SimpleBlock', 'Block'].includes(element.name) &&
