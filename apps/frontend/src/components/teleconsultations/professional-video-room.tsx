@@ -14,6 +14,7 @@ import {
 } from '@/components/workspaces/panel-guard'
 import { confirmLeavingEvolution } from '@/lib/evolution-workspace'
 import { PreparationPage } from './preparation-page'
+import { RecordingPanel } from './recording-panel'
 import { useBrowserVideoRoom } from './use-browser-video-room'
 import { VideoRoomFrame } from './video-room-frame'
 
@@ -82,6 +83,12 @@ export function ProfessionalVideoRoom({
             {notice}
           </p>
         )}
+        <RecordingPanel
+          appointmentId={appointmentId}
+          participantRole="professional"
+          snapshot={snapshot}
+          call={call}
+        />
         <div
           className={`grid min-w-0 gap-6 ${view === 'both' ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}`}
         >

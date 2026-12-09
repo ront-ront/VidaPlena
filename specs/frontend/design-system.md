@@ -76,3 +76,8 @@ Paciente: WCAG 2.1 AA, contraste mínimo4,5:1 onde RNF-003 exige, teclado comple
 - Grupos: administração4, paciente3, clínica2. Painéis são carregados sob demanda e só montados se autorizados. Detalhe de documento publicado realça o histórico de origem e preserva a pessoa selecionada.
 - Prontuário mantém nome/idade/alertas no cabeçalho e ferramentas no mesmo paciente. O h1 genérico “Prontuário clínico” evita copiar o nome do paciente para o anúncio de rota do framework; nome visível continua como h2. Evolução oculta recebe `hidden`/`inert`, sem interromper autosave; confirmações abertas, início/finalização e operações documentais pendentes impedem trocas.
 - Guards explicam alterações não salvas, operação pendente e acesso negado. Nenhuma redução visual omite alerta clínico, selo de assinatura simulada, consentimento ou consequência de uma ação. Capturas e testes de jornadas constam em `_work/17-ux-completion-audit.md`; teste automatizado não substitui observação com usuários/leitor de tela.
+
+
+## Gravação da teleconsulta — FE-034
+
+Painel com superfície/borda semânticas, termo separado legível com versão e aceite explícito; recusar preserva a chamada. Captura ativa usa ícone + texto e tempo decorrido no profissional, sempre fora dos painéis clínicos ocultáveis. Mensagens distinguem buffer local, envio confirmado e retirada ainda pendente; não indicam exclusão física concluída por confirmar revogação. Controles por teclado/360px e estados de suporte ausente mantêm a chamada utilizável. Proposta Q-14 verificada localmente, sem afirmar homologação humana/WCAG integral.

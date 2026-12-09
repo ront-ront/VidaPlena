@@ -177,7 +177,11 @@ test('FE-031: revogação ou envelope de outra sala encerra todos os tracks imed
 test('FE-031: identidade/escopo de sinal inválidos não entram na chamada', async ({
   page,
 }) => {
-  const api = await setupTeleconsultation(page, { status: 'accepted' }),
+  // The real default probe avoids timing noise from a tiny routed response under load.
+  const api = await setupTeleconsultation(page, {
+      status: 'accepted',
+      policy: { probeBytes: 1048576 },
+    }),
     wire = await setupVideoWire(page)
   await mockDevices(page)
   await enter(page)

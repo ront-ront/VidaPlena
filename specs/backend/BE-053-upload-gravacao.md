@@ -45,3 +45,6 @@ Consentimento real, papel/IDOR, antes do aceite, futuro/duração/hash, MIME/ext
 BE-047 agora tem gate real verificado. Retenção bloqueia leitura por estado/prazo; o job físico, revogação específica por API e supressão de restauração são BE-054, ainda pendente. Front/MediaRecorder FE-034 pendente. Fonte P-84 e ledger `_work/18-m3-implementation-progress.md`.
 
 Verificação adicional de compatibilidade MediaRecorder: Segment de tamanho desconhecido/sem Duration aceito por timecodes;39/39 Node finais (4 do inspector),lint398. O fixture de teste usa APIs públicas e buffers exatos; não altera a evidência58/58 de integração nem declara captura frontend.
+
+
+**Verificação integrada09/12/2026:** o checkpoint anterior de BE-054/FE-034 pendentes é histórico. Ambas concluídas localmente. Inspector reconhece Timestamp/Scale atuais e aliases sem relaxar limites; fixture Firefox nativo multicluster passa upload HTTP real, cifragem e download exclusivo do autor após fim normal.71/71 integrações M3,45/45 Node e lint410 aprovados. Captura nativa Chromium/Firefox no cliente e fallback WebKit sem MediaRecorder documentados na auditoria `../_work/19-m3-completion-audit.md`. RNF-014/P-03 e homologação real preservados.

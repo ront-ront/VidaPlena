@@ -192,17 +192,18 @@ export const recordings = {
     appointmentId: string,
     sessionId: string,
     blob: Blob,
-    input: Omit<z.infer<typeof uploadMetadata>, 'sha256'>,
+    input: Omit<z.infer<typeof uploadMetadata>, 'sha256'> & { sha256?: string },
     signal?: AbortSignal,
   ) {
-    const digest = await crypto.subtle.digest(
-      'SHA-256',
-      await blob.arrayBuffer(),
-    )
+    const digest = input.sha256
+      ? null
+      : await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())
     signal?.throwIfAborted()
-    const sha256 = [...new Uint8Array(digest)]
-      .map((byte) => byte.toString(16).padStart(2, '0'))
-      .join('')
+    const sha256 =
+      input.sha256 ??
+      [...new Uint8Array(digest ?? new ArrayBuffer(0))]
+        .map((byte) => byte.toString(16).padStart(2, '0'))
+        .join('')
     const body = new FormData()
     body.append(
       'data',

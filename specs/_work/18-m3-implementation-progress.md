@@ -1,10 +1,10 @@
 # Implementação M3 — Teleconsulta
 
-Início autorizado em 06/12/2026. Objetivo integral:11 specs M3, uma por vez, sem iniciar M4. Usuário inicialmente pediu somente mensagem; em06/12/2026 autorizou criar commits ao concluir partes do software. Commit do backend M3 será criado separado do frontend em andamento. Verificação estática somente lint; nunca tsc/build. Não ler `.env`/caixa de e-mail nem migrar banco de usuário; integrações usam PostgreSQL descartável `_test`.
+Início autorizado em 06/12/2026. Objetivo integral:11 specs M3, uma por vez, sem iniciar M4. Usuário inicialmente pediu somente mensagem; em06/12/2026 autorizou criar commits ao concluir partes do software. Commits de backend e entregas FE são separados; hashes e verificação de fechamento constam na auditoria final. Verificação estática somente lint; nunca tsc/build. Não ler `.env`/caixa de e-mail nem migrar banco de usuário; integrações usam PostgreSQL descartável `_test`.
 
 ## Estado
 
-10/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030–033. Próxima e última spec: FE-034, depois revisão integrada da M3. Ordem: BE-044→045→046→047→053→054→FE-030→031→032→033→034. Não marcar o objetivo como completo antes de toda M3.
+11/11 implementadas/verificadas localmente: BE-044, BE-045, BE-046, BE-047, BE-053, BE-054 e FE-030–034. Revisão integrada concluída09/12/2026; auditoria em `19-m3-completion-audit.md`. Ordem cumprida uma spec por vez: BE-044→045→046→047→053→054→FE-030→031→032→033→034. M4 não iniciada; portões externos permanecem explícitos.
 
 ## Decisões
 
@@ -20,7 +20,7 @@ Fontes percorridas integralmente antes de alterações: schema Prisma1271 (bloco
 
 ## Próximo passo
 
-Implementar BE-054 (revogação/expurgo/supressão em restauração), depois frontend FE-030→031→032→033→034. Cinco BE anteriores verificadas localmente; M3 permanece em andamento.
+M3 concluída localmente. Encerrar com commit FE-034/auditoria; não iniciar M4 neste objetivo. O trecho histórico abaixo conserva os checkpoints de implementação.
 
 
 ## BE-044 — fundação verificada (06/12/2026)
@@ -276,3 +276,16 @@ Revalidação99984: Firefox capturou/normalizou/enviou/download real de Blob e p
 Provider/RoomRecording revistos: original724 lido1–200/201–400/401–600/601–724, mudanças posteriores conferidas em diffs. Indicador profissional acompanha captura local, não lease antigo; após parar, saída própria cessa e não apaga chamada. Hash do buffer reutilizado no upload para evitar segunda leitura de mídia; hash real continua revalidado pelo backend.20871 executando regressão inteira de vídeo (135 anteriores +39 novos). Nenhum resultado global presumido; FE-034/M3 continuam em andamento até revisão final. Container próprio atual vidaplena-m3-test-20261209 (be30e6038c4b),PG17,25435; manter até fim da meta, sem usar vp-postgres.
 
 Correção das contagens históricas de leitura: git show432d2e0 confirma professional-video-room154 e patient-video-room43 (ambos lidos completos); AuthProvider103. Números176/50 e177/49 eram estimativas incorretas e foram substituídos pelos conferidos. BE-053 compatível com WebM nativo/multicluster já tem71/71 integração/45 Node/lint410; commit separado da interface ainda em regressão.
+
+
+## Fechamento FE-034 e M3 —09/12/2026
+
+20871 exit1: regressão174 com164 passes,1 falha no teste antigo FE-031 de identidade/escopo antes de abrir vídeo e9 skips WPE sem MediaRecorder. Artefato mostra probe simulado64KiB estimando1,9Mbps sob carga, bloqueio correto pela aplicação. Ajustado somente esse caso para probe1MiB (default real), sem alterar medição/mínimo.48077 exit0,9/9 finais: repetição do caso em três engines + dois cenários novos×3 (termo360px/teclado, recuperação de403/503 sem gravação automática). Screenshot inspecionado.98215 exit0:180 casos listados. Correspondência de logs por engine/arquivo/título, ignorando linhas deslocadas pelo patch:171 casos distintos aprovados,9 capturas WebKit não executadas por suporte ausente. Sem alegação de rodada única180/180.
+
+79930 exit0 lint255;27809 exit0 test:api23/23 (inclui fila5); lint de fechamento255 exit0. Backend71/71,45/45 Node e lint410 da fonte final já commitados em6e2f1ae. Após a regressão global, nenhuma fonte de produção mudou; só testes, manifest do comando de teste e documentação. Normalização WebM usa bibliotecas fix/parser1.0.1 com loggerfalse e hash calculado uma vez, revalidado no servidor. O comando de listagem foi primeiro chamado na raiz sem workspace e falhou sem executar testes; repetido no cwd correto. Checagem documental inicialmente comparava números de linha dos casos e acusou falsos ausentes; normalização para engine/arquivo/título confirmou171+9.
+
+Auditoria final conferiu11 specs M3 completas,68/68 itens locais de aceite/DoD,15 requisitos M3,100 specs únicas,85/85 IDs do inventário em matriz/metadados, dependências existentes/sem ciclo e ordem M3, template preservado. Relidos integralmente os11 arquivos da M3 e fontes de fechamento; contagens antes dos apêndices em19-m3-completion-audit.md. Contagens conferidas para Constituição48/helper recording272 (sem estimativa). BrowserRecorder308,RoomRecording748 eRecordingPanel470 lidos em blocos sequenciais até o fim; teste581 antes dos76 acréscimos, diff final revisto. Matrix405 e ordem238 anteriores ao fechamento foram percorridas até a última linha; trechos truncados relidos.
+
+Specs/status/checklists, matriz, ordem, screens-map/design-system e runbook de demonstração atualizados. Nenhum requisito local M3 ficou sem código; RNF-014/P-04 parcial, P-03/P-07/P-09/P-82, produtos/dispositivos RNF-023 e qualidade BE-052 permanecem nos portões próprios. M4 não iniciada. Sem tsc/build/banco de usuário/push/deploy. Próxima ação concreta: commit final FE-034 e documentação, limpeza somente do container PostgreSQL próprio.
+
+Limpeza de fechamento: container próprio be30e6038c4b/vidaplena-m3-test-20261209 removido após todas as verificações. Portas3400/3434 já sem servidores de teste; nenhum container/banco de usuário alterado. Auditoria19 relida integralmente (104 linhas antes deste registro), diff--check aprovado. Staging/commit limitados aos arquivos da entrega FE-034 e sua documentação.

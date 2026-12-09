@@ -8,6 +8,7 @@ import type {
   VideoSnapshot,
 } from '@/lib/video/session-provider'
 import type { VideoRole } from '@/services/video-sessions'
+import { RecordingPanel } from './recording-panel'
 import { SessionFilesPanel } from './session-files-panel'
 import { VideoElement } from './video-element'
 export function VideoRoomFrame({
@@ -239,6 +240,14 @@ export function VideoRoomFrame({
             Consultar atendimento presencial
           </Link>
         </div>
+      )}
+      {role === 'patient' && (
+        <RecordingPanel
+          appointmentId={appointmentId}
+          participantRole={role}
+          snapshot={snapshot}
+          call={call}
+        />
       )}
       <SessionFilesPanel
         appointmentId={appointmentId}

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "test:api": "tsx --test src/services/api-client.test.ts src/services/clinical-files.test.ts src/services/video-probe.test.ts src/services/recordings.test.ts",
+    "test:api": "tsx --test src/services/api-client.test.ts src/services/clinical-files.test.ts src/services/video-probe.test.ts src/services/recordings.test.ts src/lib/recording/revocation-queue.test.ts",
     "start": "next start",
     "lint": "biome check",
     "lint:fix": "biome check --write",
@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
+    "@fix-webm-duration/fix": "1.0.1",
+    "@fix-webm-duration/parser": "1.0.1",
     "@js-temporal/polyfill": "^0.5.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",

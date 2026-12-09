@@ -51,6 +51,7 @@ export const initialVideoSnapshot = (): VideoSnapshot => ({
   audioPriority: false,
 })
 export interface VideoSessionProvider {
+  subscribe(listener: (event: VideoRoomEvent) => void): () => void
   start(check: DeviceCheckResult, termVersion: string): Promise<void>
   toggleMicrophone(): void
   toggleCamera(): void
@@ -58,8 +59,29 @@ export interface VideoSessionProvider {
   leave(reason?: VideoEndReason): Promise<void>
   dispose(): void
 }
+export type VideoRoomEvent = {
+  type: 'recording-consent' | 'recording-state' | 'transport-stopping'
+  payload: unknown
+}
 /** Owns browser resources only. No SDP, ICE, tickets or media are logged/persisted. */
 export class BrowserVideoSessionProvider implements VideoSessionProvider {
+  private readonly observers = new Set<(event: VideoRoomEvent) => void>()
+  subscribe(listener: (event: VideoRoomEvent) => void) {
+    this.observers.add(listener)
+    return () => {
+      this.observers.delete(listener)
+    }
+  }
+  private emit(event: VideoRoomEvent) {
+    for (const listener of this.observers) {
+      try {
+        listener(event)
+      } catch {
+        /* An observer may never prevent transport cleanup. */
+      }
+    }
+    this.auxiliary(event)
+  }
   private state = initialVideoSnapshot()
   private grant: VideoGrant | null = null
   private pc: RTCPeerConnection | null = null
@@ -106,7 +128,8 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
   private active(epoch: number) {
     return !this.closed && epoch === this.epoch
   }
-  private clearTransport() {
+  private clearTransport(reason = 'transport_lost') {
+    this.emit({ type: 'transport-stopping', payload: { reason } })
     this.epoch++
     this.controller?.abort()
     this.controller = null
@@ -147,12 +170,16 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
     this.local = null
     this.update({ local: null, remote: null, audioPriority: false })
   }
-  private terminal(phase: 'ended' | 'error', message: string) {
+  private terminal(
+    phase: 'ended' | 'error',
+    message: string,
+    reason = 'authorization_changed',
+  ) {
     this.closed = true
     this.busy = false
     clearTimeout(this.retryTimer)
     clearTimeout(this.deadlineTimer)
-    this.clearTransport()
+    this.clearTransport(reason)
     this.unlisten()
     this.update({ phase, message, reconnectUntil: null })
   }
@@ -512,11 +539,14 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
         this.terminal(
           'ended',
           'A chamada foi encerrada ou seu acesso foi alterado. Consulte o atendimento antes de entrar novamente.',
+          m.type === 'leave'
+            ? (m.payload.reason ?? 'unknown_end')
+            : 'authorization_changed',
         )
         return
       }
       if (m.type === 'recording-consent' || m.type === 'recording-state') {
-        this.auxiliary({ type: m.type, payload: m.payload })
+        this.emit({ type: m.type, payload: m.payload })
         return
       }
       const summary = videoSummarySchema.parse(m.payload)
@@ -536,7 +566,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
       throw new Error('peer')
     this.remoteSeq = m.seq
     if (m.type === 'leave') {
-      this.terminal('ended', 'A outra pessoa encerrou a chamada.')
+      this.terminal('ended', 'A outra pessoa encerrou a chamada.', 'user_left')
       return
     }
     if (m.type === 'connection-state') return
@@ -777,6 +807,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
     this.terminal(
       'ended',
       'Sua participação na chamada foi encerrada neste navegador.',
+      reason,
     )
     if (!id) return
     this.update({ endPending: true })
@@ -794,7 +825,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
   dispose() {
     const id = this.grant?.sessionId,
       wasClosed = this.closed
-    this.terminal('ended', 'Chamada encerrada neste navegador.')
+    this.terminal('ended', 'Chamada encerrada neste navegador.', 'tab_closed')
     if (id && !wasClosed)
       void videoSessions.end(this.appointmentId, id).catch(() => undefined)
   }

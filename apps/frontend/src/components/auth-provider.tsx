@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { EvolutionRecoveryGuard } from '@/components/clinical/evolution-recovery-guard'
+import { RecordingRevocationRecovery } from '@/components/teleconsultations/recording-revocation-recovery'
 import { apiClient } from '@/services/api-client'
 import { type CurrentUser, currentUser } from '@/services/session'
 
@@ -91,6 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         userId={user?.id}
         anonymous={status === 'anonymous'}
       />
+      <RecordingRevocationRecovery userId={user?.id} />
       {children}
     </AuthContext.Provider>
   )

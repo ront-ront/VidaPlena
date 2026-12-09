@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — requisitos → specs
 
-**Atualização:** fechamento do escopo implementável local M2 em04/12/2026. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
+**Atualização:** fechamento do escopo implementável local M3 em09/12/2026. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2/M3 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
 
 ## Legenda
 
@@ -403,3 +403,24 @@ Complemento de verificação desse checkpoint:39/39 Node finais, incluindo WebM 
 **FE-034 em implementação —07/12/2026:** RF-027/RN-011 ainda parciais; P-90 concretiza controle efêmero com lease/grant/conexão, política projetada e supressão externa de todos os aceites anteriores. Cliente HTTP e protocolo preparados; não há MediaRecorder/interface completa ainda.55/55 regressão backend e31/31 posteriores após reforço do histórico de grants,44/44 Node,18/18 HTTP/protocolo e2/2 OpenAPI. 135/135 regressão em três engines,lint246/410 aprovados após coleta. M3 permanece10/11, sem iniciar M4.
 
 **BE-053/P-90 — compatibilidade nativa verificada09/12/2026:** RF-027/RNF-014 parcial: inspector lê Timestamp/Scale de ts-ebml3 e aliases, preservando monotonicidade/limites/hash. Fixture multicluster nativo e HTTP real/upload cifrado/download exclusivo do autor aprovados;71/71 M3,45/45 Node e lint410. FE-034 tem captura/controles em regressão e não está marcada concluída; M3 permanece10/11. RNF-014/P-04/P-03 preservados.
+
+
+## Cobertura implementada M3 — fechamento local09/12/2026
+
+11/11 specs implementadas/verificadas. A tabela é o estado atual; checkpoints datados acima preservam o histórico. Auditoria detalhada, critérios e comandos: `_work/19-m3-completion-audit.md`.
+
+| Requisito | Specs com entrega efetiva | Cobertura local e limite |
+| --- | --- | --- |
+| RF-024, RN-010 | BE-044, BE-045, FE-030 | Termo específico/versionado, titular/responsável, recusa e revogação bloqueiam/encerram sala; texto jurídico real pendente. |
+| RF-025 | BE-045, FE-030, FE-031, FE-032 | Preparo, espera, RTC P2P, sinalização própria, controles, reconexão e prontuário autorizado integrados; redes/hardware/qualidade real exigem homologação. |
+| RF-026, RN-012 | BE-046, FE-033 | Compartilhar/listar/baixar com autorização corrente; incorporação clínica explícita e imutável, sem publicação automática. Retenção dos não incorporados P-82 pendente. |
+| RF-027, RN-011 | BE-047, BE-053, BE-054, FE-034 | Aceite separado, MediaRecorder WebM, aviso nos dois lados, limites, upload cifrado, download exclusivo do autor, revogação/bloqueio/expurgo/restore seguro; evolução assinada preservada. Sem transcrição/publicação ao paciente. P-03/P-09 e suporte nativo permanecem limites. |
+| RN-007 | BE-045, FE-032 | Vínculo e profissional da consulta revalidados; painel negado remove conteúdo anterior, sem conceder acesso por URL. |
+| RNF-008 | FE-031 (BE-045) | Reconexão limitada pela política com nova autorização/ticket e cleanup, sem mídia/rascunho durável no browser. |
+| RNF-011 | BE-045, FE-032 | Adaptação local/áudio prioritário; meta quantitativa continua parcial e depende BE-052/M4. |
+| RNF-014 | BE-045, BE-053, BE-054, FE-033 | DTLS-SRTP, arquivos cifrados e supressão de revogados; E2E pleno continua parcialmente atendido/P-04, sem declaração de conformidade global. |
+| RNF-018, RNF-019 | FE-031 | Web sem extensão e viewport360px/teclado verificados; homologação humana/dispositivos continua necessária. |
+| RNF-023 | FE-031, FE-032 | Três engines exercitados; produtos/versões/dispositivos reais pendentes. WebKit WPE sem MediaRecorder recebeu fallback; nove casos nativos não foram executados nesse engine. |
+| RNF-025 | FE-030, BE-045 | Teste sintético autenticado de upload/download e dispositivos antes da reserva/entrada; estimativa com API não garante conectividade entre peers. |
+
+Evidências finais:71/71 integração HTTP/PostgreSQL/WS de todos os módulos M3;45/45 Node backend;23/23 clienteHTTP/fila;lint410/255. Browser:164 aprovadas/1 falha de probe mock/9 skips na rodada global, depois9/9 finais;171 casos de engine distintos aprovados em execuções separadas, sem alegar rodada única180/180.68/68 itens locais de aceite/DoD conferidos; nenhum requisito M3 sem spec/código no escopo aprovado, preservados os limites acima.100 IDs de spec únicos,85/85 IDs do inventário mapeados, dependências existentes/sem ciclos e template conferidos. M4 continua com9 specs sem implementação. Runbook de demonstração: `../apps/backend/ops/video/README.md`.
