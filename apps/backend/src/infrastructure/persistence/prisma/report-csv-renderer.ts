@@ -17,6 +17,11 @@ import {
 } from '../../../domain/rules/reports'
 import { civilWindow } from '../../../domain/rules/schedule'
 import { Prisma, type PrismaClient } from '../../../generated/prisma/client'
+import {
+  type AuditRow,
+  auditConditions,
+  auditProjection,
+} from './audit-selection'
 import { consentSource } from './management-consent'
 import { reportAuthorizationStamp } from './report-store'
 
@@ -88,6 +93,7 @@ export class ReportCsvRenderer implements ReportRenderer {
     }
   }
   async estimate(job: ReportJob, signal: AbortSignal) {
+    if (job.type === 'audit') return Number.MAX_SAFE_INTEGER
     if (job.type === 'indicators') return 10 // Bounded aggregate projection, counted exactly during generation.
     const connection = await this.connect(signal)
     try {
@@ -138,6 +144,61 @@ export class ReportCsvRenderer implements ReportRenderer {
       connection.release()
     }
   }
+  private async *auditRows(job: ReportJob, signal: AbortSignal) {
+    const connection = await this.connect(signal)
+    const window = civilWindow(
+      job.filters.from,
+      job.filters.to,
+      this.policy.timeZone,
+      this.policy.maxWindowDays,
+    )
+    try {
+      await connection.client.query(
+        'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY',
+      )
+      const sql = Prisma.sql`SELECT a.* FROM "AuditEvent" a WHERE ${auditConditions(job.filters, window, job.snapshotSequence ?? 0n)} ORDER BY a."occurredAt",a.id`
+      const cursor = connection.client.query(
+        new QueryStream(sql.text, sql.values, {
+          batchSize: this.policy.fetchBatchRows,
+        }),
+      )
+      const abort = () => cursor.destroy(new Error('Aborted export'))
+      signal.addEventListener('abort', abort, { once: true })
+      try {
+        for await (const row of cursor) {
+          signal.throwIfAborted()
+          const item = auditProjection(row as AuditRow)
+          yield [
+            item.id,
+            item.occurredAt,
+            item.actor.id,
+            item.actor.roles.join(','),
+            item.action,
+            item.resource.type,
+            item.resource.id,
+            row.subjectPatientId,
+            item.origin.ip,
+            item.origin.client,
+            item.requestId,
+            item.authorizationBasis,
+            JSON.stringify(item.metadata),
+            item.urgency,
+            item.permissionChange,
+          ]
+        }
+      } finally {
+        signal.removeEventListener('abort', abort)
+        cursor.destroy()
+      }
+      await connection.client.query('COMMIT')
+    } catch (error) {
+      if (!signal.aborted)
+        await connection.client.query('ROLLBACK').catch(() => undefined)
+      throw error
+    } finally {
+      connection.release()
+    }
+  }
   private async *indicatorRows(job: ReportJob, actor: Principal) {
     const data = await this.indicators.execute(actor, job.filters, {
       actorUserId: actor.userId,
@@ -173,24 +234,31 @@ export class ReportCsvRenderer implements ReportRenderer {
         ]
   }
   async generate(job: ReportJob, actor: Principal, signal: AbortSignal) {
-    const stamp = await reportAuthorizationStamp(this.db)
+    const stamp =
+      job.type === 'audit'
+        ? 'audit-v1'
+        : await reportAuthorizationStamp(this.db)
     const columns = [
-      ...(job.type === 'appointments'
-        ? reportCatalog[1].columns
-        : reportCatalog[0].columns),
+      ...(job.type === 'audit'
+        ? reportCatalog[2].columns
+        : job.type === 'appointments'
+          ? reportCatalog[1].columns
+          : reportCatalog[0].columns),
     ]
     const preview = { columns, rows: [] as string[][] }
     let rowCount = 0
     const data =
-      job.type === 'appointments'
-        ? this.appointments(job, signal)
-        : this.indicatorRows(job, actor)
+      job.type === 'audit'
+        ? this.auditRows(job, signal)
+        : job.type === 'appointments'
+          ? this.appointments(job, signal)
+          : this.indicatorRows(job, actor)
     async function* rows() {
       yield [
         '#metadata',
         JSON.stringify({
           type: job.type,
-          version: reportCatalogVersion,
+          version: job.type === 'audit' ? 'audit-v1' : reportCatalogVersion,
           filters: job.filters,
           generatedAt: new Date().toISOString(),
           timeZone: policy.timeZone,

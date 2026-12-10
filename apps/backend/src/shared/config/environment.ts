@@ -99,6 +99,8 @@ export const environmentSchema = z
     REPORT_RETRY_SECONDS: integer(30, 1, 3600),
     REPORT_MAX_ATTEMPTS: integer(3, 1, 10),
     REPORT_FETCH_BATCH_ROWS: integer(200, 1, 1000),
+    AUDIT_PAGE_SIZE: integer(50, 1, 100),
+    AUDIT_CURSOR_TTL_MINUTES: integer(30, 1, 1440),
     REPORT_CONNECTION_LIMIT: integer(2, 1, 10),
     REPORT_FILE_STORAGE_PATH: requiredText.optional(),
     AVAILABILITY_MAX_WINDOW_DAYS: integer(31, 1, 93),
@@ -382,6 +384,10 @@ export const environmentSchema = z
         enabled: !deployed && env.MANAGEMENT_INDICATORS_ENABLED !== 'false',
         minimum: env.REPORT_AGGREGATION_MIN_SUBJECTS,
         maxWindowDays: env.REPORT_MAX_WINDOW_DAYS,
+      },
+      auditQueries: {
+        pageSize: env.AUDIT_PAGE_SIZE,
+        cursorTtlMinutes: env.AUDIT_CURSOR_TTL_MINUTES,
       },
       reports: {
         enabled: !deployed && env.MANAGEMENT_REPORTS_ENABLED !== 'false',

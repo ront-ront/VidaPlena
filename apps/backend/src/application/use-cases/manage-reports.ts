@@ -1,5 +1,9 @@
 import { mayAccess, type Principal } from '../../domain/rules/access'
-import { reportCatalog, reportCatalogVersion } from '../../domain/rules/reports'
+import {
+  type ReportType,
+  reportCatalog,
+  reportCatalogVersion,
+} from '../../domain/rules/reports'
 import { civilWindow } from '../../domain/rules/schedule'
 import { ApplicationError } from '../errors/application-error'
 import type { AuditContext } from '../ports/audit-writer'
@@ -21,11 +25,11 @@ export class ManageReports {
     private readonly files: Pick<ManageFiles, 'downloadLink'>,
     private readonly policy: ReportPolicy,
   ) {}
-  private async authorize(actor: Principal) {
+  private async authorize(actor: Principal, type: ReportType = 'appointments') {
     if (!this.policy.enabled) throw new ApplicationError('SERVICE_UNAVAILABLE')
     const fresh = await this.store.principal(actor)
     if (!fresh) throw new ApplicationError('UNAUTHENTICATED')
-    if (!mayAccess(fresh, 'management_indicators'))
+    if (!mayAccess(fresh, type === 'audit' ? 'audit' : 'management_indicators'))
       throw new ApplicationError('FORBIDDEN')
     return fresh
   }
@@ -33,7 +37,7 @@ export class ManageReports {
     await this.authorize(actor)
     return {
       version: reportCatalogVersion,
-      types: reportCatalog,
+      types: reportCatalog.filter((item) => item.id !== 'audit'),
       policy: {
         syncMaxRows: this.policy.syncMaxRows,
         syncTimeoutSeconds: this.policy.syncTimeoutSeconds,
@@ -48,7 +52,7 @@ export class ManageReports {
     input: ReportRequest,
     context: AuditContext,
   ) {
-    actor = await this.authorize(actor)
+    actor = await this.authorize(actor, input.type)
     try {
       civilWindow(
         input.filters.from,
@@ -64,6 +68,15 @@ export class ManageReports {
         },
       ])
     }
+    if (
+      input.type === 'audit' &&
+      (!input.reason ||
+        input.reason.trim().length < 10 ||
+        input.reason.length > 500)
+    )
+      throw new ApplicationError('VALIDATION_ERROR', [
+        { field: 'reason', reason: 'Informe o motivo da exportação.' },
+      ])
     if (input.type === 'appointments' && !input.acknowledgePersonalData)
       throw new ApplicationError('CONFLICT', [
         {
@@ -76,8 +89,10 @@ export class ManageReports {
       key,
       input,
       context,
-      this.policy.syncTimeoutSeconds,
+      input.type === 'audit' ? 0 : this.policy.syncTimeoutSeconds,
     )
+    if (input.type === 'audit')
+      return { mode: 'async' as const, jobId: job.id, status: job.status }
     if (created) {
       const claimed = await this.store.claim(job.id)
       if (claimed) await this.execute(claimed, true)
@@ -94,15 +109,25 @@ export class ManageReports {
       ])
     return { mode: 'async' as const, jobId: job.id, status: result.status }
   }
-  async get(actor: Principal, id: string, context: AuditContext) {
-    actor = await this.authorize(actor)
+  async get(
+    actor: Principal,
+    id: string,
+    context: AuditContext,
+    kind?: 'audit' | 'operational',
+  ) {
     let job = await this.store.get(id)
-    if (!job || job.requesterId !== actor.userId)
+    if (
+      !job ||
+      job.requesterId !== actor.userId ||
+      (kind === 'audit' && job.type !== 'audit') ||
+      (kind === 'operational' && job.type === 'audit')
+    )
       throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+    actor = await this.authorize(actor, job.type)
     if (job.status === 'ready') {
       let code: string | undefined
       if (!job.expiresAt || job.expiresAt <= new Date()) code = 'EXPIRED'
-      else if (job.authorizationStamp !== (await this.store.stamp()))
+      else if (job.authorizationStamp !== (await this.store.stamp(job.type)))
         code = 'AUTHORIZATION_CHANGED'
       else if (!job.fileId || !(await this.renderer.exists(job.fileId)))
         code = 'FILE_UNAVAILABLE'
@@ -141,13 +166,16 @@ export class ManageReports {
         | Awaited<ReturnType<ReportRenderer['generate']>>['file']
         | undefined
       try {
-        const actor = await this.authorize({
-          userId: job.requesterId,
-          sessionId: job.requestedSessionId,
-          roles: [],
-          permissions: [],
-          mfaVerified: false,
-        })
+        const actor = await this.authorize(
+          {
+            userId: job.requesterId,
+            sessionId: job.requestedSessionId,
+            roles: [],
+            permissions: [],
+            mfaVerified: false,
+          },
+          job.type,
+        )
         if (
           inline &&
           (await this.renderer.estimate(job, controller.signal)) >
@@ -168,8 +196,8 @@ export class ManageReports {
           return
         }
         controller.signal.throwIfAborted()
-        await this.authorize(actor)
-        if (result.stamp !== (await this.store.stamp()))
+        await this.authorize(actor, job.type)
+        if (result.stamp !== (await this.store.stamp(job.type)))
           throw new ApplicationError('FORBIDDEN')
         const published = await this.store.complete(
           job,

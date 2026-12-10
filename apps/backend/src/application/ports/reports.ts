@@ -7,9 +7,15 @@ import type {
 import type { AuditContext } from './audit-writer'
 import type { StoredFile } from './files'
 import type { IndicatorFilter } from './management-indicators'
+export type ReportFilter = IndicatorFilter & {
+  actorId?: string
+  patientId?: string
+  eventType?: string
+}
 export type ReportRequest = {
   type: ReportType
-  filters: IndicatorFilter
+  filters: ReportFilter
+  reason?: string
   format: 'csv'
   acknowledgePersonalData?: boolean
 }
@@ -18,7 +24,7 @@ export type ReportJob = {
   requesterId: string
   requestedSessionId: string
   type: ReportType
-  filters: IndicatorFilter
+  filters: ReportFilter
   status: ReportStatus
   requestedAt: Date
   expiresAt: Date | null
@@ -30,12 +36,13 @@ export type ReportJob = {
   attempts: number
   errorCode: string | null
   requestId: string
+  snapshotSequence: bigint | null
 }
 export interface ReportStore {
   principal(
     actor: Pick<Principal, 'userId' | 'sessionId'>,
   ): Promise<Principal | null>
-  stamp(): Promise<string>
+  stamp(type?: ReportType): Promise<string>
   create(
     actor: Principal,
     key: string,

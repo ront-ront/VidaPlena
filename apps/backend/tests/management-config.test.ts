@@ -104,3 +104,19 @@ test('BE-049: parâmetros do worker/stream e isolamento do storage são validado
     )
   }
 })
+
+test('BE-050: paginação/cursor da auditoria têm limites de configuração', () => {
+  assert.equal(loadConfig(base).auditQueries.pageSize, 50)
+  assert.equal(
+    loadConfig({ ...base, AUDIT_PAGE_SIZE: '3', AUDIT_CURSOR_TTL_MINUTES: '2' })
+      .auditQueries.cursorTtlMinutes,
+    2,
+  )
+  for (const change of [
+    { AUDIT_PAGE_SIZE: '0' },
+    { AUDIT_PAGE_SIZE: '101' },
+    { AUDIT_CURSOR_TTL_MINUTES: '0' },
+    { AUDIT_CURSOR_TTL_MINUTES: 'NaN' },
+  ])
+    assert.throws(() => loadConfig({ ...base, ...change }), ConfigurationError)
+})

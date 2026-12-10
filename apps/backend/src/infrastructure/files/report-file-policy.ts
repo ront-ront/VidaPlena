@@ -34,7 +34,7 @@ export class ReportFilePolicy implements FileAccessPolicy {
     )
       return false
     const fresh = await this.store.principal(actor)
-    if (!fresh || !mayAccess(fresh, 'management_indicators')) return false
+    if (!fresh) return false
     const job = await this.store.get(file.linkedResourceId)
     if (
       !job ||
@@ -43,11 +43,18 @@ export class ReportFilePolicy implements FileAccessPolicy {
       job.fileId !== file.id
     )
       return false
+    if (
+      !mayAccess(
+        fresh,
+        job.type === 'audit' ? 'audit' : 'management_indicators',
+      )
+    )
+      return false
     if (!job.expiresAt || job.expiresAt <= new Date()) {
       await this.store.invalidate(job, 'EXPIRED')
       return false
     }
-    if (job.authorizationStamp !== (await this.store.stamp())) {
+    if (job.authorizationStamp !== (await this.store.stamp(job.type))) {
       await this.store.invalidate(job, 'AUTHORIZATION_CHANGED')
       return false
     }

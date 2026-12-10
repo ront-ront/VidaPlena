@@ -39,6 +39,9 @@ export function safeAuditMetadata(input: Record<string, unknown> = {}) {
     'to',
     'specialtyId',
     'professionalId',
+    'actorId',
+    'eventType',
+    'reasonHash',
   ]) {
     const value = input[key]
     if (

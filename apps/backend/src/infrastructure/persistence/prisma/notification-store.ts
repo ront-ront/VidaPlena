@@ -56,7 +56,7 @@ export const consentAwareNotificationCheck: NotificationConsentCheck = async (
   message,
   now = new Date(),
 ) => {
-  if (message.templateKey === 'report.ready') {
+  if (['report.ready', 'audit.export_ready'].includes(message.templateKey)) {
     if (
       message.patientId ||
       message.aggregateVersion !== 1 ||
@@ -70,6 +70,9 @@ export const consentAwareNotificationCheck: NotificationConsentCheck = async (
       where: {
         id: message.aggregateId,
         requesterId: message.userId,
+        ...(message.templateKey === 'audit.export_ready'
+          ? { type: 'audit' }
+          : { type: { not: 'audit' } }),
         status: 'ready',
         expiresAt: { gt: now },
         requester: {
@@ -84,6 +87,23 @@ export const consentAwareNotificationCheck: NotificationConsentCheck = async (
       },
       select: { id: true },
     })
+    if (job && message.templateKey === 'audit.export_ready') {
+      return !!(await tx.user.findFirst({
+        where: {
+          id: message.userId,
+          OR: [
+            { roles: { some: { roleCode: 'admin', revokedAt: null } } },
+            {
+              roles: { some: { roleCode: 'manager', revokedAt: null } },
+              permissions: {
+                some: { permissionCode: 'privacy.dpo', revokedAt: null },
+              },
+            },
+          ],
+        },
+        select: { id: true },
+      }))
+    }
     return !!job
   }
   if (message.templateKey === 'exam.result_received') {

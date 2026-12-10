@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import { auditQueryOpenApiPaths } from './audit-query-openapi'
 import { careLinkOpenApiPaths } from './care-link-openapi'
 import { clinicalAlertOpenApiPaths } from './clinical-alert-openapi'
 import { clinicalDocumentOpenApiPaths } from './clinical-document-openapi'
@@ -134,6 +135,7 @@ const command = (
 export const catalogOpenApiPaths = {
   ...managementIndicatorOpenApiPaths,
   ...reportOpenApiPaths,
+  ...auditQueryOpenApiPaths,
   ...teleconsultConsentOpenApiPaths,
   ...videoSessionOpenApiPaths,
   ...sessionFileOpenApiPaths,

@@ -280,3 +280,12 @@ Padrões técnicos dev/test provisórios, aguardando decisão final P-14/equipe 
 
 | `report.connection_limit` | 2 | RF-031/P-92; limite técnico do pool de cursores | REPORT_CONNECTION_LIMIT, inteiro1–10 |
 | `report.file_storage_path` | `${file.storage_path}.reports` | RF-031/P-92; temporários segregados dos anexos/backup clínico | REPORT_FILE_STORAGE_PATH opcional; diretórios não se sobrepõem |
+
+## Auditoria BE-050/P-93
+
+| Chave | Default técnico provisório | Origem/decisor | Ambiente |
+| --- | --- | --- | --- |
+| audit.page_size | 50 | RF-032; equipe técnica, ajustável | AUDIT_PAGE_SIZE inteiro1–100 |
+| audit.cursor_ttl_minutes | 30 | RF-032; equipe técnica, ajustável | AUDIT_CURSOR_TTL_MINUTES inteiro1–1440 |
+
+Exportação reutiliza report.worker_*, report.file_*, report.fetch_batch_rows e file.signed_url_ttl_seconds. Janela de pesquisa reutiliza report.max_window_days. Produção: role runtime não pode ser owner/superuser nem receber UPDATE/DELETE/TRUNCATE em AuditEvent; migration/backup têm papéis separados e não são a credencial da aplicação.

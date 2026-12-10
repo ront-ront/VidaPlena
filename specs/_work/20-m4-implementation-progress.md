@@ -109,3 +109,44 @@ Fontes novas lidas da primeira à última após escrita/formatação (arquivos m
 - `apps/backend/tests/integration/management-reports.test.ts`: 526 linhas.
 
 Testes grandes526 linhas lidos1–200/201–400/401–526; store final após formatação lido com trecho adicional conferido; renderer254 em1–200/201–254 e usecase231 em1–200/201–231. Notificação legada221 linhas lida integralmente, mas não executada por exigir base controle já migrada (a nossa é só controle). Sua política de report.ready foi exercitada pelo teste integrado real do worker; não alegar regressão legada executada.
+
+## BE-050 — início após commitcbe96c4
+
+BE-049 commitcbe96c4, banco de usuário intacto. BE-05035 linhas relida integralmente, DRS§3.5.5/§4.4.4 relidos seção por seção, acesso46 completo, API/modelo§M4, Q-20 e arquitetura84 já lidos. Migrationaudit43 lida integralmente, contagem confirmada no disco; nenhuma rota de consulta prévia. P-93/contrato/modelo/parâmetros registrados antes de alterar código: reuse ReportJob, dependência BE-049 explícita, motivo cifrado, cursor/teto de sequência e política audit por tipo. Documentação oficial PG17 ddl-priv/functions-info consultada para separação owner/runtime. Não alegar BE-050 concluída ainda.
+
+
+## Fechamento BE-050
+
+Migration202612090053 acrescenta sequência interna/índices da trilha e contexto imutável de AuditExportJob em ReportJob; não desabilita triggers M0. Pesquisa SQL parametrizada/cursor JOSE assinado (usuário/filtros/TTL/corte) e projeção segura, auditoria depois da leitura. CSV por cursor usa permissão audit em geração/job/link/download; motivo cifrado, snapshot anterior à solicitação, notificação audit.export_ready e expurgo BE-049. Hash normalizado de nonces operacionais antigos preservado, com teste de compatibilidade. Flags incluem emergency_access.* e authorizationBasis emergency_access:ID, além de alterações de acesso. Nenhum conteúdo clínico ou nome/CPF de paciente na projeção da trilha. Recursos clínicos originais não recebem autorização nova.
+
+92060 generate e84587 validate exit0.57673 exit0 primeiro3/3;3273 exit0 com4/4 e compatibilidade.84855 exit0 fonte final4/4, /tmp/vidaplena-m4-be050-closure.log;78652 exit0 regressão completa BE-0497/7.38646 Node49/49 exit0;49367 lint443 exit0. Primeiro lint89542 exit1 por segunda passagem de formatação da rota, corrigido antes da rodada final. Sem tsc/build. Não alegar regressão de todos os módulos históricos. Role de teste NOLOGIN criada com nome aleatório só no container próprio, SET LOCAL ROLE provou SELECT/INSERT e negação de mutação, depois DROP OWNED/ROLE. Nenhuma credencial/banco de usuário examinado/alterado. P-14/P-08 e provisionamento real de operações continuam pendentes.
+
+Leituras finais das fontes grandes refeitas em blocos sequenciais até EOF: manage-reports259 (1–200/201–259),report-store372 (1–200/201–372),renderer322 (1–200/201–322),teste369 (1–200/201–369). Uma chamada agregada excedeu orçamento de saída na fonte do meio; esse trecho store201–EOF/renderer1–EOF foi relido isoladamente, sem presumir leitura do conteúdo truncado. Novos arquivos menores, migration, composição/patches e runbook lidos integralmente. Contagens abaixo obtidas do disco; confirmação de leitura da primeira à última em cada fonte nova. M4=3/9, sem FE/performance implementadas ainda.
+
+- `apps/backend/ops/audit/README.md`: 13 linhas.
+
+- `apps/backend/ops/audit/runtime-role.sql`: 11 linhas.
+
+- `apps/backend/prisma/migrations/202612090053_audit_queries/migration.sql`: 20 linhas.
+
+- `apps/backend/src/application/ports/audit-queries.ts`: 31 linhas.
+
+- `apps/backend/src/application/use-cases/read-audit-events.ts`: 28 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/audit-query-store.ts`: 142 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/audit-runtime-role.ts`: 27 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/audit-selection.ts`: 51 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/audit-writer.ts`: 30 linhas.
+
+- `apps/backend/src/shared/infra/http/audit-query-openapi.ts`: 70 linhas.
+
+- `apps/backend/src/shared/infra/http/audit-query-router.ts`: 62 linhas.
+
+- `apps/backend/src/shared/infra/http/contracts/audit-queries.ts`: 54 linhas.
+
+- `apps/backend/tests/integration/audit-queries.test.ts`: 369 linhas.
+
+- `apps/backend/tests/support/m4-audit.ts`: 92 linhas.

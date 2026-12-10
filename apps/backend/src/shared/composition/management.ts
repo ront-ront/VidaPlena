@@ -6,6 +6,7 @@ import type {
 } from '../../application/ports/files'
 import type { ManageFiles } from '../../application/use-cases/manage-files'
 import { ManageReports } from '../../application/use-cases/manage-reports'
+import { ReadAuditEvents } from '../../application/use-cases/read-audit-events'
 import { ReadManagementIndicators } from '../../application/use-cases/read-management-indicators'
 import type { PrismaClient } from '../../generated/prisma/client'
 import { LocalEncryptedFileStorage } from '../../infrastructure/files/local-encrypted-file-storage'
@@ -14,6 +15,7 @@ import {
   ReportFileStorage,
   SegregatedFileStorage,
 } from '../../infrastructure/files/report-file-storage'
+import { PrismaAuditQueryStore } from '../../infrastructure/persistence/prisma/audit-query-store'
 import { PrismaIndicatorStore } from '../../infrastructure/persistence/prisma/management-indicator-store'
 import { ReportCsvRenderer } from '../../infrastructure/persistence/prisma/report-csv-renderer'
 import { PrismaReportStore } from '../../infrastructure/persistence/prisma/report-store'
@@ -24,6 +26,7 @@ import { services } from './container'
 export const managementServices = {
   indicators: Symbol('management.indicators'),
   reports: Symbol('management.reports'),
+  audit: Symbol('management.audit'),
 }
 export function registerManagementServices(
   scope: DependencyContainer,
@@ -38,6 +41,20 @@ export function registerManagementServices(
         patientMinutes: config.patientIdleMinutes,
       }),
       { ...config.managementIndicators, timeZone: config.clinicTimeZone },
+    ),
+  )
+  scope.registerInstance(
+    managementServices.audit,
+    new ReadAuditEvents(
+      new PrismaAuditQueryStore(db, config.jwtSecret, {
+        ...config.auditQueries,
+        internalMinutes: config.internalIdleMinutes,
+        patientMinutes: config.patientIdleMinutes,
+      }),
+      {
+        timeZone: config.clinicTimeZone,
+        maxWindowDays: config.managementIndicators.maxWindowDays,
+      },
     ),
   )
   const temporary = new ReportFileStorage(

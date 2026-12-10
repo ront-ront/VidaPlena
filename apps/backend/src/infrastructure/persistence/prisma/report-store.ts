@@ -11,6 +11,7 @@ import type { SecretBox } from '../../../application/ports/secret-box'
 import { mayAccess, type Principal } from '../../../domain/rules/access'
 import {
   type ReportPreview,
+  type ReportType,
   reportCatalogVersion,
 } from '../../../domain/rules/reports'
 import {
@@ -71,8 +72,10 @@ export class PrismaReportStore implements ReportStore {
       false,
     )
   }
-  stamp() {
-    return reportAuthorizationStamp(this.db)
+  stamp(type?: ReportType) {
+    return type === 'audit'
+      ? Promise.resolve('audit-v1')
+      : reportAuthorizationStamp(this.db)
   }
   async create(
     actor: Principal,
@@ -89,7 +92,15 @@ export class PrismaReportStore implements ReportStore {
         to: input.filters.to,
         specialtyId: input.filters.specialtyId ?? null,
         professionalId: input.filters.professionalId ?? null,
+        ...(input.type === 'audit'
+          ? {
+              actorId: input.filters.actorId ?? null,
+              patientId: input.filters.patientId ?? null,
+              eventType: input.filters.eventType ?? null,
+            }
+          : {}),
       },
+      ...(input.type === 'audit' ? { reason: input.reason ?? null } : {}),
       format: input.format,
       acknowledgePersonalData: input.acknowledgePersonalData ?? false,
     }
@@ -102,8 +113,20 @@ export class PrismaReportStore implements ReportStore {
           throw new ApplicationError('CONFLICT')
         return { job: this.map(previous), created: false }
       }
+      const id = randomUUID()
+      const snapshot =
+        input.type === 'audit'
+          ? await tx.auditEvent.aggregate({ _max: { sequence: true } })
+          : null
       const job = await tx.reportJob.create({
         data: {
+          id,
+          reasonEncrypted:
+            input.type === 'audit' && input.reason
+              ? this.secrets.seal(input.reason, `report-reason:${id}`)
+              : null,
+          snapshotSequence:
+            input.type === 'audit' ? (snapshot?._max.sequence ?? 0n) : null,
           requesterId: actor.userId,
           requestedSessionId: actor.sessionId,
           requestKey,
@@ -120,11 +143,20 @@ export class PrismaReportStore implements ReportStore {
         ...context,
         actorUserId: actor.userId,
         actorRoles: actor.roles,
-        action: 'management.report_requested',
+        action:
+          input.type === 'audit'
+            ? 'audit.export_requested'
+            : 'management.report_requested',
         resourceType: 'ReportJob',
         resourceId: job.id,
-        authorizationBasis: 'management_indicators',
-        metadata: { scope: input.type, ...input.filters },
+        authorizationBasis:
+          input.type === 'audit' ? 'audit' : 'management_indicators',
+        subjectPatientId: input.filters.patientId,
+        metadata: {
+          scope: input.type,
+          ...input.filters,
+          ...(input.reason ? { reasonHash: hash(input.reason) } : {}),
+        },
       })
       return { job: this.map(job), created: true }
     })
@@ -214,8 +246,14 @@ export class PrismaReportStore implements ReportStore {
       )
       if (
         !actor ||
-        !mayAccess(actor, 'management_indicators') ||
-        stamp !== (await reportAuthorizationStamp(tx))
+        !mayAccess(
+          actor,
+          job.type === 'audit' ? 'audit' : 'management_indicators',
+        ) ||
+        stamp !==
+          (job.type === 'audit'
+            ? 'audit-v1'
+            : await reportAuthorizationStamp(tx))
       )
         throw new ApplicationError('FORBIDDEN')
       const record = await tx.fileObject.create({
@@ -256,8 +294,12 @@ export class PrismaReportStore implements ReportStore {
         actorUserId: actor.userId,
         actorRoles: actor.roles,
         requestId: job.requestId,
-        authorizationBasis: 'management_indicators',
-        action: 'management.report_generated',
+        authorizationBasis:
+          job.type === 'audit' ? 'audit' : 'management_indicators',
+        action:
+          job.type === 'audit'
+            ? 'audit.export_generated'
+            : 'management.report_generated',
         resourceType: 'ReportJob',
         resourceId: job.id,
         metadata: { scope: job.type, count: rowCount, ...job.filters },
@@ -266,7 +308,7 @@ export class PrismaReportStore implements ReportStore {
         await enqueueNotification(
           tx,
           {
-            type: 'report.ready',
+            type: job.type === 'audit' ? 'audit.export_ready' : 'report.ready',
             aggregateId: job.id,
             version: 1,
             userId: actor.userId,

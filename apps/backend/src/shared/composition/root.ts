@@ -55,6 +55,7 @@ import type { ManageWaitlist } from '../../application/use-cases/manage-waitlist
 import type { ProcessReminders } from '../../application/use-cases/process-reminders'
 import type { ProcessWaitlist } from '../../application/use-cases/process-waitlist'
 import type { ProvisionAccounts } from '../../application/use-cases/provision-accounts'
+import type { ReadAuditEvents } from '../../application/use-cases/read-audit-events'
 import type { ReadClinicalRecord } from '../../application/use-cases/read-clinical-record'
 import type { ReadManagementIndicators } from '../../application/use-cases/read-management-indicators'
 import type { ReadPendingExamOrders } from '../../application/use-cases/read-pending-exam-orders'
@@ -68,6 +69,7 @@ import { RecordingOrphanReconciler } from '../../infrastructure/jobs/recording-o
 import { startReminderWorker } from '../../infrastructure/jobs/reminder-worker'
 import { startWaitlistWorker } from '../../infrastructure/jobs/waitlist-worker'
 import { OperationalTelemetry } from '../../infrastructure/observability/operational-telemetry'
+import { requireAppendOnlyRuntimeRole } from '../../infrastructure/persistence/prisma/audit-runtime-role'
 import { PrismaAuditWriter } from '../../infrastructure/persistence/prisma/audit-writer'
 import { createPrismaClient } from '../../infrastructure/persistence/prisma/client'
 import type { WsVideoSessionProvider } from '../../infrastructure/video/ws-video-session-provider'
@@ -76,6 +78,7 @@ import { createAbsenceRouter } from '../infra/http/absence-router'
 import { createAccessRouter } from '../infra/http/access-router'
 import { createApp } from '../infra/http/app'
 import { createAppointmentRouter } from '../infra/http/appointment-router'
+import { createAuditQueryRouter } from '../infra/http/audit-query-router'
 import { createAuthRouter } from '../infra/http/auth-router'
 import { createAvailabilityRouter } from '../infra/http/availability-router'
 import { createCareLinkRouter } from '../infra/http/care-link-router'
@@ -166,6 +169,7 @@ export async function composeBackendApplication(config: AppConfig) {
   let management: ReturnType<typeof registerManagementServices> | undefined
   try {
     await db.$connect()
+    await requireAppendOnlyRuntimeRole(db, config.environment)
     const scope = createServiceContainer(config, db)
     management = registerManagementServices(scope, config, db)
     registerTeleconsultationServices(scope, config, db)
@@ -197,6 +201,14 @@ export async function composeBackendApplication(config: AppConfig) {
       throw error
     }
     const routes = Router()
+    routes.use(
+      createAuditQueryRouter(
+        tokens,
+        authorize,
+        scope.resolve<ReadAuditEvents>(managementServices.audit),
+        scope.resolve<ManageReports>(managementServices.reports),
+      ),
+    )
     routes.use(
       createReportRouter(
         tokens,

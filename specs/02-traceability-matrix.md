@@ -447,3 +447,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | BE-049 | RF-031, RNF-015 parciais | Catálogo/filtros/ciência, CSV com quoting/escape e metadados, prévia cifrada, cursor PostgreSQL, jobs persistidos com nonce/lease/fencing, fallback por linhas/tempo, outbox e aviso único ao solicitante. Arquivos temporários cifrados segregados; links/preview revalidam dono/MFA/perfil/consentimento/TTL, download auditado e expurgo próprio.7/7 integrações,48/48 Node,3/3 regressões BE-048,lint433 e Prisma validate/generate. | Tipos/fórmulas P-14 ainda provisórios; produção bloqueada. FE-036 e exportação de auditoria BE-050 pendentes. CSV temporário ausente após restore requer reemissão; nenhuma promessa de retenção clínica desse arquivo. |
 
 2/9 M4 concluídas localmente. Próxima BE-050; demais7 pendentes. Nenhuma conformidade produtiva/jurídica presumida. Ledger `_work/20-m4-implementation-progress.md`.
+
+
+### M4 — BE-050 implementada/verificada localmente09/12/2026
+
+| Spec | Requisitos | Evidência de implementação | Limites |
+| --- | --- | --- | --- |
+| BE-050 | RF-032, RNF-015 parciais | Consulta cronológica com filtros/cursor assinado/teto de sequência, flags urgência/permissões, metadados seguros, leitura auditada sem auto-inclusão. AuditExportJob reutiliza BE-049, motivo cifrado e snapshot antes da solicitação; CSV inerte, arquivo exclusivo do autor, permissão audit atual, outbox e expurgo. Índices, revogação PUBLIC e startup recusando credencial owner/superuser/com mutação da trilha em ambiente implantado.4/4 integrações +7/7 regressões de relatórios,49/49 Node,lint443. | Designação DPO P-08 e FE-037 pendentes. Exportação CSV segue portão P-14; consulta independente. Páginas sem transação aberta podem incorporar confirmação tardia dentro do teto, conforme P-93. Provisionar role separada com runbook; não presumir homologação do ambiente. |
+
+3/9 M4 concluídas localmente. Próximas BE-051/052, depois FE-035–038. Objetivo integral permanece ativo; seis specs restantes.

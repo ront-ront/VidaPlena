@@ -48,7 +48,12 @@ export function createReportRouter(
       reportJobResponse.parse(
         JSON.parse(
           JSON.stringify(
-            await service.get(principalOf(res), jobId, auditContext(req, res)),
+            await service.get(
+              principalOf(res),
+              jobId,
+              auditContext(req, res),
+              'operational',
+            ),
           ),
         ),
       ),

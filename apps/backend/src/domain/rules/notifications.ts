@@ -1,5 +1,6 @@
 export const notificationTemplates = [
   'report.ready',
+  'audit.export_ready',
   'exam.result_received',
   'privacy.emergency_requested',
   'privacy.dpo_missing',
@@ -76,6 +77,8 @@ export function deliveryPolicy(
 
 export function safeNotificationText(template: NotificationTemplate): string {
   const texts: Record<NotificationTemplate, string> = {
+    'audit.export_ready':
+      'Sua exportação da trilha está pronta. Abra a área de auditoria para consultar.',
     'report.ready':
       'Seu relatório está pronto. Abra a área de relatórios para consultar.',
     'exam.result_received':
