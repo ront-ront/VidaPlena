@@ -520,3 +520,5 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 ## Complemento BE-045 P-102 — verificado localmente
 
 Registrado antes do código: concorrência entre consultas distintas na sinalização não terminal, mantendo serialização por consulta, autorização integral e barreira de revogação (RF-025/RN-010/RNF-011). 75/75 integrações finais,56/56 Node e lint486; quatro testes de barreiras PostgreSQL e regressão de consentimento/tickets/arquivos/gravação. Evidência _work/23-video-concurrency-verification.json. BE-052 retomará a medição; nenhuma meta de capacidade adicional considerada atendida.
+
+BE-052 P-103: nova comparação antes/depois0/3→3/3 sustentados somente5s após0e20a87; sem limite/autorização afrouxados. Câmera do ensaio passa de padrão20fps para fps explícito por chave, sem alterar stats/alvos. Funcional1/1,56/56 Node,lint486. RNF-010/011 permanecem parciais (40pares/rede/qualidade pendentes), RNF-014 parcial. Artefatos em apps/backend/ops/video/evidence e _work/24-video-measurement-verification.json.

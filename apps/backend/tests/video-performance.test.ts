@@ -83,6 +83,14 @@ test('BE-052: ausência de fps/latência/rede/capacidade permanece pendente; RTT
   assert.equal(summarizeVideo(slow, policy()).comparisons[0].fps.met, false)
 })
 test('BE-052: relatório recusa payload livre/participante duplicado e ambiente inválido', () => {
+  for (const fps of ['0', '4', '61', 'NaN'])
+    assert.throws(() =>
+      videoPerformancePolicy({
+        PERF_OUTPUT_DIR: '/tmp/own',
+        PERF_CHROMIUM_EXECUTABLE: '/own/chromium',
+        PERF_VIDEO_FPS_MIN: fps,
+      }),
+    )
   assert.throws(() =>
     summarizeVideo({ ...measurement(), sdp: 'never-export' }, policy()),
   )

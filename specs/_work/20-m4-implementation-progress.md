@@ -390,3 +390,9 @@ Fontes finais lidas integralmente da primeira à última, blocos sequenciais de 
 - `apps/backend/tests/integration/video-sessions.test.ts`: 645 linhas; leitura integral confirmada.
 - `apps/backend/tests/support/database-json.ts`: 6 linhas; leitura integral confirmada.
 - `apps/backend/tests/support/m3-video.ts`: 168 linhas; leitura integral confirmada.
+
+## BE-052 retomada após0e20a87
+
+10311 exit99 (qualidade abaixo da meta), três pares conectados/sustentados3/3, áudio/DTLS nos seis participantes e zero recusas durantecinco segundos. Mesmo perfil smoke da baseline87866 (3pares/5s/sem intervenção); não é referência40pares. Fonte cliente inalterada; revisão backend0e20a87 registrada na projeção. P-103 registra limite artificial da câmera20fps e achado de adaptação precoce do cliente. Ajustar apenas configuração de mídia sintética do harness nesta spec, preservando métricas/metas e as evidências negativas.
+
+Fechamento P-103:63719 exit0,1/1 funcional real com recuperação/estimativa instrumentada;41141 exit0,56/56 Node;lint486 exit0. Três projeções sanitizadas preservam baseline, comparação apósP102 e câmera fps explícito; hashes em24-video-measurement-verification.json. Leituras integrais confirmadas: performance.ts223 (1–200/201–223, fonte222 antes do patch), performance-policy70, video-performance.test.ts115 (fonte107 antes do patch), tests/integration/video-performance.test.ts61, PERFORMANCE.md44 e evidence/README.md22, incluindo patches finais. Sem tsc/build; aguardar complemento FE-032 para tratar adaptação, nenhuma meta declarada atendida.

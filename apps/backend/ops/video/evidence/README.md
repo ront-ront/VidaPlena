@@ -10,3 +10,13 @@ Projeções sanitizadas dos relatórios do harness, com SHA-256 da fonte integra
 A integração funcional final de um par passou1/1; ensaios de três pares falharam e continuam explicitamente como falhas, sem alegar que todos os ensaios passaram. Não foram executadas quarenta sessões nem duas versões dos quatro navegadores. Chromium156 de automação com dispositivos sintéticos não representa Chrome/Edge/Firefox/Safari instalados. RNF-010/011 parciais/falha local P-95; banda UDP/NAT/TURN/latência óptica e infraestrutura P-07 pendentes. RNF-014 continua parcial/P-04.
 
 CPU é média acumulada da vida do processo, não instantânea. Recursos representam orquestrador+sinalizador, excluindo Chromium/TURN; não equivalem a capacidade do servidor isolado. Roteiro e comandos em ../PERFORMANCE.md. Não reutilizar números deste smoke como resultados de referência.
+
+## Reexecução10/12/2026 e complemento P-102/P-103
+
+| Artefato | Revisão backend / dispositivo | Resultado |
+| --- | --- | --- |
+| local-three-pairs-before-p102.json | ea9df08; câmera padrão20fps |0/3 sustentados, exit1; negativas originais preservadas |
+| local-three-pairs-after-p102.json |0e20a87; mesma câmera/perfil |3/3 sustentados em5s, áudio/DTLS nos seis endpoints; zero recusas na janela, exit99 por qualidade abaixo das metas |
+| local-one-pair-explicit-fps.json |0e20a87+harness P-103; captura sintética30fps |1/1 funcional, áudio prioritário instrumentado e reconexão verificados; mídia ainda abaixo da meta, não homologação |
+
+O primeiro par comparável antes/depois tem mesmo cliente e parâmetros do roteiro; registra também revisão backend. Isso evidencia melhora local após retirar serialização global dos sinais não terminais, sem provar causa exclusiva ou escala40. P-103 corrige a câmera fictícia20fps padrão: novas execuções declaram fps=perf.video_fps_min e registram syntheticVideoFps. Nenhum valor de getStats ou alvo foi adulterado. A adaptação do cliente continua comparando estimativa de congestionamento ao mínimo do pré-teste; efeito de pausa precoce registrado em P-103, para complemento separado FE-032. BE-052 conserva três aceites parciais.

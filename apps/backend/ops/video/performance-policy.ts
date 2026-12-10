@@ -10,7 +10,7 @@ export const videoPerformanceEnvironment = z.object({
   PERF_VIDEO_PAIRS: z.coerce.number().int().min(1).max(1000).optional(),
   PERF_VIDEO_WIDTH_MIN: positive.int().default(1280),
   PERF_VIDEO_HEIGHT_MIN: positive.int().default(720),
-  PERF_VIDEO_FPS_MIN: positive.default(30),
+  PERF_VIDEO_FPS_MIN: positive.min(5).max(60).default(30),
   PERF_VIDEO_BANDWIDTH_MBPS: positive.default(1.5),
   PERF_VIDEO_E2E_LATENCY_MS_MAX: positive.default(300),
   PERF_VIDEO_SAMPLE_INTERVAL_MS: positive.int().min(500).default(1000),

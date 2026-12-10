@@ -1,0 +1,207 @@
+{
+  "measuredAt": "2026-12-10T11:10:03.667Z",
+  "mode": "smoke",
+  "referenceConformity": false,
+  "targets": {
+    "perf.video_concurrent_sessions_min": 40,
+    "perf.video_width_min": 1280,
+    "perf.video_height_min": 720,
+    "perf.video_fps_min": 30,
+    "perf.video_bandwidth_mbps": 1.5,
+    "perf.video_e2e_latency_ms_max": 300,
+    "perf.video_sample_interval_ms": 1000,
+    "perf.video_connect_timeout_seconds": 30
+  },
+  "warmupSeconds": 0,
+  "steadySeconds": 5,
+  "browserVersion": "156.0.8078.4",
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-44-generic",
+    "arch": "x64",
+    "node": "v22.22.0",
+    "logicalCpus": 16,
+    "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+    "totalMemoryBytes": 16594399232,
+    "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "cliVersion": "0.1.25",
+    "syntheticDevices": true,
+    "syntheticVideoFps": 30,
+    "apiTopology": "mesmo processo do orquestrador, loopback",
+    "sourceHash": "ee10d9e983a43a15b89a521d78f36d99196b2f536f546882a0d0754c39079a9a"
+  },
+  "requestedPairs": 1,
+  "connectedInitially": 1,
+  "failedPairs": 0,
+  "failureRatePercent": 0,
+  "simultaneousPairs": {
+    "min": 1,
+    "max": 1
+  },
+  "observedSteadySamples": 5,
+  "disconnectedPairSamples": 0,
+  "steadyFailureRatePercent": 0,
+  "requestedCapacityMaintained": true,
+  "capacity": {
+    "targetKey": "perf.video_concurrent_sessions_min",
+    "observedMin": 1,
+    "localTargetMet": false,
+    "status": "pendente de ambiente"
+  },
+  "adaptation": {
+    "scope": "instrumented_estimate",
+    "state": "verified",
+    "audioPreserved": true,
+    "videoPaused": true
+  },
+  "recovery": {
+    "scope": "browser_offline",
+    "state": "verified",
+    "observedOfflinePhase": "reconnecting",
+    "recoveredMs": 3018,
+    "deadlineSeconds": 60
+  },
+  "serverAuditEvents": [
+    {
+      "action": "video.participant_joined",
+      "reasonCode": null,
+      "count": 2
+    },
+    {
+      "action": "video.session_created",
+      "reasonCode": null,
+      "count": 1
+    },
+    {
+      "action": "video.ticket_issued",
+      "reasonCode": null,
+      "count": 2
+    }
+  ],
+  "security": {
+    "RNF014": "parcial",
+    "transport": "DTLS-SRTP nativo",
+    "fullE2E": false,
+    "gate": "P-04"
+  },
+  "mediaNetwork": {
+    "status": "pendente de ambiente",
+    "targetKey": "perf.video_bandwidth_mbps",
+    "applied": false,
+    "reason": "Loopback/flags de mídia sintética não comprovam banda UDP; aplicar rede externa isolada e anexar evidência."
+  },
+  "endToEndLatency": {
+    "status": "pendente de ambiente",
+    "targetKey": "perf.video_e2e_latency_ms_max",
+    "valueMs": null,
+    "reason": "RTT ICE não é latência de captura até apresentação; requer relógios/metodologia óptica documentada."
+  },
+  "compatibility": [
+    {
+      "browser": "Chrome",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Edge",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Firefox",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Safari",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    }
+  ],
+  "format": "vidaplena.video-evidence.v1",
+  "sourceReportSha256": "0b9c200b2f0ad46f67cc7690007ea87ba5496d14a25f60119c6d41e9b74c1736",
+  "backendRevision": "0e20a87 + harness P-103",
+  "processExitCode": 0,
+  "endpoints": [
+    {
+      "pair": 0,
+      "role": "patient",
+      "connectedSamples": 5,
+      "totalSamples": 5,
+      "videoFps": {
+        "count": 5,
+        "p50": 30,
+        "p95": 32,
+        "p99": 32,
+        "min": 30,
+        "max": 32
+      },
+      "width": {
+        "count": 5,
+        "p50": 320,
+        "p95": 320,
+        "p99": 320,
+        "min": 320,
+        "max": 320
+      },
+      "height": {
+        "count": 5,
+        "p50": 180,
+        "p95": 180,
+        "p99": 180,
+        "min": 180,
+        "max": 180
+      },
+      "audioReceived": true,
+      "dtlsStates": [
+        "connected"
+      ],
+      "audioPrioritySamples": 5,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": []
+    },
+    {
+      "pair": 0,
+      "role": "professional",
+      "connectedSamples": 5,
+      "totalSamples": 5,
+      "videoFps": {
+        "count": 5,
+        "p50": 30,
+        "p95": 30,
+        "p99": 30,
+        "min": 27,
+        "max": 30
+      },
+      "width": {
+        "count": 5,
+        "p50": 640,
+        "p95": 640,
+        "p99": 640,
+        "min": 640,
+        "max": 640
+      },
+      "height": {
+        "count": 5,
+        "p50": 360,
+        "p95": 360,
+        "p99": 360,
+        "min": 360,
+        "max": 360
+      },
+      "audioReceived": true,
+      "dtlsStates": [
+        "connected"
+      ],
+      "audioPrioritySamples": 5,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": []
+    }
+  ]
+}

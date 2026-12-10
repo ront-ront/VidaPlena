@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-12-10T11:11:00.180194+00:00",
+  "spec": "BE-052 P-103",
+  "reports": [
+    {
+      "path": "apps/backend/ops/video/evidence/local-three-pairs-before-p102.json",
+      "source_report_sha256": "f6a53ada4b97644baf3417d77220e6c47edc397a800665bd5d2a0d638c240143",
+      "sha256": "3614a3af5efa133879b39898d50bb113162077dd1f5fd67ff2450b4a11d8132b",
+      "exit_code": 1,
+      "connected": 0,
+      "sustained": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "path": "apps/backend/ops/video/evidence/local-three-pairs-after-p102.json",
+      "source_report_sha256": "4d2eefa039aeef34907c44602ca8f0fa1bb3305950a84c047c2993150746917b",
+      "sha256": "8b6e98533ce183b6d46df15333743d5e45c37999766ba80a02358c4950fb2b7f",
+      "exit_code": 99,
+      "connected": 3,
+      "sustained": {
+        "min": 3,
+        "max": 3
+      }
+    },
+    {
+      "path": "apps/backend/ops/video/evidence/local-one-pair-explicit-fps.json",
+      "source_report_sha256": "0b9c200b2f0ad46f67cc7690007ea87ba5496d14a25f60119c6d41e9b74c1736",
+      "sha256": "f870fcbe912b196ca0478056b7795b11cd785c450c2976816483788a49e150d9",
+      "exit_code": 0,
+      "connected": 1,
+      "sustained": {
+        "min": 1,
+        "max": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "functional_one_pair",
+      "count": 1,
+      "exit_code": 0,
+      "log_sha256": "ba0c0053de19612210f9d5132dcae308134387169e5d91ca3dc16748d68ff3fb"
+    },
+    {
+      "check": "node",
+      "count": 56,
+      "exit_code": 0,
+      "log_sha256": "d86dc3ca7fd0933f22f90a28ad039f54ffc56610b6f07516df9a6e36a2937d8a"
+    },
+    {
+      "check": "lint",
+      "count": 486,
+      "exit_code": 0,
+      "log_sha256": "78dac6845da451886b776c6f5b6dfd21c39b037343a55b082d0caaaeb16d297d"
+    }
+  ],
+  "limits": [
+    "Um par funcional não é a referência40pares.",
+    "Três pares3/3 somentecinco segundos; mídia/rede/metas ainda parciais.",
+    "fps explícito remove limitação da câmera fictícia; comparação usa stats reais sem reduzir alvo.",
+    "Pré-teste2Mbps usado na adaptação do cliente pode pausar vídeo prematuramente; complemento de produto separado necessário."
+  ]
+}

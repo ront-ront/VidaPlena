@@ -105,7 +105,7 @@ export async function runVideoPerformance(
             headless: true,
             executablePath: policy.env.PERF_CHROMIUM_EXECUTABLE,
             args: [
-              '--use-fake-device-for-media-stream',
+              `--use-fake-device-for-media-stream=fps=${policy.targets['perf.video_fps_min']}`,
               '--use-fake-ui-for-media-stream',
               '--autoplay-policy=no-user-gesture-required',
             ],
@@ -178,6 +178,7 @@ export async function runVideoPerformance(
         postgres: postgres.version,
         cliVersion: version.stdout.trim(),
         syntheticDevices: true,
+        syntheticVideoFps: policy.targets['perf.video_fps_min'],
         apiTopology: 'mesmo processo do orquestrador, loopback',
         sourceHash: createHash('sha256')
           .update(

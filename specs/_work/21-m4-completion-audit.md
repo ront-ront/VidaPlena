@@ -10,7 +10,7 @@ Revisão10/12/2026; medições anteriores preservam suas datas. Quatro telas M4 
 | BE-049 | CSV protegido, preview, fila persistente/fencing, TTL, autorização e avisos; histórico próprio P-97 | 7 integrações próprias,2 novas de histórico e regressões de auditoria (13/13 no lote P-97) | Catálogo/formatos finais e liberação P-14; dados do job pertencem ao solicitante |
 | BE-050 | Consulta cronológica imutável e exportação auditada de metadados | 4 integrações, papéis PostgreSQL restritos e regressão P-97 | Retenção/operação reais dependem P-07; não concede conteúdo clínico |
 | BE-051 | Gerador determinístico, k6 real, corrida de reservas, comparação3x e instrumentação LCP | Seed2/2, carga1/1, corrida1/1, instrumentação1/1 | Cenários oficiais/massa/infraestrutura e LCP do produto pendentes; smoke não é homologação |
-| BE-052 | Harness de vídeo, estatísticas sanitizadas e diagnóstico de falha sustentada | Funcional1/1 com um par; ensaio negativo de três pares preservado | Três primeiros aceites parciais; três pares falharam,40não medidos; mídia sintética320×180/20–21fps abaixo da meta, adaptação sóinstrumentada; rede real/TURN/NAT/latência óptica/versões pendentes |
+| BE-052 | Harness de vídeo, estatísticas sanitizadas e diagnóstico de falha sustentada | Funcional1/1 com um par; ensaio negativo de três pares preservado | Três primeiros aceites parciais; baseline três pares falhou, após0e20a87 sustentou3/3 em5s;40não medidos; mídia sintética320×180/20–21fps abaixo da meta, adaptação sóinstrumentada; rede real/TURN/NAT/latência óptica/versões pendentes |
 | FE-035 | /gestao/indicadores, período/fuso, filtros, cards, barras+tabelas e supressão | 15 próprios e regressões administrativas; visual360/1440, viewport820 | Sem validação humana assistiva ou aprovação produtiva P-14 |
 | FE-036 | /gestao/relatorios, ciência, histórico próprio, jobs, prévia e CSV reautorizado | 17 próprios, regressões administrativas/indicadores; nonce e links expirados | Avisos portal/e-mail dependem BE-049; sem central global de mensagens |
 | FE-037 | /admin/auditoria, filtros/cursor/flags, motivo e exportação protegida | 14 próprios finais+16 administração,17 relatórios na rodada anterior | Metadados apenas; nenhuma edição/exclusão/link clínico; P-08/P-14 |
@@ -53,7 +53,7 @@ P-91–P-101 em04-open-questions.md registram decisões antes do código. P-97 c
 
 ## Pendências materiais
 
-- P-95 é falha medida de capacidade de vídeo, e não apenas teste não realizado. Não há causa comprovada; lock global/message_limit/authorization_or_state exigem investigação própria de concorrência e nova regressão sem afrouxar autorização/limites.
+- P-95 preserva a falha medida original. Complemento BE-0450e20a87 retirou exclusão global de sinais não terminais sem enfraquecer autorização;75/75 integrações e nova medição3/3 em5s (baseline0/3). Não comprova40pares/qualidade. Câmera20fps do harness corrigida P-103; adaptação precoce do cliente continua achado pendente separado.
 - P-07 exige ambiente/armazenamento suficientes e cenários oficiais. O preflight recusou massa oficial no disco atual; não simular20GB/60GB de anexos com arquivos vazios/deduplicação.
 - P-14 exige confirmação de fórmulas, mínimo, risco de reidentificação e tipos de relatório antes da produção. Mínimo5 é decisão aprovada somente para desenvolvimento/testes.
 - P-01/P-08 preservam revisão jurídica/canal assistido e designação formal. Pacote de exercício de direitos M0 não equivale a exportar todos os módulos clínicos.
