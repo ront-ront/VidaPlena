@@ -465,3 +465,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | BE-051 | RF-008; RNF-009/010 parciais | Gerador com contagens exatas/seed/schema, anexos reais cifrados, k6 com aquecimento/janela estável e p50/p95/p99 por operação, tempos Pino/CPU/RSS/banco separados, comparação3x e CLI LCP. Seed2/2, carga real1/1, três disputas HTTP concorrentes1/1, instrumentação Chromium1/1,54/54 Node e lint471. | Smoke1VU/16 pacientes não certifica50/150 usuários nem massa5000/15000. Sem espaço para anexos20/60GB; cenários oficiais e LCP do produto permanecem null/pendentes P-07. RNF-006/007 requerem evidência operacional própria. |
 
 4/9 M4 verificadas no escopo local. Próxima BE-052, depois quatro FE. Relatórios sanitizados em `../apps/backend/ops/performance/evidence/`; nenhuma credencial ou dado clínico real versionado.
+
+
+### M4 — BE-052: scripts e diagnóstico local
+
+| Spec | Requisitos | Entrega efetiva | Limites / falhas |
+| --- | --- | --- | --- |
+| BE-052 | RNF-010/011/014 parciais | CLI/fixture isolada, cliente WebRTC de produto, autorização/consentimento reais, contadores nativos sanitizados, falha inicial/sustentada, recursos, adaptação instrumentada e reconexão. Funcional1/1 com um par,56/56 Node, lint; roteiro TURN/NAT/rede/compatibilidade e relatórios versionados. | Três pares falharam (message_limit/authorization_or_state);40não ensaiados. Vídeo sintético320×180/20–21fps abaixo de RNF-011. Rede1,5Mbps real/latência óptica/TURN/versões pendentes P-07/P-95. E2E permanece parcial P-04. Primeiros três aceites da spec não são declarados integralmente cumpridos. |
+
+5/9 M4 têm implementação local; quatro FE pendentes. A conclusão dos scripts BE-052 não significa cumprimento das metas de vídeo. Nenhuma correção de produto fora da spec ou remoção de controles foi feita para ocultar falhas.

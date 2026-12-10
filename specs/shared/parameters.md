@@ -309,3 +309,18 @@ Metas perf.* anteriores são implementadas por ambiente PERF_<CHAVE_EM_MAIÚSCUL
 | perf.smoke_seconds | 5 | BE-051/P-94; equipe técnica, diagnóstico sem conformidade | PERF_SMOKE_SECONDS, inteiro3–60 |
 
 Medição LCP usa PlaywrightCLI0.1.25 com sessão isolada e web-vitals6.2.3, nunca conta da sessão pessoal do navegador. Estado de autenticação de fixture é entrada privada para medir tela real; sem ele, só escopo instrumentation, explicitamente sem evidência de tela do produto. CDP modela50Mbps/40ms por padrão; isso não prova equivalência de região/infraestrutura. Critérios de desempenho e gravações de mídia continuam distintos.
+
+
+## Ensaios de vídeo BE-052/P-95
+
+| Chave | Default | Origem/decisor | Ambiente |
+| --- | --- | --- | --- |
+| perf.video_width_min | 1280 | RNF-011, fonte DRS | PERF_VIDEO_WIDTH_MIN |
+| perf.video_height_min | 720 | RNF-011, fonte DRS | PERF_VIDEO_HEIGHT_MIN |
+| perf.video_fps_min | 30 | RNF-011, fonte DRS | PERF_VIDEO_FPS_MIN |
+| perf.video_bandwidth_mbps | 1.5 | RNF-011, perfil de rede externa; não CDP/HTTP | PERF_VIDEO_BANDWIDTH_MBPS |
+| perf.video_e2e_latency_ms_max | 300, exclusivo | RNF-011, fonte DRS | PERF_VIDEO_E2E_LATENCY_MS_MAX |
+| perf.video_sample_interval_ms | 1000 | equipe técnica, provisório aguardando decisão | PERF_VIDEO_SAMPLE_INTERVAL_MS |
+| perf.video_connect_timeout_seconds | 30 | equipe técnica, provisório aguardando decisão | PERF_VIDEO_CONNECT_TIMEOUT_SECONDS |
+
+Capacidade usa perf.video_concurrent_sessions_min, aquecimento perf.warmup_seconds e observação perf.steady_seconds; smoke usa perf.smoke_seconds. Perfil de rede externa/banda deve constar como não verificado se não aplicado à mídia. RTT de ICE não é latência de câmera até tela.

@@ -1,0 +1,239 @@
+{
+  "format": "vidaplena.video-evidence.v1",
+  "sourceReportSha256": "ce4dbe11f74cb1d53060f1cc04c12252c5d4c98c216d17d8071e52900e6d8386",
+  "measuredAt": "2026-12-10T01:41:52.535Z",
+  "mode": "smoke",
+  "referenceConformity": false,
+  "targets": {
+    "perf.video_concurrent_sessions_min": 40,
+    "perf.video_width_min": 1280,
+    "perf.video_height_min": 720,
+    "perf.video_fps_min": 30,
+    "perf.video_bandwidth_mbps": 1.5,
+    "perf.video_e2e_latency_ms_max": 300,
+    "perf.video_sample_interval_ms": 1000,
+    "perf.video_connect_timeout_seconds": 30
+  },
+  "warmupSeconds": 0,
+  "steadySeconds": 5,
+  "browserVersion": "156.0.8078.4",
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-44-generic",
+    "arch": "x64",
+    "node": "v22.22.0",
+    "logicalCpus": 16,
+    "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+    "totalMemoryBytes": 16594411520,
+    "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "cliVersion": "0.1.25",
+    "syntheticDevices": true,
+    "apiTopology": "mesmo processo do orquestrador, loopback",
+    "sourceHash": "ee10d9e983a43a15b89a521d78f36d99196b2f536f546882a0d0754c39079a9a"
+  },
+  "requestedPairs": 1,
+  "connectedInitially": 1,
+  "failedPairs": 0,
+  "failureRatePercent": 0,
+  "simultaneousPairs": {
+    "min": 1,
+    "max": 1
+  },
+  "observedSteadySamples": 5,
+  "disconnectedPairSamples": 0,
+  "steadyFailureRatePercent": 0,
+  "requestedCapacityMaintained": true,
+  "endpoints": [
+    {
+      "pair": 0,
+      "role": "patient",
+      "phases": ["connected"],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "connectedSamples": 5,
+      "totalSamples": 5,
+      "audioReceived": true,
+      "dtlsStates": ["connected"],
+      "candidateTypes": ["prflx", "host"],
+      "connectionP95Ms": 645.2000000011176,
+      "iceRttP95Ms": 1,
+      "videoFps": {
+        "count": 5,
+        "min": 20,
+        "p50": 20,
+        "p95": 21,
+        "p99": 21
+      },
+      "minimumResolution": {
+        "width": 320,
+        "height": 180
+      },
+      "jitterP95Ms": {
+        "audio": 1,
+        "video": 0
+      },
+      "packetsLostMax": 0
+    },
+    {
+      "pair": 0,
+      "role": "professional",
+      "phases": ["connected"],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "connectedSamples": 5,
+      "totalSamples": 5,
+      "audioReceived": true,
+      "dtlsStates": ["connected"],
+      "candidateTypes": ["host", "prflx"],
+      "connectionP95Ms": 598.6000000014901,
+      "iceRttP95Ms": 1,
+      "videoFps": {
+        "count": 5,
+        "min": 20,
+        "p50": 20,
+        "p95": 21,
+        "p99": 21
+      },
+      "minimumResolution": {
+        "width": 320,
+        "height": 180
+      },
+      "jitterP95Ms": {
+        "audio": 0,
+        "video": 1
+      },
+      "packetsLostMax": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": 0,
+      "role": "patient",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 320,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 180,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 20,
+        "met": false
+      }
+    },
+    {
+      "pair": 0,
+      "role": "professional",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 320,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 180,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 20,
+        "met": false
+      }
+    }
+  ],
+  "adaptation": {
+    "scope": "instrumented_estimate",
+    "state": "verified",
+    "audioPreserved": true,
+    "videoPaused": true
+  },
+  "recovery": {
+    "scope": "browser_offline",
+    "state": "verified",
+    "observedOfflinePhase": "reconnecting",
+    "recoveredMs": 3027,
+    "deadlineSeconds": 60
+  },
+  "serverAuditEvents": [
+    {
+      "action": "video.participant_joined",
+      "reasonCode": null,
+      "count": 2
+    },
+    {
+      "action": "video.session_created",
+      "reasonCode": null,
+      "count": 1
+    },
+    {
+      "action": "video.ticket_issued",
+      "reasonCode": null,
+      "count": 2
+    }
+  ],
+  "mediaNetwork": {
+    "status": "pendente de ambiente",
+    "targetKey": "perf.video_bandwidth_mbps",
+    "applied": false,
+    "reason": "Loopback/flags de mídia sintética não comprovam banda UDP; aplicar rede externa isolada e anexar evidência."
+  },
+  "endToEndLatency": {
+    "status": "pendente de ambiente",
+    "targetKey": "perf.video_e2e_latency_ms_max",
+    "valueMs": null,
+    "reason": "RTT ICE não é latência de captura até apresentação; requer relógios/metodologia óptica documentada."
+  },
+  "security": {
+    "RNF014": "parcial",
+    "transport": "DTLS-SRTP nativo",
+    "fullE2E": false,
+    "gate": "P-04"
+  },
+  "compatibility": [
+    {
+      "browser": "Chrome",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Edge",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Firefox",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Safari",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    }
+  ],
+  "limits": [
+    "Cliente de produto e API reais com contas fictícias; dispositivos sintéticos Chromium não homologam observação clínica.",
+    "Adaptação por estimativa injetada prova somente o ramo de áudio prioritário; não simula rede UDP.",
+    "Pré-teste exige video.min_upload_mbps; RNF-011 usa outro perfil de banda, cujo conflito continua P-95.",
+    "RNF-023 requer produtos e versões instalados; engine de automação não substitui matriz de compatibilidade."
+  ],
+  "resources": {
+    "scope": "orquestrador+sinalizador no mesmo processo; exclui processos Chromium/TURN",
+    "sampleCount": 22,
+    "sampleFrom": "2026-12-10T01:41:52.578Z",
+    "sampleTo": "2026-12-10T01:42:13.580Z",
+    "peakServerRssBytes": 385150976,
+    "maxProcessCpuLifetimeMean": 45,
+    "peakDatabaseConnections": 5,
+    "databaseSizeBytesAtEnd": 14161587,
+    "turn": {
+      "status": "pendente de ambiente",
+      "cpu": null,
+      "memory": null
+    }
+  }
+}

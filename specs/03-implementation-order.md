@@ -10,7 +10,7 @@
 | M1 — Agenda | Catálogo, grade, salas, reserva concorrente, consultas, lista de espera, lembretes, recepção e CSV. |25/25 specs com implementação local concluída em24/11/2026 (14 BE e11 FE).160/160 integrações HTTP/PostgreSQL,26/26 Node,2/2 Vitest; regressão Firefox124/124 e revisão posterior52/52; cliente7/7, nonce3/3, fuso3/3, lint do escopo e build aprovados. Ensaios RNF-001/004 com pessoas/leitor de tela, carga formal BE-051, jurídico e homologação permanecem explicitamente pendentes. Auditoria histórica em `_work/11-m1-completion-audit.md`; estado da M2 na linha seguinte. |
 | M2 — Prontuário | Vínculo, histórico, evolução/adendo, alertas, documentos, acesso de urgência e projeção do paciente. |25/25 specs implementadas/verificadas localmente (14 BE+11 FE).335/335 integrações completas,31/31 Node,2/2 Vitest,restore1/1 e lint. Firefox303/304 na rodada global inicial (1 seletor corrigido), depois21/21 FE-026 e2/2 casos finais.143/146 aceites/DoD locais;3 portões externos/humanos permanecem. Auditoria em `_work/14-m2-completion-audit.md`. |
 | M3 — Teleconsulta | Termo, vídeo P2P, arquivos e gravação revogável. | 11/11 specs implementadas/verificadas localmente (seis BE e cinco FE).71/71 integrações,45/45 Node,23/23 cliente/fila;171 casos de engine aprovados em rodadas separadas e9 skips por MediaRecorder ausente no WebKit;lint410/255. Auditoria `_work/19-m3-completion-audit.md`. RNF-014/P-04 parciais, P-03/P-07/RNF-023 e BE-052 permanecem nos portões próprios. |
-| M4 — Gestão | Indicadores, relatórios, auditoria consultável e ensaios de desempenho. | 9/9 specs redigidas;4/9 implementadas/verificadas localmente (BE-048/049/050/051). Próxima BE-052; produção depende de P-07/P-14 e provisionamento operacional. |
+| M4 — Gestão | Indicadores, relatórios, auditoria consultável e ensaios de desempenho. | 9/9 specs redigidas;5/9 com código local (BE-048–052); scripts BE-052 verificados, metas de vídeo parciais/falha P-95. Próxima FE-035; produção depende de P-07/P-14 e provisionamento operacional. |
 
 ## Regra de execução
 
@@ -127,7 +127,7 @@ flowchart LR
 | 89 | M4 | [BE-049](backend/BE-049-relatorios-exportacao.md) | Relatórios e exportação síncrona/assíncrona | back | BE-048, BE-006, BE-004 | Implementada/verificada localmente |
 | 90 | M4 | [BE-050](backend/BE-050-consulta-auditoria.md) | Consulta/exportação auditada da trilha | back | BE-004, BE-005, BE-031, BE-049 | Implementada/verificada localmente |
 | 91 | M4 | [BE-051](backend/BE-051-ensaios-carga.md) | Massa reprodutível e ensaios de carga/concorrência da API | back | BE-020, BE-032, BE-048, BE-049 | Implementada/verificada localmente; referência P-07 pendente |
-| 92 | M4 | [BE-052](backend/BE-052-ensaios-video.md) | Ensaios de qualidade/capacidade da teleconsulta | back | BE-045, BE-054 | Redigida |
+| 92 | M4 | [BE-052](backend/BE-052-ensaios-video.md) | Ensaios de qualidade/capacidade da teleconsulta | back | BE-045, BE-054 | Scripts/roteiro implementados; metas de vídeo parciais/falha local P-95 |
 | 93 | M4 | [FE-035](frontend/FE-035-painel-indicadores.md) | Painel gerencial de indicadores | front | FE-003, BE-048 | Redigida |
 | 94 | M4 | [FE-036](frontend/FE-036-relatorios.md) | Relatórios e exportação | front | FE-035, BE-049 | Redigida |
 | 95 | M4 | [FE-037](frontend/FE-037-auditoria.md) | Pesquisa e exportação de auditoria | front | FE-003, BE-050 | Redigida |
@@ -251,3 +251,6 @@ BE-050 concluída/verificada localmente09/12/2026, dependência técnica adicion
 
 
 **BE-051 concluída no escopo local:**4/9 M4. Gerador determinístico, k6 real, corrida de reservas, comparação3x e instrumentação LCP versionados;54/54 Node,2/2 seed,1/1 carga,1/1 corrida,1/1 navegador e lint471. Massa/carga de referência e LCP do produto permanecem pendentes de ambiente, sem conformidade declarada. Próxima BE-052, depois FE-035–038.
+
+
+**BE-052 — implementação dos ensaios concluída:**5/9 M4 com código. Harness reutiliza cliente real/HTTP/WS, relatório seguro e roteiro TURN/rede/compatibilidade. Funcional1/1 (um par),56/56 Node e lint; diagnóstico3pares falhou, preservado sem alterar limites. RNF-010/011 não comprovados; três aceites de homologação continuam parciais. Próxima FE-035→036→037→038, uma por vez; objetivo M4 integral ativo.

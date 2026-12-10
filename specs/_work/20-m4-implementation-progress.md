@@ -211,3 +211,39 @@ Revisão final das fontes abaixo da primeira à última linha, contagens diretam
 - `apps/backend/tests/integration/performance-collision.test.ts`: 78 linhas; leitura integral confirmada.
 - `apps/backend/tests/integration/performance-fixture.test.ts`: 190 linhas; leitura integral confirmada.
 - `apps/backend/tests/integration/performance-k6.test.ts`: 81 linhas; leitura integral confirmada.
+
+
+## BE-052 — início após commitfa3055e
+
+Spec34 e cenário44 lidos integralmente; DRS§4.3.2–3/4.4.3, API§M3/Q-12/Q-22/P-04/P-10/parâmetros consultados por seção. m3-video156,m2-clinical137,m1-bookings195,m1-database98,ops/video/README54/compose31 e frontendAGENTS completo lidos antes de implementação. Provider cliente832 lido1–200/201–400/401–600/601–800/801–832; api-client288 em1–200/201–288,video-sessions128/teleconsultations148/env completos. Não alterar produto frontend nessa spec; bundle de ensaio reutiliza sua implementação. P-95 registrado antes do código. esbuild0.28.2/MIT já transitivo, será dependência dev explícita; API oficial esbuild e MDN getStats consultadas. CLI0.1.25 run-code aceita --filename, permitindo script privado0600 sem credenciais nos argumentos de processo. Relatórios devem diferenciar áudio-prioritário instrumentado de banda UDP real e registrar conflito2Mbps/1,5Mbps como risco, sem afrouxar RNF-011.
+
+
+BE-052: esbuild65592 exit0 (dependência antes transitiva, agora dev explícita0.28.2/MIT),56/56 Node20315 exit0 e lint480 exit0. Primeiro teste49781 falhou no cleanup do harness: startServer e helper tentavam fechar a mesma composição duas vezes, mascarando a saída anterior. Corrigido ownership local por fachada cujo close é no-op; a composição continua fechada uma vez pelo helper. Banco exclusivo vp_84f09d14cf4449c29ab2eb130218f171_test e root /tmp/vida-m1-oDznsJ desse teste removidos após verificar propriedade. Nenhuma mudança de produto necessária. CLI71813 exit0 em40,11s com par real, adaptação instrumentada verificada e reconexão3026ms. Metas locais de vídeo não atingidas (320×180/19–21fps em mídia sintética); não confundir com evidência de câmera/rede clínica.5101 testa agora três pares/seis contextos, incluindo criação de terceiro profissional. Ainda não marcar5/9 ou commitar até coletar e revisar evidência.
+
+
+5101 exit1: teste exigindo três pares falhou (zero conectados ao fim da espera); cleanup corrigido encerrou/removou base corretamente. CLI37789 também falhou com três pares. Diagnóstico57040 conectou3 inicialmente, mas capacidade caiu para1/3 durante a janela. Isso revelou necessidade de medir falha sustentada, não somente handshake inicial: relatório e exitcode agora refletem ambos; teste unitário cobre interrupção após conexão. Não alterar produto/limites para mascarar resultado.52038 exit1 agrega auditoria técnica segura:3×message_limit/3×authorization_or_state, capacidade estável0, sem conteúdo/IDs. Possible global lock775001 é hipótese registrada, sem alteração de persistência/arquitetura. Funcionalidade do harness será validada com um par, mantendo artefato separado de falha de três pares.23160 teste positivo final,57461 Node,75993 lint aguardam coleta.
+
+
+## Fechamento da implementação BE-052
+
+23160 exit0,funcional1/1 com um par, /tmp/vidaplena-m4-be052-positive-final.log; adaptação instrumentada e reconexão3027ms.57461 exit0,56/56 Node;75993 exit0,lint480 antes da inclusão dos dois JSON de evidência. Nenhuma fonte funcional mudou depois desses testes; apenas projeções/documentação. CLI distingue falha inicial/sustentada (exit1) de meta local de mídia abaixo do alvo (exit99); não há conformidade produtiva inferida. Falhas de três pares preservadas em evidence/local-three-pairs-failed.json, não reclassificadas como sucesso.
+
+Scripts/roteiro BE-052 concluídos e revisados; três primeiros aceites permanecem parciais/de homologação, quarto/DoD locais fechados. M4=5/9 com código; quatro FE restantes. Produto backend/frontend inalterado nesta spec. Sem alteração de mídia/SDP/ICE, política ou autorização para mascarar ensaio. ws-provider358 e video-session-store362 lidos1–200/201–EOF; manage-video-sessions589 em1–200/201–400/401–589; authorize-video-room51 completo, somente diagnóstico, sem edição. Global lock observado é hipótese de gargalo, não conclusão causal.
+
+Fontes finais abaixo lidas integralmente da primeira à última; grandes em blocos sequenciais até EOF. Contagens diretas do disco. Ambos os relatórios compactos lidos integralmente (239 em1–200/201–239;455 em1–200/201–400/401–455). Root CLI próprio e banco controle M4 serão removidos somente ao fim dos trabalhos M4; bases aleatórias dos testes finais já foram removidas, sem tocar base do usuário.
+
+- `apps/backend/ops/video/PERFORMANCE.md`: 42 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/evidence/README.md`: 12 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/evidence/local-one-pair.json`: 239 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/evidence/local-three-pairs-failed.json`: 455 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance-browser-entry.ts`: 237 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance-cli.ts`: 27 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance-driver.ts`: 123 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance-fixture.ts`: 169 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance-policy.ts`: 70 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance-report.ts`: 206 linhas; leitura integral confirmada.
+- `apps/backend/ops/video/performance.ts`: 222 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/video-performance.test.ts`: 61 linhas; leitura integral confirmada.
+- `apps/backend/tests/video-performance.test.ts`: 107 linhas; leitura integral confirmada.
+
+Lint final com evidências JSON:482 arquivos,exit0 (/tmp/vidaplena-m4-be052-lint-evidence.log);diff--check limpo. Inventário de bases descartáveis vp_*_test vazio no container próprio. Nenhum browser do harness permanece aberto após finally. Pronto para commit específico dos ensaios BE-052, sem alegação de metas atendidas.

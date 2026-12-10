@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M4 Gestão
-- **Status:** pendente
+- **Status:** scripts/roteiro implementados e verificados localmente; metas de capacidade/qualidade parciais e pendentes P-07/P-95
 - **Depende de:** BE-045, BE-054
 - **Requisitos cobertos:** RNF-010, RNF-011, RNF-014
 
@@ -22,13 +22,15 @@ Roteiro reprodutível cria pares fictícios autorizados até perf.video_concurre
 - [ ] Dadas perf.video_concurrent_sessions_min sessões autorizadas, quando ensaiar, então conectividade, taxa de falha e recursos constam do relatório.
 - [ ] Dada banda RNF-011, quando medir, então fps/resolução/latência são comparados às metas e falhas explícitas.
 - [ ] Dada rede instável, quando reduzir vídeo, então áudio prioritário é verificado.
-- [ ] Dado relatório, quando inspecionar, então não contém mídia/SDP/ICE e RNF-014 consta parcial.
+- [x] Dado relatório, quando inspecionar, então não contém mídia/SDP/ICE e RNF-014 consta parcial.
 
 ## 6. Testes esperados
 Capacidade em ambiente real, navegador, qualidade, reconexão, isolamento/logs e classificação parcial; lint.
 
 ## 7. Definition of Done
-- [ ] Relatório versionado com ambiente e métricas; testes/lint passam, sem tsc; nenhuma conformidade E2E alegada.
+- [x] Relatório versionado com ambiente e métricas; testes/lint passam, sem tsc; nenhuma conformidade E2E alegada.
 
 ## 8. Suposições e pontos em aberto
 P-10 decide STUN/TURN; P-04 decide E2E futuro; infraestrutura final P-07.
+
+Evidência: `../../apps/backend/ops/video/evidence/README.md`; harness funcional1/1 (um par),56/56 Node e lint. Três pares falharam e estão versionados; os três primeiros aceites permanecem parciais: quarenta pares não ensaiados, resolução/fps locais abaixo da meta, adaptação provada somente por estimativa instrumentada. Rede real, TURN/NAT, latência óptica e matriz de produtos/versões pendentes. Scripts não constituem cumprimento dos RNF. Nenhuma regra/limite de produto foi alterada para mascarar o resultado.
