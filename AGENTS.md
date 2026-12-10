@@ -5,7 +5,7 @@
 1. `specs/00-constitution.md` primeiro.
 2. `specs/01-overview.md`, `specs/03-implementation-order.md` e `specs/02-traceability-matrix.md`.
 3. A spec BE ou FE escolhida; em seguida, apenas as seções compartilhadas que ela indica em “Contexto necessário”.
-4. Para frontend, ler também `apps/frontend/AGENTS.md`, `specs/frontend/design-system.md` e `specs/frontend/screens-map.md`. Antes de escrever código Next.js, consultar a documentação da versão instalada em `apps/frontend/node_modules/next/dist/docs/`.
+4. Para frontend, ler também `apps/frontend/AGENTS.md`, `specs/frontend/design-system.md` e `specs/frontend/screens-map.md`. Antes de escrever código Next.js, consultar a documentação da versão instalada: neste workspace, o hoisting resolve para `node_modules/next/dist/docs/` na raiz; se a instalação mudar, resolver o pacote instalado.
 
 **Implemente somente uma spec por vez e nunca fora do escopo dela.** Não trate arquivos de referência compartilhados como autorização para implementar outras specs. Respeite dependências e registre divergências nas perguntas/matriz antes de alterar contratos.
 
@@ -27,7 +27,7 @@
 | Desenvolvimento frontend | `yarn dev:frontend` |
 | Build frontend | `yarn workspace vida-plena-frontend build` |
 | Lint do monorepo | `yarn lint` |
-| Lint por aplicação | `yarn workspace vida-plena-backend lint` ou `yarn workspace vida-plena-frontend lint` |
+| Lint por aplicação | `yarn workspace vida-plena-backend lint src tests prisma ops/performance ops/video` ou `yarn workspace vida-plena-frontend lint src tests` |
 | Testes backend existentes | `yarn workspace vida-plena-backend test` e `yarn workspace vida-plena-backend test:integration` (com `TEST_DATABASE_URL` de banco isolado `_test`) |
 | Testes de fuso/validação da grade frontend | `yarn workspace vida-plena-frontend test:schedule` |
 | Testes do cliente HTTP frontend | `yarn workspace vida-plena-frontend test:api` |
@@ -41,6 +41,9 @@
 | Carregar versão local demonstrativa | `yarn workspace vida-plena-backend terminologies:load <arquivo.json>` |
 | Ciclo de backup operacional | `yarn workspace vida-plena-backend backup:cycle full` ou `backup:cycle incremental` (ambiente protegido; runbook em `apps/backend/ops/backup/README.md`) |
 | Restauração de arquivos | `yarn workspace vida-plena-backend backup:files restore <repo> <diretório-vazio>` |
+| Planejar/gerar/medir massa M4 | `yarn workspace vida-plena-backend perf:plan`, `perf:seed`, `perf:run`; preparar `PERF_DATABASE_URL`/diretório novos conforme `apps/backend/ops/performance/README.md` |
+| Testes dos ensaios API/LCP M4 | `yarn workspace vida-plena-backend test:performance` (k6/Chromium explícitos; skips não comprovam metas) |
+| Ensaios de vídeo M4 | `yarn workspace vida-plena-backend perf:video` e `test:video-performance`; preparar ambiente conforme `apps/backend/ops/video/PERFORMANCE.md` |
 
 O backend e a raiz não possuíam script de build ou test no estado examinado em 23/10/2026; scripts de teste do backend foram adicionados na implementação M0. **NUNCA rode o comando `tsc` para fazer testes; use somente o lint para verificação estática.** Testes funcionais previstos pelas specs usam as ferramentas e scripts que a spec implementar, sem `tsc`.
 
@@ -54,3 +57,4 @@ O backend e a raiz não possuíam script de build ou test no estado examinado em
 - Parâmetros de política são lidos de `specs/shared/parameters.md`; specs e testes referenciam a chave. Valores provisórios permanecem identificados.
 - Adaptadores de desenvolvimento de assinatura e malware são bloqueados em produção. Cobertura parcial e portões constam em `specs/04-open-questions.md`.
 - Ao concluir uma spec, confira os critérios de aceite, testes pertinentes, lint e escopo. Atualize a matriz de rastreabilidade somente para cobertura efetivamente implementada.
+- Estado local M4 e limites de conformidade: `specs/_work/21-m4-completion-audit.md`. Não interpretar scripts ou smoke como aprovação de capacidade/qualidade; o diagnóstico de três pares de vídeo falhou e BE-052 mantém aceites parciais.

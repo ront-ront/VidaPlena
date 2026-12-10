@@ -129,9 +129,9 @@ flowchart LR
 | 91 | M4 | [BE-051](backend/BE-051-ensaios-carga.md) | Massa reprodutível e ensaios de carga/concorrência da API | back | BE-020, BE-032, BE-048, BE-049 | Implementada/verificada localmente; referência P-07 pendente |
 | 92 | M4 | [BE-052](backend/BE-052-ensaios-video.md) | Ensaios de qualidade/capacidade da teleconsulta | back | BE-045, BE-054 | Scripts/roteiro implementados; metas de vídeo parciais/falha local P-95 |
 | 93 | M4 | [FE-035](frontend/FE-035-painel-indicadores.md) | Painel gerencial de indicadores | front | FE-003, BE-048 | Implementada/verificada localmente; P-14 produtiva pendente |
-| 94 | M4 | [FE-036](frontend/FE-036-relatorios.md) | Relatórios e exportação | front | FE-035, BE-049 | Redigida |
-| 95 | M4 | [FE-037](frontend/FE-037-auditoria.md) | Pesquisa e exportação de auditoria | front | FE-003, BE-050 | Redigida |
-| 96 | M4 | [FE-038](frontend/FE-038-fila-dpo.md) | Fila do DPO e revisão de consentimentos | front | FE-008, FE-037, BE-012, BE-050 | Redigida |
+| 94 | M4 | [FE-036](frontend/FE-036-relatorios.md) | Relatórios e exportação | front | FE-035, BE-049 | Implementada/verificada localmente; portões jurídicos/produção preservados |
+| 95 | M4 | [FE-037](frontend/FE-037-auditoria.md) | Pesquisa e exportação de auditoria | front | FE-003, BE-050 | Implementada/verificada localmente; portões jurídicos/produção preservados |
+| 96 | M4 | [FE-038](frontend/FE-038-fila-dpo.md) | Fila do DPO e revisão de consentimentos | front | FE-008, FE-037, BE-012, BE-050 | Implementada/verificada localmente; portões jurídicos/produção preservados |
 
 ## Pontos de atenção na ordem
 
@@ -263,3 +263,5 @@ BE-050 concluída/verificada localmente09/12/2026, dependência técnica adicion
 
 
 **FE-037 verificada localmente:**8/9 M4 com código. Auditoria somente metadados, filtros/cursor/flags, exportação justificada e autorização atual;30/30 Firefox finais,17 relatórios em rodada anterior,lint267. Próxima FE-038 e auditoria final da M4. P-95 e metas de homologação continuam pendentes/falhas, sem conformidade presumida.
+
+**FE-038 verificada localmente10/12/2026:** as9 specs M4 possuem implementação/roteiro,8 com aceites locais fechados; BE-052 mantém3 aceites parciais. Quatro telas concluídas,77/77 Firefox conjuntos,3/3 privacidade,56/56 Node e lint274/484. P-100 commit e216846. Não há M5 no plano. Prosseguir apenas na investigação/validação dos critérios remanescentes BE-052/P-07/P-95, sem declarar qualidade/capacidade integralmente atendidas.

@@ -1,0 +1,96 @@
+{
+  "recorded_at": "2026-12-10T10:49:24.609654+00:00",
+  "base_revision": "e216846aefeb4854cf3ce241a1b38f049cb43c05",
+  "source_digest_sha256": "54a2de158b97babbf5a668a56211a29faff4f636723dcb81b91e538db31e4639",
+  "source_count": 733,
+  "source_digest_recipe": "Caminhos ordenados de arquivos em apps/{frontend,backend}/{src,tests}, excluindo generated; path UTF-8 + NUL + bytes + NUL, SHA-256.",
+  "checks": [
+    {
+      "check": "frontend_m4_and_administration",
+      "result": "passed",
+      "count": 77,
+      "log_sha256": "0553595fd4e3cca1505238a50c76146ddedc05eb62de151386c3d6af04ffc50c",
+      "cwd": "apps/frontend",
+      "command": "yarn test:e2e tests/e2e/management-indicators.spec.ts tests/e2e/management-reports.spec.ts tests/e2e/audit.spec.ts tests/e2e/privacy.spec.ts tests/e2e/administration-workspace.spec.ts",
+      "exit_code": 0
+    },
+    {
+      "check": "backend_node",
+      "result": "passed",
+      "count": 56,
+      "log_sha256": "8e6e1f866d359fa3e01d4c573f362388fb2cabd2930b2b8fd9bdce57f97e0906",
+      "cwd": "apps/backend",
+      "command": "yarn test",
+      "exit_code": 0
+    },
+    {
+      "check": "privacy_integration",
+      "result": "passed",
+      "count": 3,
+      "log_sha256": "92eb5619669062f324c0f8428164fe8d3b8e3022713aa6066d531ee47150074e",
+      "cwd": "apps/backend",
+      "command": "TEST_DATABASE_URL=<controle-descartável-_test> node --import tsx --test --test-concurrency=1 tests/integration/privacy-queue.test.ts tests/integration/subject-requests.test.ts",
+      "exit_code": 0
+    },
+    {
+      "check": "frontend_lint",
+      "result": "passed",
+      "count": 274,
+      "log_sha256": "bcd3c0160a7f12eb9b1334b3c1230f815354daf8cbaed7fa99e5b536bb91a1f6",
+      "cwd": "apps/frontend",
+      "command": "yarn lint src tests",
+      "exit_code": 0
+    },
+    {
+      "check": "backend_lint",
+      "result": "passed",
+      "count": 484,
+      "log_sha256": "51745dd9697e633cd5a9bd51dbf3c32dce3fc9e6396fbe4699162d733a94e786",
+      "cwd": "apps/backend",
+      "command": "yarn lint src tests prisma ops/performance ops/video",
+      "exit_code": 0
+    }
+  ],
+  "frontend_api_mode": "Mocks validados pelos schemas Zod HTTP reais; Firefox nativo. Não equivale a homologação clínica/produção.",
+  "limits": [
+    "BE-052 mantém três aceites parciais; capacidade de três pares falhou no diagnóstico anterior.",
+    "Metas/cenários oficiais BE-051 e rede real BE-052 ainda pendentes de infraestrutura."
+  ],
+  "files": [
+    {
+      "path": "apps/frontend/src/app/(app)/privacidade/solicitacoes/page.tsx",
+      "lines": 5,
+      "sha256": "fe02505d56c2901e5c7d6b93351c6f0f94cc0b892dae2129715d0e52d60ff894"
+    },
+    {
+      "path": "apps/frontend/src/components/privacy/privacy-page.tsx",
+      "lines": 486,
+      "sha256": "3b6082cfe602fa768976fa7d19b4e0840038b5d911f2e0e4af59e6eb0cc02ab4"
+    },
+    {
+      "path": "apps/frontend/src/components/privacy/request-detail.tsx",
+      "lines": 207,
+      "sha256": "58349faaf01557967c9536b869cc34d91228c430a886e9258bcc40c15a1974ca"
+    },
+    {
+      "path": "apps/frontend/src/components/privacy/consent-history.tsx",
+      "lines": 142,
+      "sha256": "221673fc6f096a78afc9c0cfcaea12361c1c30ff844a05a8d49b58f47f9b786d"
+    },
+    {
+      "path": "apps/frontend/src/services/privacy.ts",
+      "lines": 129,
+      "sha256": "8a8de37787f53869526d900d3e6fd42399374a51575afe506d486a30a22119fd"
+    },
+    {
+      "path": "apps/frontend/tests/e2e/privacy.spec.ts",
+      "lines": 315,
+      "sha256": "98c105a619abb4ef4f4df25bbf7bd82faa629a3d392f3498be9cd2da32857d4c"
+    },
+    {
+      "path": "apps/frontend/tests/support/privacy-api.ts",
+      "lines": 195,
+      "sha256": "7014adcc49bbe469e5cf3f418852164d45a69df9aac7ce04619467c4d059bf39"
+    }
+  ]
+}

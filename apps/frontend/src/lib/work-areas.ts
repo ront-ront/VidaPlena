@@ -80,7 +80,13 @@ export function areaForPath(
             (path) => pathname === path || pathname.startsWith(`${path}/`),
           )
         ? 'patient'
-        : ['/administracao', '/admin', '/gestao', '/importacoes'].some(
+        : [
+              '/administracao',
+              '/admin',
+              '/gestao',
+              '/importacoes',
+              '/privacidade',
+            ].some(
               (path) => pathname === path || pathname.startsWith(`${path}/`),
             )
           ? 'administration'
@@ -101,6 +107,7 @@ const shortcuts: Record<WorkArea, readonly string[]> = {
     '/gestao/indicadores',
     '/gestao/relatorios',
     '/admin/auditoria',
+    '/privacidade/solicitacoes',
     '/admin/usuarios',
   ],
   clinical: ['/clinico', '/clinico/agenda', '/agenda/grade'],

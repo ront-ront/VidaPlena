@@ -16,6 +16,13 @@ export type NavigationDestination = {
 // Include a destination in availableRoutes only after its page is implemented.
 export const navigationDestinations: readonly NavigationDestination[] = [
   {
+    href: '/privacidade/solicitacoes',
+    label: 'Solicitações dos titulares',
+    roles: ['admin', 'manager'],
+    permission: 'privacy.dpo',
+    adminBypass: true,
+  },
+  {
     href: '/inicio',
     label: 'Início',
     roles: ['admin', 'manager', 'professional', 'patient', 'receptionist'],

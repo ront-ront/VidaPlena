@@ -1,0 +1,62 @@
+# Conferência final M4 — gestão, privacidade e ensaios
+
+Revisão10/12/2026; medições anteriores preservam suas datas. Quatro telas M4 verificadas, ensaios BE-052 ainda parciais; não confundir entrega de código/roteiro com aprovação das metas de vídeo ou homologação clínica.
+
+## Entregas e evidências por spec
+
+| Spec | Entrega | Verificação já coletada | Limite |
+| --- | --- | --- | --- |
+| BE-048 | Indicadores agregados, filtros e supressão de grupos/famílias | 14 casos de integração distintos em duas rodadas; P-14 mínimo5 aprovado sódev/testes | Fórmulas finais, risco de inferência e liberação produtiva dependem clínica/DPO |
+| BE-049 | CSV protegido, preview, fila persistente/fencing, TTL, autorização e avisos; histórico próprio P-97 | 7 integrações próprias,2 novas de histórico e regressões de auditoria (13/13 no lote P-97) | Catálogo/formatos finais e liberação P-14; dados do job pertencem ao solicitante |
+| BE-050 | Consulta cronológica imutável e exportação auditada de metadados | 4 integrações, papéis PostgreSQL restritos e regressão P-97 | Retenção/operação reais dependem P-07; não concede conteúdo clínico |
+| BE-051 | Gerador determinístico, k6 real, corrida de reservas, comparação3x e instrumentação LCP | Seed2/2, carga1/1, corrida1/1, instrumentação1/1 | Cenários oficiais/massa/infraestrutura e LCP do produto pendentes; smoke não é homologação |
+| BE-052 | Harness de vídeo, estatísticas sanitizadas e diagnóstico de falha sustentada | Funcional1/1 com um par; ensaio negativo de três pares preservado | Três primeiros aceites parciais; três pares falharam,40não medidos; mídia sintética320×180/20–21fps abaixo da meta, adaptação sóinstrumentada; rede real/TURN/NAT/latência óptica/versões pendentes |
+| FE-035 | /gestao/indicadores, período/fuso, filtros, cards, barras+tabelas e supressão | 15 próprios e regressões administrativas; visual360/1440, viewport820 | Sem validação humana assistiva ou aprovação produtiva P-14 |
+| FE-036 | /gestao/relatorios, ciência, histórico próprio, jobs, prévia e CSV reautorizado | 17 próprios, regressões administrativas/indicadores; nonce e links expirados | Avisos portal/e-mail dependem BE-049; sem central global de mensagens |
+| FE-037 | /admin/auditoria, filtros/cursor/flags, motivo e exportação protegida | 14 próprios finais+16 administração,17 relatórios na rodada anterior | Metadados apenas; nenhuma edição/exclusão/link clínico; P-08/P-14 |
+| FE-038 | /privacidade/solicitacoes, resumo integral, fila, consentimentos e decisão | 15 próprios+14 auditoria na primeira rodada (29/29); complemento BE-012/P-1003/3 | Correção encaminha/nega; eliminação preserva; pacote mínimo M0, P-01/P-08 continuam |
+
+Última regressão conjunta: 77/77 Firefox (61 M4+16 administração), reexecutados após reinicialização;3/3 integrações de privacidade e56/56 Node. Lint final: 274 arquivos frontend/484 backend, ambos aprovados. Nenhum tsc/build foi executado para verificação.
+
+## Matriz de cobertura efetiva desta etapa
+
+A matriz completa de85 requisitos permanece em [02-traceability-matrix.md](../02-traceability-matrix.md). Sua tabela principal mede cobertura documental; os registros por entrega e a tabela abaixo qualificam implementação/evidência.
+
+| Requisito | Specs M4 | Cobertura e pendência |
+| --- | --- | --- |
+| RF-004 | FE-038 | Leitura auditada de metadados/versionamento/atos; aceites/revogação já existentes BE-011/FE-008; validação jurídica P-01 |
+| RF-005 | FE-038; complemento BE-012 | Fila/decisão/conflito, titular/dependente e pacote cifrado; pacote ainda sóidentificação/consentimentos, sem exportação clínica integral ou exclusão efetiva P-01 |
+| RF-008 | BE-051 | Corridas PostgreSQL com uma confirmação e demais409, zero reserva parcial/sobreposição; demais regras em BE-020 |
+| RF-030 | BE-048,FE-035 | Indicadores/filtros/supressão implementados no escopo dev; P-14 bloqueia produção |
+| RF-031 | BE-049,FE-036 | Ciência, CSV, preview, fila/aviso, histórico próprio, TTL e download autenticado |
+| RF-032 | BE-050,FE-037,FE-038 | Pesquisa/exportação de metadados e fila DPO/fallback sem conteúdo clínico |
+| RNF-009 | BE-051 | Instrumentação e smoke; percentis de referência ainda não comprovados |
+| RNF-010 | BE-051,BE-052 | Concorrência de reservas comprovada localmente; carga oficial e capacidade de vídeo pendentes/falha local explícita |
+| RNF-011 | BE-052 | Não comprovado: vídeo sintético abaixo da meta e banda real não ensaiada |
+| RNF-014 | BE-052 | Parcial P-04: DTLS-SRTP em trânsito, sem comprovação E2E definida pelo DRS |
+| RNF-015 | BE-049,BE-050,FE-037 | Consulta/exportação auditadas e append-only; operação/retenção reais não homologadas |
+| RNF-016 | BE-048,FE-035,FE-038 | Supressão, permissão DPO, consentimentos e fila; política jurídica/produção P-01/P-14 pendente |
+| RNF-021 | FE-036 | CSV e preview com contratos compartilhados; integrações operacionais continuam fora da V1 |
+| UI-002 | FE-035 | Hierarquia/estados/denominadores e tabelas equivalentes verificados localmente; ensaio humano ainda necessário |
+
+Não há requisito sem spec documental. Há requisitos com evidência parcial/ausente de operação, qualidade e validade jurídica, explicitamente relacionados acima e em 04-open-questions.md. Os demais limites anteriores (assinatura simulada, terminologias demonstrativas, retenção/backup real, notificações externas e acessibilidade humana) não foram apagados por concluir telas M4.
+
+## Estrutura, telas e dependências
+
+Conferência automática dos arquivos do disco:100 specs (54BE/46FE),85 IDs esperados (32RF/25RNF/12RN/16UI), todos mapeados e nenhum ID desconhecido. As100 specs têm as oito seções numeradas e metadados; não há dependência ausente nem ciclo no grafo. A matriz principal contém85 linhas com cobertura documental. O mapa de telas contém36 linhas de navegação/telas e44 rotas; todas têm FE existente e página Next correspondente, normalizando nomes de parâmetros dinâmicos e grupos de rota. Agenda e Prontuário, únicos layouts clínicos explicitamente detalhados nas fontes originais, permanecem cobertos pelas FE próprias.
+
+Esta checagem não comprova que cada critério de todas as fases passou em produção. Em M4, BE-052 conserva três checkboxes de aceite parciais; nenhum resultado negativo foi convertido em sucesso. As demais specs recebem aceite local somente após testes pertinentes/lint e revisão do escopo. Validação de teclado/semântica/responsividade automatizada não equivale a ensaio humano com leitor de tela ou certificação WCAG.
+
+## Complementos necessários e escopo
+
+P-91–P-101 em04-open-questions.md registram decisões antes do código. P-97 completou BE-049 para recuperar relatórios depois do aviso; P-100 completou BE-012 para contar toda a fila/filtrar tipo e serializar decisões concorrentes. Cada complemento foi concluído/commitado antes de iniciar a tela dependente. O schema de banco não mudou nesses dois complementos; migrations M4 de relatórios/auditoria acompanham as entregas próprias. Bibliotecas utilizadas para CSV/streaming/ensaio estão nos manifests/lockfile; nenhuma dependência de UI foi adicionada para estas quatro telas.
+
+## Pendências materiais
+
+- P-95 é falha medida de capacidade de vídeo, e não apenas teste não realizado. Não há causa comprovada; lock global/message_limit/authorization_or_state exigem investigação própria de concorrência e nova regressão sem afrouxar autorização/limites.
+- P-07 exige ambiente/armazenamento suficientes e cenários oficiais. O preflight recusou massa oficial no disco atual; não simular20GB/60GB de anexos com arquivos vazios/deduplicação.
+- P-14 exige confirmação de fórmulas, mínimo, risco de reidentificação e tipos de relatório antes da produção. Mínimo5 é decisão aprovada somente para desenvolvimento/testes.
+- P-01/P-08 preservam revisão jurídica/canal assistido e designação formal. Pacote de exercício de direitos M0 não equivale a exportar todos os módulos clínicos.
+- P-02/P-03/P-04/P-13 e demais portões anteriores continuam vigentes. DevSignatureProvider/DevMalwareScanner e catálogos sintéticos não se tornam serviços clínicos válidos por existir a M4.
+
+Container próprio vidaplena-m4-test-20261209 retomado para testes e preservado enquanto se investigam os ensaios remanescentes; fixtures aleatórias são removidas pelo harness. Diretórios temporários privados anteriores não existem após reinicialização. Evidência atual persistida em22-m4-verification.json. Sem push/deploy; objetivo segue ativo por lacunas BE-052/P-07/P-95.

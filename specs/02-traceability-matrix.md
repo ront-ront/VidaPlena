@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — requisitos → specs
 
-**Atualização:** fechamento do escopo implementável local M3 em09/12/2026. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2/M3 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
+**Atualização:** quatro telas M4 verificadas em10/12/2026; BE-052 ainda parcial. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2/M3/M4 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
 
 ## Legenda
 
@@ -507,3 +507,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 
 
 **P-100 / BE-012 concluído antes da UI FE-038:** filtro kind, resumo integral do recorte/estado de fallback e resolução concorrente implementados.3/3 integrações (2 novas+regressão M0 isolada),56/56 Node e lint484. Corrida6 decisões:1×200/5×409, um pacote e um evento. FE-038 continua pendente; não incrementar8/9 até implementação/verificação da tela.
+
+
+### M4 — FE-038 implementada/verificada localmente
+
+| Spec | Requisitos | Evidência efetiva | Limites |
+| --- | --- | --- | --- |
+| FE-038 | RF-004,RF-005,RF-032; RNF-016 parcial | Fila por tipo/status/prazo, resumo de todas as páginas, metadados de consentimento, decisão/explicação e conflito; fallback admin sem acesso a consentimentos.15 próprios,77/77 Firefox conjuntos M4/admin,3/3 integrações de privacidade/concorrência,56/56 Node e lint274/484. Visual de lista/decisão360/1440 e viewport820. | P-01/P-08: pacote de direitos ainda sócadastro/consentimentos, sem exportação clínica integral/exclusão; designação/revisão jurídicas não encerradas. Sem alegar validade produtiva ou ensaio humano de acessibilidade. |
+
+9/9 M4 possuem implementação/roteiro;8 specs com aceites locais fechados,BE-052 permanece com3 aceites parciais/falha de capacidade P-95. Quatro telas M4 implementadas; marco integral ainda não comprovado quanto a capacidade/qualidade/infraestrutura. Auditoria em `_work/21-m4-completion-audit.md` e evidência atual em `_work/22-m4-verification.json`.

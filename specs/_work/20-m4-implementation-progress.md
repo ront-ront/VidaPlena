@@ -347,3 +347,21 @@ Fontes alteradas lidas integralmente da primeira à última, grandes em blocos s
 - `apps/backend/src/shared/infra/http/openapi.ts`: 921 linhas; leitura integral confirmada.
 - `apps/backend/tests/integration/privacy-queue.test.ts`: 176 linhas; leitura integral confirmada.
 - `apps/backend/tests/integration/subject-requests.test.ts`: 263 linhas; leitura integral confirmada.
+
+## FE-038 — UI após commit e216846
+
+P-100 concluído (3/3 integração,56/56 Node,lint484); retomar somente FE-038. P-101 registrado antes do código. Fontes frontendAGENTS/DS/acesso e Next16 guias exatos já lidos; contratos mínimos da fila/consentimentos/decisão agora Zod/OpenAPI compartilhados. Usar resumos do servidor, não contagem da página; admin fallback não chama consentimentos. Sem novos parâmetros/prazos jurídicos e sem ampliar pacote M0. Ao terminar ainda executar auditoria final M4 e limpar somente recursos próprios.
+
+
+## Fechamento FE-038 —10/12/2026
+
+39464 exit0,77/77 Firefox conjuntos (15FE035+17FE036+14FE037+15FE038+16admin), /tmp/vidaplena-m4-frontend-recheck.log. Reexecução após reinicialização do ambiente/remoção de /tmp; nenhuma mudança funcional desde a primeira rodada77/77 observada.67845 exit0,3/3 integrações de privacidade,37659 exit0,56/56 Node; lint274/484 exit0. Evidência compacta persistida em22-m4-verification.json com hashes e comandos identificados por caso. Capturas novas de detalhe360/1440 inspecionadas, sem overflow;820 e teclado automatizados. Sem tsc/build. Container próprio M4 retomado somente para testes; bancos/diretórios aleatórios removidos pelo harness, preservar controle enquanto investigar BE-052. Recursos privados de /tmp anteriores já não existem após reinicialização.
+
+5aceites/DoD FE-038 locais conferidos. M4:9 com código/roteiro,8 aceites locais fechados eBE-052 parcial (3 aceites); não marcar objetivo completo com essas lacunas. Ler21-m4-completion-audit.md antes de nova alteração. Fontes abaixo lidas integralmente da primeira à última, grandes em1–200/201–400/401–EOF, patches finais conferidos; contagens diretas:
+- `apps/frontend/src/app/(app)/privacidade/solicitacoes/page.tsx`: 5 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/privacy/privacy-page.tsx`: 486 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/privacy/request-detail.tsx`: 207 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/privacy/consent-history.tsx`: 142 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/privacy.ts`: 129 linhas; leitura integral confirmada.
+- `apps/frontend/tests/e2e/privacy.spec.ts`: 315 linhas; leitura integral confirmada.
+- `apps/frontend/tests/support/privacy-api.ts`: 195 linhas; leitura integral confirmada.
