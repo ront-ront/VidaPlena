@@ -528,3 +528,5 @@ FE-032 P-104 verificado: pausa/retorno com limiares próprios, histerese e tenta
 Revisão de aceites M4: nove specs têm código/roteiro, sete fecham todos os aceites locais. BE-051 terceiro aceite está parcial (base/pico/3x não executados); BE-052 conserva três parciais. Registrar ausência de infraestrutura não substitui executar a medição. Correção explícita do fechamento anterior, sem alterar massa/metas.
 
 BE-052 após8d49c7e/P-104:3/3 sustentados30s, zero recusas/pausas na janela, adaptação instrumentada e reconexão3037ms. Amostras até720p, mas mínimos abaixo das metas (exit99); nenhum aceite de referência adicional fechado. Ver _work/26-video-recheck-verification.json.
+
+BE-052/P-105: tentativas reais de40pares sob cotas locais (OOM emA;0/40 emB/C/E), sem fonte de produto alterada. Controle separado80POSTs201/40salas sem mídia não é capacidade de vídeo. Nenhum aceite/RNF adicional aprovado; infraestrutura de referência P-07 ainda necessária. Dados _work/28-video40-lab-verification.json, análise29-video40-lab-diagnosis.md.

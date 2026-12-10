@@ -1,0 +1,634 @@
+{
+  "recorded_at": "2026-12-10T11:55:33.644823+00:00",
+  "source_revision": "323226f28358bba8fc52a2be3671af7f6e50eeb6",
+  "source_digest_sha256": "4f0d127c551227269f2782b207051ddb7f13ef557a77a2b0903d69da76435036",
+  "source_count": 736,
+  "spec": "BE-052 P-105",
+  "postgres_lab_limits": {
+    "memory_bytes": 1073741824,
+    "swap_plus_memory_bytes": 1073741824,
+    "cpu_cores": 2,
+    "scope": "only the preexisting disposable test container"
+  },
+  "attempts": {
+    "a": {
+      "process_exit_code": 1,
+      "scope_result": "oom-kill",
+      "report": null,
+      "manager_observed_memory_peak_bytes": 3114577920,
+      "resources": {
+        "sample_sha256": "c973d464d7a0348211b1db0fa3a5cd4dbba5721d0bdb1c2ace2c135b6ec557b6",
+        "properties": {
+          "RuntimeMaxUSec": "3min",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/vp-m4-video40-20261210-a.scope",
+          "CPUQuotaPerSecUSec": "4s",
+          "MemoryMax": "5368709120",
+          "MemorySwapMax": "0",
+          "TasksMax": "4096"
+        },
+        "sample_count": 7,
+        "sampling_started_epoch": 1796902322.5728626,
+        "max_observed_memory_bytes": 5367730176,
+        "max_observed_memory_peak_bytes": 5368709120,
+        "max_observed_swap_bytes": null,
+        "max_observed_tasks": 2933,
+        "counters_max": {
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 15,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "cpu.stat": {
+            "usage_usec": 81413530,
+            "user_usec": 64825623,
+            "system_usec": 16587907,
+            "nice_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nr_periods": 390,
+            "nr_throttled": 119,
+            "throttled_usec": 88842150,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          },
+          "pids.events": {
+            "max": 0
+          }
+        },
+        "minimum_host_available_kb": null,
+        "limits": "Counter maxima observed while cgroup existed; final kill counters may be missing. Scope includes clients+orchestrator+signaler, not PostgreSQL or TURN.",
+        "sampleArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-a.resources.jsonl"
+      },
+      "interpretation": "Aborted before report; no video-capacity result. Cgroup memory.peak reached 5GiB; manager snapshot differed."
+    },
+    "b": {
+      "process_exit_code": 1,
+      "resources": {
+        "sample_sha256": "aff49b5672293ef1ae4ba421194014c9858a3644da043013959b8cd1de17be9d",
+        "properties": {
+          "RuntimeMaxUSec": "4min",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/vp-m4-video40-20261210-b.scope",
+          "CPUQuotaPerSecUSec": "4s",
+          "MemoryMax": "6442450944",
+          "MemorySwapMax": "2147483648",
+          "TasksMax": "4096"
+        },
+        "sample_count": 58,
+        "sampling_started_epoch": 1796902511.8485332,
+        "max_observed_memory_bytes": 6442450944,
+        "max_observed_memory_peak_bytes": 6442475520,
+        "max_observed_swap_bytes": 691720192,
+        "max_observed_tasks": 4096,
+        "counters_max": {
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 861,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 6425
+          },
+          "cpu.stat": {
+            "usage_usec": 368484291,
+            "user_usec": 305967639,
+            "system_usec": 62516652,
+            "nice_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nr_periods": 1486,
+            "nr_throttled": 681,
+            "throttled_usec": 283056675,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          },
+          "pids.events": {
+            "max": 238
+          }
+        },
+        "minimum_host_available_kb": 3547788,
+        "limits": "Counter maxima observed while cgroup existed; final kill counters may be missing. Scope includes clients+orchestrator+signaler, not PostgreSQL or TURN.",
+        "sampleArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-b.resources.jsonl"
+      },
+      "report": {
+        "format": "vidaplena.video-performance.v1",
+        "measuredAt": "2026-12-10T11:34:58.676Z",
+        "mode": "smoke",
+        "referenceConformity": false,
+        "targets": {
+          "perf.video_concurrent_sessions_min": 40,
+          "perf.video_width_min": 1280,
+          "perf.video_height_min": 720,
+          "perf.video_fps_min": 30,
+          "perf.video_bandwidth_mbps": 1.5,
+          "perf.video_e2e_latency_ms_max": 300,
+          "perf.video_sample_interval_ms": 1000,
+          "perf.video_connect_timeout_seconds": 30
+        },
+        "warmupSeconds": 0,
+        "steadySeconds": 15,
+        "browserVersion": "156.0.8078.4",
+        "environment": {
+          "platform": "linux",
+          "release": "7.0.0-44-generic",
+          "arch": "x64",
+          "node": "v22.22.0",
+          "logicalCpus": 16,
+          "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+          "totalMemoryBytes": 16594399232,
+          "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+          "cliVersion": "0.1.25",
+          "syntheticDevices": true,
+          "syntheticVideoFps": 30,
+          "apiTopology": "mesmo processo do orquestrador, loopback",
+          "sourceHash": "a6b9f30a8cb804f148b300583e1140b34b7e1ec9fd758a70263371d90aa2147e"
+        },
+        "requestedPairs": 40,
+        "connectedInitially": 0,
+        "failedPairs": 40,
+        "simultaneousPairs": {
+          "min": 0,
+          "max": 0
+        },
+        "observedSteadySamples": 15,
+        "steadyFailureRatePercent": 100,
+        "requestedCapacityMaintained": false,
+        "serverAuditEvents": [
+          {
+            "action": "video.access_denied",
+            "reasonCode": "authorization_or_state",
+            "count": 1
+          },
+          {
+            "action": "video.access_denied",
+            "reasonCode": "unavailable",
+            "count": 5
+          },
+          {
+            "action": "video.participant_disconnected",
+            "reasonCode": null,
+            "count": 2
+          },
+          {
+            "action": "video.participant_joined",
+            "reasonCode": null,
+            "count": 17
+          },
+          {
+            "action": "video.session_created",
+            "reasonCode": null,
+            "count": 16
+          },
+          {
+            "action": "video.ticket_issued",
+            "reasonCode": null,
+            "count": 17
+          }
+        ],
+        "mediaNetwork": {
+          "status": "pendente de ambiente",
+          "targetKey": "perf.video_bandwidth_mbps",
+          "applied": false,
+          "reason": "Loopback/flags de mídia sintética não comprovam banda UDP; aplicar rede externa isolada e anexar evidência."
+        },
+        "endToEndLatency": {
+          "status": "pendente de ambiente",
+          "targetKey": "perf.video_e2e_latency_ms_max",
+          "valueMs": null,
+          "reason": "RTT ICE não é latência de captura até apresentação; requer relógios/metodologia óptica documentada."
+        },
+        "security": {
+          "RNF014": "parcial",
+          "transport": "DTLS-SRTP nativo",
+          "fullE2E": false,
+          "gate": "P-04"
+        },
+        "sourceReportSha256": "faaecb15a56db5ff0cca31a29da15aa5522d4316b98883a3598ba7883c147cea",
+        "endpointCount": 80,
+        "uniqueEndpointScopes": 80,
+        "returnedNetworkPretests": 79,
+        "phaseCounts": {
+          "error": 64,
+          "waiting": 15,
+          "ended": 1
+        },
+        "httpFailureStatusCounts": {
+          "500": 10
+        },
+        "mediaErrorCounts": {
+          "NotReadableError": 34
+        },
+        "sourceArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-b.report.json.gz"
+      },
+      "interpretation": "0/40 maintained. PID guard reached; resource pressure and capture/HTTP failures coexist, not evidence of product-only root cause.",
+      "network_probe_observations": {
+        "returned": 79,
+        "below_upload_default": 4,
+        "below_download_default": 17,
+        "below_either_default": 17,
+        "minimum_upload_mbps": 1.8388408338629332,
+        "minimum_download_mbps": 1.4800204661339873,
+        "basis": "Unchanged fixture defaults video.min_upload_mbps/video.min_download_mbps=2; returned probes are not necessarily passed probes."
+      }
+    },
+    "c": {
+      "process_exit_code": 1,
+      "resources": {
+        "sample_sha256": "a13263a1c0815353229fdbf745f731b2141aa21ae6141842349d6d811289bacb",
+        "properties": {
+          "RuntimeMaxUSec": "4min",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/vp-m4-video40-20261210-c.scope",
+          "CPUQuotaPerSecUSec": "4s",
+          "MemoryMax": "6442450944",
+          "MemorySwapMax": "2147483648",
+          "TasksMax": "8192"
+        },
+        "sample_count": 54,
+        "sampling_started_epoch": 1796902802.3789227,
+        "max_observed_memory_bytes": 6441889792,
+        "max_observed_memory_peak_bytes": 6442614784,
+        "max_observed_swap_bytes": 554897408,
+        "max_observed_tasks": 4336,
+        "counters_max": {
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 648,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 5280
+          },
+          "cpu.stat": {
+            "usage_usec": 372459276,
+            "user_usec": 309327412,
+            "system_usec": 63131863,
+            "nice_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nr_periods": 1374,
+            "nr_throttled": 713,
+            "throttled_usec": 315617301,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          },
+          "pids.events": {
+            "max": 0
+          }
+        },
+        "minimum_host_available_kb": 3490264,
+        "limits": "Counter maxima observed while cgroup existed; final kill counters may be missing. Scope includes clients+orchestrator+signaler, not PostgreSQL or TURN.",
+        "sampleArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-c.resources.jsonl"
+      },
+      "report": {
+        "format": "vidaplena.video-performance.v1",
+        "measuredAt": "2026-12-10T11:39:59.919Z",
+        "mode": "smoke",
+        "referenceConformity": false,
+        "targets": {
+          "perf.video_concurrent_sessions_min": 40,
+          "perf.video_width_min": 1280,
+          "perf.video_height_min": 720,
+          "perf.video_fps_min": 30,
+          "perf.video_bandwidth_mbps": 1.5,
+          "perf.video_e2e_latency_ms_max": 300,
+          "perf.video_sample_interval_ms": 1000,
+          "perf.video_connect_timeout_seconds": 30
+        },
+        "warmupSeconds": 0,
+        "steadySeconds": 15,
+        "browserVersion": "156.0.8078.4",
+        "environment": {
+          "platform": "linux",
+          "release": "7.0.0-44-generic",
+          "arch": "x64",
+          "node": "v22.22.0",
+          "logicalCpus": 16,
+          "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+          "totalMemoryBytes": 16594399232,
+          "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+          "cliVersion": "0.1.25",
+          "syntheticDevices": true,
+          "syntheticVideoFps": 30,
+          "apiTopology": "mesmo processo do orquestrador, loopback",
+          "sourceHash": "a6b9f30a8cb804f148b300583e1140b34b7e1ec9fd758a70263371d90aa2147e"
+        },
+        "requestedPairs": 40,
+        "connectedInitially": 0,
+        "failedPairs": 40,
+        "simultaneousPairs": {
+          "min": 0,
+          "max": 0
+        },
+        "observedSteadySamples": 15,
+        "steadyFailureRatePercent": 100,
+        "requestedCapacityMaintained": false,
+        "serverAuditEvents": [
+          {
+            "action": "video.access_denied",
+            "reasonCode": "unavailable",
+            "count": 2
+          },
+          {
+            "action": "video.participant_joined",
+            "reasonCode": null,
+            "count": 16
+          },
+          {
+            "action": "video.session_created",
+            "reasonCode": null,
+            "count": 16
+          },
+          {
+            "action": "video.ticket_issued",
+            "reasonCode": null,
+            "count": 16
+          }
+        ],
+        "mediaNetwork": {
+          "status": "pendente de ambiente",
+          "targetKey": "perf.video_bandwidth_mbps",
+          "applied": false,
+          "reason": "Loopback/flags de mídia sintética não comprovam banda UDP; aplicar rede externa isolada e anexar evidência."
+        },
+        "endToEndLatency": {
+          "status": "pendente de ambiente",
+          "targetKey": "perf.video_e2e_latency_ms_max",
+          "valueMs": null,
+          "reason": "RTT ICE não é latência de captura até apresentação; requer relógios/metodologia óptica documentada."
+        },
+        "security": {
+          "RNF014": "parcial",
+          "transport": "DTLS-SRTP nativo",
+          "fullE2E": false,
+          "gate": "P-04"
+        },
+        "sourceReportSha256": "6951780fc91f3c6f6a25da14d0ffc701a0ad77ec7dc615423164fbd0a391a6e1",
+        "endpointCount": 80,
+        "uniqueEndpointScopes": 80,
+        "returnedNetworkPretests": 80,
+        "phaseCounts": {
+          "error": 64,
+          "waiting": 16
+        },
+        "httpFailureStatusCounts": {
+          "500": 8
+        },
+        "mediaErrorCounts": {
+          "NotReadableError": 32
+        },
+        "sourceArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-c.report.json.gz"
+      },
+      "temporary_transaction_diagnostic": {
+        "observed_calls": 0,
+        "valid": false,
+        "interpretation": "Did not intercept live instances; empty errors must NOT be read as no errors."
+      },
+      "interpretation": "0/40 maintained. PID guard did not fire; memory/CPU pressure, capture and HTTP failures remain. No single cause established.",
+      "network_probe_observations": {
+        "returned": 80,
+        "below_upload_default": 23,
+        "below_download_default": 1,
+        "below_either_default": 24,
+        "minimum_upload_mbps": 1.85551726426177,
+        "minimum_download_mbps": 1.9382628988653336,
+        "basis": "Unchanged fixture defaults video.min_upload_mbps/video.min_download_mbps=2; returned probes are not necessarily passed probes."
+      }
+    },
+    "e": {
+      "process_exit_code": 1,
+      "resources": {
+        "sample_sha256": "76958b31e574738c76beda991472041927c5304c9891853bb7f1ff0eaca35f56",
+        "properties": {
+          "RuntimeMaxUSec": "4min",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/vp-m4-video40-20261210-e.scope",
+          "CPUQuotaPerSecUSec": "8s",
+          "MemoryMax": "6979321856",
+          "MemorySwapMax": "2147483648",
+          "TasksMax": "8192"
+        },
+        "sample_count": 26,
+        "sampling_started_epoch": 1796903926.6278868,
+        "max_observed_memory_bytes": 6977982464,
+        "max_observed_memory_peak_bytes": 6979321856,
+        "max_observed_swap_bytes": 105902080,
+        "max_observed_tasks": 4326,
+        "counters_max": {
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 83,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 25
+          },
+          "cpu.stat": {
+            "usage_usec": 455512368,
+            "user_usec": 391685492,
+            "system_usec": 63826876,
+            "nice_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nr_periods": 1073,
+            "nr_throttled": 86,
+            "throttled_usec": 12851900,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          },
+          "pids.events": {
+            "max": 0
+          }
+        },
+        "minimum_host_available_kb": 3044664,
+        "limits": "Observed cgroup counters; includes clients+orchestrator+signaler, excludes PostgreSQL/TURN.",
+        "sampleArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-e.resources.jsonl"
+      },
+      "report": {
+        "format": "vidaplena.video-performance.v1",
+        "measuredAt": "2026-12-10T11:58:11.841Z",
+        "mode": "smoke",
+        "referenceConformity": false,
+        "targets": {
+          "perf.video_concurrent_sessions_min": 40,
+          "perf.video_width_min": 1280,
+          "perf.video_height_min": 720,
+          "perf.video_fps_min": 30,
+          "perf.video_bandwidth_mbps": 1.5,
+          "perf.video_e2e_latency_ms_max": 300,
+          "perf.video_sample_interval_ms": 1000,
+          "perf.video_connect_timeout_seconds": 30
+        },
+        "warmupSeconds": 0,
+        "steadySeconds": 15,
+        "browserVersion": "156.0.8078.4",
+        "environment": {
+          "platform": "linux",
+          "release": "7.0.0-44-generic",
+          "arch": "x64",
+          "node": "v22.22.0",
+          "logicalCpus": 16,
+          "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+          "totalMemoryBytes": 16594399232,
+          "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+          "cliVersion": "0.1.25",
+          "syntheticDevices": true,
+          "syntheticVideoFps": 30,
+          "apiTopology": "mesmo processo do orquestrador, loopback",
+          "sourceHash": "a6b9f30a8cb804f148b300583e1140b34b7e1ec9fd758a70263371d90aa2147e"
+        },
+        "requestedPairs": 40,
+        "connectedInitially": 0,
+        "failedPairs": 40,
+        "simultaneousPairs": {
+          "min": 0,
+          "max": 0
+        },
+        "observedSteadySamples": 15,
+        "steadyFailureRatePercent": 100,
+        "requestedCapacityMaintained": false,
+        "serverAuditEvents": [
+          {
+            "action": "video.participant_joined",
+            "reasonCode": null,
+            "count": 16
+          },
+          {
+            "action": "video.session_created",
+            "reasonCode": null,
+            "count": 16
+          },
+          {
+            "action": "video.ticket_issued",
+            "reasonCode": null,
+            "count": 16
+          }
+        ],
+        "mediaNetwork": {
+          "status": "pendente de ambiente",
+          "targetKey": "perf.video_bandwidth_mbps",
+          "applied": false,
+          "reason": "Loopback/flags de mídia sintética não comprovam banda UDP; aplicar rede externa isolada e anexar evidência."
+        },
+        "endToEndLatency": {
+          "status": "pendente de ambiente",
+          "targetKey": "perf.video_e2e_latency_ms_max",
+          "valueMs": null,
+          "reason": "RTT ICE não é latência de captura até apresentação; requer relógios/metodologia óptica documentada."
+        },
+        "security": {
+          "RNF014": "parcial",
+          "transport": "DTLS-SRTP nativo",
+          "fullE2E": false,
+          "gate": "P-04"
+        },
+        "sourceReportSha256": "283d3a991deff217e52aa47f9c404002ae7c8c5cb167fc72c8b2ff766816dc96",
+        "endpointCount": 80,
+        "uniqueEndpointScopes": 80,
+        "returnedNetworkPretests": 80,
+        "phaseCounts": {
+          "error": 64,
+          "waiting": 16
+        },
+        "httpFailureStatusCounts": {
+          "500": 1
+        },
+        "mediaErrorCounts": {
+          "NotReadableError": 41
+        },
+        "sourceArtifact": "apps/backend/ops/video/evidence/local-forty-pairs-e.report.json.gz"
+      },
+      "interpretation": "0/40 maintained after increasing laboratory CPU allocation. Neither report nor HTTP-only diagnostic proves product-only cause or reference capacity.",
+      "network_probe_observations": {
+        "returned": 80,
+        "below_upload_default": 16,
+        "below_download_default": 6,
+        "below_either_default": 22,
+        "minimum_upload_mbps": 1.8322138738422413,
+        "minimum_download_mbps": 1.859177304964539,
+        "basis": "Unchanged fixture defaults video.min_upload_mbps/video.min_download_mbps=2; returned probes are not necessarily passed probes."
+      }
+    }
+  },
+  "http_control_diagnostic": {
+    "process_exit_code": 0,
+    "report": {
+      "scope": "HTTP session grants only; NO browsers, media, probes or video-capacity claim",
+      "requestedAppointments": 40,
+      "requests": 80,
+      "statuses": {
+        "201": 80
+      },
+      "httpDurationMs": {
+        "count": 80,
+        "p50": 2328.3959299999988,
+        "p95": 3902.526289999998,
+        "p99": 4071.8797520000007,
+        "max": 4071.8797520000007
+      },
+      "roomCount": 40,
+      "instrumentedTransactions": {
+        "count": 81,
+        "p50": 775.2132749999982,
+        "p95": 1081.8735129999986,
+        "p99": 1149.7375640000027,
+        "max": 1149.7375640000027
+      },
+      "transactionErrorCodes": {},
+      "instrumentationObserved": true
+    },
+    "source_script_sha256": "6f8a204da04f9d5ef50e60a1bbe2df8c524662ee7d5feb56c690982572b5f41e",
+    "log_sha256": "a86d01c136c63c5bd9a25c9e0eb0e3753510bf1c9aa1ce7accf65f7e8ede4645",
+    "scope_limits": {
+      "cpu_cores": 2,
+      "memory_bytes": 1073741824,
+      "tasks": 1024
+    },
+    "interpretation": "HTTP grants only, with declared device capabilities and no media/browser/probe; 80 responses201 and40 rooms do NOT prove40 video calls or performance goals."
+  },
+  "commands": {
+    "cwd": "apps/backend",
+    "video": "systemd-run --user --scope --unit=<own-unique-unit> -p MemoryMax=<profile> -p MemorySwapMax=<profile> -p CPUQuota=400% -p TasksMax=<profile> -p RuntimeMaxSec=<guard> env PATH=<Node22-bin>:$PATH TEST_DATABASE_URL=<own-control-_test> PERF_PLAYWRIGHT_CLI=<pinned-0.1.25-wrapper> PERF_CHROMIUM_EXECUTABLE=<installed-Chromium> PERF_OUTPUT_DIR=<new-private-directory> PERF_VIDEO_PAIRS=40 PERF_SMOKE_SECONDS=15 PERF_VIDEO_EXERCISE_RECOVERY=false yarn perf:video",
+    "note": "C used node --import tsx --import <temporary-diagnostic.mjs> ops/video/performance-cli.ts instead of yarn; its prototype diagnostic was ineffective and is excluded from conclusions."
+  },
+  "limits": [
+    "No acceptance checkbox closed: neither forty successfully authorized/connected rooms nor reference window/network were achieved by video runs.",
+    "Smoke15s after startup, no warm-up; not reference2min+10min.",
+    "One Chromium browser with80 isolated contexts and synthetic media on shared host; cannot stand in for distributed clients/production.",
+    "No product source, message/security limits, session TTL or quality targets changed.",
+    "BE-051 still lacks disk space; original request for target environment/storage has no reply."
+  ],
+  "resource_sampler": {
+    "path": "specs/_work/sample-lab-resources.py",
+    "sha256": "28083feae9904004dc3bbbdd7d9dc8bf77e42878119bf66e7598922df781bfde",
+    "command": "python3 specs/_work/sample-lab-resources.py <own-vp-m4-unit.scope> <new-output.jsonl>",
+    "verification": {
+      "positive_live_scope_exit_code": 0,
+      "negative_cases": [
+        {
+          "case": "nonlab_scope",
+          "exit_code": 2,
+          "output_created": false
+        },
+        {
+          "case": "path_traversal",
+          "exit_code": 2,
+          "output_created": false
+        },
+        {
+          "case": "inactive_own_scope",
+          "exit_code": 2,
+          "output_created": false
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-10T12:03:23.937279+00:00",
+  "integrity_verification": {
+    "gzip_roundtrip": "passed",
+    "resource_source_hashes": "passed",
+    "report_source_hashes": "passed",
+    "endpoints_unique": 80,
+    "sensitive_field_scan": "passed"
+  }
+}

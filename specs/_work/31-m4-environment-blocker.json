@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-10T12:14:48.047611+00:00",
+  "goal": "Pode iniciar a M4 que acredito que seja a fase final.",
+  "previous_goal_turn_classification": "progress",
+  "current_goal_turn_classification": "progress",
+  "current_result": "required reference evidence incomplete",
+  "remaining_specs": [
+    "BE-051",
+    "BE-052"
+  ],
+  "condition": "No suitable reference environment/storage supplied; current disk insufficient for official datasets and coupled local video generator did not sustain forty calls.",
+  "first_explicit_post_experiments_impasse_audit": true,
+  "consecutive_verified_impasse_turns": 1,
+  "active_owned_measurements": false,
+  "required_input": "Target environment and storage volume for official datasets; separate load generators/signaler/database and documented network/devices for video reference. No credentials requested.",
+  "pending_question": "Environment/storage requested asynchronously during previous goal turn; no answer received.",
+  "evidence": [
+    "specs/_work/28-video40-lab-verification.json",
+    "specs/_work/29-video40-lab-diagnosis.md"
+  ],
+  "do_not_repeat": "Do not replay the same capped profiles or call HTTP grants a video-capacity result. Revalidate changed external state/new user input first.",
+  "completion": false,
+  "cleanup": {
+    "own_test_container_running": false,
+    "memory_limit_bytes": 0,
+    "memory_swap_setting": 0,
+    "nano_cpus": 0,
+    "same_image_and_volume_preserved": true,
+    "private_harness_scripts_removed": true
+  }
+}
