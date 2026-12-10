@@ -1,0 +1,545 @@
+{
+  "format": "vidaplena.performance.v1",
+  "runId": "5a38f81e-4f22-4cf8-8bd5-6dd8cd3d59f8",
+  "scenario": "smoke",
+  "profile": "smoke",
+  "state": "parcial",
+  "localMeasurementsComplete": true,
+  "referenceConformity": false,
+  "startedAt": "2026-12-10T01:18:35.301Z",
+  "users": 1,
+  "warmupSeconds": 0,
+  "steadySeconds": 10,
+  "policy": {
+    "perf.chart_p95_ms": 2000,
+    "perf.heavy_chart_p95_ms": 4000,
+    "perf.patient_search_p95_ms": 1000,
+    "perf.availability_p95_ms": 1500,
+    "perf.booking_p95_ms": 1500,
+    "perf.read_p95_ms": 1000,
+    "perf.write_p95_ms": 2000,
+    "perf.error_rate_percent_max": 1,
+    "perf.base_concurrent_users": 50,
+    "perf.peak_concurrent_users": 150,
+    "perf.growth_multiplier": 3,
+    "perf.growth_degradation_percent_max": 20,
+    "perf.internal_concurrent_users_min": 60,
+    "perf.video_concurrent_sessions_min": 40,
+    "perf.warmup_seconds": 120,
+    "perf.steady_seconds": 600
+  },
+  "operations": [
+    {
+      "operation": "chart",
+      "targetKey": "perf.chart_p95_ms",
+      "targetP95Ms": 2000,
+      "count": 3,
+      "p50Ms": 131,
+      "p95Ms": 274.1,
+      "p99Ms": 286.82,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    },
+    {
+      "operation": "heavy_chart",
+      "targetKey": "perf.heavy_chart_p95_ms",
+      "targetP95Ms": 4000,
+      "count": 3,
+      "p50Ms": 3038,
+      "p95Ms": 3406.1,
+      "p99Ms": 3438.82,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    },
+    {
+      "operation": "patient_search",
+      "targetKey": "perf.patient_search_p95_ms",
+      "targetP95Ms": 1000,
+      "count": 3,
+      "p50Ms": 54,
+      "p95Ms": 70.2,
+      "p99Ms": 71.64,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    },
+    {
+      "operation": "availability",
+      "targetKey": "perf.availability_p95_ms",
+      "targetP95Ms": 1500,
+      "count": 3,
+      "p50Ms": 63,
+      "p95Ms": 72,
+      "p99Ms": 72.8,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    },
+    {
+      "operation": "booking",
+      "targetKey": "perf.booking_p95_ms",
+      "targetP95Ms": 1500,
+      "count": 3,
+      "p50Ms": 100,
+      "p95Ms": 228.7,
+      "p99Ms": 240.14,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    },
+    {
+      "operation": "agenda",
+      "targetKey": "perf.read_p95_ms",
+      "targetP95Ms": 1000,
+      "count": 3,
+      "p50Ms": 153,
+      "p95Ms": 157.5,
+      "p99Ms": 157.9,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    },
+    {
+      "operation": "report_request",
+      "targetKey": "perf.write_p95_ms",
+      "targetP95Ms": 2000,
+      "count": 3,
+      "p50Ms": 168,
+      "p95Ms": 263.4,
+      "p99Ms": 271.88,
+      "throughputPerSecond": 0.3,
+      "targetMet": true
+    }
+  ],
+  "errorRatePercent": 0,
+  "errorTargetKey": "perf.error_rate_percent_max",
+  "errorTargetMet": true,
+  "limits": [
+    "Sem equivalência de infraestrutura/rede e aprovação P-07, metas locais não comprovam conformidade.",
+    "chart inclui header e todas as páginas da timeline; não baixa todos os anexos/detalhes.",
+    "report_request mede resposta200/202, não conclusão do worker."
+  ],
+  "k6ExitCode": 0,
+  "endedAt": "2026-12-10T01:18:46.948Z",
+  "startupMs": 7950,
+  "dataset": {
+    "profile": "smoke",
+    "seed": "vidaplena-m4-v1",
+    "baseDate": "2026-12-11",
+    "fingerprint": "9ae8a0173e88e4beeaba0c17888fb9963c997b641e7380d4d2992b4650a85d39",
+    "schema": "948793eee1d201fb87f26606061794237b5fc96e71446e2782cd34263fecf061",
+    "migrations": [
+      "202610230001_identity",
+      "202610240002_audit",
+      "202610240003_access",
+      "202610240004_notifications",
+      "202610240005_account_review",
+      "202610240006_auth",
+      "202610290007_recovery_contact",
+      "202610290008_files",
+      "202610290009_consent",
+      "202610290010_consent_sequence",
+      "202610290011_consent_evidence_unique",
+      "202610300012_consent_evidence_immutable",
+      "202610300013_consent_evidence_trigger_update",
+      "202610300014_subject_requests",
+      "202610300015_maintenance_windows",
+      "202611040016_catalog",
+      "202611040017_rooms",
+      "202611040018_schedule",
+      "202611040020_reservations",
+      "202611050021_appointments",
+      "202611050021_notification_versions",
+      "202611050022_rescheduling",
+      "202611050023_cancellation",
+      "202611050024_waitlist",
+      "202611120025_reminders",
+      "202611120026_checkin",
+      "202611120027_absence",
+      "202611120028_patient_imports",
+      "202611120029_appointment_imports",
+      "202611240030_care_links",
+      "202611240031_emergency_access",
+      "202611240032_clinical_records",
+      "202611250033_imported_history",
+      "202611250034_terminology_catalogs",
+      "202611250035_evolution_drafts",
+      "202611250036_finalized_evolutions",
+      "202611250037_clinical_alerts",
+      "202611250038_clinical_documents",
+      "202611250039_prescriptions",
+      "202611250040_exam_orders",
+      "202611260041_exam_results",
+      "202611260042_text_documents",
+      "202611260043_patient_publications",
+      "202612040044_emergency_closure",
+      "202612060045_teleconsult_consent",
+      "202612060046_video_sessions",
+      "202612060047_shared_session_files",
+      "202612060048_recording_consent",
+      "202612060049_recordings",
+      "202612060050_recording_deletion",
+      "202612070051_recording_capture_control",
+      "202612090052_reports",
+      "202612090053_audit_queries"
+    ],
+    "counts": {
+      "patients": 16,
+      "professionals": 2,
+      "historical": 320,
+      "future": 16,
+      "evolutions": 320,
+      "attachments": 64,
+      "bytes": 67108864
+    }
+  },
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-44-generic",
+    "arch": "x64",
+    "node": "v22.22.0",
+    "k6": "k6 v1.8.3 (commit/58bbfd8e48, go1.26.11, linux/amd64)",
+    "logicalCpus": 16,
+    "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+    "network": {
+      "status": "pendente de ambiente",
+      "requiredMbps": 50,
+      "requiredLatencyMs": 40
+    }
+  },
+  "serverTimings": [
+    {
+      "route": "/clinical/records/:patientId",
+      "count": 6,
+      "p50Ms": 98,
+      "p95Ms": 215,
+      "p99Ms": 215
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "count": 63,
+      "p50Ms": 135,
+      "p95Ms": 176,
+      "p99Ms": 193
+    },
+    {
+      "route": "/onsite-patients",
+      "count": 3,
+      "p50Ms": 53,
+      "p95Ms": 70,
+      "p99Ms": 70
+    },
+    {
+      "route": "/availability",
+      "count": 3,
+      "p50Ms": 62,
+      "p95Ms": 72,
+      "p99Ms": 72
+    },
+    {
+      "route": "/agenda/day",
+      "count": 3,
+      "p50Ms": 152,
+      "p95Ms": 157,
+      "p99Ms": 157
+    },
+    {
+      "route": "/appointments",
+      "count": 3,
+      "p50Ms": 99,
+      "p95Ms": 242,
+      "p99Ms": 242
+    },
+    {
+      "route": "/management/reports",
+      "count": 3,
+      "p50Ms": 168,
+      "p95Ms": 272,
+      "p99Ms": 272
+    }
+  ],
+  "resources": [
+    {
+      "sampledAt": "2026-12-10T01:18:35.342Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 92.6,
+        "rssBytes": 354418688
+      },
+      "database": {
+        "connections": 3,
+        "commits": 1561,
+        "rollbacks": 0,
+        "blocksRead": 131,
+        "blocksHit": 211780,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15554227
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.93, 2.2, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10347597824
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:36.339Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 97.2,
+        "rssBytes": 374333440
+      },
+      "database": {
+        "connections": 4,
+        "commits": 1576,
+        "rollbacks": 0,
+        "blocksRead": 138,
+        "blocksHit": 214077,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15554227
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.93, 2.2, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10335346688
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:37.341Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 99.6,
+        "rssBytes": 371769344
+      },
+      "database": {
+        "connections": 3,
+        "commits": 1673,
+        "rollbacks": 0,
+        "blocksRead": 166,
+        "blocksHit": 229451,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15554227
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.93, 2.2, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10337996800
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:38.342Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 101,
+        "rssBytes": 379949056
+      },
+      "database": {
+        "connections": 3,
+        "commits": 1696,
+        "rollbacks": 0,
+        "blocksRead": 166,
+        "blocksHit": 232783,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15586995
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.93, 2.2, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10338086912
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:39.338Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 100,
+        "rssBytes": 390864896
+      },
+      "database": {
+        "connections": 3,
+        "commits": 1746,
+        "rollbacks": 0,
+        "blocksRead": 166,
+        "blocksHit": 241563,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15627955
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.93, 2.2, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10193367040
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:40.334Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 101,
+        "rssBytes": 396922880
+      },
+      "database": {
+        "connections": 5,
+        "commits": 1815,
+        "rollbacks": 0,
+        "blocksRead": 187,
+        "blocksHit": 254175,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15832755
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.86, 2.19, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10114576384
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:41.330Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 103,
+        "rssBytes": 406994944
+      },
+      "database": {
+        "connections": 5,
+        "commits": 1886,
+        "rollbacks": 0,
+        "blocksRead": 190,
+        "blocksHit": 263775,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15832755
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.86, 2.19, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10113282048
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:42.342Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 103,
+        "rssBytes": 407617536
+      },
+      "database": {
+        "connections": 5,
+        "commits": 1932,
+        "rollbacks": 0,
+        "blocksRead": 190,
+        "blocksHit": 271492,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15832755
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.86, 2.19, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10111397888
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:43.337Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 103,
+        "rssBytes": 407818240
+      },
+      "database": {
+        "connections": 5,
+        "commits": 1965,
+        "rollbacks": 0,
+        "blocksRead": 190,
+        "blocksHit": 275876,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15832755
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.86, 2.19, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10386284544
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:44.344Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 101,
+        "rssBytes": 405155840
+      },
+      "database": {
+        "connections": 5,
+        "commits": 2048,
+        "rollbacks": 0,
+        "blocksRead": 190,
+        "blocksHit": 283739,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15832755
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [2.86, 2.19, 2.16],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10315350016
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:45.332Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 101,
+        "rssBytes": 405172224
+      },
+      "database": {
+        "connections": 5,
+        "commits": 2162,
+        "rollbacks": 0,
+        "blocksRead": 190,
+        "blocksHit": 299471,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15849139
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [3.11, 2.26, 2.18],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10243399680
+      }
+    },
+    {
+      "sampledAt": "2026-12-10T01:18:46.340Z",
+      "serverProcess": {
+        "cpuPercentLifetimeMean": 101,
+        "rssBytes": 405225472
+      },
+      "database": {
+        "connections": 5,
+        "commits": 2215,
+        "rollbacks": 0,
+        "blocksRead": 190,
+        "blocksHit": 308206,
+        "deadlocks": 0,
+        "tempBytes": 0,
+        "sizeBytes": 15849139
+      },
+      "host": {
+        "logicalCpus": 16,
+        "loadAverage": [3.11, 2.26, 2.18],
+        "totalMemoryBytes": 16594411520,
+        "freeMemoryBytes": 10311680000
+      }
+    }
+  ],
+  "lcp": {
+    "status": "pendente de ambiente",
+    "valueMs": null,
+    "reason": "Requer navegador/frontend autenticado em ambiente documentado; HTTP não mede LCP."
+  },
+  "distinctSimulatedIdentities": 1,
+  "expectedConflicts": {
+    "source": "teste de colisão separado",
+    "notIncludedInUnexpectedErrorRate": true
+  }
+}

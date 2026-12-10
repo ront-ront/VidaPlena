@@ -1,0 +1,55 @@
+{
+  "format": "vidaplena.collision.v1",
+  "recordedAt": "2026-12-10T01:08:46.727Z",
+  "environment": {
+    "node": "v22.22.0",
+    "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "profile": "isolated_test"
+  },
+  "dataset": {
+    "patients": 16,
+    "professionals": 2,
+    "rooms": 2
+  },
+  "requirement": "RF-008",
+  "state": "verificado",
+  "referencePerformanceConformity": false,
+  "cases": [
+    {
+      "kind": "same_professional_and_room",
+      "concurrentRequests": 16,
+      "accepted": 1,
+      "expectedConflicts": 15,
+      "unexpectedStatuses": [],
+      "persistedAppointments": 1,
+      "persistedReservations": 1,
+      "partialReservations": 0,
+      "overlappingPairs": 0,
+      "state": "verificado"
+    },
+    {
+      "kind": "same_professional_different_rooms",
+      "concurrentRequests": 16,
+      "accepted": 1,
+      "expectedConflicts": 15,
+      "unexpectedStatuses": [],
+      "persistedAppointments": 1,
+      "persistedReservations": 1,
+      "partialReservations": 0,
+      "overlappingPairs": 0,
+      "state": "verificado"
+    },
+    {
+      "kind": "different_professionals_same_room",
+      "concurrentRequests": 16,
+      "accepted": 1,
+      "expectedConflicts": 15,
+      "unexpectedStatuses": [],
+      "persistedAppointments": 1,
+      "persistedReservations": 1,
+      "partialReservations": 0,
+      "overlappingPairs": 0,
+      "state": "verificado"
+    }
+  ]
+}

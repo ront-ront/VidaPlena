@@ -34,3 +34,11 @@ Gerador versionado com semente fixa, sem dado real de paciente: 5.000 pacientes,
 ## Evidência exigida nas specs BE-051/052
 
 Gerador e scripts versionados, comando de execução, ambiente, massa, relatório p50/p95/p99 por rota, taxa de erro, teste de corrida da agenda e relatório de mídia. Estado de cada RNF deve ser “verificado”, “parcial” ou “pendente de ambiente”, com motivo rastreável na matriz. Não converter meta provisória em resultado alcançado por existir o script.
+
+## Concretização BE-051/P-94
+
+Perfis reference-base e reference-data-3x usam as contagens acima;300 evoluções no prontuário pesado e distribuição compensada nos demais mantêm média20. O cenário carga3x usa a massa base e perf.growth_multiplier, enquanto massa3x usa carga base; profissionais permanecem30. Anexos PDF reais de1MiB, um a cada cinco evoluções na ordem global, com FileStorage cifrado e hash verificado; não gerar só metadados ou deduplicar a massa. A reprodutibilidade compara seed/baseDate/schema/IDs/relacionamentos/contagens; IVs/chaves físicas/segredos não precisam coincidir. Preflight de espaço evita lotar disco. Perfil smoke reduzido é diagnóstico e nunca substitui esses cenários.
+
+Ensaios locais devem registrar pendente de ambiente para massa/rede/infra de referência ausentes. Roteiro oficial:2min de aquecimento e10min estáveis por cenário; medições de aquecimento separadas das de carga, p50/p95/p99 por operação, conflitos esperados separados, métricas do servidor/banco/host e LCP como evidências distintas. Credenciais/manifest de execução ficam em diretório privado ignorado; apenas relatório sanitizado é versionado.
+
+BE-051/P-94 — operação chart/medium e heavy no k6 mede do início do GET header até a última página da timeline (sem cortar silenciosamente as300 evoluções/atendimentos). Não baixa todos os anexos nem equivale a abrir cada detalhe de evolução: esse escopo deve permanecer explícito no relatório, sujeito à validação do responsável por RNF-009/P-07. Latência de cada HTTP e duração do conjunto são medidas distintas. O LCP do frontend exige ensaio de navegador separado. report_request mede solicitação200/202, não declara tempo de conclusão do worker. Conflitos inesperados desse roteiro de slots únicos são falhas; conflitos deliberados ficam no teste de colisão separado.

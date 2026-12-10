@@ -1,0 +1,19 @@
+# Evidência local BE-051
+
+O smoke mede funcionamento do roteiro; não comprova RNF-009/010 em escala de referência. CPU/rede/disco e dados usados estão no JSON. Foram10s estáveis,1VU,3 amostras/operação; nenhum aquecimento. O prontuário pesado tem300 evoluções e600 itens de timeline (atendimento+evolução). As operações chart percorrem header/todas as páginas da timeline; não baixam todos os detalhes/anexos. O prontuário médio do smoke é reduzido e não representa média20 da massa oficial.
+
+| Operação | Amostras | p50 ms | p95 ms | p99 ms | Chave |
+| --- | --- | --- | --- | --- | --- |
+| chart | 3 | 131 | 274.1 | 286.82 | `perf.chart_p95_ms` |
+| heavy_chart | 3 | 3038 | 3406.1 | 3438.82 | `perf.heavy_chart_p95_ms` |
+| patient_search | 3 | 54 | 70.2 | 71.64 | `perf.patient_search_p95_ms` |
+| availability | 3 | 63 | 72 | 72.8 | `perf.availability_p95_ms` |
+| booking | 3 | 100 | 228.7 | 240.14 | `perf.booking_p95_ms` |
+| agenda | 3 | 153 | 157.5 | 157.9 | `perf.read_p95_ms` |
+| report_request | 3 | 168 | 263.4 | 271.88 | `perf.write_p95_ms` |
+
+Erro inesperado0%; k6 exit0. Tempos Pino e amostras de CPU/RSS/conexões/cache/banco estão em local-smoke.json. ps informa CPU média da vida do processo, não CPU instantânea; host compartilhado não é infraestrutura de referência. Sem dado de paciente real/credenciais/connstring no relatório. A medição de LCP clínico continua pendente: somente a instrumentação em página estática foi verificada, com sessão de navegador isolada.
+
+local-collision.json registra3×16 requisições HTTP concorrentes: por caso1 confirma e15 retornam409 SLOT_UNAVAILABLE, sem reserva parcial ou pares sobrepostos. Cobre mesmo profissional/sala, profissional único com salas diferentes e sala única com profissionais diferentes. Essa evidência estrutural RF-008 não comprova latência sob150 usuários.
+
+reference-status.json conserva p50/p95/p99 como null para base/pico/carga3x/massa3x/internos até executar em ambiente equivalente. Não substituir null por métricas do smoke. RNF-006/007 e aprovação de infraestrutura/rede P-07 permanecem separados.

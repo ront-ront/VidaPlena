@@ -456,3 +456,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | BE-050 | RF-032, RNF-015 parciais | Consulta cronológica com filtros/cursor assinado/teto de sequência, flags urgência/permissões, metadados seguros, leitura auditada sem auto-inclusão. AuditExportJob reutiliza BE-049, motivo cifrado e snapshot antes da solicitação; CSV inerte, arquivo exclusivo do autor, permissão audit atual, outbox e expurgo. Índices, revogação PUBLIC e startup recusando credencial owner/superuser/com mutação da trilha em ambiente implantado.4/4 integrações +7/7 regressões de relatórios,49/49 Node,lint443. | Designação DPO P-08 e FE-037 pendentes. Exportação CSV segue portão P-14; consulta independente. Páginas sem transação aberta podem incorporar confirmação tardia dentro do teto, conforme P-93. Provisionar role separada com runbook; não presumir homologação do ambiente. |
 
 3/9 M4 concluídas localmente. Próximas BE-051/052, depois FE-035–038. Objetivo integral permanece ativo; seis specs restantes.
+
+
+### M4 — BE-051 implementada/verificada localmente
+
+| Spec | Requisitos | Evidência efetiva | Limites |
+| --- | --- | --- | --- |
+| BE-051 | RF-008; RNF-009/010 parciais | Gerador com contagens exatas/seed/schema, anexos reais cifrados, k6 com aquecimento/janela estável e p50/p95/p99 por operação, tempos Pino/CPU/RSS/banco separados, comparação3x e CLI LCP. Seed2/2, carga real1/1, três disputas HTTP concorrentes1/1, instrumentação Chromium1/1,54/54 Node e lint471. | Smoke1VU/16 pacientes não certifica50/150 usuários nem massa5000/15000. Sem espaço para anexos20/60GB; cenários oficiais e LCP do produto permanecem null/pendentes P-07. RNF-006/007 requerem evidência operacional própria. |
+
+4/9 M4 verificadas no escopo local. Próxima BE-052, depois quatro FE. Relatórios sanitizados em `../apps/backend/ops/performance/evidence/`; nenhuma credencial ou dado clínico real versionado.

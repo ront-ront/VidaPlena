@@ -27,7 +27,13 @@
     "terminologies:load": "tsx src/shared/infra/cli/terminologies.ts load",
     "test:clinical-restore": "node --import tsx --test tests/ops/clinical-restore.test.ts",
     "medications:demo": "tsx src/shared/infra/cli/medications.ts demo",
-    "medications:load": "tsx src/shared/infra/cli/medications.ts load"
+    "medications:load": "tsx src/shared/infra/cli/medications.ts load",
+    "perf:plan": "tsx ops/performance/cli.ts plan",
+    "perf:seed": "tsx ops/performance/cli.ts seed",
+    "perf:run": "tsx ops/performance/cli.ts run",
+    "perf:serve": "tsx ops/performance/server.ts",
+    "perf:browser": "tsx ops/performance/cli.ts browser",
+    "test:performance": "node --import tsx --test --test-concurrency=1 tests/integration/performance-*.test.ts"
   },
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1",
@@ -74,7 +80,8 @@
     "supertest": "^7.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "web-vitals": "6.2.3"
   },
   "packageManager": "yarn@1.22.22"
 }

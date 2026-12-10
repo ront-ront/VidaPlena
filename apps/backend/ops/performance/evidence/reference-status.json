@@ -1,0 +1,324 @@
+{
+  "format": "vidaplena.reference-status.v1",
+  "recordedAt": "2026-12-10T01:06:50.373Z",
+  "referenceConformity": false,
+  "reason": "Disco local com cerca de1,5GB livres; referência demanda cerca de20/60GB apenas em anexos e infraestrutura/rede P-07 ainda não homologadas.",
+  "scenarios": [
+    {
+      "name": "base",
+      "users": 50,
+      "patients": 5000,
+      "historical": 100000,
+      "future": 10000,
+      "state": "pendente de ambiente",
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        }
+      ]
+    },
+    {
+      "name": "peak",
+      "users": 150,
+      "patients": 5000,
+      "historical": 100000,
+      "future": 10000,
+      "state": "pendente de ambiente",
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        }
+      ]
+    },
+    {
+      "name": "load-3x",
+      "users": 150,
+      "patients": 5000,
+      "historical": 100000,
+      "future": 10000,
+      "state": "pendente de ambiente",
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        }
+      ]
+    },
+    {
+      "name": "data-3x",
+      "users": 50,
+      "patients": 15000,
+      "historical": 300000,
+      "future": 30000,
+      "state": "pendente de ambiente",
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        }
+      ]
+    },
+    {
+      "name": "internal",
+      "users": 60,
+      "patients": 5000,
+      "historical": 100000,
+      "future": 10000,
+      "state": "pendente de ambiente",
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        }
+      ]
+    }
+  ],
+  "growthComparison": {
+    "limitKey": "perf.growth_degradation_percent_max",
+    "value": 20,
+    "state": "pendente de ambiente",
+    "observedPercent": null
+  },
+  "browserLcp": {
+    "state": "pendente de ambiente",
+    "valueMs": null,
+    "instrumentationTest": "Chromium real/PlaywrightCLI/web-vitals aprovado; fixture estática não representa o frontend VidaPlena."
+  },
+  "operationalEvidence": {
+    "RNF-006": "pendente de ambiente",
+    "RNF-007": "pendente de ambiente"
+  },
+  "references": [
+    "specs/shared/performance-scenario.md",
+    "specs/shared/parameters.md",
+    "P-07",
+    "P-94"
+  ]
+}

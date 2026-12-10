@@ -289,3 +289,23 @@ Padrões técnicos dev/test provisórios, aguardando decisão final P-14/equipe 
 | audit.cursor_ttl_minutes | 30 | RF-032; equipe técnica, ajustável | AUDIT_CURSOR_TTL_MINUTES inteiro1–1440 |
 
 Exportação reutiliza report.worker_*, report.file_*, report.fetch_batch_rows e file.signed_url_ttl_seconds. Janela de pesquisa reutiliza report.max_window_days. Produção: role runtime não pode ser owner/superuser nem receber UPDATE/DELETE/TRUNCATE em AuditEvent; migration/backup têm papéis separados e não são a credencial da aplicação.
+
+## Execução dos ensaios BE-051/P-94
+
+| Chave | Default | Origem/decisor | Ambiente |
+| --- | --- | --- | --- |
+| perf.read_p95_ms | 1000 | RNF-009, leituras sem exceção Q-22 | PERF_READ_P95_MS |
+| perf.write_p95_ms | 2000 | RNF-009, escritas sem exceção Q-22 | PERF_WRITE_P95_MS |
+| perf.warmup_seconds | 120 | Q-22, cenário oficial | PERF_WARMUP_SECONDS |
+| perf.steady_seconds | 600 | Q-22, cenário oficial | PERF_STEADY_SECONDS |
+
+Metas perf.* anteriores são implementadas por ambiente PERF_<CHAVE_EM_MAIÚSCULAS>, validadas por Zod no harness; configuração e valores usados constam do relatório. Modificar os padrões ou usar smoke não constitui aprovação clínica/operacional do ensaio. Abertura de prontuário no ensaio deve declarar exatamente quais páginas/requests compõem a operação, sem confundir tempo de rota com abertura completa. Conteúdo clínico fictício e autorização/auditoria reais são preservados.
+
+| Chave | Default técnico provisório | Origem/decisor | Ambiente |
+| --- | --- | --- | --- |
+| perf.browser_settle_ms | 1500 | BE-051/P-94; equipe técnica, janela após conteúdo pronto, não meta clínica | PERF_BROWSER_SETTLE_MS, inteiro500–10000 |
+| perf.network_mbps | 50 | Q-22; perfil emulado no navegador, confirmação P-07 | PERF_NETWORK_MBPS |
+| perf.network_latency_ms | 40 | Q-22; perfil emulado no navegador, confirmação P-07 | PERF_NETWORK_LATENCY_MS |
+| perf.smoke_seconds | 5 | BE-051/P-94; equipe técnica, diagnóstico sem conformidade | PERF_SMOKE_SECONDS, inteiro3–60 |
+
+Medição LCP usa PlaywrightCLI0.1.25 com sessão isolada e web-vitals6.2.3, nunca conta da sessão pessoal do navegador. Estado de autenticação de fixture é entrada privada para medir tela real; sem ele, só escopo instrumentation, explicitamente sem evidência de tela do produto. CDP modela50Mbps/40ms por padrão; isso não prova equivalência de região/infraestrutura. Critérios de desempenho e gravações de mídia continuam distintos.

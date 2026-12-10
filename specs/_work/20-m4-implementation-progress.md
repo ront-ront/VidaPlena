@@ -150,3 +150,64 @@ Leituras finais das fontes grandes refeitas em blocos sequenciais até EOF: mana
 - `apps/backend/tests/integration/audit-queries.test.ts`: 369 linhas.
 
 - `apps/backend/tests/support/m4-audit.ts`: 92 linhas.
+
+## BE-051 — início após commitfbad129
+
+BE-050 commitfbad129. Spec34 e performance-scenario36 lidos integralmente; DRS§4.3.1–2 e Q-22 relidos, parâmetros perf.* e rotas compartilhadas pertinentes em revisão. Migrations clínicas39/44/53 e CareLink43 lidas integralmente. Helperm2-clinical137,portsevolution-drafts e evolution-integrity completos; evolution-draft-store176 completo. clinical-evolution-store264 foi lido inteiro em uma saída, mas precisa releitura em blocos1–200/201–264 para fechar protocolo; apenas consultado, sem edição. Container segue parcial apenas para domínio das chaves (clinical-record/clinical-evolution), sem modificação.
+
+P-94 registrado antes do código. Preflight detectou disco de137GB com1,6GB livres (99% usado); referência exige20GB/60GB só em anexos, portanto não executar carga/massa oficiais aqui nem limpar dados de usuário. Scripts devem permitir ensaio posterior e reportar pendente de ambiente; smoke isolado pode provar funcionamento sem alegar metas. Nenhum código BE-051 criado ainda. k6 CLI não instalado (command -v vazio); documentação oficial Grafana consultada e diferenças do summary entre versões detectadas, versão deverá ser fixada/verificada antes de execução. Não escolher número de versão de memória.
+
+
+BE-051 em andamento: plan.ts implementa perfis e distribuição exata/heavy300, UUID customv8 determinístico e CPF sintético normalizado; dois testes2/2 exit0 (40533), /tmp/vidaplena-m4-be051-plan.log. safety.ts/foundation.ts recém-escritos, ainda NÃO verificados nem seed completo. Diretório próprio do k6 /tmp/vidaplena-m4-k6-bRjgTI4A: v1.8.3 baixado da release oficial GitHub, SHA-256 conferido com checksums oficiais, binário executou version commit58bbfd8e48/go1.26.11. CLI não adicionado como pacote npm, sem binário versionado. Remover somente esse recurso próprio no encerramento M4. Sem servidor de carga em execução. clinical-evolution-store264 relido1–200/201–264 integralmente; evolution-integrity lido integralmente, contagem a obter do disco no fechamento. k6 usa summary legado explicitamente fixável por --new-machine-readable-summary=false; docs online já mencionam formato2, portanto não inferir schema sem teste real do binário instalado.
+
+Continuação BE-051: gerador agora tem safety/foundation/clinical/future/seed em ops/performance, ainda não validado com DB. Mantém PDF real1MiB em FileStorage cifrado, cria draft antes do anexo e finaliza usando finalizedEvolutionHash existente; retenção/timeline/vínculo preservam constraints, sem desativar triggers. Futuro com reserva atômica e careWindow compartilhada. Recursos temporários por paciente para leitura de carga são grants substitution explícitos com justificativa cifrada/gestor e intervalo de2dias em torno baseDate; não são bypass de autorização. Execuções devem usar baseDate de amanhã e sessões sintéticas/MFA provisionadas somente na base isolada; ensaio não mede login. Tokens precisam ser renovados antes de cada cenário e ter validade suficiente para aquecimento+carga (recusar configuração incompatível, sem alterar política). Isso ainda precisa ser documentado no runbook e testado. CLI/runner k6/relatório/sampler/LCP ainda não implementados. Disco permanece1,5GB; não gerar referência. Uncommitted somente BE-051, não marcar4/9 nem criar commit incompleto.
+
+90101 exit0:2/2 integração do gerador real, /tmp/vidaplena-m4-be051-fixture-first.log. Duas bases limpas tiveram IDs/links/hash/contagens idênticos; PDF cifrado de1MiB abriu via pdf-lib; header e detalhe clínico reais200 com vínculo/MFA. Referência sem espaço/banco existente recusados sem writes. Ainda não há CLI/runner de carga, amostrador/relatório ou LCP. Novo policy.ts valida parâmetros perf.* por Zod; workload.js tem operações/categorias/warmup separado, ainda em preparação. k6 inspect107 porque inspect não herda env por padrão; repetido com -e PERF_RUN_MANIFEST=... exit0, /tmp/vidaplena-m4-be051-k6-inspect-final.log. Inspeção não é teste de carga real. Biome check --write ops/performance/testplan exit0, sem configuração adicional de globals necessária. M4 continua3/9. Plano de identidade20/80 registrado P-94; ainda NÃO implementado em foundation/workload/manifest. Deve ser concluído antes de declarar ensaio de usuários distintos. Sem comandos ativos após coleta90101/40533/34027. Não repetir suíte completa até mudanças finais justificarem; após implementar identidade/runner, testes próprios pertinentes e lint.
+
+85407 exit0: smoke k6 real1/1 contra servidor isolado, /tmp/vidaplena-m4-be051-k6-first.log. Sete operações com p50/p95/p99 e zero erro inesperado;3 amostras por operação, prontuário pesado percorreu20 páginas. Artefato sanitizado /tmp/vidaplena-m4-be051-smoke-report.json593 linhas; ainda não copiado/versionado nem lido integralmente (somente campos de métricas extraídos diretamente). Não declarar meta sob50/150 usuários por esse smoke1VU. Campos servidor/Pino e recursos ps/pg_stat_database separados; LCP null/pendente. Runner+serverprocess/sessionsetup/report/sampler/CLIrun agora escritos, ainda precisam leitura final/testes completos. Runner foi ajustado após esse teste para usar config k6 vazia própria (evitar configuração implícita do usuário); testar esse ajuste na rodada final.
+
+23466 exit0:2/2 gerador após identidades20/80 e grants amostrais; hashes/IDs permanecem determinísticos.31945 exit0: corrida real3casos×16HTTP concorrentes, uma reserva e15conflitos por caso, zero parcial/overlap,3BookingCommand/3CareLink. Arquivo /tmp/vidaplena-m4-be051-collision-first.log; aviso pg de client.query concorrente é legado da transação, não foi mascarado. M1-bookings195 relido integralmente para montar corrida. Não implementar correção de arquitetura fora BE-051 sem evidência/registro.
+
+Skill Playwright147 linhas lida integralmente e anunciada; referênciaCLI116 e wrapper25 completos. npx disponível; não alterar CODEX_HOME.1972 helpCLI exit0;54186 helpopen/runcode/version em execução (coletar resultado). Skill pede CLI-first, snapshot antes de refs, artefatos de navegador no output/playwright quando em repo. Usar run-code só para PerformanceObserver necessário, com snapshot fresco; não usar biblioteca @playwright/test para a medição. Sessões de browser devem ter nome novo/isolado e ser fechadas; nenhuma aberta ainda. /tmp/vidaplena-m4-k6-bRjgTI4A/browser-work criado para trabalho privado. K6tar32MB próprio removido após SHA-256/extrair, binário/checksums seguem até encerramento M4. Ainda faltam comparação3x/relatório consolidado/runbook, LCP reproduzível, testes finais/lint/revisão BE-051. Não marcar4/9 nem commitar como concluída. Objetivo M4 inteiro ativo.
+
+SkillCLI54186 coletado exit0: PlaywrightCLI0.1.25; open aceita chrome/firefox/webkit/msedge, --config, --raw global devolve somente JSON do run-code.61000 aberto Chromium ownsessionvp-m4-lcp-instrument-20261209 about:blank com configisolatedtrue/binary de playwrightcache; snapshot fresco e probePerformanceObserver retornaram supportedtrue. Valor69800ms é só tempo desde about:blank, NÃO medição do produto; não versionar como LCP clínico. Sessão fechada por66215 (coletar resultado), não tocar outras sessões. Para helper reproduzível, navegar URL de fixture nova depois de instrumentar e usar web-vitals em vez de reimplementar a lógica completa de LCP. npm verificouweb-vitals6.2.3 Apache-2.0 (~1,2MB), instalação dev exata em andamento (coletar sessão). Referências oficiais Grafana custom-summary/metrics, web.dev/articles/lcp e CDP Network consultadas. URL antiga developer.chrome.com de LCP inacessível; usada referência Google web.dev atual.
+
+
+## Fechamento BE-051
+
+4032 exit0,seed2/2 com login/MFA202 pelo fluxo normal;7896 exit0,k6 real1/1 após validação Zod do manifest/sessões atômicas. Logs /tmp/vidaplena-m4-be051-fixture-final.log e /tmp/vidaplena-m4-be051-k6-validated.log. Corrida30728 exit0 (três casos×16 requisições), navegador25390 exit0 (somente instrumentação).50964 exit0,54/54 Node; lint final exit0,471 arquivos. Lint anterior exigiu somente formatação do novo JSON sanitizado, corrigida sem alterar métricas. Sem tsc/build.
+
+Evidência final local-smoke.json corresponde à última execução:10s/1VU/3 amostras por operação/0% erros inesperados. P95 pesado3406,1ms, demais no JSON; não usar isso como conformidade das cargas oficiais. Recursos/cache/tempos servidor separados; LCP clínico null. Reference-status mantém cinco cenários sem medições e comparação3x pendentes P-07. Disco insuficiente; não gerar referência nem limpar dados do usuário. Roteiro/browser/grants de fixture documentados, contas privadas0600 e sessões revogadas. Nenhuma rota/schema de produto foi alterada. BE-051 fecha seus quatro aceites locais, incluindo registro explícito de pendência ambiental; M4=4/9, objetivo integral segue ativo. Próxima BE-052.
+
+Revisão final das fontes abaixo da primeira à última linha, contagens diretamente do disco. Arquivos grandes lidos em blocos sequenciais1–200/201–400/401–EOF; relatório passou somente por formatação posterior sem mudança de conteúdo. Evolution-integrity56 e patient-identity41 tinham leitura integral anterior confirmada. Dois documentos base relidos nesta continuação:constitution48,overview47. Não alegar releitura completa de arquivos históricos quando saída agregada foi truncada.
+
+- `apps/backend/ops/performance/README.md`: 73 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/browser-lcp.ts`: 156 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/cli.ts`: 106 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/clinical.ts`: 281 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/collision.ts`: 142 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/evidence/README.md`: 19 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/evidence/local-collision.json`: 55 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/evidence/local-smoke.json`: 545 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/evidence/reference-status.json`: 324 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/fixture-access.ts`: 37 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/foundation.ts`: 182 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/future.ts`: 83 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/growth.ts`: 135 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/plan.ts`: 84 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/policy.ts`: 60 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/report.ts`: 128 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/run.ts`: 254 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/runtime.ts`: 228 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/safety.ts`: 87 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/samples.ts`: 49 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/seed.ts`: 121 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/server-process.ts`: 88 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/server.ts`: 30 linhas; leitura integral confirmada.
+- `apps/backend/ops/performance/workload.js`: 244 linhas; leitura integral confirmada.
+- `apps/backend/tests/performance-plan.test.ts`: 51 linhas; leitura integral confirmada.
+- `apps/backend/tests/performance-report.test.ts`: 160 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/performance-browser.test.ts`: 46 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/performance-collision.test.ts`: 78 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/performance-fixture.test.ts`: 190 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/performance-k6.test.ts`: 81 linhas; leitura integral confirmada.
