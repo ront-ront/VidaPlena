@@ -9,6 +9,8 @@ export type NavigationDestination = {
   href: string
   label: string
   roles: readonly AppRole[]
+  permission?: string
+  adminBypass?: boolean
 }
 
 // Include a destination in availableRoutes only after its page is implemented.
@@ -85,6 +87,13 @@ export const navigationDestinations: readonly NavigationDestination[] = [
     roles: ['manager', 'admin'],
   },
   {
+    href: '/admin/auditoria',
+    label: 'Auditoria',
+    roles: ['admin', 'manager'],
+    permission: 'privacy.dpo',
+    adminBypass: true,
+  },
+  {
     href: '/minha-conta',
     label: 'Minha conta',
     roles: ['patient', 'receptionist', 'professional', 'manager', 'admin'],
@@ -114,11 +123,24 @@ export const navigationDestinations: readonly NavigationDestination[] = [
 export function visibleDestinations(
   roles: readonly AppRole[],
   availableRoutes: ReadonlySet<string>,
+  permissions: readonly string[] = [],
 ): NavigationDestination[] {
   return navigationDestinations.filter(
-    ({ href, roles: allowedRoles }) =>
-      availableRoutes.has(href) &&
-      roles.some((role) => allowedRoles.includes(role)),
+    (destination) =>
+      availableRoutes.has(destination.href) &&
+      canOpenDestination(destination, roles, permissions),
+  )
+}
+export function canOpenDestination(
+  destination: NavigationDestination,
+  roles: readonly AppRole[],
+  permissions: readonly string[] = [],
+) {
+  return (
+    roles.some((role) => destination.roles.includes(role)) &&
+    (!destination.permission ||
+      permissions.includes(destination.permission) ||
+      (destination.adminBypass === true && roles.includes('admin')))
   )
 }
 

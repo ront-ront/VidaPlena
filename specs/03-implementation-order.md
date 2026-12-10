@@ -260,3 +260,6 @@ BE-050 concluída/verificada localmente09/12/2026, dependência técnica adicion
 
 
 **FE-036 verificada localmente:**7/9 M4 com código. Relatórios/histórico próprio, ciência, prévia paginada e download com autorização atual;33/33 Firefox finais,23 cliente/fila e lint261. Complemento BE-049/P-97 commit6467def. Próxima FE-037, seguida de FE-038 e auditoria final, uma spec por vez. Falha de vídeo/metas externas permanecem registradas.
+
+
+**FE-037 verificada localmente:**8/9 M4 com código. Auditoria somente metadados, filtros/cursor/flags, exportação justificada e autorização atual;30/30 Firefox finais,17 relatórios em rodada anterior,lint267. Próxima FE-038 e auditoria final da M4. P-95 e metas de homologação continuam pendentes/falhas, sem conformidade presumida.

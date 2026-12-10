@@ -495,3 +495,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | FE-036 | RF-031; RNF-021 parcial | Catálogo, período/filtros, ciência pessoal, protocolo sync/async definido pela API, polling sequencial, aviso inline de pronto, histórico próprio paginado e prévia com escopo original/reautorização. Download CSV autenticado com link novo/retry limitado; expiração/403 removem resultado, nonce preserva pedido incerto, saída impede navegação tardia.33/33 Firefox (17 próprios+16 administração),15 indicadores em rodada anterior,23 cliente/fila,lint261; visual360/1440 e viewport820. | CSV/formatos finais e liberação produtiva P-14; UI usa mocks validados pelo contrato, avisos portal/e-mail BE-049 já testados no servidor. Sem central global de mensagens nem exportação de auditoria nesta tela. |
 
 7/9 M4 com implementação local; restam FE-037/038. P-95 continua falha de capacidade de vídeo, P-07 mantém os ensaios oficiais pendentes.
+
+
+### M4 — FE-037 implementada/verificada localmente
+
+| Spec | Requisitos | Evidência efetiva | Limites |
+| --- | --- | --- | --- |
+| FE-037 | RF-032; RNF-015 parcial | Pesquisa cronológica por período/ator/paciente/evento, cursor e reinício por filtros/expiração, metadados de origem e flags textuais. Sem edição/exclusão/links clínicos. Exportação com motivo, nonce, job e download autenticado/renovado; permissão atual remove conteúdo. Navegação/guard admin ou gestor+privacy.dpo.30/30 Firefox finais (14 próprios+16 administração),17 relatórios em rodada anterior,lint267, visual360/1440 e viewport820. | Auditoria de leitura/exportação depende do servidor BE-050 já testado (regressão P-97), UI usa mocks validados pelo contrato. Retenção e operação produtivas RNF-015/P-07/P-14 e designação formal P-08 continuam pendentes. |
+
+8/9 M4 com implementação local. Última spec de código: FE-038; depois auditoria final. Falha de capacidade de vídeo P-95 e demais ensaios externos permanecem explícitos.

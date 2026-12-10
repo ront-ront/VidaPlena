@@ -24,7 +24,11 @@ import {
 } from '@/lib/work-areas'
 import { confirmLeavingWorkspaces } from '@/lib/workspace-navigation'
 
-export type ShellViewer = { name: string; roles: readonly AppRole[] }
+export type ShellViewer = {
+  name: string
+  roles: readonly AppRole[]
+  permissions?: readonly string[]
+}
 type AppShellProps = {
   children: ReactNode
   viewer: ShellViewer | null
@@ -106,7 +110,12 @@ export function AppShell({
   const areas = availableAreas(viewer.roles),
     area = areaForPath(pathname, viewer.roles, preferredArea),
     settings = workAreas[area]
-  const destinations = areaDestinations(area, viewer.roles, availableRoutes),
+  const destinations = areaDestinations(
+      area,
+      viewer.roles,
+      availableRoutes,
+      viewer.permissions,
+    ),
     current = destinationForPath(pathname)
   const activeHref = destinations.some((d) => d.href === current?.href)
     ? (current?.href ?? settings.home)

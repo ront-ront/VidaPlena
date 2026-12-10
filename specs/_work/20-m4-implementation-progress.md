@@ -307,3 +307,22 @@ Fontes novas/finais abaixo lidas integralmente da primeira à última; grandes e
 - `apps/frontend/src/services/env.ts`: 61 linhas; leitura integral confirmada.
 - `apps/frontend/tests/support/reports-api.ts`: 190 linhas; leitura integral confirmada.
 - `apps/frontend/tests/e2e/management-reports.spec.ts`: 327 linhas; leitura integral confirmada.
+
+## FE-037 — preparação após commit8e8b6c4
+
+Spec FE-037 inteira lida (36linhas); DRS§3.5.5 completo1459–1490 e§4.4.4 consultados por seção. access-policy46 completa, Q-20/P-93/API§M4 e contratosaudit54/router62 lidos integralmente; ReadAuditEvents28 e PrismaAuditQueryStore142 completos. AppShell280 relido1–200/201–280 antes de alteração, navegação/layout/workareas completos em FE-036. Next16 guias instalados já integralmente lidos, fontes frontendAGENTS/DS mantidas. P-99 registrado antes de código. Implementar somente FE-037; FE-038 ainda pendente.
+
+FE-037 primeira69520 exit1:27/28 passaram (10 próprios+17 relatórios). Única falha era seletor do título antigo na preparação da página administrativa, corrigido para o h1 real; guard/ocultação estavam corretos na snapshot. Adicionados3 casos de papel sem autorização mesmo com permissão isolada. Revisão visual360 identificou coluna do ator comprimida excessivamente: adicionada largura mínima à tabela/ator, preservando scroll local e legibilidade dos UUIDs. Pesquisa aplicada agora explicita também ator/paciente/evento; exemplo de código usa access.roles_changed real.53634 executa14 próprios+16 administração; lint267 exit0 antes do último ajuste exclusivamente de largura. Sem tsc/build.
+
+
+## Fechamento FE-037
+
+53634 exit0,30/30 Firefox finais (14 próprios+16 administração), /tmp/vidaplena-m4-fe037-final.log. Primeira69520:27/28, única falha no seletor já corrigido;17/17 relatórios nessa rodada passaram. Lint final267 exit0 após ajuste de largura. Capturas finais360/1440 inspecionadas: ator legível, tabela com scroll local, sem overflow do viewport;820 automatizado. Sem tsc/build ou alegação de validação humana assistiva. Aceites6/6 e DoD locais conferidos; consulta/exportação auditadas pela dependência BE-050/P-97 previamente testada, sem mutação de backend. M4=8/9, falta FE-038 e auditoria final.
+
+Fontes abaixo lidas integralmente da primeira à última, grandes em1–200/201–400/401–EOF e patches finais conferidos. Contagens diretas do disco:
+- `apps/frontend/src/app/(app)/admin/auditoria/page.tsx`: 11 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/audit/audit-page.tsx`: 402 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/audit/audit-export.tsx`: 314 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/audit.ts`: 159 linhas; leitura integral confirmada.
+- `apps/frontend/tests/support/audit-api.ts`: 182 linhas; leitura integral confirmada.
+- `apps/frontend/tests/e2e/audit.spec.ts`: 291 linhas; leitura integral confirmada.

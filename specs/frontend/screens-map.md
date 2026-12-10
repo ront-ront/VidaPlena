@@ -91,3 +91,6 @@ Toda tela proposta usa tokens e componentes de `design-system.md`, `lang=pt-BR`,
 
 
 **M4/FE-036 implementada localmente:** /gestao/relatorios no shell admin/gestor. Novo pedido por tipo/período/especialidade/profissional, ciência para dados pessoais, aviso de preparação/pronto, histórico próprio paginado e abertura por jobId UUID na URL. Prévia paginada por chave configurável, escopo original separado do formulário atual e download autenticado/revalidado, sem tokens em URL/DOM/storage. Retry de pedido incerto conserva nonce; arquivo expirado pede nova geração explícita. Estados erro/negação/contrato inválido removem conteúdo anterior. Viewports360/820/1440 e teclado verificados.
+
+
+**M4/FE-037 implementada localmente:** /admin/auditoria acessível ao admin ou gestor+privacy.dpo, com navegação/guard por papel e permissão. Período mensal/fuso, ator/paciente UUID e código exato de evento, fotografia aplicada separada dos campos em edição, cursor e reinício de pesquisa. Tabela cronológica de metadados/origem com destaques textuais urgência/permissão; sem links clínicos ou edição/exclusão. Motivo obrigatório para exportar, acompanhamento por jobId na URL, repetição incerta com nonce original e download autenticado/revalidado, sem prévia/token no DOM. Viewports360/820/1440 e teclado verificados; tabela mantém largura legível e scroll local.

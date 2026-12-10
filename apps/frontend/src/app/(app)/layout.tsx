@@ -5,7 +5,7 @@ import { type ReactNode, useEffect, useRef } from 'react'
 import { AppShell } from '@/components/app-shell'
 import { useAuth } from '@/components/auth-provider'
 import { ForbiddenState } from '@/components/ui/forbidden-state'
-import { destinationForPath } from '@/lib/navigation'
+import { canOpenDestination, destinationForPath } from '@/lib/navigation'
 
 const availableRoutes = new Set<string>([
   '/inicio',
@@ -26,6 +26,7 @@ const availableRoutes = new Set<string>([
   '/gestao/catalogo',
   '/gestao/indicadores',
   '/gestao/relatorios',
+  '/admin/auditoria',
   '/minha-conta',
   '/admin/usuarios',
   '/admin/termos',
@@ -60,7 +61,7 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
   const destination = destinationForPath(pathname)
   if (
     destination &&
-    !user.roles.some((role) => destination.roles.includes(role))
+    !canOpenDestination(destination, user.roles, user.permissions)
   )
     return <ForbiddenState />
 
@@ -68,7 +69,11 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
     <AppShell
       key={user.id}
       availableRoutes={availableRoutes}
-      viewer={{ name: user.profile.fullName, roles: user.roles }}
+      viewer={{
+        name: user.profile.fullName,
+        roles: user.roles,
+        permissions: user.permissions,
+      }}
       onSignOut={async () => {
         logoutRequested.current = true
         await signOut()

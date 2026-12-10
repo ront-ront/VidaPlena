@@ -1,5 +1,6 @@
 import {
   type AppRole,
+  canOpenDestination,
   destinationForPath,
   navigationDestinations,
 } from './navigation'
@@ -99,6 +100,7 @@ const shortcuts: Record<WorkArea, readonly string[]> = {
     '/gestao/catalogo',
     '/gestao/indicadores',
     '/gestao/relatorios',
+    '/admin/auditoria',
     '/admin/usuarios',
   ],
   clinical: ['/clinico', '/clinico/agenda', '/agenda/grade'],
@@ -114,6 +116,7 @@ export function areaDestinations(
   area: WorkArea,
   roles: readonly AppRole[],
   available: ReadonlySet<string>,
+  permissions: readonly string[] = [],
 ) {
   return shortcuts[area].flatMap((href) => {
     const destination = navigationDestinations.find(
@@ -121,7 +124,7 @@ export function areaDestinations(
     )
     return destination &&
       available.has(href) &&
-      destination.roles.some((role) => roles.includes(role))
+      canOpenDestination(destination, roles, permissions)
       ? [destination]
       : []
   })
