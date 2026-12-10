@@ -98,6 +98,7 @@ const shortcuts: Record<WorkArea, readonly string[]> = {
     '/agenda',
     '/gestao/catalogo',
     '/gestao/indicadores',
+    '/gestao/relatorios',
     '/admin/usuarios',
   ],
   clinical: ['/clinico', '/clinico/agenda', '/agenda/grade'],

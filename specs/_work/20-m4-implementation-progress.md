@@ -285,3 +285,25 @@ Spec FE-03635 lida integralmente; DRS§3.5.4/§4.6.2,Q-16/Q-18,API§M4/P-92/repo
 ## Fechamento P-97 / BE-049
 
 Integração11101 exit0,13/13 (2 novas+7 relatórios+4 auditoria), log /tmp/vidaplena-m4-p97-reports.log. Node56/56, lint483 exit0. ReportStore465 e ManageReports284 relidos integralmente em blocos sequenciais até EOF; report-history143/contratos82 completos. Listagem não descriptografa prévias (teste usa ciphertext inválido), exclui outros donos/audit e revalida MFA/papel com auditoria. Sem migração: índice já existente. Escopo FE-036 ainda sem código, pronto para retomada após commit deste complemento.
+
+## FE-036 — implementação após complemento6467def
+
+P-97 concluído e commitado. P-98 registra escolhas de UI antes de código. FrontendAGENTS76/design-system83 relidos completos; indicators-page358 em1–200/201–358 e service165/env46/clinical-files39 completos. Next16 instalado e guias obrigatórios já lidos; nenhum build/tsc será usado. Apenas FE-036 nesta etapa; auditoria/DPO permanecem FE-037/038. Serviços Zod e ApiClient existentes serão reutilizados, sem dependência nova.
+
+FE-036 primeira rodada61460 exit0,31/31 Firefox (16 próprios+15 indicadores), /tmp/vidaplena-m4-fe036-first.log. Revisão acrescentou cancelamento de navegação tardia ao perder permissão e exibição nominal dos filtros originais; teste adicional cobre saída durante POST e recuperação de histórico.35015 executa rodada final17 próprios+16 administração, lint261 exit0. Capturas360/1440 inspecionadas: layout consistente, tabela com scroll local, sem overflow de viewport;820 também automatizado. Sem ensaio humano de leitor de tela. Sem criação de central global de mensagens; avisos portal/e-mail já cobertos por BE-049 e texto inline acompanha job.
+
+
+## Fechamento FE-036
+
+35015 exit0,33/33 Firefox finais (17 próprios+16 administração), /tmp/vidaplena-m4-fe036-final.log. Primeira rodada31/31 também verificou15 indicadores;23/23 cliente HTTP/fila e lint261 exit0. Nenhuma fonte funcional mudou após a rodada final. Aceites4/4 e DoD locais conferidos. M4=7/9 com implementação, ainda FE-037/038 e auditoria final. Sem build/tsc.
+
+Fontes novas/finais abaixo lidas integralmente da primeira à última; grandes em blocos1–200/201–400/401–EOF, patches finais também conferidos. Contagens diretas do disco:
+- `apps/frontend/src/app/(app)/gestao/relatorios/page.tsx`: 11 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/management/reports-page.tsx`: 418 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/management/report-form.tsx`: 172 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/management/report-result.tsx`: 247 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/management/use-report-job.ts`: 119 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/reports.ts`: 186 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/env.ts`: 61 linhas; leitura integral confirmada.
+- `apps/frontend/tests/support/reports-api.ts`: 190 linhas; leitura integral confirmada.
+- `apps/frontend/tests/e2e/management-reports.spec.ts`: 327 linhas; leitura integral confirmada.

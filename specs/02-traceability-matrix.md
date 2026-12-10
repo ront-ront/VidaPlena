@@ -486,3 +486,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 
 
 **P-97 / complemento BE-049 concluído, antes de FE-036:** RF-031 possui histórico próprio paginado, auditado, sem prévia/token e sem exportações audit; GET operacional retorna filtros imutáveis. Verificado por 2 testes novos + 11 regressões de relatórios/auditoria (13/13), 56/56 Node e lint483. FE-036 permanece pendente de implementação completa.
+
+
+### M4 — FE-036 implementada/verificada localmente
+
+| Spec | Requisitos | Evidência efetiva | Limites |
+| --- | --- | --- | --- |
+| FE-036 | RF-031; RNF-021 parcial | Catálogo, período/filtros, ciência pessoal, protocolo sync/async definido pela API, polling sequencial, aviso inline de pronto, histórico próprio paginado e prévia com escopo original/reautorização. Download CSV autenticado com link novo/retry limitado; expiração/403 removem resultado, nonce preserva pedido incerto, saída impede navegação tardia.33/33 Firefox (17 próprios+16 administração),15 indicadores em rodada anterior,23 cliente/fila,lint261; visual360/1440 e viewport820. | CSV/formatos finais e liberação produtiva P-14; UI usa mocks validados pelo contrato, avisos portal/e-mail BE-049 já testados no servidor. Sem central global de mensagens nem exportação de auditoria nesta tela. |
+
+7/9 M4 com implementação local; restam FE-037/038. P-95 continua falha de capacidade de vídeo, P-07 mantém os ensaios oficiais pendentes.

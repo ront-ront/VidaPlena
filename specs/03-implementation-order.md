@@ -257,3 +257,6 @@ BE-050 concluída/verificada localmente09/12/2026, dependência técnica adicion
 
 
 **FE-035 verificada localmente:**6/9 M4 com código. Painel agregado em /gestao/indicadores, mês/fuso do servidor, filtros/denominadores/supressão, tabelas equivalentes e estados de erro/negação.31/31 Firefox (15 próprios+16 administração),lint253 e visual360/1440px. Restam FE-036/037/038; metas externas e falha de vídeo P-95 preservadas.
+
+
+**FE-036 verificada localmente:**7/9 M4 com código. Relatórios/histórico próprio, ciência, prévia paginada e download com autorização atual;33/33 Firefox finais,23 cliente/fila e lint261. Complemento BE-049/P-97 commit6467def. Próxima FE-037, seguida de FE-038 e auditoria final, uma spec por vez. Falha de vídeo/metas externas permanecem registradas.

@@ -8,6 +8,18 @@ const origin = z
   )
 
 const publicEnvironment = z.object({
+  NEXT_PUBLIC_REPORT_POLL_SECONDS: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(60)
+    .default(5),
+  NEXT_PUBLIC_REPORT_PREVIEW_PAGE_ROWS: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(100)
+    .default(10),
   NEXT_PUBLIC_API_ORIGIN: origin.default('http://localhost:3333'),
   NEXT_PUBLIC_PASSWORD_MIN_LENGTH: z.coerce
     .number()
@@ -30,6 +42,9 @@ const publicEnvironment = z.object({
 })
 
 const parsed = publicEnvironment.safeParse({
+  NEXT_PUBLIC_REPORT_POLL_SECONDS: process.env.NEXT_PUBLIC_REPORT_POLL_SECONDS,
+  NEXT_PUBLIC_REPORT_PREVIEW_PAGE_ROWS:
+    process.env.NEXT_PUBLIC_REPORT_PREVIEW_PAGE_ROWS,
   NEXT_PUBLIC_API_ORIGIN: process.env.NEXT_PUBLIC_API_ORIGIN,
   NEXT_PUBLIC_PASSWORD_MIN_LENGTH: process.env.NEXT_PUBLIC_PASSWORD_MIN_LENGTH,
   NEXT_PUBLIC_ATTACHMENT_MAX_MB: process.env.NEXT_PUBLIC_ATTACHMENT_MAX_MB,

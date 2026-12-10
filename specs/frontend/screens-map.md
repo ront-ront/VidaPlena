@@ -88,3 +88,6 @@ Toda tela proposta usa tokens e componentes de `design-system.md`, `lang=pt-BR`,
 
 
 **M4/FE-035 implementada localmente:** /gestao/indicadores disponível no shell administrativo para gestor/admin. Período inicial usa calendário/fuso do servidor; filtros de data/especialidade/profissional, cards com denominadores, barras+tabelas de especialidade/modalidade e produtividade. Supressão de família oculta valores/listas; vazio não inventa percentuais, erro/retry e negativa retiram resultados antigos. Viewports360/820/1440px e teclado verificados. Exportação permanece FE-036; P-14 produtiva pendente.
+
+
+**M4/FE-036 implementada localmente:** /gestao/relatorios no shell admin/gestor. Novo pedido por tipo/período/especialidade/profissional, ciência para dados pessoais, aviso de preparação/pronto, histórico próprio paginado e abertura por jobId UUID na URL. Prévia paginada por chave configurável, escopo original separado do formulário atual e download autenticado/revalidado, sem tokens em URL/DOM/storage. Retry de pedido incerto conserva nonce; arquivo expirado pede nova geração explícita. Estados erro/negação/contrato inválido removem conteúdo anterior. Viewports360/820/1440 e teclado verificados.

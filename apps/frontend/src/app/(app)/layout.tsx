@@ -25,6 +25,7 @@ const availableRoutes = new Set<string>([
   '/agenda/grade',
   '/gestao/catalogo',
   '/gestao/indicadores',
+  '/gestao/relatorios',
   '/minha-conta',
   '/admin/usuarios',
   '/admin/termos',
