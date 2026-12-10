@@ -43,6 +43,7 @@
 | Restauração de arquivos | `yarn workspace vida-plena-backend backup:files restore <repo> <diretório-vazio>` |
 | Planejar/gerar/medir massa M4 | `yarn workspace vida-plena-backend perf:plan`, `perf:seed`, `perf:run`; preparar `PERF_DATABASE_URL`/diretório novos conforme `apps/backend/ops/performance/README.md` |
 | Testes dos ensaios API/LCP M4 | `yarn workspace vida-plena-backend test:performance` (k6/Chromium explícitos; skips não comprovam metas) |
+| Conferência documental e grafo das specs | `python3 specs/_work/check-structure.py` (estrutura/cobertura, não homologação) |
 | Ensaios de vídeo M4 | `yarn workspace vida-plena-backend perf:video` e `test:video-performance`; preparar ambiente conforme `apps/backend/ops/video/PERFORMANCE.md` |
 
 O backend e a raiz não possuíam script de build ou test no estado examinado em 23/10/2026; scripts de teste do backend foram adicionados na implementação M0. **NUNCA rode o comando `tsc` para fazer testes; use somente o lint para verificação estática.** Testes funcionais previstos pelas specs usam as ferramentas e scripts que a spec implementar, sem `tsc`.
@@ -57,4 +58,4 @@ O backend e a raiz não possuíam script de build ou test no estado examinado em
 - Parâmetros de política são lidos de `specs/shared/parameters.md`; specs e testes referenciam a chave. Valores provisórios permanecem identificados.
 - Adaptadores de desenvolvimento de assinatura e malware são bloqueados em produção. Cobertura parcial e portões constam em `specs/04-open-questions.md`.
 - Ao concluir uma spec, confira os critérios de aceite, testes pertinentes, lint e escopo. Atualize a matriz de rastreabilidade somente para cobertura efetivamente implementada.
-- Estado local M4 e limites de conformidade: `specs/_work/21-m4-completion-audit.md`. Não interpretar scripts ou smoke como aprovação de capacidade/qualidade; o diagnóstico de três pares de vídeo falhou e BE-052 mantém aceites parciais.
+- Estado local M4 e limites de conformidade: `specs/_work/21-m4-completion-audit.md`. Não interpretar scripts ou smoke como aprovação de capacidade/qualidade; a baseline de três pares falhou; após P-102/P-104 foram mantidos 3/3 por 30 s, com qualidade mínima ainda abaixo da meta. BE-051 e BE-052 mantêm aceites de medição parciais.

@@ -1,0 +1,812 @@
+{
+  "format": "vidaplena.video-evidence.v1",
+  "state": "parcial",
+  "referenceConformity": false,
+  "mode": "smoke",
+  "targets": {
+    "perf.video_concurrent_sessions_min": 40,
+    "perf.video_width_min": 1280,
+    "perf.video_height_min": 720,
+    "perf.video_fps_min": 30,
+    "perf.video_bandwidth_mbps": 1.5,
+    "perf.video_e2e_latency_ms_max": 300,
+    "perf.video_sample_interval_ms": 1000,
+    "perf.video_connect_timeout_seconds": 30
+  },
+  "warmupSeconds": 0,
+  "steadySeconds": 30,
+  "browserVersion": "156.0.8078.4",
+  "requestedPairs": 3,
+  "connectedInitially": 3,
+  "failedPairs": 0,
+  "failureRatePercent": 0,
+  "simultaneousPairs": {
+    "min": 3,
+    "max": 3
+  },
+  "observedSteadySamples": 30,
+  "disconnectedPairSamples": 0,
+  "steadyEndedAt": "2026-12-10T11:23:51.860Z",
+  "endpoints": [
+    {
+      "pair": 0,
+      "role": "patient",
+      "pretest": {
+        "pretest": {
+          "uploadMbps": 30.338546112115733,
+          "downloadMbps": 27.44065423616254
+        },
+        "heartbeatSeconds": 10,
+        "reconnectSeconds": 60
+      },
+      "connectedSamples": 30,
+      "totalSamples": 30,
+      "connectionMs": {
+        "count": 30,
+        "p50": 1667.5,
+        "p95": 1667.5,
+        "p99": 1667.5,
+        "min": 1667.5,
+        "max": 1667.5
+      },
+      "iceRttMs": {
+        "count": 30,
+        "p50": 1,
+        "p95": 3,
+        "p99": 3,
+        "min": 1,
+        "max": 3
+      },
+      "videoFps": {
+        "count": 29,
+        "p50": 30,
+        "p95": 30,
+        "p99": 30,
+        "min": 22,
+        "max": 30
+      },
+      "width": {
+        "count": 29,
+        "p50": 960,
+        "p95": 1280,
+        "p99": 1280,
+        "min": 320,
+        "max": 1280
+      },
+      "height": {
+        "count": 29,
+        "p50": 540,
+        "p95": 720,
+        "p99": 720,
+        "min": 180,
+        "max": 720
+      },
+      "videoJitterMs": {
+        "count": 29,
+        "p50": 2,
+        "p95": 19,
+        "p99": 25,
+        "min": 0,
+        "max": 25
+      },
+      "audioJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 5,
+        "p99": 6,
+        "min": 0,
+        "max": 6
+      },
+      "packetsLost": {
+        "count": 29,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "min": 0,
+        "max": 0
+      },
+      "audioReceived": true,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "dtlsStates": [
+        "connected"
+      ],
+      "candidateTypes": [
+        "prflx",
+        "host"
+      ],
+      "audioPrioritySamples": 0
+    },
+    {
+      "pair": 0,
+      "role": "professional",
+      "pretest": {
+        "pretest": {
+          "uploadMbps": 29.433712280701755,
+          "downloadMbps": 25.228896240601504
+        },
+        "heartbeatSeconds": 10,
+        "reconnectSeconds": 60
+      },
+      "connectedSamples": 30,
+      "totalSamples": 30,
+      "connectionMs": {
+        "count": 30,
+        "p50": 1753.5999999996275,
+        "p95": 1753.5999999996275,
+        "p99": 1753.5999999996275,
+        "min": 1753.5999999996275,
+        "max": 1753.5999999996275
+      },
+      "iceRttMs": {
+        "count": 30,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "min": 0,
+        "max": 1
+      },
+      "videoFps": {
+        "count": 30,
+        "p50": 29,
+        "p95": 30,
+        "p99": 31,
+        "min": 25,
+        "max": 31
+      },
+      "width": {
+        "count": 30,
+        "p50": 960,
+        "p95": 1280,
+        "p99": 1280,
+        "min": 640,
+        "max": 1280
+      },
+      "height": {
+        "count": 30,
+        "p50": 540,
+        "p95": 720,
+        "p99": 720,
+        "min": 360,
+        "max": 720
+      },
+      "videoJitterMs": {
+        "count": 30,
+        "p50": 1,
+        "p95": 16,
+        "p99": 17,
+        "min": 0,
+        "max": 17
+      },
+      "audioJitterMs": {
+        "count": 30,
+        "p50": 3,
+        "p95": 5,
+        "p99": 5,
+        "min": 0,
+        "max": 5
+      },
+      "packetsLost": {
+        "count": 30,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "min": 0,
+        "max": 0
+      },
+      "audioReceived": true,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "dtlsStates": [
+        "connected"
+      ],
+      "candidateTypes": [
+        "host",
+        "prflx"
+      ],
+      "audioPrioritySamples": 0
+    },
+    {
+      "pair": 1,
+      "role": "patient",
+      "pretest": {
+        "pretest": {
+          "uploadMbps": 29.579012693973976,
+          "downloadMbps": 25.30500150829563
+        },
+        "heartbeatSeconds": 10,
+        "reconnectSeconds": 60
+      },
+      "connectedSamples": 30,
+      "totalSamples": 30,
+      "connectionMs": {
+        "count": 30,
+        "p50": 1849,
+        "p95": 1849,
+        "p99": 1849,
+        "min": 1849,
+        "max": 1849
+      },
+      "iceRttMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 5,
+        "p99": 5,
+        "min": 2,
+        "max": 5
+      },
+      "videoFps": {
+        "count": 29,
+        "p50": 30,
+        "p95": 30,
+        "p99": 30,
+        "min": 23,
+        "max": 30
+      },
+      "width": {
+        "count": 29,
+        "p50": 640,
+        "p95": 1280,
+        "p99": 1280,
+        "min": 480,
+        "max": 1280
+      },
+      "height": {
+        "count": 29,
+        "p50": 360,
+        "p95": 720,
+        "p99": 720,
+        "min": 270,
+        "max": 720
+      },
+      "videoJitterMs": {
+        "count": 29,
+        "p50": 2,
+        "p95": 22,
+        "p99": 25,
+        "min": 0,
+        "max": 25
+      },
+      "audioJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 5,
+        "p99": 5,
+        "min": 1,
+        "max": 5
+      },
+      "packetsLost": {
+        "count": 29,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "min": 0,
+        "max": 0
+      },
+      "audioReceived": true,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "dtlsStates": [
+        "connected"
+      ],
+      "candidateTypes": [
+        "prflx",
+        "host"
+      ],
+      "audioPrioritySamples": 0
+    },
+    {
+      "pair": 1,
+      "role": "professional",
+      "pretest": {
+        "pretest": {
+          "uploadMbps": 30.099059921041956,
+          "downloadMbps": 26.337858712715857
+        },
+        "heartbeatSeconds": 10,
+        "reconnectSeconds": 60
+      },
+      "connectedSamples": 30,
+      "totalSamples": 30,
+      "connectionMs": {
+        "count": 30,
+        "p50": 1721.5,
+        "p95": 1721.5,
+        "p99": 1721.5,
+        "min": 1721.5,
+        "max": 1721.5
+      },
+      "iceRttMs": {
+        "count": 30,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "min": 1,
+        "max": 1
+      },
+      "videoFps": {
+        "count": 30,
+        "p50": 30,
+        "p95": 31,
+        "p99": 31,
+        "min": 23,
+        "max": 31
+      },
+      "width": {
+        "count": 30,
+        "p50": 960,
+        "p95": 1280,
+        "p99": 1280,
+        "min": 640,
+        "max": 1280
+      },
+      "height": {
+        "count": 30,
+        "p50": 540,
+        "p95": 720,
+        "p99": 720,
+        "min": 360,
+        "max": 720
+      },
+      "videoJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 21,
+        "p99": 22,
+        "min": 0,
+        "max": 22
+      },
+      "audioJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 5,
+        "p99": 6,
+        "min": 0,
+        "max": 6
+      },
+      "packetsLost": {
+        "count": 30,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "min": 0,
+        "max": 0
+      },
+      "audioReceived": true,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "dtlsStates": [
+        "connected"
+      ],
+      "candidateTypes": [
+        "host",
+        "prflx"
+      ],
+      "audioPrioritySamples": 0
+    },
+    {
+      "pair": 2,
+      "role": "patient",
+      "pretest": {
+        "pretest": {
+          "uploadMbps": 29.767948899948703,
+          "downloadMbps": 28.80703296701454
+        },
+        "heartbeatSeconds": 10,
+        "reconnectSeconds": 60
+      },
+      "connectedSamples": 30,
+      "totalSamples": 30,
+      "connectionMs": {
+        "count": 30,
+        "p50": 1624.1000000005588,
+        "p95": 1624.1000000005588,
+        "p99": 1624.1000000005588,
+        "min": 1624.1000000005588,
+        "max": 1624.1000000005588
+      },
+      "iceRttMs": {
+        "count": 30,
+        "p50": 1,
+        "p95": 8,
+        "p99": 8,
+        "min": 0,
+        "max": 8
+      },
+      "videoFps": {
+        "count": 30,
+        "p50": 30,
+        "p95": 31,
+        "p99": 32,
+        "min": 23,
+        "max": 32
+      },
+      "width": {
+        "count": 30,
+        "p50": 960,
+        "p95": 1280,
+        "p99": 1280,
+        "min": 320,
+        "max": 1280
+      },
+      "height": {
+        "count": 30,
+        "p50": 540,
+        "p95": 720,
+        "p99": 720,
+        "min": 180,
+        "max": 720
+      },
+      "videoJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 20,
+        "p99": 22,
+        "min": 0,
+        "max": 22
+      },
+      "audioJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 6,
+        "p99": 6,
+        "min": 1,
+        "max": 6
+      },
+      "packetsLost": {
+        "count": 30,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "min": 0,
+        "max": 0
+      },
+      "audioReceived": true,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "dtlsStates": [
+        "connected"
+      ],
+      "candidateTypes": [
+        "prflx",
+        "host"
+      ],
+      "audioPrioritySamples": 0
+    },
+    {
+      "pair": 2,
+      "role": "professional",
+      "pretest": {
+        "pretest": {
+          "uploadMbps": 29.03637244726973,
+          "downloadMbps": 25.228896240601504
+        },
+        "heartbeatSeconds": 10,
+        "reconnectSeconds": 60
+      },
+      "connectedSamples": 30,
+      "totalSamples": 30,
+      "connectionMs": {
+        "count": 30,
+        "p50": 1789.699999999255,
+        "p95": 1789.699999999255,
+        "p99": 1789.699999999255,
+        "min": 1789.699999999255,
+        "max": 1789.699999999255
+      },
+      "iceRttMs": {
+        "count": 30,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "min": 1,
+        "max": 1
+      },
+      "videoFps": {
+        "count": 30,
+        "p50": 30,
+        "p95": 31,
+        "p99": 38,
+        "min": 20,
+        "max": 38
+      },
+      "width": {
+        "count": 30,
+        "p50": 960,
+        "p95": 1280,
+        "p99": 1280,
+        "min": 640,
+        "max": 1280
+      },
+      "height": {
+        "count": 30,
+        "p50": 540,
+        "p95": 720,
+        "p99": 720,
+        "min": 360,
+        "max": 720
+      },
+      "videoJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 21,
+        "p99": 25,
+        "min": 0,
+        "max": 25
+      },
+      "audioJitterMs": {
+        "count": 30,
+        "p50": 2,
+        "p95": 6,
+        "p99": 6,
+        "min": 0,
+        "max": 6
+      },
+      "packetsLost": {
+        "count": 30,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "min": 0,
+        "max": 0
+      },
+      "audioReceived": true,
+      "phases": [
+        "connected"
+      ],
+      "mediaErrors": [],
+      "httpFailureStatuses": [],
+      "dtlsStates": [
+        "connected"
+      ],
+      "candidateTypes": [
+        "host",
+        "prflx"
+      ],
+      "audioPrioritySamples": 0
+    }
+  ],
+  "adaptation": {
+    "scope": "instrumented_estimate",
+    "state": "verified",
+    "audioPreserved": true,
+    "videoPaused": true
+  },
+  "recovery": {
+    "scope": "browser_offline",
+    "state": "verified",
+    "observedOfflinePhase": "reconnecting",
+    "recoveredMs": 3037,
+    "deadlineSeconds": 60
+  },
+  "steadyFailureRatePercent": 0,
+  "requestedCapacityMaintained": true,
+  "comparisons": [
+    {
+      "pair": 0,
+      "role": "patient",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 320,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 180,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 22,
+        "met": false
+      }
+    },
+    {
+      "pair": 0,
+      "role": "professional",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 640,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 360,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 25,
+        "met": false
+      }
+    },
+    {
+      "pair": 1,
+      "role": "patient",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 480,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 270,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 23,
+        "met": false
+      }
+    },
+    {
+      "pair": 1,
+      "role": "professional",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 640,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 360,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 23,
+        "met": false
+      }
+    },
+    {
+      "pair": 2,
+      "role": "patient",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 320,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 180,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 23,
+        "met": false
+      }
+    },
+    {
+      "pair": 2,
+      "role": "professional",
+      "width": {
+        "targetKey": "perf.video_width_min",
+        "observedMin": 640,
+        "met": false
+      },
+      "height": {
+        "targetKey": "perf.video_height_min",
+        "observedMin": 360,
+        "met": false
+      },
+      "fps": {
+        "targetKey": "perf.video_fps_min",
+        "observedMin": 20,
+        "met": false
+      }
+    }
+  ],
+  "capacity": {
+    "targetKey": "perf.video_concurrent_sessions_min",
+    "observedMin": 3,
+    "localTargetMet": false,
+    "status": "pendente de ambiente"
+  },
+  "mediaNetwork": {
+    "status": "pendente de ambiente",
+    "targetKey": "perf.video_bandwidth_mbps",
+    "applied": false,
+    "reason": "Loopback/flags de mídia sintética não comprovam banda UDP; aplicar rede externa isolada e anexar evidência."
+  },
+  "endToEndLatency": {
+    "status": "pendente de ambiente",
+    "targetKey": "perf.video_e2e_latency_ms_max",
+    "valueMs": null,
+    "reason": "RTT ICE não é latência de captura até apresentação; requer relógios/metodologia óptica documentada."
+  },
+  "security": {
+    "RNF014": "parcial",
+    "transport": "DTLS-SRTP nativo",
+    "fullE2E": false,
+    "gate": "P-04"
+  },
+  "compatibility": [
+    {
+      "browser": "Chrome",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Edge",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Firefox",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    },
+    {
+      "browser": "Safari",
+      "versionsRequired": 2,
+      "status": "pendente de ambiente"
+    }
+  ],
+  "limits": [
+    "Cliente de produto e API reais com contas fictícias; dispositivos sintéticos Chromium não homologam observação clínica.",
+    "Adaptação por estimativa injetada prova somente o ramo de áudio prioritário; não simula rede UDP.",
+    "Pré-teste exige video.min_upload_mbps; RNF-011 usa outro perfil de banda, cujo conflito continua P-95.",
+    "RNF-023 requer produtos e versões instalados; engine de automação não substitui matriz de compatibilidade."
+  ],
+  "serverAuditEvents": [
+    {
+      "action": "video.participant_joined",
+      "reasonCode": null,
+      "count": 6
+    },
+    {
+      "action": "video.session_created",
+      "reasonCode": null,
+      "count": 3
+    },
+    {
+      "action": "video.ticket_issued",
+      "reasonCode": null,
+      "count": 6
+    }
+  ],
+  "measuredAt": "2026-12-10T11:23:17.367Z",
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-44-generic",
+    "arch": "x64",
+    "node": "v22.22.0",
+    "logicalCpus": 16,
+    "cpuModel": "Intel(R) Xeon(R) CPU E5-2667 v4 @ 3.20GHz",
+    "totalMemoryBytes": 16594399232,
+    "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "cliVersion": "0.1.25",
+    "syntheticDevices": true,
+    "syntheticVideoFps": 30,
+    "apiTopology": "mesmo processo do orquestrador, loopback",
+    "sourceHash": "a6b9f30a8cb804f148b300583e1140b34b7e1ec9fd758a70263371d90aa2147e"
+  },
+  "sourceReportSha256": "2aecf9fd395672aaab7b3a1737eb82031e24f0e1cb5c210b205579c317bade57",
+  "sourceRevision": "8d49c7e",
+  "processExitCode": 99,
+  "resources": {
+    "scope": "orquestrador+sinalizador no mesmo processo; exclui processos Chromium/TURN",
+    "turn": {
+      "status": "pendente de ambiente",
+      "cpu": null,
+      "memory": null
+    },
+    "sampleCount": 49
+  }
+}

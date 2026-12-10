@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M4 Gestão
-- **Status:** implementada e verificada localmente; cenários oficiais pendentes de ambiente
+- **Status:** scripts implementados e verificados localmente; aceite de medição oficial parcial P-07
 - **Depende de:** BE-020, BE-032, BE-048, BE-049
 - **Requisitos cobertos:** RNF-009, RNF-010, RF-008
 
@@ -21,7 +21,7 @@ Gerador com semente fixa cria massas exatamente como performance-scenario.md, in
 ## 5. Critérios de aceite
 - [x] Dada semente fixa, quando gerar duas vezes em base limpa, então contagens/IDs determinísticos coincidem.
 - [x] Dadas requisições simultâneas ao mesmo slot, quando executar, então uma confirma e demais conflitam sem sobreposição.
-- [x] Dado cenário base/pico/3x, quando medir, então p50/p95/p99 e meta por chave perf.* constam no relatório.
+- [ ] Dado cenário base/pico/3x, quando medir, então p50/p95/p99 e meta por chave perf.* constam no relatório.
 - [x] Dado ensaio sem infraestrutura equivalente, quando registrar resultado, então estado é pendente de ambiente, não conformidade comprovada.
 
 ## 6. Testes esperados
@@ -34,3 +34,5 @@ Gerador determinístico, consulta de contagens, corrida real no PostgreSQL, scri
 Infraestrutura e metas finais pendem P-07; exceções RNF-009/010 Q-22 documentadas.
 
 Evidências: `../../apps/backend/ops/performance/evidence/README.md`; gerador real2/2, k6 real1/1, corrida PostgreSQL1/1 (três disputas), instrumentação LCP1/1,54/54 Node e lint471. Não foram executadas massas/cargas oficiais nem LCP do produto; esses resultados permanecem null/pendentes P-07, conforme o quarto aceite.
+
+Revisão final10/12/2026: terceiro aceite explicitamente parcial. Smoke/gerador/relatório instrumentado não comprovam execução dos cenários oficiais. O quarto aceite registra corretamente a falta de ambiente, mas não substitui o terceiro. Nenhuma meta ou massa foi reduzida; preflight exige espaço real para anexos e banco.

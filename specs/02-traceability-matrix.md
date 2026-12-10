@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — requisitos → specs
 
-**Atualização:** quatro telas M4 verificadas em10/12/2026; BE-052 ainda parcial. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2/M3/M4 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
+**Atualização:** quatro telas M4 verificadas em10/12/2026; BE-051/BE-052 ainda parciais. **Escopo da matriz:** 32 RF, 25 RNF, 12 RN do DRS e 16 UI extraídos dos documentos de front. A tabela principal mede **documentação de spec**; implementação M0/M1/M2/M3/M4 autorizada posteriormente está registrada separadamente ao fim deste arquivo.
 
 ## Legenda
 
@@ -524,3 +524,7 @@ Registrado antes do código: concorrência entre consultas distintas na sinaliza
 BE-052 P-103: nova comparação antes/depois0/3→3/3 sustentados somente5s após0e20a87; sem limite/autorização afrouxados. Câmera do ensaio passa de padrão20fps para fps explícito por chave, sem alterar stats/alvos. Funcional1/1,56/56 Node,lint486. RNF-010/011 permanecem parciais (40pares/rede/qualidade pendentes), RNF-014 parcial. Artefatos em apps/backend/ops/video/evidence e _work/24-video-measurement-verification.json.
 
 FE-032 P-104 verificado: pausa/retorno com limiares próprios, histerese e tentativa periódica, sem alterar pré-teste/metas.10 Firefox+10 Chromium+10 WebKit em rodadas,24/24 cliente,lint275; histórico de launch falho preservado em _work/25-video-adaptation-verification.json. BE-052 retoma medição; RNF-011 permanece sem comprovação em rede real.
+
+Revisão de aceites M4: nove specs têm código/roteiro, sete fecham todos os aceites locais. BE-051 terceiro aceite está parcial (base/pico/3x não executados); BE-052 conserva três parciais. Registrar ausência de infraestrutura não substitui executar a medição. Correção explícita do fechamento anterior, sem alterar massa/metas.
+
+BE-052 após8d49c7e/P-104:3/3 sustentados30s, zero recusas/pausas na janela, adaptação instrumentada e reconexão3037ms. Amostras até720p, mas mínimos abaixo das metas (exit99); nenhum aceite de referência adicional fechado. Ver _work/26-video-recheck-verification.json.

@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-12-10T11:26:24.600599+00:00",
+  "source_revision": "8d49c7ef0c4dc2f26c3c8a3bbf0650c10199e30f",
+  "source_digest_sha256": "4f0d127c551227269f2782b207051ddb7f13ef557a77a2b0903d69da76435036",
+  "source_count": 736,
+  "source_digest_recipe": "Sorted files under apps/{frontend,backend}/{src,tests}, excluding generated; path UTF-8 + NUL + bytes + NUL, SHA-256.",
+  "check": "three_video_pairs_30_seconds",
+  "exit_code": 99,
+  "result": "connectivity maintained; quality target not maintained for full window",
+  "log_sha256": "114dc68b8d82542b5790baf632d6769f07ac0c5896e5588e46a648f1742883a9",
+  "report": "apps/backend/ops/video/evidence/local-three-pairs-adaptation.json",
+  "report_sha256": "9bc4354444d87dddad5cc4eb9bd284222b5bf243598f8c6dd96ba78ac63b367b",
+  "requested_pairs": 3,
+  "simultaneous_pairs": {
+    "min": 3,
+    "max": 3
+  },
+  "steady_seconds": 30,
+  "adaptation": {
+    "scope": "instrumented_estimate",
+    "state": "verified",
+    "audioPreserved": true,
+    "videoPaused": true
+  },
+  "recovery": {
+    "scope": "browser_offline",
+    "state": "verified",
+    "observedOfflinePhase": "reconnecting",
+    "recoveredMs": 3037,
+    "deadlineSeconds": 60
+  },
+  "limits": [
+    "Smoke30s sem aquecimento, não referência40pares/12min.",
+    "Estimativa injetada/offline do browser não são banda UDP/rede real.",
+    "Todos alcançaram1280×720 em amostras; mínimas da janela inferiores às metas, exit99 mantido.",
+    "Latência captura-exibição, TURN/NAT, produtos/versões e RNF-014 continuam parciais/pendentes."
+  ],
+  "command": "TEST_DATABASE_URL=<isolated-control-_test> PERF_PLAYWRIGHT_CLI=<pinned-cli-0.1.25> PERF_CHROMIUM_EXECUTABLE=<Chromium> PERF_OUTPUT_DIR=<new-private-directory> PERF_VIDEO_PAIRS=3 PERF_SMOKE_SECONDS=30 yarn perf:video",
+  "cwd": "apps/backend"
+}
