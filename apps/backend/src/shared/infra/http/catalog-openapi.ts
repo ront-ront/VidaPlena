@@ -93,6 +93,7 @@ import { managementIndicatorOpenApiPaths } from './management-indicator-openapi'
 import { patientPublicationOpenApiPaths } from './patient-publication-openapi'
 import { recordingConsentOpenApiPaths } from './recording-consent-openapi'
 import { recordingOpenApiPaths } from './recording-openapi'
+import { reportOpenApiPaths } from './report-openapi'
 import { sessionFileOpenApiPaths } from './session-file-openapi'
 import { teleconsultConsentOpenApiPaths } from './teleconsult-consent-openapi'
 import { terminologyOpenApiPaths } from './terminology-openapi'
@@ -132,6 +133,7 @@ const command = (
 })
 export const catalogOpenApiPaths = {
   ...managementIndicatorOpenApiPaths,
+  ...reportOpenApiPaths,
   ...teleconsultConsentOpenApiPaths,
   ...videoSessionOpenApiPaths,
   ...sessionFileOpenApiPaths,

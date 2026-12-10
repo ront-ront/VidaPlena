@@ -206,3 +206,8 @@ PatientPublication referencia patientId, resourceType/resourceId e visibilityKin
 ### Controle efêmero de captura — P-90/FE-034
 
 VideoSession acrescenta `recordingRequestedAt?:Timestamptz` e `recordingCapture?:JSON` com UUIDs captureId/consentEventId/participantId/connectionId e datas startedAt/expiresAt. Adapter valida forma estrita; update usa mesmo lock de consulta/consentimento. Sem mídia/token. Identidade do participante/conexão é interna. Lease só é válido com grant/termo/supressão e conexão atuais; substituir consentimento apaga controle, encerramento invalida e limpa captura. Recording permanece criado apenas depois do upload validado, sem alterar imutabilidade.
+
+
+### ReportJob — BE-049/P-92
+
+ReportJob persistido por requesterId/requestedSessionId, requestKey única/hash, tipo/versão/filtros/ciência, estado queued/running/ready/failed, timestamps, tentativas/nextAttemptAt, leaseUntil/runToken, notificationRequested, fileId único, rowCount, preview cifrada, authorizationStamp e errorCode seguro. Nenhum conteúdo clínico em filtros/job; prévia pessoal somente cifrada. FileObject é attachment/trusted_generated_csv ligado a ReportJob e criado atomicamente com ready/outbox/auditoria; nenhum upload externo pode usar essa categoria de recurso. O runToken corrente é conferido antes de qualquer commit; produtores antigos removem seus objetos cifrados não publicados. Stamp global invalida leitura antiga após mudança de consentimento/termo, conservadoramente. Job e ator têm FKs; expurgo remove bytes/previa e revoga metadado, preservando registro de emissão/auditoria. Retenção clínica não se aplica ao CSV auxiliar.

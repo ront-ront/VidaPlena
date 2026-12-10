@@ -1,4 +1,5 @@
 export const notificationTemplates = [
+  'report.ready',
   'exam.result_received',
   'privacy.emergency_requested',
   'privacy.dpo_missing',
@@ -75,6 +76,8 @@ export function deliveryPolicy(
 
 export function safeNotificationText(template: NotificationTemplate): string {
   const texts: Record<NotificationTemplate, string> = {
+    'report.ready':
+      'Seu relatório está pronto. Abra a área de relatórios para consultar.',
     'exam.result_received':
       'Um resultado de exame foi recebido. Consulte o prontuário pelo sistema.',
     'privacy.emergency_requested':

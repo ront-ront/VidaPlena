@@ -43,6 +43,7 @@ import type { ManagePatientPublications } from '../../application/use-cases/mana
 import type { ManageRecordingConsent } from '../../application/use-cases/manage-recording-consent'
 import type { ManageRecordingDeletion } from '../../application/use-cases/manage-recording-deletion'
 import type { ManageRecordings } from '../../application/use-cases/manage-recordings'
+import type { ManageReports } from '../../application/use-cases/manage-reports'
 import type { ManageRooms } from '../../application/use-cases/manage-rooms'
 import type { ManageSchedule } from '../../application/use-cases/manage-schedule'
 import type { ManageSessionFiles } from '../../application/use-cases/manage-session-files'
@@ -109,6 +110,7 @@ import { createProvisioningRouter } from '../infra/http/provisioning-router'
 import { createRecordingConsentRouter } from '../infra/http/recording-consent-router'
 import { createRecordingRouter } from '../infra/http/recording-router'
 import { createRecoveryRouter } from '../infra/http/recovery-router'
+import { createReportRouter } from '../infra/http/report-router'
 import { createRoomRouter } from '../infra/http/room-router'
 import { createScheduleRouter } from '../infra/http/schedule-router'
 import { createSessionFileRouter } from '../infra/http/session-file-router'
@@ -161,10 +163,11 @@ export function composeApplication(
 
 export async function composeBackendApplication(config: AppConfig) {
   const db = createPrismaClient(config.databaseUrl)
+  let management: ReturnType<typeof registerManagementServices> | undefined
   try {
     await db.$connect()
     const scope = createServiceContainer(config, db)
-    registerManagementServices(scope, config, db)
+    management = registerManagementServices(scope, config, db)
     registerTeleconsultationServices(scope, config, db)
     if (config.video.enabled)
       await scope
@@ -194,6 +197,13 @@ export async function composeBackendApplication(config: AppConfig) {
       throw error
     }
     const routes = Router()
+    routes.use(
+      createReportRouter(
+        tokens,
+        authorize,
+        scope.resolve<ManageReports>(managementServices.reports),
+      ),
+    )
     routes.use(
       createManagementIndicatorRouter(
         tokens,
@@ -590,6 +600,9 @@ export async function composeBackendApplication(config: AppConfig) {
             : undefined,
         )
       : undefined
+    management.start((status, count) =>
+      telemetry.jobResult('report_generation', status, count),
+    )
     const notificationWorker = startNotificationWorker(
       scope.resolve<DispatchNotifications>(services.dispatcher),
       config.notificationPollSeconds,
@@ -611,6 +624,7 @@ export async function composeBackendApplication(config: AppConfig) {
         { close: async () => clearInterval(timer) },
         {
           close: async () => {
+            await management?.close()
             await recordingWorker?.close()
             await reminderWorker.close()
             await waitlistWorker.close()
@@ -640,6 +654,7 @@ export async function composeBackendApplication(config: AppConfig) {
       scope.resolve<WsVideoSessionProvider>(teleconsultationServices.transport),
     )
   } catch (error) {
+    await management?.close()
     await db.$disconnect()
     throw error
   }

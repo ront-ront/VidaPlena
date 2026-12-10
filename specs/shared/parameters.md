@@ -257,3 +257,26 @@ Lease = chave acima × video.heartbeat_seconds, limitado pela expiração da sal
 | `report.aggregation_min_subjects` | 5 | RF-030/RNF-016; usuário aprovou dev/test09/12/2026; clínica/DPO validam definitivo P-14 | REPORT_AGGREGATION_MIN_SUBJECTS, inteiro2–100000 |
 | `report.max_window_days` | 366 | RF-030; equipe técnica, limite técnico provisório; aguardando medição/decisão | REPORT_MAX_WINDOW_DAYS, inteiro1–366 |
 | `management.indicators_enabled` | true em dev/test; false em staging/production | RF-030/RNF-016/P-14; portão produtivo até validação, não é aprovação por variável | MANAGEMENT_INDICATORS_ENABLED; true em ambiente implantado é configuração recusada |
+
+
+## Relatórios BE-049/P-92
+
+Padrões técnicos dev/test provisórios, aguardando decisão final P-14/equipe técnica; manter chaves nas specs/aceites.
+
+| Chave | Default | Origem / decisão | Ambiente |
+| --- | --- | --- | --- |
+| `report.sync_max_rows` | 5000 | RF-031/Q-16 | REPORT_SYNC_MAX_ROWS, inteiro1–100000 |
+| `report.sync_timeout_seconds` | 10 | RF-031/Q-16 | REPORT_SYNC_TIMEOUT_SECONDS, inteiro1–120 |
+| `report.preview_max_rows` | 20 | RF-031/P-92; equipe técnica | REPORT_PREVIEW_MAX_ROWS, inteiro1–100 |
+| `report.file_max_mb` | 50 | RF-031/P-92; equipe técnica | REPORT_FILE_MAX_MB, inteiro1–1024 |
+| `report.file_retention_hours` | 24 | RF-031/P-14; Clínica/DPO validam retenção temporária | REPORT_FILE_RETENTION_HOURS, inteiro1–720 |
+| `report.worker_poll_seconds` | 5 | RF-031/P-92; equipe técnica | REPORT_WORKER_POLL_SECONDS, inteiro1–3600 |
+| `report.worker_lease_seconds` | 180 | RF-031/P-92; equipe técnica | REPORT_WORKER_LEASE_SECONDS, inteiro10–3600 |
+| `report.generation_timeout_seconds` | 120 | RF-031/P-92; equipe técnica | REPORT_GENERATION_TIMEOUT_SECONDS, inteiro1–1800; menor que lease |
+| `report.retry_seconds` | 30 | RF-031/P-92; equipe técnica | REPORT_RETRY_SECONDS, inteiro1–3600 |
+| `report.max_attempts` | 3 | RF-031/P-92; equipe técnica | REPORT_MAX_ATTEMPTS, inteiro1–10 |
+| `report.fetch_batch_rows` | 200 | RF-031/P-92; equipe técnica | REPORT_FETCH_BATCH_ROWS, inteiro1–1000 |
+| `management.reports_enabled` | true dev/test; false staging/production | RF-031/P-14 | MANAGEMENT_REPORTS_ENABLED; habilitação implantada recusada |
+
+| `report.connection_limit` | 2 | RF-031/P-92; limite técnico do pool de cursores | REPORT_CONNECTION_LIMIT, inteiro1–10 |
+| `report.file_storage_path` | `${file.storage_path}.reports` | RF-031/P-92; temporários segregados dos anexos/backup clínico | REPORT_FILE_STORAGE_PATH opcional; diretórios não se sobrepõem |

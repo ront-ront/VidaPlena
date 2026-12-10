@@ -60,3 +60,52 @@ Contagens finais de fontes novas abaixo são obtidas diretamente do disco (sem e
 - `apps/backend/tests/integration/management-indicators.test.ts`: 346 linhas.
 
 - `apps/backend/tests/management-config.test.ts`: 56 linhas.
+
+
+## BE-049 — preparação após commit86145cf
+
+BE-048 concluída antes de iniciar código BE-049. Spec BE-04935 e arquitetura84 lidas integralmente; DRS§3.5.4/Q-16/Q-18/API§M4/parâmetros de relatório/TTL/P-14 relidos. FileStorage/ManageFiles218 (1–200/201–218), ports notifications87 e files completos; storage cifrado131, file-router42, notification rules113, dispatcher136 lidos da primeira à última linha. notification-store660 lido1–200/201–400/401–600/601–660 antes de alterar. container.ts apenas trechos1050–1157 de DI consultados; nenhuma alteração nesse arquivo é necessária. Schema1497 já lido integralmente em BE-048, agora servirá à migration de ReportJob.
+
+P-92/contrato/modelo/parâmetros registrados antes do código: dois tipos operacionais (indicadores e agenda pessoal mínima), ciência/nonce/CSV inerte, stream, job/fencing/timeout, outbox/autor/TTL/expurgo/stamp de consentimento. CSV pessoal não inclui CPF/prontuário/notas; preview cifrada, arquivos FileStorage attachment/trusted_generated_csv com Policy específica. Produção bloqueada P-14. Novas bibliotecas MIT verificadas em npm/documentação oficial: csv-stringify6.9.0,pg-query-stream4.17.1,pg8.23.0 existente e @types/pg8.23.1. Ainda não há implementação BE-049 nem testes novos deste ID; não declarar2/9.
+
+
+Inspeção de durabilidade BE-049: ConsentEvidenceReconciler42 só limpa FileObject sem vínculo; não cobre blob físico ainda não publicado. Evitar varrer anexos clínicos para limpar órfãos do relatório. P-92 revisada antes do código: root de temporários separado, adaptador FileStorage com prefixo report:UUID mantendo categorias originais, chave derivada e expurgo exclusivamente desse root. CSV não vai ao snapshot clínico; ausência/expiração após restore exige nova emissão. Não há promessa de anonimização/restore de dados revogados além da validação atual do banco; portões P-07/P-14 preservados. FileStorage131 e rotas42 íntegros, snapshots apenas localizados por busca (não alterados). Instalações33412/48073 exit0; csv-stringify6.9.0/pg-query-stream4.17.1/pg8.23.0 e @types/pg8.23.1 nos manifests/lock. Nenhum código BE-049 escrito ainda.
+
+
+## Fechamento BE-049 — código e evidências
+
+Migration202612090052 cria ReportJob, constraints, origem imutável, fila/lease/runToken/fencing, hash de nonce/payload, prévia cifrada/filePurgedAt. Modelo, portas/use case, CSV em stream com csv-stringify/pg-query-stream, storage segregado/chave derivada, FilePolicy composta, HTTP/OpenAPI, worker com encerramento/limpeza e report.ready na outbox. Sem alterar container1203 ou armazenamento clínico. Fatoração exata de consentSource BE-048 para helper compartilhado, sem mudar SQL;3 regressões reais aprovadas.
+
+44746 exit0 prisma generate;25598 exit0 prisma validate.4326 exit0 primeiro1/1 HTTP/DB.96907 exit1:5/6 passaram, falha na URL de notificações do teste (/notifications em vez de /me/notifications); corrigido só teste.16281 exit0 rodada final7/7, /tmp/vidaplena-m4-be049-final.log;48/48 Node62628 exit0;3/3 regressões27829 exit0;lint60852 exit0,433 arquivos. Primeiro lint só exigiu formatação do teste; regex de controle tem supressão local justificada para segurança CSV. Nenhum tsc/build. Um primeiro comando Node usou cwd raiz com caminho relativo backend e falhou antes de executar; repetido com cwd backend, sem mutação de banco externo.
+
+Aceites fechados: sync/preview/download real; async por volume e timeout de lock PostgreSQL; ciência409 sem job/arquivo; dono/RBAC/MFA; CSV fórmula; outbox/quantidade/auditoria e rollback atômico; lease antigo não publica; expiração/revogação/novo termo retiram link/preview; expurgo remove bytes/preserva metadados. Testes em bases aleatórias próprias no container M4. ReportFileStorage só varre diretório próprio, nunca anexos clínicos; arquivo ausente após restore falha fechado/reemite. Portões P-14/P-07 preservados.7 testes agrupam múltiplos cenários, não declarar7 specs. M4=2/9, objetivo integral ativo; BE-050 próxima.
+
+Fontes novas lidas da primeira à última após escrita/formatação (arquivos maiores em blocos sequenciais até EOF):
+
+- `apps/backend/prisma/migrations/202612090052_reports/migration.sql`: 34 linhas.
+
+- `apps/backend/src/application/ports/reports.ts`: 83 linhas.
+
+- `apps/backend/src/application/use-cases/manage-reports.ts`: 231 linhas.
+
+- `apps/backend/src/domain/rules/reports.ts`: 42 linhas.
+
+- `apps/backend/src/infrastructure/files/report-file-policy.ts`: 60 linhas.
+
+- `apps/backend/src/infrastructure/files/report-file-storage.ts`: 66 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/management-consent.ts`: 15 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/report-csv-renderer.ts`: 254 linhas.
+
+- `apps/backend/src/infrastructure/persistence/prisma/report-store.ts`: 330 linhas.
+
+- `apps/backend/src/shared/infra/http/contracts/reports.ts`: 65 linhas.
+
+- `apps/backend/src/shared/infra/http/report-openapi.ts`: 64 linhas.
+
+- `apps/backend/src/shared/infra/http/report-router.ts`: 58 linhas.
+
+- `apps/backend/tests/integration/management-reports.test.ts`: 526 linhas.
+
+Testes grandes526 linhas lidos1–200/201–400/401–526; store final após formatação lido com trecho adicional conferido; renderer254 em1–200/201–254 e usecase231 em1–200/201–231. Notificação legada221 linhas lida integralmente, mas não executada por exigir base controle já migrada (a nossa é só controle). Sua política de report.ready foi exercitada pelo teste integrado real do worker; não alegar regressão legada executada.

@@ -438,3 +438,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | BE-048 | RF-030, RNF-016 parciais | Indicadores agregados por período/especialidade/profissional, minutos reservados/grade publicada versionada, denominadores, vazio/sem histórico, supressão de células e complementos antes de filtros; consentimento/perfil atual e auditoria, sem cache/Patient/Evolution/CPF no payload.13/13 integrações +1/1 duração variável,47/47 Node e lint421. | Painel FE-035/exportação BE-049 ainda pendentes. P-91/mínimo5 só dev/test, produção bloqueada P-14; risco residual de inferência temporal/externa continua para DPO. |
 
 1/9 M4 implementada; nenhuma cobertura global de produção presumida. Próxima BE-049. Ledger `_work/20-m4-implementation-progress.md` mantém resultados e leituras completos. Demais oito specs ainda sem implementação.
+
+
+### M4 — BE-049 implementada/verificada localmente09/12/2026
+
+| Spec | Requisitos | Evidência de implementação | Limites |
+| --- | --- | --- | --- |
+| BE-049 | RF-031, RNF-015 parciais | Catálogo/filtros/ciência, CSV com quoting/escape e metadados, prévia cifrada, cursor PostgreSQL, jobs persistidos com nonce/lease/fencing, fallback por linhas/tempo, outbox e aviso único ao solicitante. Arquivos temporários cifrados segregados; links/preview revalidam dono/MFA/perfil/consentimento/TTL, download auditado e expurgo próprio.7/7 integrações,48/48 Node,3/3 regressões BE-048,lint433 e Prisma validate/generate. | Tipos/fórmulas P-14 ainda provisórios; produção bloqueada. FE-036 e exportação de auditoria BE-050 pendentes. CSV temporário ausente após restore requer reemissão; nenhuma promessa de retenção clínica desse arquivo. |
+
+2/9 M4 concluídas localmente. Próxima BE-050; demais7 pendentes. Nenhuma conformidade produtiva/jurídica presumida. Ledger `_work/20-m4-implementation-progress.md`.

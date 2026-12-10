@@ -54,3 +54,53 @@ test('BE-048: P-14 bloqueia indicador em staging/production mesmo com mínimo co
     )
   }
 })
+
+test('BE-049: parâmetros do worker/stream e isolamento do storage são validados por Zod', () => {
+  const config = loadConfig({
+    ...base,
+    FILE_STORAGE_PATH: '/tmp/clinical-files',
+    REPORT_SYNC_MAX_ROWS: '3',
+    REPORT_PREVIEW_MAX_ROWS: '2',
+  })
+  assert.equal(config.reports.syncMaxRows, 3)
+  assert.equal(config.reports.previewMaxRows, 2)
+  assert.equal(config.reports.storagePath, '/tmp/clinical-files.reports')
+  for (const change of [
+    { REPORT_SYNC_MAX_ROWS: '0' },
+    { REPORT_SYNC_TIMEOUT_SECONDS: 'NaN' },
+    { REPORT_FETCH_BATCH_ROWS: '0' },
+    {
+      REPORT_WORKER_LEASE_SECONDS: '120',
+      REPORT_GENERATION_TIMEOUT_SECONDS: '120',
+    },
+    { REPORT_FILE_STORAGE_PATH: '/tmp/clinical-files/exports' },
+    { REPORT_FILE_STORAGE_PATH: '/tmp' },
+    { REPORT_CONNECTION_LIMIT: '11' },
+  ])
+    assert.throws(
+      () =>
+        loadConfig({
+          ...base,
+          FILE_STORAGE_PATH: '/tmp/clinical-files',
+          ...change,
+        }),
+      ConfigurationError,
+    )
+  for (const APP_ENV of ['staging', 'production']) {
+    const deployed = {
+      ...base,
+      APP_ENV,
+      ENVIRONMENT_ID: `${APP_ENV}-test`,
+      DATA_REGION_COUNTRY: 'BR',
+      CORS_ORIGINS: 'https://clinic.example.test',
+      SIGNATURE_PROVIDER: 'disabled',
+      MALWARE_SCANNER: 'disabled',
+      EMAIL_SENDER: 'disabled',
+    }
+    assert.equal(loadConfig(deployed).reports.enabled, false)
+    assert.throws(
+      () => loadConfig({ ...deployed, MANAGEMENT_REPORTS_ENABLED: 'true' }),
+      ConfigurationError,
+    )
+  }
+})

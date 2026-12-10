@@ -10,21 +10,8 @@ import { mayAccess, type Principal } from '../../../domain/rules/access'
 import { Prisma, type PrismaClient } from '../../../generated/prisma/client'
 import { readPrincipal } from './access-store'
 import { PrismaAuditWriter } from './audit-writer'
+import { consentSource } from './management-consent'
 
-function consentSource(now: Date) {
-  return Prisma.sql`WITH current_document AS (
-    SELECT id FROM "ConsentDocumentVersion" WHERE kind = 'data' AND "effectiveAt" <= ${now}
-    ORDER BY "effectiveAt" DESC, "publishedAt" DESC, id DESC LIMIT 1
-  ), current_consent AS (
-    SELECT DISTINCT ON (c."patientId") c."patientId", CASE
-      WHEN c."documentVersionId" = (SELECT id FROM current_document) THEN c.action
-      ELSE 'pending' END AS action
-    FROM "ConsentEvent" c
-    JOIN "ConsentDocumentVersion" d ON d.id = c."documentVersionId"
-    WHERE d.kind = 'data' AND d."effectiveAt" <= ${now}
-    ORDER BY c."patientId", c.sequence DESC
-  )`
-}
 const professionalSelection = (filter: IndicatorFilter) => Prisma.sql`
   (${filter.professionalId ?? null}::uuid IS NULL OR p.id = ${filter.professionalId ?? null}::uuid)
   AND (${filter.specialtyId ?? null}::uuid IS NULL OR EXISTS (

@@ -44,6 +44,7 @@ model User {
   tokens             OneTimeToken[]
   sessions           Session[]
   passwordHistory    PasswordHistory[]
+  reportJobs ReportJob[]
   notifications Notification[]
   notificationPreference NotificationPreference?
   uploadedFiles FileObject[]
@@ -223,6 +224,7 @@ model Session {
   mfaVerifiedAt DateTime? @db.Timestamptz(3)
   videoParticipants VideoParticipant[]
   videoTickets VideoSessionTicket[]
+  reportJobs ReportJob[]
 }
 
 model PasswordHistory {
@@ -336,6 +338,7 @@ model FileObject {
   importedHistory ImportedHistory?
   examResult ExamResult?
   sharedSessionFile SharedSessionFile?
+  reportJob ReportJob?
   recordingDerivative RecordingDerivative?
   recording Recording?
   @@index([ownerPatientId,createdAt])
@@ -1494,4 +1497,39 @@ model RecordingDerivative {
   fileId String @unique @db.Uuid
   recording Recording @relation(fields:[recordingId],references:[id],onDelete:Restrict)
   file FileObject @relation(fields:[fileId],references:[id],onDelete:Restrict)
+}
+
+
+model ReportJob {
+  id String @id @default(uuid()) @db.Uuid
+  requesterId String @db.Uuid
+  requestedSessionId String @db.Uuid
+  requestKey String @unique
+  requestHash String
+  type String
+  catalogVersion String
+  filters Json
+  acknowledgePersonalData Boolean
+  status String @default("queued")
+  requestedAt DateTime @default(now()) @db.Timestamptz(3)
+  finishedAt DateTime? @db.Timestamptz(3)
+  expiresAt DateTime? @db.Timestamptz(3)
+  nextAttemptAt DateTime @default(now()) @db.Timestamptz(3)
+  attempts Int @default(0)
+  leaseUntil DateTime? @db.Timestamptz(3)
+  runToken String? @db.Uuid
+  notificationRequested Boolean @default(false)
+  fileId String? @unique @db.Uuid
+  rowCount Int?
+  previewEncrypted String?
+  filePurgedAt DateTime? @db.Timestamptz(3)
+  authorizationStamp String?
+  errorCode String?
+  requestId String @db.Uuid
+  requester User @relation(fields:[requesterId],references:[id],onDelete:Restrict)
+  requestedSession Session @relation(fields:[requestedSessionId],references:[id],onDelete:Restrict)
+  file FileObject? @relation(fields:[fileId],references:[id],onDelete:Restrict)
+  @@index([requesterId,requestedAt,id])
+  @@index([status,nextAttemptAt,leaseUntil])
+  @@index([expiresAt])
 }

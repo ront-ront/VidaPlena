@@ -242,3 +242,6 @@ Antes de iniciar M3, executar FE-043 (áreas/shell), FE-044 (administração), F
 
 
 **M4/BE-048 verificada localmente —09/12/2026:**1/9 specs. RF-030/RNF-016 cobertos no escopo backend de agregação/supressão/filtros, sem conteúdo clínico ou cache, e fórmula de ocupação por minutos explicitada em P-91.13/13 integrações completas +1/1 adicional de duração,47/47 Node e lint421. Usuário aprovou mínimo5 apenas dev/testes; P-14 continua portão de produção. Próxima BE-049→050→051→052→FE-035→036→037→038, uma por vez; objetivo M4 integral ativo.
+
+
+BE-049 concluída/verificada localmente09/12/2026:7/7 integrações,48/48 Node,3/3 regressões BE-048,lint433; commit por entregável autorizado. M4=2/9. Seguir BE-050 antes de BE-051/052 e FE-035–038, sem antecipar escopo.

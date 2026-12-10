@@ -87,6 +87,20 @@ export const environmentSchema = z
     MANAGEMENT_INDICATORS_ENABLED: z.enum(['true', 'false']).optional(),
     REPORT_AGGREGATION_MIN_SUBJECTS: integer(5, 2, 100000),
     REPORT_MAX_WINDOW_DAYS: integer(366, 1, 366),
+    MANAGEMENT_REPORTS_ENABLED: z.enum(['true', 'false']).optional(),
+    REPORT_SYNC_MAX_ROWS: integer(5000, 1, 100000),
+    REPORT_SYNC_TIMEOUT_SECONDS: integer(10, 1, 120),
+    REPORT_PREVIEW_MAX_ROWS: integer(20, 1, 100),
+    REPORT_FILE_MAX_MB: integer(50, 1, 1024),
+    REPORT_FILE_RETENTION_HOURS: integer(24, 1, 720),
+    REPORT_WORKER_POLL_SECONDS: integer(5, 1, 3600),
+    REPORT_WORKER_LEASE_SECONDS: integer(180, 10, 3600),
+    REPORT_GENERATION_TIMEOUT_SECONDS: integer(120, 1, 1800),
+    REPORT_RETRY_SECONDS: integer(30, 1, 3600),
+    REPORT_MAX_ATTEMPTS: integer(3, 1, 10),
+    REPORT_FETCH_BATCH_ROWS: integer(200, 1, 1000),
+    REPORT_CONNECTION_LIMIT: integer(2, 1, 10),
+    REPORT_FILE_STORAGE_PATH: requiredText.optional(),
     AVAILABILITY_MAX_WINDOW_DAYS: integer(31, 1, 93),
     AVAILABILITY_LOOKAHEAD_DAYS: integer(30, 0, 93),
     RESERVATION_TX_TIMEOUT_MS: integer(10000, 1000, 60000),
@@ -259,6 +273,19 @@ export const environmentSchema = z
         message: 'Configuração incompatível com o ambiente.',
       })
     const deployed = env.APP_ENV === 'staging' || env.APP_ENV === 'production'
+    if (deployed && env.MANAGEMENT_REPORTS_ENABLED === 'true')
+      reject('MANAGEMENT_REPORTS_ENABLED')
+    if (
+      env.REPORT_GENERATION_TIMEOUT_SECONDS >= env.REPORT_WORKER_LEASE_SECONDS
+    )
+      reject('REPORT_WORKER_LEASE_SECONDS')
+    if (env.REPORT_SYNC_TIMEOUT_SECONDS >= env.REPORT_WORKER_LEASE_SECONDS)
+      reject('REPORT_SYNC_TIMEOUT_SECONDS')
+    if (
+      env.FILE_ORPHAN_RECONCILE_MINUTES * 60 <=
+      env.REPORT_GENERATION_TIMEOUT_SECONDS
+    )
+      reject('FILE_ORPHAN_RECONCILE_MINUTES')
     if (deployed && env.MANAGEMENT_INDICATORS_ENABLED === 'true')
       reject('MANAGEMENT_INDICATORS_ENABLED')
     const videoEnabled = env.VIDEO_ENABLED
@@ -282,6 +309,7 @@ export const environmentSchema = z
       reject('BACKUP_FILE_KEY')
     const directories = [
       env.FILE_STORAGE_PATH,
+      env.REPORT_FILE_STORAGE_PATH ?? `${env.FILE_STORAGE_PATH}.reports`,
       env.RECORDING_SUPPRESSION_PATH ?? `${env.FILE_STORAGE_PATH}.suppression`,
       env.BACKUP_FILE_REPO_PATH ?? `${env.FILE_STORAGE_PATH}.recording-backups`,
     ].map((p) => resolve(p))
@@ -354,6 +382,23 @@ export const environmentSchema = z
         enabled: !deployed && env.MANAGEMENT_INDICATORS_ENABLED !== 'false',
         minimum: env.REPORT_AGGREGATION_MIN_SUBJECTS,
         maxWindowDays: env.REPORT_MAX_WINDOW_DAYS,
+      },
+      reports: {
+        enabled: !deployed && env.MANAGEMENT_REPORTS_ENABLED !== 'false',
+        syncMaxRows: env.REPORT_SYNC_MAX_ROWS,
+        syncTimeoutSeconds: env.REPORT_SYNC_TIMEOUT_SECONDS,
+        previewMaxRows: env.REPORT_PREVIEW_MAX_ROWS,
+        maxBytes: env.REPORT_FILE_MAX_MB * 1024 * 1024,
+        retentionHours: env.REPORT_FILE_RETENTION_HOURS,
+        pollSeconds: env.REPORT_WORKER_POLL_SECONDS,
+        leaseSeconds: env.REPORT_WORKER_LEASE_SECONDS,
+        generationTimeoutSeconds: env.REPORT_GENERATION_TIMEOUT_SECONDS,
+        retrySeconds: env.REPORT_RETRY_SECONDS,
+        maxAttempts: env.REPORT_MAX_ATTEMPTS,
+        fetchBatchRows: env.REPORT_FETCH_BATCH_ROWS,
+        connectionLimit: env.REPORT_CONNECTION_LIMIT,
+        storagePath:
+          env.REPORT_FILE_STORAGE_PATH ?? `${env.FILE_STORAGE_PATH}.reports`,
       },
       availabilityMaxWindowDays: env.AVAILABILITY_MAX_WINDOW_DAYS,
       availabilityLookaheadDays: env.AVAILABILITY_LOOKAHEAD_DAYS,

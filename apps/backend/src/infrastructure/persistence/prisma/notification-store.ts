@@ -56,6 +56,36 @@ export const consentAwareNotificationCheck: NotificationConsentCheck = async (
   message,
   now = new Date(),
 ) => {
+  if (message.templateKey === 'report.ready') {
+    if (
+      message.patientId ||
+      message.aggregateVersion !== 1 ||
+      !message.aggregateId ||
+      !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(
+        message.aggregateId,
+      )
+    )
+      return false
+    const job = await tx.reportJob.findFirst({
+      where: {
+        id: message.aggregateId,
+        requesterId: message.userId,
+        status: 'ready',
+        expiresAt: { gt: now },
+        requester: {
+          status: 'active',
+          roles: {
+            some: {
+              roleCode: { in: ['admin', 'manager'] },
+              revokedAt: null,
+            },
+          },
+        },
+      },
+      select: { id: true },
+    })
+    return !!job
+  }
   if (message.templateKey === 'exam.result_received') {
     if (
       !message.patientId ||
