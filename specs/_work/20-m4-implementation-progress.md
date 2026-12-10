@@ -396,3 +396,19 @@ Fontes finais lidas integralmente da primeira à última, blocos sequenciais de 
 10311 exit99 (qualidade abaixo da meta), três pares conectados/sustentados3/3, áudio/DTLS nos seis participantes e zero recusas durantecinco segundos. Mesmo perfil smoke da baseline87866 (3pares/5s/sem intervenção); não é referência40pares. Fonte cliente inalterada; revisão backend0e20a87 registrada na projeção. P-103 registra limite artificial da câmera20fps e achado de adaptação precoce do cliente. Ajustar apenas configuração de mídia sintética do harness nesta spec, preservando métricas/metas e as evidências negativas.
 
 Fechamento P-103:63719 exit0,1/1 funcional real com recuperação/estimativa instrumentada;41141 exit0,56/56 Node;lint486 exit0. Três projeções sanitizadas preservam baseline, comparação apósP102 e câmera fps explícito; hashes em24-video-measurement-verification.json. Leituras integrais confirmadas: performance.ts223 (1–200/201–223, fonte222 antes do patch), performance-policy70, video-performance.test.ts115 (fonte107 antes do patch), tests/integration/video-performance.test.ts61, PERFORMANCE.md44 e evidence/README.md22, incluindo patches finais. Sem tsc/build; aguardar complemento FE-032 para tratar adaptação, nenhuma meta declarada atendida.
+
+## Complemento FE-032 P-104 — preparação
+
+Após commitc6a78fa, somente FE-032 nesta etapa; BE-052 suspensa. P-104/parameters/matriz registrados antes do código. Provider832 integral lido em blocos até EOF no ciclo anterior e trechos de qualidade/cleanup conferidos; teste339 lido1–200/201–339. Env61/example9/FE-03239/AGENTS76/DS83 lidos completos; mapa já integral. Guia Next16.3.6 environment-variables289 lido1–200/201–289, além dos guias cliente/servidor já completos. Sem alteração de layout/rotas/editor, somente adaptação do transporte e configuração pública. Sem build/tsc.
+
+## Fechamento FE-032 P-104
+
+Firefox10/10 (68953 exit0), Chromium10/10 na rodada6879 exit1 que teve10 WebKit sem iniciar por dependências; primeira tentativa WebKit73041 exit1 ainda libyuv ausente. Restauradas quatro bibliotecas oficiais Ubuntu somente em /tmp, sem instalação de sistema/cache alterado;15261 exit0,WebKit10/10 final. São30 casos distintos aprovados em rodadas, incluindo novo cenário nas três engines;24/24 cliente e lint275 exit0. Nenhuma mudança funcional após os testes. Evidência25-video-adaptation-verification.json preserva falhas de ambiente. Histerese/retorno/tentativa e câmera manual comprovados; estimativa1,5Mbps mantém vídeo, NaN não inventa banda e mic permanece ativo. Sem tsc/build; sem afirmar qualidade em rede real.
+
+Fontes finais lidas integralmente da primeira à última, grandes em blocos sequenciais até EOF e patches finais conferidos; contagens diretas:
+- `apps/frontend/.env.example`: 13 linhas; leitura integral confirmada.
+- `apps/frontend/package.json`: 49 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/env.ts`: 95 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/env.test.ts`: 34 linhas; leitura integral confirmada.
+- `apps/frontend/src/lib/video/session-provider.ts`: 844 linhas; leitura integral confirmada.
+- `apps/frontend/tests/e2e/video-professional.spec.ts`: 438 linhas; leitura integral confirmada.

@@ -1,4 +1,5 @@
 import { ApiError } from '@/services/api-client'
+import { publicEnv } from '@/services/env'
 import {
   currentDeviceCheck,
   type DeviceCheckResult,
@@ -109,6 +110,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
   private outboundTimer: ReturnType<typeof setTimeout> | undefined
   private outbound: string[] = []
   private queuedBytes = 0
+  private audioPrioritySince = 0
   private lastSent = 0
   private check: DeviceCheckResult | null = null
   private termVersion = ''
@@ -129,6 +131,7 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
     return !this.closed && epoch === this.epoch
   }
   private clearTransport(reason = 'transport_lost') {
+    this.audioPrioritySince = 0
     this.emit({ type: 'transport-stopping', payload: { reason } })
     this.epoch++
     this.controller?.abort()
@@ -671,8 +674,17 @@ export class BrowserVideoSessionProvider implements VideoSessionProvider {
           rates.push(item.availableOutgoingBitrate)
       })
       if (!rates.length) return
-      const audioPriority =
-        Math.min(...rates) < grant.policy.minUploadMbps * 1000000
+      // Congestion estimates are distinct from the preflight bandwidth minimum.
+      // Probe periodically: pausing video can itself keep its estimate low.
+      const rate = Math.min(...rates),
+        at = performance.now(),
+        audioPriority = this.state.audioPriority
+          ? rate < publicEnv.NEXT_PUBLIC_VIDEO_AUDIO_RESUME_KBPS * 1000 &&
+            at - this.audioPrioritySince <
+              publicEnv.NEXT_PUBLIC_VIDEO_AUDIO_RETRY_SECONDS * 1000
+          : rate < publicEnv.NEXT_PUBLIC_VIDEO_AUDIO_PAUSE_KBPS * 1000
+      if (audioPriority && !this.state.audioPriority)
+        this.audioPrioritySince = at
       for (const track of this.local?.getVideoTracks() ?? [])
         track.enabled = this.state.camera && !audioPriority
       this.update({ audioPriority })

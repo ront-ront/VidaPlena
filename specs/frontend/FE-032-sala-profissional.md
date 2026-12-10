@@ -25,6 +25,8 @@ Layout proposto Q-14: vídeo com self-view/controle lateral e painel FE-021 com 
 - [x] Dada perda de banda, quando adaptar, então áudio é priorizado e estado aparece.
 - [x] Dado dispositivo móvel/tablet, quando alternar painéis, então chamada permanece.
 
+Complemento P-104: pré-teste RNF-025 não determina adaptação durante a chamada. Usar video.audio_pause_kbps/video.audio_resume_kbps com histerese e video.audio_retry_seconds para tentar recuperar vídeo, respeitando câmera manual e preservando microfone. Sem estatística válida, manter estado. Configuração Zod e cenários de estimativa RNF-011, queda/retorno/tentativa e câmera manual; qualidade real permanece BE-052.
+
 ## 6. Testes esperados
 Isolamento de sessão/vínculo, estados, adaptação, responsividade e navegadores RNF-023; lint.
 
@@ -37,3 +39,5 @@ Campos entre especialidades P-06; conectividade P-10.
 Verificação local em06/12/2026:8/8 Firefox iniciais, depois regressão M3 com97/99 casos (33 por engine), seguida por9/9 entradas/aceite com rotas preparadas,9/9 repetições de cleanup com tracks nativas e3/3 negativas clínicas durante RTC conectado. Os dois casos da rodada global foram exercitados novamente; não alegar rodada única99/99. Inclui papel por consulta em conta multiperfil, negação antes da mídia, painel removido em404, editor FE-022/rascunho preservado ao alternar820px e áudio mantido sob baixa banda sem religar câmera manual.14/14 probes/WS backend com contexto autorizado,13/13 HTTP/probe e lint235 frontend/408 fontes backend aprovados. Screenshot820px inspecionado.
 
 API/sinalização UI são simuladas; peer RTC e tracks são nativos/sintéticos. Auditoria/vínculo/terceiros são exercitados separadamente na API real isolada e dependências M2. RNF-011 ainda exige medição BE-052; RNF-023 exige produtos/versões reais. A estimativa getStats é opcional, sem afirmar SLA/compatibilidade de produção. P-88 e ledger registram decisão e limites.
+
+**P-104 verificado10/12/2026:** limiares distintos do pré-teste, histerese e tentativa periódica; câmera manual/mic preservados.10 Firefox+10 Chromium+10 WebKit aprovados em rodadas,24/24 cliente e lint275. Falhas iniciais de launch WebKit e restauração de dependências temporárias constam em _work/25-video-adaptation-verification.json. Estimativa instrumentada não comprova banda física; BE-052 retomará medição do cliente corrigido.

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { publicEnvironment } from '../../src/services/env'
 import { id } from '../support/agenda-data'
 import {
   mockDevices,
@@ -10,6 +11,7 @@ import { connectNativePeer, setupVideoWire } from '../support/video-wire'
 import { setupEvolutionApi } from '../support/workspace-evolution-api'
 
 const base = `/teleconsultas/${videoId(8)}`
+const adaptation = publicEnvironment.parse({})
 async function setup(page: Page) {
   const clinical = await setupEvolutionApi(page)
   clinical.scope = 'post'
@@ -239,6 +241,103 @@ test('FE-032: oferta profissional conecta peer nativo e baixa banda prioriza áu
     page.getByText(/vídeo pausado para priorizar áudio/),
   ).toHaveCount(0)
   expect(await tracks()).toEqual({ audio: true, video: false })
+  await page
+    .getByRole('button', { name: 'Encerrar chamada', exact: true })
+    .click()
+  await page.evaluate(() =>
+    (window as typeof window & { __vpStopPeer: () => void }).__vpStopPeer(),
+  )
+})
+test('FE-032 P-104: estimativa RNF-011 mantém vídeo; histerese e tentativa preservam áudio/câmera manual', async ({
+  page,
+}) => {
+  await page.clock.install()
+  const { api, wire } = await setup(page)
+  await page.addInitScript(() => {
+    const exposed = window as typeof window & { __vpBandwidth: number }
+    exposed.__vpBandwidth = 1_500_000 // Perfil RNF-011, distinto do pré-teste RNF-025.
+    RTCPeerConnection.prototype.getStats = async () =>
+      new Map([
+        [
+          'pair',
+          {
+            type: 'candidate-pair',
+            state: 'succeeded',
+            nominated: true,
+            availableOutgoingBitrate: exposed.__vpBandwidth,
+          },
+        ],
+      ]) as RTCStatsReport
+  })
+  const tracks = () =>
+    page
+      .getByLabel('Prévia da sua câmera', { exact: true })
+      .evaluate((video) => {
+        const stream = (video as HTMLVideoElement).srcObject as MediaStream
+        return {
+          audio: stream.getAudioTracks()[0].enabled,
+          video: stream.getVideoTracks()[0].enabled,
+        }
+      })
+  const estimate = (rate: number) =>
+    page.evaluate((value) => {
+      ;(window as typeof window & { __vpBandwidth: number }).__vpBandwidth =
+        value
+    }, rate)
+  const tick = () => page.clock.fastForward(videoPolicy.heartbeatSeconds * 1000)
+  await enter(page)
+  api.videoStatus = 'active'
+  await connectNativePeer(page, wire)
+  await expect(page.getByText('Conectada', { exact: true })).toBeVisible({
+    timeout: 15000,
+  })
+  await expect.poll(tracks).toEqual({ audio: true, video: true })
+  await expect(
+    page.getByText(/vídeo pausado para priorizar áudio/),
+  ).toHaveCount(0)
+
+  await estimate(0)
+  await tick()
+  await expect.poll(tracks).toEqual({ audio: true, video: false })
+  await expect(
+    page.getByText(/vídeo pausado para priorizar áudio/),
+  ).toBeVisible()
+  // Entre video.audio_pause_kbps e video.audio_resume_kbps, antes do retry.
+  await estimate(
+    (adaptation.NEXT_PUBLIC_VIDEO_AUDIO_PAUSE_KBPS +
+      adaptation.NEXT_PUBLIC_VIDEO_AUDIO_RESUME_KBPS) *
+      500,
+  )
+  await tick()
+  await expect.poll(tracks).toEqual({ audio: true, video: false })
+  await page.clock.fastForward(
+    adaptation.NEXT_PUBLIC_VIDEO_AUDIO_RETRY_SECONDS * 1000,
+  )
+  await expect.poll(tracks).toEqual({ audio: true, video: true })
+
+  await estimate(0)
+  await tick()
+  await expect.poll(tracks).toEqual({ audio: true, video: false })
+  await estimate(adaptation.NEXT_PUBLIC_VIDEO_AUDIO_RESUME_KBPS * 1000)
+  await tick()
+  await expect.poll(tracks).toEqual({ audio: true, video: true })
+  await estimate(Number.NaN)
+  await tick()
+  await expect.poll(tracks).toEqual({ audio: true, video: true })
+
+  await page
+    .getByRole('button', { name: 'Desativar câmera', exact: true })
+    .click()
+  await estimate(0)
+  await tick()
+  await expect.poll(tracks).toEqual({ audio: true, video: false })
+  await page.clock.fastForward(
+    adaptation.NEXT_PUBLIC_VIDEO_AUDIO_RETRY_SECONDS * 1000,
+  )
+  await expect(
+    page.getByText(/vídeo pausado para priorizar áudio/),
+  ).toHaveCount(0)
+  await expect.poll(tracks).toEqual({ audio: true, video: false })
   await page
     .getByRole('button', { name: 'Encerrar chamada', exact: true })
     .click()

@@ -1,0 +1,87 @@
+{
+  "recorded_at": "2026-12-10T11:22:50.922041+00:00",
+  "spec": "FE-032 P-104",
+  "base_revision": "c6a78fa7837b5e1b73d674d0644ef6582a5fb606",
+  "checks": [
+    {
+      "check": "firefox",
+      "count": 10,
+      "exit_code": 0,
+      "result": "passed",
+      "log_sha256": "867a02678c1470a3ca207502f298a08eff6427be3867b8b94dcdbd23b98b3eab"
+    },
+    {
+      "check": "chromium_and_webkit_initial",
+      "count": 10,
+      "exit_code": 1,
+      "result": "10 Chromium passed;10 WebKit launch failures, libraries missing",
+      "log_sha256": "331d66047104e5b5f2a4ec715082c7b6ce411f62a45e8f43ee3e5963ea509c22"
+    },
+    {
+      "check": "webkit_intermediate",
+      "count": 0,
+      "exit_code": 1,
+      "result": "10 launch failures, remaining libyuv missing",
+      "log_sha256": "81364e1ff8c88e9570fd7318c71e26460d6492c4aeb6322eabfe3192fd457d67"
+    },
+    {
+      "check": "webkit_final",
+      "count": 10,
+      "exit_code": 0,
+      "result": "passed",
+      "log_sha256": "a97646e18e400706614896df0759cc1169c706928352b429f63f5e430dfa42c9"
+    },
+    {
+      "check": "frontend_client",
+      "count": 24,
+      "exit_code": 0,
+      "result": "passed",
+      "log_sha256": "0f9fd12915c057e1ed317534e819845a7008adfb9c8ef212b33f89ca6e3d310c"
+    },
+    {
+      "check": "lint",
+      "count": 275,
+      "exit_code": 0,
+      "result": "passed",
+      "log_sha256": "6ee6d5138b3c61da88915c33d4292122e9f74f5ca9459d44383a4fb18c2e00ba"
+    }
+  ],
+  "files": [
+    {
+      "path": "apps/frontend/.env.example",
+      "lines": 13,
+      "sha256": "db2edbe374a225176b31a0531874c5fe6568a1b7a1f3cb7adc0759398211b5d8"
+    },
+    {
+      "path": "apps/frontend/package.json",
+      "lines": 49,
+      "sha256": "8bc3287fd5779ec836247ed84e5f194c08e2aab717da90317d3c1196e44c757e"
+    },
+    {
+      "path": "apps/frontend/src/services/env.ts",
+      "lines": 95,
+      "sha256": "58551d6bb41da504891d82ad5934cb69cbeb0807a6e7d961689e999370b8fa6c"
+    },
+    {
+      "path": "apps/frontend/src/services/env.test.ts",
+      "lines": 34,
+      "sha256": "12690ce7ce8d8e5d874ebd3e924ed3538c447862e0d19a4d442c98542d64d936"
+    },
+    {
+      "path": "apps/frontend/src/lib/video/session-provider.ts",
+      "lines": 844,
+      "sha256": "a6b9f30a8cb804f148b300583e1140b34b7e1ec9fd758a70263371d90aa2147e"
+    },
+    {
+      "path": "apps/frontend/tests/e2e/video-professional.spec.ts",
+      "lines": 438,
+      "sha256": "46788a24e60f427eed4e25ce9ddf083a5de893c30b009ee660ede67d5310a8f9"
+    }
+  ],
+  "limits": [
+    "Trinta casos de engine distintos aprovados em três rodadas; não alegar rodada conjunta30/30 sem falhas históricas.",
+    "Não homologa Safari/Edge/Chrome/Firefox em duas versões nem banda real.",
+    "Bibliotecas oficiais Ubuntu restauradas apenas em /tmp/vidaplena-m3-webkit-deps, symlinks de ensaios anteriores preservados; sistema não modificado.",
+    "Novos parâmetros são técnicos/provisórios e aguardam medição/validação. Metas RNF-011 e pré-teste RNF-025 inalterados."
+  ]
+}

@@ -335,3 +335,15 @@ Capacidade usa perf.video_concurrent_sessions_min, aquecimento perf.warmup_secon
 | report.preview_page_rows | 10 | RF-031/FE-036, equipe técnica; aguardando decisão | NEXT_PUBLIC_REPORT_PREVIEW_PAGE_ROWS inteiro1–100 |
 
 Paginação local da prévia não aumenta report.preview_max_rows do servidor. Polling é sequencial e para em estado terminal, negação/desmontagem; não decide sync/async nem renova sessão automaticamente fora do cliente HTTP existente.
+
+## Adaptação de vídeo — FE-032/P-104
+
+Defaults técnicos de desenvolvimento/testes, aguardando decisão após ensaio de rede real. Nenhum altera o mínimo da sonda RNF-025 nem as metas RNF-011. Estimativa de congestionamento não equivale à capacidade física. Configuração pública do frontend validada com Zod; NEXT_PUBLIC_ é incorporada ao bundle e exige nova compilação/distribuição para mudar em ambiente implantado.
+
+| Chave | Default provisório | Ambiente | Origem | Quem decide | Status |
+| --- | --- | --- | --- | --- | --- |
+| `video.audio_pause_kbps` | 256 kbps (decimal) | NEXT_PUBLIC_VIDEO_AUDIO_PAUSE_KBPS | RNF-011/P-104 | Equipe técnica/clínica | aguardando decisão |
+| `video.audio_resume_kbps` | 512 kbps (decimal), maior que pause | NEXT_PUBLIC_VIDEO_AUDIO_RESUME_KBPS | RNF-011/P-104 | Equipe técnica/clínica | aguardando decisão |
+| `video.audio_retry_seconds` | 15 s; verificado no heartbeat seguinte | NEXT_PUBLIC_VIDEO_AUDIO_RETRY_SECONDS | RNF-011/P-104 | Equipe técnica/clínica | aguardando decisão |
+
+Entrar em áudio abaixo de pause; enquanto em áudio, retomar ao alcançar resume ou tentar vídeo após retry, sem religar câmera desligada manualmente. A tentativa não promete qualidade/restauração: nova estimativa baixa volta a priorizar áudio. Sem getStats válido, preservar estado/áudio; não fabricar métrica. Testes/aceites referenciam estas chaves.
