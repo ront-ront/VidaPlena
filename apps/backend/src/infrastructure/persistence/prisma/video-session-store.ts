@@ -68,14 +68,35 @@ export class PrismaVideoSessionStore implements VideoSessionStore {
     return this.withTransaction(selector, proof, (scope) => run(scope))
   }
 
+  signalTransaction<T>(
+    selector: VideoSelector,
+    proof: VideoProof,
+    run: (tx: VideoTransaction) => Promise<T>,
+  ): Promise<T> {
+    return this.runTransaction(selector, proof, (scope) => run(scope), true)
+  }
+
   /** Infrastructure adapters may add ports to this same locked transaction. */
   withTransaction<T>(
     selector: VideoSelector,
     proof: VideoProof | null,
     run: (scope: VideoTransaction, tx: Prisma.TransactionClient) => Promise<T>,
   ): Promise<T> {
+    return this.runTransaction(selector, proof, run, false)
+  }
+
+  private runTransaction<T>(
+    selector: VideoSelector,
+    proof: VideoProof | null,
+    run: (scope: VideoTransaction, tx: Prisma.TransactionClient) => Promise<T>,
+    signaling: boolean,
+  ): Promise<T> {
     return this.db.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(775001)`
+      // Non-terminal signals share the consent barrier, but retain the appointment
+      // row lock below. Revocations and every other video adapter remain exclusive.
+      if (signaling)
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock_shared(775001)`
+      else await tx.$executeRaw`SELECT pg_advisory_xact_lock(775001)`
       const ticket =
         'ticketHash' in selector
           ? await tx.videoSessionTicket.findUnique({

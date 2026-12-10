@@ -128,6 +128,14 @@ export interface VideoTransaction {
   audit: AuditWriter
 }
 export interface VideoSessionStore {
+  /** Non-terminal signaling; independent appointments may progress concurrently.
+   * Still excludes authorization changes and serializes the same appointment.
+   */
+  signalTransaction<T>(
+    selector: VideoSelector,
+    proof: VideoProof,
+    run: (tx: VideoTransaction) => Promise<T>,
+  ): Promise<T>
   transaction<T>(
     selector: VideoSelector,
     proof: VideoProof | null,

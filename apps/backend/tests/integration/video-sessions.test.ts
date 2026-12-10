@@ -9,6 +9,7 @@ import {
   videoSessionCreatedResponse,
   videoSessionResponse,
 } from '../../src/shared/infra/http/contracts/video-sessions'
+import { databaseJson } from '../support/database-json'
 import { createBookingFixture } from '../support/m1-bookings'
 
 let f: Awaited<ReturnType<typeof createBookingFixture>>,
@@ -19,15 +20,21 @@ let offset = 0,
 const sockets = new Set<WebSocket>()
 before(async () => {
   f = await createBookingFixture()
-  server = await startServer({ ...f.config, port: 0 }, f.runtime)
+  server = await startServer(
+    { ...f.config, port: 0 },
+    { ...f.runtime, close: async () => {} },
+  )
   url = `ws://127.0.0.1:${(server.server.address() as AddressInfo).port}/v1/teleconsultations/signal`
   await publish(termVersion)
   await csrf(f.professionalAccounts[0])
 })
 after(async () => {
   for (const ws of sockets) ws.terminate()
-  if (server) await server.close()
-  if (f) await f.close()
+  try {
+    if (server) await server.close()
+  } finally {
+    if (f) await f.close()
+  }
 })
 async function publish(version: string) {
   await request(f.app)
@@ -323,7 +330,7 @@ test('BE-045: sinalização isola salas; reconexão mantém sessão e não persi
   assert.ok(
     audit.some((row) => row.action === 'video.participant_disconnected'),
   )
-  assert.ok(!JSON.stringify(audit).includes('do-not-persist'))
+  assert.ok(!databaseJson(audit).includes('do-not-persist'))
   await request(f.app)
     .post(`${a.base}/sessions/${ga.sessionId}/end`)
     .set('Authorization', f.professionalAccounts[0].token)

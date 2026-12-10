@@ -12,7 +12,10 @@ export async function createVideoFixture(
     sockets = new Set<WebSocket>()
   let server: Awaited<ReturnType<typeof startServer>> | undefined
   try {
-    server = await startServer({ ...f.config, port: 0 }, f.runtime)
+    server = await startServer(
+      { ...f.config, port: 0 },
+      { ...f.runtime, close: async () => {} },
+    )
     const wsUrl = `ws://127.0.0.1:${(server.server.address() as AddressInfo).port}/v1/teleconsultations/signal`,
       remoteVersion = 'm3-remote-test'
     await request(f.app)
@@ -143,14 +146,23 @@ export async function createVideoFixture(
       open,
       clear,
       close: async () => {
-        await clear()
-        await server?.close()
-        await f.close()
+        try {
+          await clear()
+        } finally {
+          try {
+            await server?.close()
+          } finally {
+            await f.close()
+          }
+        }
       },
     }
   } catch (error) {
-    await server?.close()
-    await f.close()
+    try {
+      await server?.close()
+    } finally {
+      await f.close()
+    }
     throw error
   }
 }

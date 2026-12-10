@@ -10,6 +10,7 @@ import {
   recordingListResponse,
   recordingReceipt,
 } from '../../src/shared/infra/http/contracts/recordings'
+import { databaseJson } from '../support/database-json'
 import { createVideoFixture } from '../support/m3-video'
 
 let f: Awaited<ReturnType<typeof createVideoFixture>>, webm: Buffer
@@ -151,7 +152,7 @@ test('BE-053: WebM válido é cifrado, retido pelo parâmetro e acessado/auditad
         event.authorizationBasis.startsWith('care_link:'),
     ),
   )
-  assert.ok(!JSON.stringify(events).includes(webm.toString('base64')))
+  assert.ok(!databaseJson(events).includes(webm.toString('base64')))
   assert.equal(await f.db.clinicalEvolution.count(), evolutionBefore)
   await assert.rejects(
     f.db.recording.update({ where: { id: row.id }, data: { durationMs: 5 } }),

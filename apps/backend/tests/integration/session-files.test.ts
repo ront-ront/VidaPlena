@@ -16,6 +16,7 @@ import {
   sessionFileListResponse,
   sessionFileReceipt,
 } from '../../src/shared/infra/http/contracts/session-files'
+import { databaseJson } from '../support/database-json'
 import { createClinicalFixture } from '../support/m2-clinical'
 
 let f: Awaited<ReturnType<typeof createClinicalFixture>>,
@@ -26,7 +27,10 @@ const sockets = new Set<WebSocket>(),
 const termVersion = 'session-files-test'
 before(async () => {
   f = await createClinicalFixture()
-  server = await startServer({ ...f.config, port: 0 }, f.runtime)
+  server = await startServer(
+    { ...f.config, port: 0 },
+    { ...f.runtime, close: async () => {} },
+  )
   wsUrl = `ws://127.0.0.1:${(server.server.address() as AddressInfo).port}/v1/teleconsultations/signal`
   await request(f.app)
     .post('/v1/admin/consent-documents')
@@ -44,8 +48,11 @@ afterEach(async () => {
   await f.clearActive()
 })
 after(async () => {
-  if (server) await server.close()
-  if (f) await f.close()
+  try {
+    if (server) await server.close()
+  } finally {
+    if (f) await f.close()
+  }
 })
 async function prepare() {
   const v = await f.visit(),
@@ -173,7 +180,7 @@ test('BE-046: compartilha original cifrado e permite leitura auditada apenas aos
     events.filter((event) => event.action === 'file.downloaded').length,
     2,
   )
-  assert.ok(!JSON.stringify(events).includes('%PDF'))
+  assert.ok(!databaseJson(events).includes('%PDF'))
 })
 
 test('BE-046: acesso alheio/administrativo e token de outra sessão ou expirado são negados', async () => {
@@ -345,7 +352,7 @@ test('BE-046: incorporação é explícita, imutável, idempotente, auditada e c
   })
   assert.equal(events.length, 1)
   assert.ok(events[0].authorizationBasis.startsWith('care_link:'))
-  assert.ok(!JSON.stringify(events).includes(body.reason))
+  assert.ok(!databaseJson(events).includes(body.reason))
   const oldLink = (await link(shared.fileId, v.patient).expect(200)).body
   await request(f.app)
     .post(`${v.base}/sessions/${v.grant.sessionId}/end`)

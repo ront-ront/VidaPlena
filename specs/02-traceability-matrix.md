@@ -516,3 +516,7 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | FE-038 | RF-004,RF-005,RF-032; RNF-016 parcial | Fila por tipo/status/prazo, resumo de todas as páginas, metadados de consentimento, decisão/explicação e conflito; fallback admin sem acesso a consentimentos.15 próprios,77/77 Firefox conjuntos M4/admin,3/3 integrações de privacidade/concorrência,56/56 Node e lint274/484. Visual de lista/decisão360/1440 e viewport820. | P-01/P-08: pacote de direitos ainda sócadastro/consentimentos, sem exportação clínica integral/exclusão; designação/revisão jurídicas não encerradas. Sem alegar validade produtiva ou ensaio humano de acessibilidade. |
 
 9/9 M4 possuem implementação/roteiro;8 specs com aceites locais fechados,BE-052 permanece com3 aceites parciais/falha de capacidade P-95. Quatro telas M4 implementadas; marco integral ainda não comprovado quanto a capacidade/qualidade/infraestrutura. Auditoria em `_work/21-m4-completion-audit.md` e evidência atual em `_work/22-m4-verification.json`.
+
+## Complemento BE-045 P-102 — verificado localmente
+
+Registrado antes do código: concorrência entre consultas distintas na sinalização não terminal, mantendo serialização por consulta, autorização integral e barreira de revogação (RF-025/RN-010/RNF-011). 75/75 integrações finais,56/56 Node e lint486; quatro testes de barreiras PostgreSQL e regressão de consentimento/tickets/arquivos/gravação. Evidência _work/23-video-concurrency-verification.json. BE-052 retomará a medição; nenhuma meta de capacidade adicional considerada atendida.

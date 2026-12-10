@@ -7,6 +7,7 @@ import {
   recordingConsentResponse,
 } from '../../src/shared/infra/http/contracts/recording-consent'
 import { teleconsultTermsResponse } from '../../src/shared/infra/http/contracts/teleconsult-consent'
+import { databaseJson } from '../support/database-json'
 import { createVideoFixture } from '../support/m3-video'
 
 let f: Awaited<ReturnType<typeof createVideoFixture>>,
@@ -139,7 +140,7 @@ test('BE-047: recusa separada não encerra vídeo; grant deixa prova append-only
         event.authorizationBasis === 'patient:self',
     ),
   )
-  assert.ok(!JSON.stringify(events).includes('Termo fictício'))
+  assert.ok(!databaseJson(events).includes('Termo fictício'))
   assert.equal(
     (
       await request(f.app)

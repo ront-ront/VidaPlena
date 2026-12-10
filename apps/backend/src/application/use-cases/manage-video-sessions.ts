@@ -414,49 +414,47 @@ export class ManageVideoSessions {
     )
       throw new ApplicationError('FORBIDDEN')
     await this.store.activity(identity)
-    const outcome = await this.store.transaction(
-      { appointmentId: identity.appointmentId },
-      identity,
-      async (tx) => {
-        const { authority, room } = await this.live(tx, identity)
-        for (const m of await tx.members(room.id)) {
-          if (
-            m.id === identity.participantId ||
-            m.connectionState !== 'connected' ||
-            !m.authSessionId
-          )
-            continue
-          const recipient = authorizeTeleconsultParticipant(
-            await tx.contextFor({
-              userId: m.userId,
-              sessionId: m.authSessionId,
-            }),
-            false,
-            this.legalAdultAgeYears,
-            this.now(),
-          )
-          if (recipient.role !== m.role) throw new ApplicationError('FORBIDDEN')
-        }
-        await tx.updateMember(identity.participantId, {
-          lastSeenAt: this.now(),
-        })
-        if (message.type === 'leave') {
-          await this.ended(
-            tx,
-            room,
-            'user_left',
-            this.context(authority.actor, context),
-          )
-          return 'ended' as const
-        }
+    const outcome = await this.store[
+      message.type === 'leave' ? 'transaction' : 'signalTransaction'
+    ]({ appointmentId: identity.appointmentId }, identity, async (tx) => {
+      const { authority, room } = await this.live(tx, identity)
+      for (const m of await tx.members(room.id)) {
         if (
-          ['offer', 'answer', 'ice-candidate'].includes(message.type) &&
-          room.status !== 'active'
+          m.id === identity.participantId ||
+          m.connectionState !== 'connected' ||
+          !m.authSessionId
         )
-          throw new ApplicationError('CONFLICT')
-        return 'relay' as const
-      },
-    )
+          continue
+        const recipient = authorizeTeleconsultParticipant(
+          await tx.contextFor({
+            userId: m.userId,
+            sessionId: m.authSessionId,
+          }),
+          false,
+          this.legalAdultAgeYears,
+          this.now(),
+        )
+        if (recipient.role !== m.role) throw new ApplicationError('FORBIDDEN')
+      }
+      await tx.updateMember(identity.participantId, {
+        lastSeenAt: this.now(),
+      })
+      if (message.type === 'leave') {
+        await this.ended(
+          tx,
+          room,
+          'user_left',
+          this.context(authority.actor, context),
+        )
+        return 'ended' as const
+      }
+      if (
+        ['offer', 'answer', 'ice-candidate'].includes(message.type) &&
+        room.status !== 'active'
+      )
+        throw new ApplicationError('CONFLICT')
+      return 'relay' as const
+    })
     if (outcome === 'ended')
       this.provider.closeSession(identity.videoSessionId, 'user_left')
     else this.provider.relay(identity, message)

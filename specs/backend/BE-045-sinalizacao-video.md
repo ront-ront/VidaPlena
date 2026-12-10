@@ -30,6 +30,8 @@ VideoSessionProvider isola adaptador P2P; POST sessions valida consulta online, 
 ## 6. Testes esperados
 Integração WebSocket com isolamento, replay/ticket, limites, desconexão/reconexão, auditoria sem payload e lint.
 
+Complemento P-102: sinalização não terminal de consultas distintas deve progredir concorrentemente; mensagens da mesma consulta permanecem serializadas, e revogação/alterações de autorização continuam excluindo sinais até commit. Leave/encerramento, gravação e arquivos mantêm caminho exclusivo. Revalidar emissor e destinatário a cada mensagem; limites existentes não mudam. Comprovar com barreiras/locks reais no PostgreSQL e regressão WS antes de medir novamente BE-052.
+
 ## 7. Definition of Done
 - [x] Migração e portas/adaptadores nas camadas corretas; testes/lint passam, sem tsc; RNF-014 permanece parcial.
 
@@ -43,3 +45,5 @@ P-10 aprovada: coturn próprio, credenciais temporárias e pré-teste autenticad
 Compose dev validado sem .env real; STUN e relay TURN autenticado com HMAC temporário exercitados em container próprio,6/6 mensagens e exit0. Imagem oficial fixada por digest; runbook `apps/backend/ops/video/README.md`. Esse smoke não substitui ensaio com browsers/NAT/redes reais. Modelo/contrato P-81 e `video.*` definidos em shared. Sem staging/commit/banco real; ledger `_work/18-m3-implementation-progress.md`.
 
 **Complemento P-86 verificado (06/12/2026):** GET device-check e GET/POST network-probe sem appointmentId permitem medição na confirmação FE-013/030. Sessão/papel/MFA, feature flag, tamanho real/bytes nulos, cache/compressão, método e rate limit por ator preservados. Nenhum acesso de consulta é concedido.14/14 próprias/probes/WS na fonte final,lint409/diff--check. Handler compartilhado é montado em duas rotas de string para manter identificação normalizada nos logs, sem parâmetros pessoais.
+
+**P-102 verificado10/12/2026:** sinalização não terminal compartilha barreira de consentimento, mantendo lock exclusivo do agendamento e revalidação dos dois participantes. Ciclo/leave/gravação/arquivos permanecem exclusivos.75/75 integrações finais (quatro novas barreiras),56/56 Node,lint486. Ajustes do harness preservam campos bigint e encerram recursos uma vez; sem mudança HTTP/WS/schema/limites. Capacidade será reavaliada na BE-052; não considerada aprovada por estes testes. Ver _work/23-video-concurrency-verification.json.

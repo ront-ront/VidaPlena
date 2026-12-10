@@ -22,6 +22,7 @@ import { PrismaRecordingDeletionStore } from '../../src/infrastructure/persisten
 import { PrismaVideoSessionStore } from '../../src/infrastructure/persistence/prisma/video-session-store'
 import { services } from '../../src/shared/composition/container'
 import { recordingRevoked } from '../../src/shared/infra/http/contracts/recordings'
+import { databaseJson } from '../support/database-json'
 import { createVideoFixture } from '../support/m3-video'
 
 let f: Awaited<ReturnType<typeof createVideoFixture>>,
@@ -199,7 +200,7 @@ test('BE-054: revogação após finalizar clínica é idempotente, invalida link
     where: { resourceId: response.deletionJobId },
   })
   assert.ok(audit.some((e) => e.action === 'recording.content_deleted'))
-  assert.ok(!JSON.stringify(audit).includes('Queixa fictícia'))
+  assert.ok(!databaseJson(audit).includes('Queixa fictícia'))
 })
 test('BE-054: responsável ativo revoga depois de encerrar sala; menor não revoga pelo responsável', async () => {
   const v = await open(true)

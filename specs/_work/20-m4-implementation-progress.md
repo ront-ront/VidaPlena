@@ -365,3 +365,28 @@ P-100 concluído (3/3 integração,56/56 Node,lint484); retomar somente FE-038. 
 - `apps/frontend/src/services/privacy.ts`: 129 linhas; leitura integral confirmada.
 - `apps/frontend/tests/e2e/privacy.spec.ts`: 315 linhas; leitura integral confirmada.
 - `apps/frontend/tests/support/privacy-api.ts`: 195 linhas; leitura integral confirmada.
+
+## Investigação BE-052 / complemento BE-045 P-102
+
+Baseline reexecutada10/12/2026, processo87866 exit1:3pares,0conectados/sustentados,3message_limit+3authorization_or_state, sem falhas HTTP/mídia declaradas. Relatório sanitizado em /tmp/vp-m4-video-recheck-20261210-1/video.report.json; dados privados não publicados. P-102 registrado antes do código; BE-052 suspensa durante complemento coeso BE-045, sem aumentar limites/retirar autorização. PostgreSQL17 documenta compatibilidade shared/shared e conflito shared/exclusive; conferir barreiras reais, não inferir segurança apenas do texto.
+
+Leitura integral confirmada da primeira à última (grandes em blocos sequenciais de até200): video-sessions.ts182 (antes do patch); video-session-store.ts362; manage-video-sessions.ts589; ws-video-session-provider.ts358; teleconsult-context.ts113; frontend/session-provider.ts832; performance-driver.ts123; performance-policy.ts70; performance.ts222; performance-fixture.ts169; performance-browser-entry.ts237; tests/support/m1-bookings.ts195; tests/support/m3-video.ts156 (antes do patch). Contagens serão conferidas no fechamento; fontes já lidas no ciclo anterior permanecem válidas até alteração.
+
+Regressão55827 revelou incompatibilidades do harness M3 com M4: JSON.stringify de AuditEvent.sequence bigint falha antes das assertivas; fechar servidor e fixture fecha o mesmo worker/pool duas vezes. Ajustes sóde teste: serializador bigint preserva todos os campos e assertivas de ausência de conteúdo; servidor emprestado não fecha runtime que pertence à fixture, cleanup em finally. Mesma política já usada no harness de desempenho. Não alterar produto de gravação/arquivos. Fontes de teste lidas integralmente até EOF antes dos patches: video-sessions638;session-files455;recording-consent235;recordings398;recording-deletion570;m3-video156, blocos sequenciais de até200.
+
+## Fechamento complemento BE-045 P-102
+
+80324 exit0:75/75 integrações finais, zero skips/falhas;56/56 Node e lint486 exit0. Quatro barreiras reais comprovam consultas independentes, serialização por consulta, exclusão dos adaptadores de ciclo e revogação de sessão visível após commit. Regressão cobre consentimento, tickets/replay/Origin/CSRF/tamanho/taxa, reconexão/shutdown, arquivos, gravação, revogação/expurgo e restauração de auxiliares. Primeira55827 68/79 falhou por setup da nova fixture e harness legado (bigint/duplo close), sem falha funcional atribuída ao lock; corrigidos e nova rodada integral sem mudança durante execução. Evidência/hash em23-video-concurrency-verification.json. Sem tsc/build; nenhum contrato/schema/limite alterado. BE-052 será retomada depois do commit, sem alegar capacidade ainda.
+
+Fontes finais lidas integralmente da primeira à última, blocos sequenciais de até200 e patches revisados; contagens diretas:
+- `apps/backend/src/application/ports/video-sessions.ts`: 190 linhas; leitura integral confirmada.
+- `apps/backend/src/application/use-cases/manage-video-sessions.ts`: 587 linhas; leitura integral confirmada.
+- `apps/backend/src/infrastructure/persistence/prisma/video-session-store.ts`: 383 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/recording-consent.test.ts`: 236 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/recording-deletion.test.ts`: 571 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/recordings.test.ts`: 399 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/session-files.test.ts`: 462 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/video-concurrency.test.ts`: 152 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/video-sessions.test.ts`: 645 linhas; leitura integral confirmada.
+- `apps/backend/tests/support/database-json.ts`: 6 linhas; leitura integral confirmada.
+- `apps/backend/tests/support/m3-video.ts`: 168 linhas; leitura integral confirmada.

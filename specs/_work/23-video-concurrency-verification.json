@@ -1,0 +1,100 @@
+{
+  "recorded_at": "2026-12-10T11:06:34.064536+00:00",
+  "base_revision": "ea9df08feaa5f239230d6156cb373d6554d92650",
+  "spec": "BE-045 P-102",
+  "source_digest_sha256": "685cdf5e49909b151ccad9c7965ec4ef40c0dbca7538093722cfa0fba4f8b678",
+  "source_count": 735,
+  "source_digest_recipe": "Sorted files under apps/{frontend,backend}/{src,tests}, excluding generated; path UTF-8 + NUL + bytes + NUL, SHA-256.",
+  "checks": [
+    {
+      "check": "video_recording_files_integration",
+      "result": "passed",
+      "count": 75,
+      "log_sha256": "3c6e18f3eb31261790911afe7a0c0d00fe330c098a917b72699a5d9b8e2d2314",
+      "exit_code": 0,
+      "cwd": "apps/backend",
+      "command": "TEST_DATABASE_URL=<isolated-control-_test> node --import tsx --test --test-concurrency=1 tests/integration/{video-concurrency,video-sessions,video-device-check,teleconsult-consent,session-files,recordings,recording-consent,recording-control,recording-deletion}.test.ts"
+    },
+    {
+      "check": "backend_node",
+      "result": "passed",
+      "count": 56,
+      "log_sha256": "f692f53171ccd4e7c53c5eb4ce58db3880ff9cbc1225506082edd5e556377fdb",
+      "exit_code": 0,
+      "cwd": "apps/backend",
+      "command": "yarn test"
+    },
+    {
+      "check": "backend_lint",
+      "result": "passed",
+      "count": 486,
+      "log_sha256": "ac7d3f91e69dcec49fdf85b1db13ca68134b64ad60e7b791cd413a9a337e1b32",
+      "exit_code": 0,
+      "cwd": "apps/backend",
+      "command": "yarn lint src tests prisma ops/performance ops/video"
+    }
+  ],
+  "limits": [
+    "Concorrência transacional comprovada; efeito na capacidade real ainda não medido após o patch.",
+    "BE-052/P-95 permanecem parciais.",
+    "Primeira regressão mista teve 68/79; 11 falhas de setup/serialização bigint/duplo fechamento corrigidas sem retirar assertivas.",
+    "Setup inicial da nova fixture precisou confirmar explicitamente a segunda consulta da mesma especialidade; quatro casos isolados passaram, depois 75/75 na rodada conjunta."
+  ],
+  "files": [
+    {
+      "path": "apps/backend/src/application/ports/video-sessions.ts",
+      "lines": 190,
+      "sha256": "37b6e26a2802031b9d57af833df3df76ca86cf97a4588b2ebd26c7f9d90bf626"
+    },
+    {
+      "path": "apps/backend/src/application/use-cases/manage-video-sessions.ts",
+      "lines": 587,
+      "sha256": "18e15202859b82bf7e49001a50a13310c922a64ef1dd0564f5f4395089f70f34"
+    },
+    {
+      "path": "apps/backend/src/infrastructure/persistence/prisma/video-session-store.ts",
+      "lines": 383,
+      "sha256": "635df5e8b0734788973d0ad16c07af43bd63472bceb331a2994fca48f6ae9ccc"
+    },
+    {
+      "path": "apps/backend/tests/integration/recording-consent.test.ts",
+      "lines": 236,
+      "sha256": "994004297af5979fa390ce9bae85e8163bfb1fb6748bf389367386c8a2c8b3a3"
+    },
+    {
+      "path": "apps/backend/tests/integration/recording-deletion.test.ts",
+      "lines": 571,
+      "sha256": "fcbab7b599c7888f5c8c145a3e240f0373c4d14ea69c39118555281edf94daa4"
+    },
+    {
+      "path": "apps/backend/tests/integration/recordings.test.ts",
+      "lines": 399,
+      "sha256": "1aefcb536498e320f90c6b49e0f2fc3877d256da943e24ed8062cd9ca587436a"
+    },
+    {
+      "path": "apps/backend/tests/integration/session-files.test.ts",
+      "lines": 462,
+      "sha256": "5b6f431213963ad2e3ffbe69414a5d1f0ba840032a9f99386bf09d1bde4204f1"
+    },
+    {
+      "path": "apps/backend/tests/integration/video-concurrency.test.ts",
+      "lines": 152,
+      "sha256": "999870607acda204857af6c6f4146e2caa282e99bfb278f86b205cbb55fd5cf4"
+    },
+    {
+      "path": "apps/backend/tests/integration/video-sessions.test.ts",
+      "lines": 645,
+      "sha256": "b96e887684bd678ba0fcec769fad12523cf3bb21b2dd44c34fd1115253cc6ac6"
+    },
+    {
+      "path": "apps/backend/tests/support/database-json.ts",
+      "lines": 6,
+      "sha256": "93a3ef1ea139c3dfdf3682601a18ee8f84927ed039bcd3ae639754bbc370c703"
+    },
+    {
+      "path": "apps/backend/tests/support/m3-video.ts",
+      "lines": 168,
+      "sha256": "defec65b4038bd5690d83e9b7419592a985f54f9b916b49e3e74510d6e9b5e8f"
+    }
+  ]
+}
