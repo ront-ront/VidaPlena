@@ -2,21 +2,23 @@
   "recorded_at": "2026-12-10T12:14:48.047611+00:00",
   "goal": "Pode iniciar a M4 que acredito que seja a fase final.",
   "previous_goal_turn_classification": "no_progress",
-  "current_goal_turn_classification": "no_progress",
-  "current_result": "external-environment blocker confirmed after three consecutive impasse audits; completion unproven",
+  "current_goal_turn_classification": "progress",
+  "current_result": "99/99 existing functional video E2E cases passed in official Chrome159 and Edge157/158 Stable packages. Official BE-051/052 reference environment and remaining vendor versions still pending.",
   "remaining_specs": [
     "BE-051",
     "BE-052"
   ],
   "condition": "No suitable reference environment/storage supplied; current disk insufficient for official datasets and coupled local video generator did not sustain forty calls.",
   "first_explicit_post_experiments_impasse_audit": true,
-  "consecutive_verified_impasse_turns": 3,
+  "consecutive_verified_impasse_turns": 0,
   "active_owned_measurements": false,
   "required_input": "Target environment and storage volume for official datasets; separate load generators/signaler/database and documented network/devices for video reference. No credentials requested.",
   "pending_question": "Environment/storage requested asynchronously during previous goal turn; no answer received.",
   "evidence": [
     "specs/_work/28-video40-lab-verification.json",
-    "specs/_work/29-video40-lab-diagnosis.md"
+    "specs/_work/29-video40-lab-diagnosis.md",
+    "specs/_work/32-browser-compatibility.md",
+    "specs/_work/33-vendor-browser-verification.json"
   ],
   "do_not_repeat": "Do not replay the same capped profiles or call HTTP grants a video-capacity result. Revalidate changed external state/new user input first.",
   "completion": false,
@@ -26,26 +28,26 @@
     "memory_swap_setting": 0,
     "nano_cpus": 0,
     "same_image_and_volume_preserved": true,
-    "private_harness_scripts_removed": true
+    "private_harness_scripts_removed": true,
+    "vendor_browser_temp_root_removed": true,
+    "browser_packages_installed_globally": false,
+    "real_browser_profiles_used": false,
+    "reports_and_logs_archived_and_hash_verified": true
   },
-  "updated_at": "2026-12-10T12:19:23.646349+00:00",
+  "updated_at": "2026-12-10T13:07:31.651046+00:00",
   "latest_audit": {
-    "source_revision": "65e60358470828af4f6492b105d54bfe4e55a3d8",
-    "tracked_and_untracked_worktree_clean_before_audit": false,
-    "root_available_bytes": 1288396800,
-    "largest_tmpfs_available_bytes": 8243122176,
+    "audited_at": "2026-12-10T13:07:31.651046+00:00",
+    "source_revision": "377dc44832ff99a2bb92b46f8b25516b83025c25",
+    "root_available_bytes_before_vendor_downloads": 8788066304,
     "new_suitable_volume": false,
     "new_user_environment_input": false,
     "active_owned_measurements": false,
     "own_test_container_running": false,
     "safe_dependent_action_available": false,
-    "reason": "Official datasets still cannot fit; required video/reference environment has not been supplied. Repeating the same capped profiles would not verify the outstanding criteria.",
+    "reason": "Completed newly feasible official-vendor functional matrix subset. Official mass/reference network and remaining browser products/versions require additional environment; no reference acceptance closed.",
+    "impasse_turn": 0,
     "administrative_record_is_goal_progress": false,
-    "audited_at": "2026-12-10T12:19:23.646349+00:00",
-    "impasse_turn": 3,
-    "dirty_files_before_audit": [
-      "specs/_work/31-m4-environment-blocker.json"
-    ]
+    "root_available_bytes": 8790593536
   },
   "audit_history": [
     {
@@ -62,7 +64,33 @@
       "administrative_record_is_goal_progress": false,
       "audited_at": "2026-12-10T12:18:04.203391+00:00",
       "impasse_turn": 2
+    },
+    {
+      "source_revision": "65e60358470828af4f6492b105d54bfe4e55a3d8",
+      "tracked_and_untracked_worktree_clean_before_audit": false,
+      "root_available_bytes": 1288396800,
+      "largest_tmpfs_available_bytes": 8243122176,
+      "new_suitable_volume": false,
+      "new_user_environment_input": false,
+      "active_owned_measurements": false,
+      "own_test_container_running": false,
+      "safe_dependent_action_available": false,
+      "reason": "Official datasets still cannot fit; required video/reference environment has not been supplied. Repeating the same capped profiles would not verify the outstanding criteria.",
+      "administrative_record_is_goal_progress": false,
+      "audited_at": "2026-12-10T12:19:23.646349+00:00",
+      "impasse_turn": 3,
+      "dirty_files_before_audit": [
+        "specs/_work/31-m4-environment-blocker.json"
+      ]
     }
   ],
-  "blocked_audit_passed": true
+  "blocked_audit_passed": false,
+  "previous_runs": [
+    {
+      "ended_blocked": true,
+      "impasse_turns": 3,
+      "last_audited_at": "2026-12-10T12:19:23.646349+00:00"
+    }
+  ],
+  "resumed_at": "2026-12-10T12:56:22.977088+00:00"
 }
