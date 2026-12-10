@@ -38,6 +38,10 @@ export type ReportJob = {
   requestId: string
   snapshotSequence: bigint | null
 }
+export type OperationalReportSummary = Pick<
+  ReportJob,
+  'id' | 'status' | 'requestedAt' | 'expiresAt' | 'filters'
+> & { type: 'indicators' | 'appointments' }
 export interface ReportStore {
   principal(
     actor: Pick<Principal, 'userId' | 'sessionId'>,
@@ -51,6 +55,12 @@ export interface ReportStore {
     inlineSeconds: number,
   ): Promise<{ job: ReportJob; created: boolean }>
   get(id: string): Promise<ReportJob | null>
+  listOperational(
+    actor: Principal,
+    cursor: string | undefined,
+    limit: number,
+    context: AuditContext,
+  ): Promise<{ items: OperationalReportSummary[]; nextCursor: string | null }>
   claim(id?: string): Promise<ReportJob | null>
   defer(job: ReportJob): Promise<void>
   complete(
@@ -84,6 +94,7 @@ export type ReportPolicy = {
   syncMaxRows: number
   syncTimeoutSeconds: number
   previewMaxRows: number
+  historyPageSize: number
   maxWindowDays: number
   timeZone: string
   generationTimeoutSeconds: number

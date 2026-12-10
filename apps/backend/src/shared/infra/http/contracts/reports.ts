@@ -8,6 +8,22 @@ export const reportBody = z.strictObject({
 })
 export const reportHeaders = z.object({ 'idempotency-key': z.uuid() })
 export const reportParams = z.strictObject({ jobId: z.uuid() })
+export const reportHistoryQuery = z.strictObject({
+  cursor: z.uuid().optional(),
+})
+export const reportHistoryResponse = z.strictObject({
+  items: z.array(
+    z.strictObject({
+      jobId: z.uuid(),
+      type: z.enum(['indicators', 'appointments']),
+      status: z.enum(['queued', 'running', 'ready', 'failed']),
+      requestedAt: z.iso.datetime(),
+      expiresAt: z.iso.datetime().nullable(),
+      filters: indicatorsQuery,
+    }),
+  ),
+  nextCursor: z.uuid().nullable(),
+})
 const preview = z.strictObject({
   columns: z.array(z.string()),
   rows: z.array(z.array(z.string())),
@@ -21,6 +37,7 @@ export const reportJobResponse = z.strictObject({
   type: z.enum(['indicators', 'appointments']),
   status: z.enum(['queued', 'running', 'ready', 'failed']),
   requestedAt: z.iso.datetime(),
+  filters: indicatorsQuery.optional(),
   expiresAt: z.iso.datetime().optional(),
   rowCount: z.number().int().nonnegative().optional(),
   preview: preview.optional(),

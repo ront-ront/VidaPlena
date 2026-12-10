@@ -483,3 +483,6 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | FE-035 | RF-030; RNF-016/UI-002 parciais | Painel agregado por mês/fuso da clínica, filtros paginados por período/especialidade/profissional, unidades/denominadores, barras com tabelas semânticas, vazio/supressão/loading/retry, negação e limpeza de fotografia anterior. Resposta fora do escopo/contrato recusada.31/31 Firefox (15 próprios+16 regressões administrativas),lint253, visual360/1440px e viewport820px. | P-14 produtiva/fórmulas/risco de inferência e validação humana assistiva continuam pendentes; APIs simuladas conforme contrato. Sem exportação, que pertence FE-036. |
 
 6/9 M4 com código local; próxima FE-036, depois FE-037/038. A falha de capacidade de vídeo P-95 e os ensaios oficiais permanecem explícitos, sem conformidade global presumida.
+
+
+**P-97 / complemento BE-049 concluído, antes de FE-036:** RF-031 possui histórico próprio paginado, auditado, sem prévia/token e sem exportações audit; GET operacional retorna filtros imutáveis. Verificado por 2 testes novos + 11 regressões de relatórios/auditoria (13/13), 56/56 Node e lint483. FE-036 permanece pendente de implementação completa.

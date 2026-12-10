@@ -46,6 +46,30 @@ export class ManageReports {
       timeZone: this.policy.timeZone,
     }
   }
+  async list(
+    actor: Principal,
+    cursor: string | undefined,
+    context: AuditContext,
+  ) {
+    actor = await this.authorize(actor)
+    const page = await this.store.listOperational(
+      actor,
+      cursor,
+      this.policy.historyPageSize,
+      context,
+    )
+    return {
+      items: page.items.map((job) => ({
+        jobId: job.id,
+        type: job.type,
+        status: job.status,
+        requestedAt: job.requestedAt.toISOString(),
+        expiresAt: job.expiresAt?.toISOString() ?? null,
+        filters: job.filters,
+      })),
+      nextCursor: page.nextCursor,
+    }
+  }
   async request(
     actor: Principal,
     key: string,
@@ -141,6 +165,7 @@ export class ManageReports {
       type: job.type,
       status: job.status,
       requestedAt: job.requestedAt.toISOString(),
+      ...(job.type === 'audit' ? {} : { filters: job.filters }),
     }
     if (job.status !== 'ready')
       return { ...base, ...(job.errorCode ? { errorCode: job.errorCode } : {}) }

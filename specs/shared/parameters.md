@@ -324,3 +324,14 @@ Medição LCP usa PlaywrightCLI0.1.25 com sessão isolada e web-vitals6.2.3, nun
 | perf.video_connect_timeout_seconds | 30 | equipe técnica, provisório aguardando decisão | PERF_VIDEO_CONNECT_TIMEOUT_SECONDS |
 
 Capacidade usa perf.video_concurrent_sessions_min, aquecimento perf.warmup_seconds e observação perf.steady_seconds; smoke usa perf.smoke_seconds. Perfil de rede externa/banda deve constar como não verificado se não aplicado à mídia. RTT de ICE não é latência de câmera até tela.
+
+
+## Relatórios — complemento P-97 e interface FE-036
+
+| Chave | Default provisório | Origem/decisor | Ambiente |
+| --- | --- | --- | --- |
+| report.history_page_size | 20 | RF-031/FE-036, equipe técnica; aguardando decisão | REPORT_HISTORY_PAGE_SIZE inteiro1–100 |
+| report.client_poll_seconds | 5 | RF-031/FE-036, equipe técnica; aguardando decisão | NEXT_PUBLIC_REPORT_POLL_SECONDS inteiro1–60 |
+| report.preview_page_rows | 10 | RF-031/FE-036, equipe técnica; aguardando decisão | NEXT_PUBLIC_REPORT_PREVIEW_PAGE_ROWS inteiro1–100 |
+
+Paginação local da prévia não aumenta report.preview_max_rows do servidor. Polling é sequencial e para em estado terminal, negação/desmontagem; não decide sync/async nem renova sessão automaticamente fora do cliente HTTP existente.

@@ -3,6 +3,7 @@ import { ApplicationError } from '../../../application/errors/application-error'
 import type { AuditContext } from '../../../application/ports/audit-writer'
 import type { FileStorage, StoredFile } from '../../../application/ports/files'
 import type {
+  OperationalReportSummary,
   ReportJob,
   ReportRequest,
   ReportStore,
@@ -164,6 +165,98 @@ export class PrismaReportStore implements ReportStore {
   async get(id: string) {
     const row = await this.db.reportJob.findUnique({ where: { id } })
     return row ? this.map(row) : null
+  }
+  async listOperational(
+    actor: Principal,
+    cursor: string | undefined,
+    limit: number,
+    context: AuditContext,
+  ) {
+    return this.db.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock_shared(775001)`
+      const current = await readPrincipal(
+        tx,
+        actor.userId,
+        actor.sessionId,
+        this.policy,
+        new Date(),
+        false,
+      )
+      if (!current) throw new ApplicationError('UNAUTHENTICATED')
+      if (!mayAccess(current, 'management_indicators'))
+        throw new ApplicationError('FORBIDDEN')
+      const scope = {
+        requesterId: actor.userId,
+        type: { in: ['indicators', 'appointments'] },
+      }
+      const anchor = cursor
+        ? await tx.reportJob.findFirst({
+            where: { ...scope, id: cursor },
+            select: { id: true, requestedAt: true },
+          })
+        : null
+      if (cursor && !anchor)
+        throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
+      const rows = await tx.reportJob.findMany({
+        where: {
+          ...scope,
+          ...(anchor
+            ? {
+                OR: [
+                  { requestedAt: { lt: anchor.requestedAt } },
+                  { requestedAt: anchor.requestedAt, id: { lt: anchor.id } },
+                ],
+              }
+            : {}),
+        },
+        orderBy: [{ requestedAt: 'desc' }, { id: 'desc' }],
+        take: limit + 1,
+        select: {
+          id: true,
+          type: true,
+          status: true,
+          requestedAt: true,
+          expiresAt: true,
+          filters: true,
+        },
+      })
+      const items: OperationalReportSummary[] = rows
+        .slice(0, limit)
+        .map((row) => {
+          const filters = row.filters as ReportJob['filters']
+          return {
+            id: row.id,
+            type: row.type as OperationalReportSummary['type'],
+            status: row.status as ReportJob['status'],
+            requestedAt: row.requestedAt,
+            expiresAt: row.expiresAt,
+            filters: {
+              from: filters.from,
+              to: filters.to,
+              ...(filters.specialtyId
+                ? { specialtyId: filters.specialtyId }
+                : {}),
+              ...(filters.professionalId
+                ? { professionalId: filters.professionalId }
+                : {}),
+            },
+          }
+        })
+      await new PrismaAuditWriter(tx).append({
+        ...context,
+        actorUserId: actor.userId,
+        actorRoles: current.roles,
+        action: 'management.report_history_read',
+        authorizationBasis: 'management_indicators',
+        resourceType: 'ReportJob',
+        resourceId: 'own_history',
+        metadata: { count: items.length },
+      })
+      return {
+        items,
+        nextCursor: rows.length > limit ? (items.at(-1)?.id ?? null) : null,
+      }
+    })
   }
   async claim(id?: string) {
     return this.db.$transaction(async (tx) => {

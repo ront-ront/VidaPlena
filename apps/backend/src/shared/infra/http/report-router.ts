@@ -5,6 +5,8 @@ import type { ManageReports } from '../../../application/use-cases/manage-report
 import {
   reportBody,
   reportHeaders,
+  reportHistoryQuery,
+  reportHistoryResponse,
   reportJobResponse,
   reportParams,
   reportRequestResponse,
@@ -28,6 +30,14 @@ export function createReportRouter(
   )
   router.get('/management/reports/types', async (_req, res) => {
     res.json(reportTypesResponse.parse(await service.types(principalOf(res))))
+  })
+  router.get('/management/reports', async (req, res) => {
+    const { cursor } = parseInput(reportHistoryQuery, req.query)
+    res.json(
+      reportHistoryResponse.parse(
+        await service.list(principalOf(res), cursor, auditContext(req, res)),
+      ),
+    )
   })
   router.post('/management/reports', async (req, res) => {
     const headers = parseInput(reportHeaders, req.headers),

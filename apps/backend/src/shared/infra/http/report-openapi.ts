@@ -2,6 +2,8 @@ import { errorResponse } from './contracts/m0'
 import {
   reportBody,
   reportHeaders,
+  reportHistoryQuery,
+  reportHistoryResponse,
   reportJobResponse,
   reportParams,
   reportRequestResponse,
@@ -12,7 +14,8 @@ const response = (
   schema:
     | typeof reportTypesResponse
     | typeof reportJobResponse
-    | typeof reportRequestResponse,
+    | typeof reportRequestResponse
+    | typeof reportHistoryResponse,
 ) => ({
   description: 'Relatório operacional autorizado',
   content: { 'application/json': { schema } },
@@ -36,6 +39,13 @@ export const reportOpenApiPaths = {
     },
   },
   '/management/reports': {
+    get: {
+      operationId: 'listOwnReports',
+      tags: ['Gestao'],
+      security: [{ bearerAuth: [] }],
+      requestParams: { query: reportHistoryQuery },
+      responses: { '200': response(reportHistoryResponse), ...errors },
+    },
     post: {
       operationId: 'requestReport',
       tags: ['Gestao'],

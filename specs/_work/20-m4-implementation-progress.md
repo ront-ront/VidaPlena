@@ -275,3 +275,13 @@ Fontes novas abaixo lidas integralmente após formatação, da primeira à últi
 - `apps/frontend/src/services/management-indicators.ts`: 165 linhas; leitura integral confirmada.
 - `apps/frontend/tests/e2e/management-indicators.spec.ts`: 231 linhas; leitura integral confirmada.
 - `apps/frontend/tests/support/management-api.ts`: 175 linhas; leitura integral confirmada.
+
+
+## FE-036 em preparação / complemento BE-049 P-97
+
+Spec FE-03635 lida integralmente; DRS§3.5.4/§4.6.2,Q-16/Q-18,API§M4/P-92/report.sync_* consultados por seção. Next useRouter187 e useSearchParams384 lidos1–200/201–384; guia604 já conferido. ManageReports259 e ReportStore372 relidos sequencialmente até EOF, contracts65/ports83/router63/openapi64/auditqueries54 e composition/management164 completos. Config backend543 lida1–200/201–400/401–543 antes de alteração. NotificationStore apenas método list594–650 consultado: não fornece aggregateId; aviso genérico não permite recuperar UUID por si só. Lacuna P-97 registrada na matriz/API/perguntas antes de código. Implementar primeiro este complemento BE-049 e verificar; só então começar código de UI FE-036.
+
+
+## Fechamento P-97 / BE-049
+
+Integração11101 exit0,13/13 (2 novas+7 relatórios+4 auditoria), log /tmp/vidaplena-m4-p97-reports.log. Node56/56, lint483 exit0. ReportStore465 e ManageReports284 relidos integralmente em blocos sequenciais até EOF; report-history143/contratos82 completos. Listagem não descriptografa prévias (teste usa ciphertext inválido), exclui outros donos/audit e revalida MFA/papel com auditoria. Sem migração: índice já existente. Escopo FE-036 ainda sem código, pronto para retomada após commit deste complemento.
