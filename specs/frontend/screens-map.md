@@ -85,3 +85,6 @@ Toda tela proposta usa tokens e componentes de `design-system.md`, `lang=pt-BR`,
 
 
 **M3/FE-034 implementada localmente09/12/2026:** na sala, profissional solicita aceite específico e inicia/para/envia; paciente/responsável lê termo separado e aceita/recusa/revoga. Aviso textual/ícone de captura permanece visível, inclusive no modo só prontuário. Estados sem suporte, permissão negada, limite, envio falho/retry, revogação pendente/confirmada e lista exclusiva do autor integrados. Só intenção offline de retirada persiste por usuário; mídia e tokens ficam fora do storage do browser. Gravação é auxiliar e não entra na timeline clínica.360px/teclado conferidos; WebKit WPE sem MediaRecorder mantém a chamada sem gravar. M3 fecha11/11 localmente; M4 e homologações permanecem pendentes.
+
+
+**M4/FE-035 implementada localmente:** /gestao/indicadores disponível no shell administrativo para gestor/admin. Período inicial usa calendário/fuso do servidor; filtros de data/especialidade/profissional, cards com denominadores, barras+tabelas de especialidade/modalidade e produtividade. Supressão de família oculta valores/listas; vazio não inventa percentuais, erro/retry e negativa retiram resultados antigos. Viewports360/820/1440px e teclado verificados. Exportação permanece FE-036; P-14 produtiva pendente.

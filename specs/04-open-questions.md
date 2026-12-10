@@ -682,3 +682,10 @@ Risco observado no código M3: prioridade de áudio usa video.min_upload_mbps (d
 
 
 P-95 — resultado local de capacidade: o roteiro de três pares apresentou quedas/recusas message_limit e authorization_or_state na auditoria técnica, mesmo com banda do pré-teste suficiente. Em uma execução os três conectaram inicialmente, mas só um permaneceu; outra não manteve nenhum par durante a janela estável. A serialização global das transações de vídeo (lock775001) é um possível gargalo a investigar, não causa comprovada por esse ensaio. RNF-010 não está comprovado e o resultado local é falha, não apenas ausência de medição. Não aumentar limites/desativar autorização para fazer o relatório passar. Otimização do produto exige revisão de concorrência/segurança e nova regressão; scripts/roteiro BE-052 entregam diagnóstico, sem aprovar uso clínico.
+
+
+## P-96 — FE-035: apresentação do painel gerencial
+
+Concretização Q-14/RF-030/P-91: rota /gestao/indicadores na área administrativa, com acesso pelo shell, período inicial do primeiro ao último dia do mês corrente obtido de /scheduling/context (dia/fuso do servidor). Filtros usam catálogos administrativos paginados, inclusive registros inativos disponíveis para histórico; não há busca de pacientes. Alterar/aplicar filtros remove os dados anteriores durante a nova consulta; resposta atrasada/abortada ou de outro escopo não substitui resultado atual.
+
+Ocupação/absenteísmo/modalidade são proporções; volume por especialidade e produtividade são contagens de atendimentos concluídos. Mostrar denominador/unidade e período efetivamente retornados, sem derivar número de sujeitos. Supressão da família tem precedência sobre qualquer valor/lista; células suprimidas/insuficientes nunca mostram contagem/denominador. Gráficos simples de barras têm tabela equivalente sempre acessível. Exportação permanece FE-036; não criar download nesta spec. Produção P-14 continua bloqueada, e503 oferece orientação de indisponibilidade sem simular dados.

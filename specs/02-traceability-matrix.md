@@ -474,3 +474,12 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | BE-052 | RNF-010/011/014 parciais | CLI/fixture isolada, cliente WebRTC de produto, autorização/consentimento reais, contadores nativos sanitizados, falha inicial/sustentada, recursos, adaptação instrumentada e reconexão. Funcional1/1 com um par,56/56 Node, lint; roteiro TURN/NAT/rede/compatibilidade e relatórios versionados. | Três pares falharam (message_limit/authorization_or_state);40não ensaiados. Vídeo sintético320×180/20–21fps abaixo de RNF-011. Rede1,5Mbps real/latência óptica/TURN/versões pendentes P-07/P-95. E2E permanece parcial P-04. Primeiros três aceites da spec não são declarados integralmente cumpridos. |
 
 5/9 M4 têm implementação local; quatro FE pendentes. A conclusão dos scripts BE-052 não significa cumprimento das metas de vídeo. Nenhuma correção de produto fora da spec ou remoção de controles foi feita para ocultar falhas.
+
+
+### M4 — FE-035 implementada/verificada localmente
+
+| Spec | Requisitos | Evidência efetiva | Limites |
+| --- | --- | --- | --- |
+| FE-035 | RF-030; RNF-016/UI-002 parciais | Painel agregado por mês/fuso da clínica, filtros paginados por período/especialidade/profissional, unidades/denominadores, barras com tabelas semânticas, vazio/supressão/loading/retry, negação e limpeza de fotografia anterior. Resposta fora do escopo/contrato recusada.31/31 Firefox (15 próprios+16 regressões administrativas),lint253, visual360/1440px e viewport820px. | P-14 produtiva/fórmulas/risco de inferência e validação humana assistiva continuam pendentes; APIs simuladas conforme contrato. Sem exportação, que pertence FE-036. |
+
+6/9 M4 com código local; próxima FE-036, depois FE-037/038. A falha de capacidade de vídeo P-95 e os ensaios oficiais permanecem explícitos, sem conformidade global presumida.

@@ -247,3 +247,31 @@ Fontes finais abaixo lidas integralmente da primeira à última; grandes em bloc
 - `apps/backend/tests/video-performance.test.ts`: 107 linhas; leitura integral confirmada.
 
 Lint final com evidências JSON:482 arquivos,exit0 (/tmp/vidaplena-m4-be052-lint-evidence.log);diff--check limpo. Inventário de bases descartáveis vp_*_test vazio no container próprio. Nenhum browser do harness permanece aberto após finally. Pronto para commit específico dos ensaios BE-052, sem alegação de metas atendidas.
+
+
+## FE-035 — preparação após commitd7e4b49
+
+BE-052 commitd7e4b49. Spec35 lida integralmente; DRS§3.5.3/Q-14/P-14/P-91/API§M4 e concretização BE-048 lidos por seção. FrontendAGENTS76,design-system83,screens-map87 lidos integralmente (mapa relido1–50/51–87 após uma saída agregada truncada). Context7 skill53 relida; ferramenta indisponível, usando documentação instalada exata. Next16.3.6 hoisted na raiz: guia server/client604 lido1–200/201–400/401–600/601–604 antes de código Next; caminho apps/frontend/node_modules/next não existe por hoisting, não tratar isso como ausência da documentação.
+
+Skill taste encontrada após resolver alias stale em /home/yan/.codex/plugins/cache/taste-skill/taste-skill/2.5.1/skills/taste-skill/SKILL.md,381 linhas lidas1–200/201–381. Avaliação: receitas/gates de marketing (hero full-screen, efeitos, kit próprio, static export/build) conflitam com o escopo operacional/AGENTS/design system e comando sem build; não aplicar esses geradores/gates à tela clínica autenticada. Aplicar as fontes de produto e verificação visual funcional já autorizadas. Nenhuma aprovação ou alteração de stack necessária. P-96 registra decisões antes do código.
+
+Fontes consultadas integralmente: auth-provider105,catalog70,administration-workspace inteiro,work-areas inteiro,navigation146,app-shell280 em1–200/201–280,layout protegido inteiro,waitlist inteiro,services/session/feedback/card/field/forbidden/panel-heading completos. api-client288 lido em BE-052; não duplicar fetch. Catálogos e contexto existentes atendem filtros/fuso sem mudar backend. Próxima implementação somente FE-035, ainda sem código/testes novos ou cobertura6/9.
+
+
+FE-035: serviço Zod/ApiClient, período mensal via scheduling/context, catálogos administrativos paginados, filtros/scope-match/abort e painel com cards, barras+tabelas e produtividade implementados. Supressão de família tem precedência até sobre payload inconsistente; células protegidas/sem base não mostram valor/denominador. Navegação administrativa registra somente a rota implementada; sem exportação FE-036.19171 primeira rodada13/15: falhas somente de seletores do teste (alert do anunciante Next e segmentos internos de input date Firefox). Seletores corrigidos para o formulário e Tab entre selects nativos, sem mudar produto.24095 roda15 próprias+16 regressões da administração. Lint253 exit0; capturas1440/360px inspecionadas, sem colisão/overflow, tokens e hierarquia consistentes. Sem build/tsc. Nenhuma alegação de ensaio humano com leitor de tela.
+
+
+## Fechamento FE-035
+
+24095 exit0,31/31 Firefox em rodada final (15 próprios+16 regressões FE-044), /tmp/vidaplena-m4-fe035-final.log; lint253 exit0. Somente seletores do teste mudaram após a primeira rodada13/15, sem alteração funcional. Capturas /tmp/vidaplena-fe035-1440.png e360.png inspecionadas;820px também verificado pelo teste. Sem tsc/build. UI usa contratos reais via ApiClient; testes de tela usam mocks validados pelo Zod do backend, sem alegar integração produtiva ou sessão humana de leitor de tela. Primeiro guia Next604 lido inteiro da primeira à última; design-system83/screens-map87 também completos.
+
+Cinco aceites locais e DoD conferidos: sem zeros inventados, supressão dominante sem valores/denominadores, fora do papel sem chamada protegida, alteração de filtro com período/base atuais, tabelas equivalentes semanticamente nomeadas. Remoção em403, erro503, resposta atrasada, catálogo paginado/inativo e contrato inválido também verificados. Sem exportação ou dado de paciente. M4=6/9 com código, próximo FE-036.
+
+Fontes novas abaixo lidas integralmente após formatação, da primeira à última; arquivos grandes em1–200/201–EOF. Contagens diretas do disco. Arquivos de navegação e layout pré-existentes foram lidos integralmente antes das adições e os patches conferidos.
+
+- `apps/frontend/src/app/(app)/gestao/indicadores/page.tsx`: 5 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/management/indicator-metrics.tsx`: 273 linhas; leitura integral confirmada.
+- `apps/frontend/src/components/management/indicators-page.tsx`: 358 linhas; leitura integral confirmada.
+- `apps/frontend/src/services/management-indicators.ts`: 165 linhas; leitura integral confirmada.
+- `apps/frontend/tests/e2e/management-indicators.spec.ts`: 231 linhas; leitura integral confirmada.
+- `apps/frontend/tests/support/management-api.ts`: 175 linhas; leitura integral confirmada.

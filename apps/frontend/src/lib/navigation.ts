@@ -75,6 +75,11 @@ export const navigationDestinations: readonly NavigationDestination[] = [
     roles: ['manager', 'admin'],
   },
   {
+    href: '/gestao/indicadores',
+    label: 'Indicadores',
+    roles: ['manager', 'admin'],
+  },
+  {
     href: '/minha-conta',
     label: 'Minha conta',
     roles: ['patient', 'receptionist', 'professional', 'manager', 'admin'],
