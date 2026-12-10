@@ -504,3 +504,6 @@ BE-048 em implementação, sem cobertura de código concluída ainda. P-91 regis
 | FE-037 | RF-032; RNF-015 parcial | Pesquisa cronológica por período/ator/paciente/evento, cursor e reinício por filtros/expiração, metadados de origem e flags textuais. Sem edição/exclusão/links clínicos. Exportação com motivo, nonce, job e download autenticado/renovado; permissão atual remove conteúdo. Navegação/guard admin ou gestor+privacy.dpo.30/30 Firefox finais (14 próprios+16 administração),17 relatórios em rodada anterior,lint267, visual360/1440 e viewport820. | Auditoria de leitura/exportação depende do servidor BE-050 já testado (regressão P-97), UI usa mocks validados pelo contrato. Retenção e operação produtivas RNF-015/P-07/P-14 e designação formal P-08 continuam pendentes. |
 
 8/9 M4 com implementação local. Última spec de código: FE-038; depois auditoria final. Falha de capacidade de vídeo P-95 e demais ensaios externos permanecem explícitos.
+
+
+**P-100 / BE-012 concluído antes da UI FE-038:** filtro kind, resumo integral do recorte/estado de fallback e resolução concorrente implementados.3/3 integrações (2 novas+regressão M0 isolada),56/56 Node e lint484. Corrida6 decisões:1×200/5×409, um pacote e um evento. FE-038 continua pendente; não incrementar8/9 até implementação/verificação da tela.

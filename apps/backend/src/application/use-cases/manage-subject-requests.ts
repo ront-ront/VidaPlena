@@ -33,7 +33,12 @@ export class ManageSubjectRequests {
   }
   queue(
     actor: Principal,
-    input: { status?: 'open' | 'resolved'; overdue?: boolean; cursor?: string },
+    input: {
+      status?: 'open' | 'resolved'
+      kind?: SubjectRequestKind
+      overdue?: boolean
+      cursor?: string
+    },
     context: AuditContext,
   ) {
     return this.store.queue(actor, input, context)

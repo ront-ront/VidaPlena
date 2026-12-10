@@ -326,3 +326,24 @@ Fontes abaixo lidas integralmente da primeira à última, grandes em1–200/201�
 - `apps/frontend/src/services/audit.ts`: 159 linhas; leitura integral confirmada.
 - `apps/frontend/tests/support/audit-api.ts`: 182 linhas; leitura integral confirmada.
 - `apps/frontend/tests/e2e/audit.spec.ts`: 291 linhas; leitura integral confirmada.
+
+
+## FE-038 em preparação / complemento BE-012 P-100
+
+FE-037 commit a5c40f8. FE-03835 e BE-01245 lidas integralmente; DRS§3.1.4–5 e§3.5.5 consultados por seção, Q-20/acesso/DS já integrais. ConsentRouter216 lido1–200/201–216; SubjectRequestRouter108,contracts43,ports49,ManageSubjectRequests66 completos; SubjectRequestStore346 lido1–200/201–346. P-100 e contrato/matriz registrados antes do código. Ainda nenhum código FE-038. Complemento necessário BE-012 primeiro: filtro kind/resumo/fallback sem contagem parcial e corrida de resolve serializada. Mantido pacote mínimo M0 e portão P-01, sem ampliar direitos ou permitir exclusão clínica.
+
+P-100: OpenAPI916 lido integralmente1–200/201–400/401–600/601–800/801–916 antes de edição; AccessStore inteiro e SubjectStore346 antes/depois lidos em blocos até EOF. Primeira30728:2 novas passaram (fila55 registros/contagem52 além da página50 e corrida6 decisões com1×200/5×409), regressão antiga falhou no startup por usar var/files padrão com chave aleatória. Nenhuma alteração ou remoção desse diretório; teste legado corrigido para criar/limpar diretório temporário exclusivo de arquivos e e-mail. Teste legado relido1–200/201–EOF antes da edição.83745 repete3 integrações.56/56 Node e lint484 passaram, sem tsc/build; ainda não fechar/commitar dependência até coleta final.
+
+
+## Fechamento P-100 / BE-012
+
+83745 exit0,3/3 integrações finais, /tmp/vidaplena-m4-p100-final.log.56/56 Node e lint484 exit0. Teste legado agora usa somente diretório temporário exclusivo (arquivo/e-mail), sem enfraquecer assertivas. Summary usa RepeatableRead, cursor não altera contagem e filtro fora do recorte400. Linha FOR UPDATE antes do pacote evita corrida de unicidade; critérios concorrentes comprovados. Sem migração: alteração apenas de consulta/contrato/serialização. M4 segue8/9 e nenhum código FE-038 ainda. Pacote M0 continua limitado a identificação/consentimentos; ampliação clínica/exportação integral e canal assistido P-01 não são declarados concluídos.
+
+Fontes alteradas lidas integralmente da primeira à última, grandes em blocos sequenciais até EOF e patches revisados. Contagens finais diretas:
+- `apps/backend/src/infrastructure/persistence/prisma/access-store.ts`: 208 linhas; leitura integral confirmada.
+- `apps/backend/src/infrastructure/persistence/prisma/subject-request-store.ts`: 377 linhas; leitura integral confirmada.
+- `apps/backend/src/shared/infra/http/contracts/subject-requests.ts`: 83 linhas; leitura integral confirmada.
+- `apps/backend/src/shared/infra/http/subject-request-router.ts`: 129 linhas; leitura integral confirmada.
+- `apps/backend/src/shared/infra/http/openapi.ts`: 921 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/privacy-queue.test.ts`: 176 linhas; leitura integral confirmada.
+- `apps/backend/tests/integration/subject-requests.test.ts`: 263 linhas; leitura integral confirmada.

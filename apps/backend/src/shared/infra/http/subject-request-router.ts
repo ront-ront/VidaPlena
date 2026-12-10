@@ -4,11 +4,14 @@ import type { Authorize } from '../../../application/use-cases/authorize'
 import type { ManageSubjectRequests } from '../../../application/use-cases/manage-subject-requests'
 import {
   consentMetadataQuery,
+  consentMetadataResponse,
   subjectQueueQuery,
+  subjectQueueResponse,
   subjectRequestBody,
   subjectRequestListQuery,
   subjectRequestParams,
   subjectResolutionBody,
+  subjectResolvedResponse,
 } from './contracts/subject-requests'
 import { accessGuard, auditContext, principalOf } from './middleware/access'
 import { parseInput } from './parse-input'
@@ -68,21 +71,37 @@ export function createSubjectRequestRouter(
     const input = parseInput(subjectQueueQuery, req.query)
     res.setHeader('Cache-Control', 'no-store')
     res.json(
-      await service.queue(principalOf(res), input, auditContext(req, res)),
+      subjectQueueResponse.parse(
+        JSON.parse(
+          JSON.stringify(
+            await service.queue(
+              principalOf(res),
+              input,
+              auditContext(req, res),
+            ),
+          ),
+        ),
+      ),
     )
   })
   router.get('/privacy/consents', consents, async (req, res) => {
     const input = parseInput(consentMetadataQuery, req.query)
     res.setHeader('Cache-Control', 'no-store')
     res.json(
-      await service.consentMetadata(
-        principalOf(res),
-        {
-          ...input,
-          from: input.from ? new Date(input.from) : undefined,
-          to: input.to ? new Date(input.to) : undefined,
-        },
-        auditContext(req, res),
+      consentMetadataResponse.parse(
+        JSON.parse(
+          JSON.stringify(
+            await service.consentMetadata(
+              principalOf(res),
+              {
+                ...input,
+                from: input.from ? new Date(input.from) : undefined,
+                to: input.to ? new Date(input.to) : undefined,
+              },
+              auditContext(req, res),
+            ),
+          ),
+        ),
       ),
     )
   })
@@ -94,12 +113,14 @@ export function createSubjectRequestRouter(
       const input = parseInput(subjectResolutionBody, req.body)
       res.setHeader('Cache-Control', 'no-store')
       res.json(
-        await service.resolve(
-          principalOf(res),
-          id,
-          input.decision,
-          input.explanation,
-          auditContext(req, res),
+        subjectResolvedResponse.parse(
+          await service.resolve(
+            principalOf(res),
+            id,
+            input.decision,
+            input.explanation,
+            auditContext(req, res),
+          ),
         ),
       )
     },

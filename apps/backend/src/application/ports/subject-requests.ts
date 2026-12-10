@@ -20,7 +20,12 @@ export interface SubjectRequestStore {
   ): Promise<unknown>
   queue(
     actor: Principal,
-    input: { status?: 'open' | 'resolved'; overdue?: boolean; cursor?: string },
+    input: {
+      status?: 'open' | 'resolved'
+      kind?: SubjectRequestKind
+      overdue?: boolean
+      cursor?: string
+    },
     context: AuditContext,
   ): Promise<unknown>
   consentMetadata(

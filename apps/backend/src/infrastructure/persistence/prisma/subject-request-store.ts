@@ -6,8 +6,9 @@ import type {
   SubjectDecision,
   SubjectRequestStore,
 } from '../../../application/ports/subject-requests'
-import type { Principal } from '../../../domain/rules/access'
-import type { PrismaClient } from '../../../generated/prisma/client'
+import { mayAccess, type Principal } from '../../../domain/rules/access'
+import type { Prisma, PrismaClient } from '../../../generated/prisma/client'
+import { hasDesignatedDpo } from './access-store'
 import { PrismaAuditWriter } from './audit-writer'
 
 const ownSubject = (userId: string) => ({
@@ -103,47 +104,76 @@ export class PrismaSubjectRequestStore implements SubjectRequestStore {
     input: Parameters<SubjectRequestStore['queue']>[1],
     context: AuditContext,
   ) {
-    return this.db.$transaction(async (tx) => {
-      const rows = await tx.dataSubjectRequest.findMany({
-        where: {
+    return this.db.$transaction(
+      async (tx) => {
+        const now = new Date(),
+          dpoDesignated = await hasDesignatedDpo(tx)
+        if (!mayAccess(actor, 'privacy_queue', false, dpoDesignated))
+          throw new ApplicationError('FORBIDDEN')
+        const where: Prisma.DataSubjectRequestWhereInput = {
           ...(input.status ? { status: input.status } : {}),
-          ...(input.overdue
-            ? { dueAt: { lt: new Date() }, status: 'open' }
-            : {}),
-        },
-        orderBy: [{ dueAt: 'asc' }, { id: 'asc' }],
-        take: 51,
-        ...(input.cursor ? { cursor: { id: input.cursor }, skip: 1 } : {}),
-        select: {
-          id: true,
-          subjectPatientId: true,
-          requesterUserId: true,
-          kind: true,
-          status: true,
-          submittedAt: true,
-          dueAt: true,
-          handledBy: true,
-          completedAt: true,
-          resolution: true,
-        },
-      })
-      await new PrismaAuditWriter(tx).append({
-        ...context,
-        actorUserId: actor.userId,
-        actorRoles: actor.roles,
-        authorizationBasis: actor.permissions.includes('privacy.dpo')
-          ? 'permission:privacy.dpo'
-          : 'admin:no-dpo',
-        action: 'privacy.request_queue_viewed',
-        resourceType: 'DataSubjectRequest',
-        resourceId: actor.userId,
-        metadata: { count: rows.length },
-      })
-      return {
-        items: rows.slice(0, 50),
-        nextCursor: rows.length > 50 ? rows[49]?.id : null,
-      }
-    })
+          ...(input.kind ? { kind: input.kind } : {}),
+          ...(input.overdue ? { dueAt: { lt: now }, status: 'open' } : {}),
+        }
+        if (
+          input.cursor &&
+          !(await tx.dataSubjectRequest.findFirst({
+            where: { AND: [where, { id: input.cursor }] },
+            select: { id: true },
+          }))
+        )
+          throw new ApplicationError('VALIDATION_ERROR')
+        const rows = await tx.dataSubjectRequest.findMany({
+          where,
+          orderBy: [{ dueAt: 'asc' }, { id: 'asc' }],
+          take: 51,
+          ...(input.cursor ? { cursor: { id: input.cursor }, skip: 1 } : {}),
+          select: {
+            id: true,
+            subjectPatientId: true,
+            requesterUserId: true,
+            kind: true,
+            status: true,
+            submittedAt: true,
+            dueAt: true,
+            handledBy: true,
+            completedAt: true,
+            resolution: true,
+          },
+        })
+        await new PrismaAuditWriter(tx).append({
+          ...context,
+          actorUserId: actor.userId,
+          actorRoles: actor.roles,
+          authorizationBasis: actor.permissions.includes('privacy.dpo')
+            ? 'permission:privacy.dpo'
+            : 'admin:no-dpo',
+          action: 'privacy.request_queue_viewed',
+          resourceType: 'DataSubjectRequest',
+          resourceId: actor.userId,
+          metadata: { count: rows.length },
+        })
+        return {
+          items: rows.slice(0, 50),
+          nextCursor: rows.length > 50 ? rows[49]?.id : null,
+          summary: {
+            open: await tx.dataSubjectRequest.count({
+              where: { AND: [where, { status: 'open' }] },
+            }),
+            overdue: await tx.dataSubjectRequest.count({
+              where: { AND: [where, { status: 'open', dueAt: { lt: now } }] },
+            }),
+          },
+          serverNow: now,
+          dpoDesignated,
+          fallback:
+            !actor.permissions.includes('privacy.dpo') &&
+            actor.roles.includes('admin') &&
+            !dpoDesignated,
+        }
+      },
+      { isolationLevel: 'RepeatableRead' },
+    )
   }
 
   async consentMetadata(
@@ -207,6 +237,7 @@ export class PrismaSubjectRequestStore implements SubjectRequestStore {
     context: AuditContext,
   ) {
     return this.db.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "DataSubjectRequest" WHERE id=${id}::uuid FOR UPDATE`
       const item = await tx.dataSubjectRequest.findUnique({ where: { id } })
       if (!item) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
       if (item.status !== 'open') throw new ApplicationError('CONFLICT')

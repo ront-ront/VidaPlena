@@ -45,8 +45,10 @@ import {
 } from './contracts/patient-invitations'
 import {
   consentMetadataQuery,
+  consentMetadataResponse,
   subjectCreatedResponse,
   subjectQueueQuery,
+  subjectQueueResponse,
   subjectRequestBody,
   subjectRequestListQuery,
   subjectRequestParams,
@@ -230,7 +232,10 @@ export const openApiDocument = createDocument({
         security: bearer,
         requestParams: { query: subjectQueueQuery },
         responses: {
-          '200': response(collection, 'Fila autorizada'),
+          '200': response(
+            subjectQueueResponse,
+            'Fila autorizada e resumo completo do recorte',
+          ),
           ...errors,
         },
       },
@@ -243,7 +248,7 @@ export const openApiDocument = createDocument({
         security: bearer,
         requestParams: { query: consentMetadataQuery },
         responses: {
-          '200': response(collection, 'Metadados auditados'),
+          '200': response(consentMetadataResponse, 'Metadados auditados'),
           ...errors,
         },
       },

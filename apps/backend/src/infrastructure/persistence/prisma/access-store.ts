@@ -42,20 +42,7 @@ export class PrismaAccessStore implements AccessStore {
   }
 
   async hasDpo() {
-    return (
-      (await this.db.userPermissionGrant.count({
-        where: {
-          permissionCode: 'privacy.dpo',
-          revokedAt: null,
-          user: {
-            status: 'active',
-            roles: {
-              some: { roleCode: { in: ['admin', 'manager'] }, revokedAt: null },
-            },
-          },
-        },
-      })) > 0
-    )
+    return hasDesignatedDpo(this.db)
   }
 
   async dpoHolders() {
@@ -138,6 +125,23 @@ export class PrismaAccessStore implements AccessStore {
       })
     })
   }
+}
+
+export async function hasDesignatedDpo(db: Prisma.TransactionClient) {
+  return (
+    (await db.userPermissionGrant.count({
+      where: {
+        permissionCode: 'privacy.dpo',
+        revokedAt: null,
+        user: {
+          status: 'active',
+          roles: {
+            some: { roleCode: { in: ['admin', 'manager'] }, revokedAt: null },
+          },
+        },
+      },
+    })) > 0
+  )
 }
 
 export async function readPrincipal(

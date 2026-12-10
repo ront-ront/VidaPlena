@@ -9,6 +9,7 @@ export const subjectRequestBody = z.object({
 export const subjectRequestParams = z.object({ id: idSchema })
 export const subjectRequestListQuery = z.object({ cursor: idSchema.optional() })
 export const subjectQueueQuery = subjectRequestListQuery.extend({
+  kind: z.enum(['access', 'correction', 'export', 'erasure']).optional(),
   status: z.enum(['open', 'resolved']).optional(),
   overdue: z
     .enum(['true', 'false'])
@@ -40,4 +41,43 @@ export const subjectResolvedResponse = z.object({
     preserved: z.array(z.string()),
   }),
   exportReady: z.boolean(),
+})
+
+export const subjectQueueResponse = z.strictObject({
+  items: z.array(
+    z.strictObject({
+      id: idSchema,
+      subjectPatientId: idSchema,
+      requesterUserId: idSchema,
+      kind: z.enum(['access', 'correction', 'export', 'erasure']),
+      status: z.enum(['open', 'resolved']),
+      submittedAt: z.iso.datetime(),
+      dueAt: z.iso.datetime(),
+      handledBy: idSchema.nullable(),
+      completedAt: z.iso.datetime().nullable(),
+      resolution: subjectResolvedResponse.shape.resolution.nullable(),
+    }),
+  ),
+  nextCursor: idSchema.nullable(),
+  summary: z.strictObject({
+    open: z.number().int().nonnegative(),
+    overdue: z.number().int().nonnegative(),
+  }),
+  serverNow: z.iso.datetime(),
+  dpoDesignated: z.boolean(),
+  fallback: z.boolean(),
+})
+export const consentMetadataResponse = z.strictObject({
+  items: z.array(
+    z.strictObject({
+      id: idSchema,
+      patientId: idSchema,
+      action: z.enum(['accept', 'refuse', 'revoke']),
+      actorUserId: idSchema.nullable(),
+      source: z.string(),
+      occurredAt: z.iso.datetime(),
+      version: z.string(),
+    }),
+  ),
+  nextCursor: idSchema.nullable(),
 })
