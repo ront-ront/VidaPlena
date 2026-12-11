@@ -12,6 +12,7 @@ import {
   evolutionSavedResponse,
 } from '../../src/shared/infra/http/contracts/evolution-drafts'
 import { errorResponse } from '../../src/shared/infra/http/contracts/m0'
+import { databaseJson } from '../support/database-json'
 import { createClinicalFixture } from '../support/m2-clinical'
 
 let f: Awaited<ReturnType<typeof createClinicalFixture>>
@@ -81,7 +82,7 @@ test('BE-035: criação vazia/parcial e conteúdo literal cifrado com snapshot C
   })
   assert.ok(!record.payloadEncrypted.includes(text))
   assert.ok(
-    !JSON.stringify(
+    !databaseJson(
       await f.db.auditEvent.findMany({ where: { resourceId: r.evolutionId } }),
     ).includes('Texto clínico fictício'),
   )

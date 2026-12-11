@@ -1,0 +1,10 @@
+{
+  "command": "yarn workspace vida-plena-backend test",
+  "exit_code": 1,
+  "tests": 73,
+  "passed": 72,
+  "failed": 1,
+  "original_tool_session": 40566,
+  "full_original_stdout_preserved": false,
+  "scope": "Initial global output was truncated in tool; targeted DST failure reproduced and fully preserved separately."
+}

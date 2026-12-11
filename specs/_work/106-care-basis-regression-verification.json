@@ -1,0 +1,143 @@
+{
+  "spec": "BE-030/P-109",
+  "mode": "regression",
+  "started_at": "2026-12-11T13:28:01.735942+00:00",
+  "owned_container": "vidaplena-carebasis-4e6ffd68-686c-4084-b1cb-2738b90732ba",
+  "owned_directory": "/dev/shm/vidaplena-carebasis-yzeewmb_",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 896098304,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.0712586689996897,
+      "log_sha256": "28f5155346d9a3cd632a14ce6c5cbe074f9c206a7f5c8e468cd4e9725186c656",
+      "archive_sha256": "3b235af7175ea5ae4d51dc41327551937ae248c8ad5796b0f5c6c9c02f97b64e",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/evolution-drafts.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.661104579000494,
+      "log_sha256": "bf9a3b974d84909822d61b84e89ceb5812f3f153ebcd5ff09617f91444275a7d",
+      "archive_sha256": "f5807912cc639946e6a393afcdef56864d7f510e1dbb2b07e4858e26ccea8217",
+      "summary_lines": [
+        "# tests 12",
+        "# pass 12",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 13105.176553"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "node",
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.612588431999939,
+      "log_sha256": "d65e6b26d0cd6bc74d403c9e5244eff13c57fbf91c4add613907910c13da3c03",
+      "archive_sha256": "c2328c8a220079d177e66f69ac0e3ebc8171c0646aabd83d72faea44b2081cfd",
+      "summary_lines": [
+        "# tests 73",
+        "# pass 73",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 3743.999989"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src",
+        "tests",
+        "prisma",
+        "ops/performance",
+        "ops/video",
+        "--formatter-enabled=false"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.0756564900002559,
+      "log_sha256": "348fa5073bcb338d22670fb31103e4190bccf95b12e1640c7d5932b0b0c48b1d",
+      "archive_sha256": "69c13a2938cabb15130a1a4cd832fb9001ca3b61c24d3efbbd372cf2f157a1f1",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "scope-lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src/domain/rules/care-link.ts",
+        "src/application/use-cases/manage-care-links.ts",
+        "tests/care-basis.test.ts",
+        "tests/support/care-basis.ts",
+        "tests/benchmarks/care-basis.ts",
+        "tests/integration/evolution-drafts.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5614563409999391,
+      "log_sha256": "e6f229da1c16445d6453a8c8ec1ff85b9121923facd929196709192900649e67",
+      "archive_sha256": "7cac639af49a1ebcc2ace3609a30c26355670844817fc454cde54a9b279b955c",
+      "summary_lines": [],
+      "failure_names": []
+    }
+  ],
+  "legacy_revision": "a1636ec",
+  "legacy_original_sha256": "9ed5c8dc405bb409c987e78e25039660c07f90729d83312b89147e8cfe691467",
+  "legacy_domain_original_sha256": "91e6f4d24d0e3c6ec1368c4b5b1e985406b858f496f2ac203d3db103b9f8b6f6",
+  "earlier_benchmark_sha256": "cb6b4cacf9b6c46fd6f66cf4f45542c180afd24d6aa8cc352094c5d15f6bd9aa",
+  "exit_code": 0,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T13:28:28.237241+00:00",
+  "product_source_sha256": "82bd6640afc0caeb06eeb2ad17834307b8255d20106015b52de34a79d70d93ca",
+  "independent_cleanup": {
+    "docker_command_success": true,
+    "exact_container_absent": true,
+    "owned_directory_absent": true,
+    "own_processes_absent": true
+  },
+  "independently_verified_at": "2026-12-11T13:29:27.382997+00:00",
+  "verified_source_hashes": {
+    "src/domain/rules/care-link.ts": "36ab76e35b515c20aa95ed9ba0af48203efa615efaca53f0dc942ca3c9374fa0",
+    "src/application/use-cases/manage-care-links.ts": "82bd6640afc0caeb06eeb2ad17834307b8255d20106015b52de34a79d70d93ca",
+    "tests/care-basis.test.ts": "2906aac9a849557d120a15f26e6e87f2d461a5f8d7a9211e318f16b289b638ce",
+    "tests/support/care-basis.ts": "3f9020c6dd63900a977c26abd5898852a50d9eb6fa87cdb4e0d5672ca590bb01",
+    "tests/benchmarks/care-basis.ts": "4a4b7e782ea0073c912264de53a4619b584e589a534e2133c6c83d41153df6f1",
+    "tests/integration/evolution-drafts.test.ts": "d1cb5c78d604e439a2a1155dae4f4866ff1de6970ff688cf261d279a26c91e4e"
+  },
+  "executed_runner_sha256": "76dd520db23a3bacf5d2e1f5d289932281bfe3ef01438978540fab0cb546324a",
+  "benchmark_sha256": "cb6b4cacf9b6c46fd6f66cf4f45542c180afd24d6aa8cc352094c5d15f6bd9aa",
+  "integration_distinct_cases_passed": 165,
+  "not_a_single_final_full_run": true,
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "errors": []
+  }
+}

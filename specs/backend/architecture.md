@@ -94,3 +94,6 @@ BE-032: a projeção paginada da timeline usa LEFT JOINs de nomes após limitar 
 
 
 BE-010/P-108: elegibilidade de convite presencial tem porta PatientInvitationReader (principal/patientAccount) e transação com lock775001 compartilhado. Escritas continuam exclusivas, com lock de destinatário quando aplicável; nenhuma autorização é cacheada. A atividade da sessão ainda pode ser atualizada; não usar SQL READ ONLY. Reenvio não confia no GET e revalida estado atual. Provas95–98; microensaio não equivale a p95 HTTP.
+
+
+BE-030/P-109: carePhaseCandidate classifica prioridade sem autorizar; carePhase conserva careWindow completo. basis ordena cópia estável por fase potencial/expiração e valida até o primeiro elegível, preservando as mesmas regras/empates. Sem cache, alteração de banco/locks ou corte de candidatos. Comparação com classe/regra antigas, regressões e limites em105–108; ganho HTTP depende de nova medição BE-051.

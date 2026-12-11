@@ -1,5 +1,9 @@
 import { mayAccess, type Principal } from '../../domain/rules/access'
-import { type CareLinkPolicy, carePhase } from '../../domain/rules/care-link'
+import {
+  type CareLinkPolicy,
+  carePhase,
+  carePhaseCandidate,
+} from '../../domain/rules/care-link'
 import { ApplicationError } from '../errors/application-error'
 import type { AuditContext, AuditWriter } from '../ports/audit-writer'
 import type {
@@ -73,35 +77,41 @@ export class ManageCareLinks {
     if (!professional) throw new ApplicationError('FORBIDDEN')
     const now = this.now(),
       links = await tx.links(professional.id, patientId)
-    const candidates = links.flatMap((row) => {
-      if (
-        appointmentId &&
-        (row.source !== 'appointment' ||
-          row.sourceAppointmentId !== appointmentId)
+    const rank = { during: 0, post: 1, pre: 2 }
+    const candidates = links
+      .filter(
+        (row) =>
+          !appointmentId ||
+          (row.source === 'appointment' &&
+            row.sourceAppointmentId === appointmentId),
       )
-        return []
+      .map((row) => ({
+        row,
+        rank: rank[
+          row.source === 'appointment' && row.appointment
+            ? carePhaseCandidate(row.appointment, now)
+            : 'post'
+        ],
+      }))
+      .sort(
+        (a, b) =>
+          a.rank - b.rank || b.row.endsAt.getTime() - a.row.endsAt.getTime(),
+      )
+    // A valid candidate keeps its predicted phase. Invalid candidates are
+    // still checked in full, including shared-case parents and current policy.
+    for (const { row } of candidates) {
       const phase = this.phase(row, now)
-      return phase
-        ? [
-            {
-              id: row.id,
-              professionalId: professional.id,
-              patientId,
-              phase,
-              expiresAt: row.endsAt,
-              source: row.source,
-            },
-          ]
-        : []
-    })
-    candidates.sort(
-      (a, b) =>
-        ({ during: 0, post: 1, pre: 2 })[a.phase] -
-          { during: 0, post: 1, pre: 2 }[b.phase] ||
-        b.expiresAt.getTime() - a.expiresAt.getTime(),
-    )
-    if (!candidates[0]) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
-    return candidates[0]
+      if (phase)
+        return {
+          id: row.id,
+          professionalId: professional.id,
+          patientId,
+          phase,
+          expiresAt: row.endsAt,
+          source: row.source,
+        }
+    }
+    throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
   }
   async authorize(
     actor: Principal,

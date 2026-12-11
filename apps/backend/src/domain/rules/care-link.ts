@@ -52,6 +52,14 @@ export function carePhase(
 ): CarePhase | null {
   const window = careWindow(appointment, policy)
   if (!window || now < window.startsAt || now >= window.endsAt) return null
+  return carePhaseCandidate(appointment, now)
+}
+
+// Ranking only: this does not validate the window, cancellation or access.
+export function carePhaseCandidate(
+  appointment: CareAppointment,
+  now: Date,
+): CarePhase {
   if (appointment.status === 'completed' || appointment.status === 'no_show')
     return 'post'
   if (now < appointment.startsAt) return 'pre'

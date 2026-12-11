@@ -763,3 +763,11 @@ Refinamento técnico, sem política nova: somente a consulta de elegibilidade do
 
 
 P-108 verificada em11/12/2026:14 cenários equivalentes à classe anterior, nove testes de concorrência PostgreSQL e regressão final31/31,66 Node e lint542/escopo7. Falhas anteriores do script/fixture preservadas em96, sem alterar regras do produto. Três ambientes próprios removidos com prova independente, teto máximo0,90GB. Resultado `_work/98-invitation-status-results.md`; BE-051/052 oficiais seguem parciais, sem ganho HTTP/SLO presumido.
+
+
+## P-109 — seleção equivalente de base assistencial BE-030
+
+Refinamento técnico sem política nova: separar a classificação potencial de fase (sem autorização) da validação completa da janela e do vínculo; ordenar os candidatos por essa prioridade/expiração, de forma estável, e validar até o primeiro elegível. carePhase continua validando careWindow atual antes de classificar. Nenhum cache, corte de candidatos, alteração de locks ou concessão por fase potencial. Preservar parent do compartilhamento, filtro de consulta e empates. Plano antes do código em `_work/105-care-basis-plan.md`; comparação com versão congelada e regressões pendentes. Sem resultado HTTP/SLO presumido.
+
+
+P-109 verificada em11/12/2026:1.200 cenários equivalentes,165 integrações distintas em lotes,73 Node e lint549/escopo6. Falhas de fixtures/asserção antigas preservadas e corrigidas sem mudança da política clínica; dois ambientes próprios removidos. Resultado `_work/108-care-basis-results.md`; BE-051/052 e validação clínica P-06 continuam parciais, sem ganho HTTP/SLO presumido.
