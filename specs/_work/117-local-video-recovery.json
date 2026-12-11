@@ -1,0 +1,21 @@
+{
+  "developmentOnly": true,
+  "databaseModified": false,
+  "environmentFileChanged": false,
+  "videoEnabled": true,
+  "backupDirectory": "apps/backend/var/recording-control-recovery-2026-12-11T16-39-56.136Z-e277a5d6",
+  "checks": [
+    {
+      "name": "primary",
+      "oldFilePreserved": true,
+      "newLedgerAuthenticated": true,
+      "revokedEntries": 0
+    },
+    {
+      "name": "replica",
+      "oldFilePreserved": true,
+      "newLedgerAuthenticated": true,
+      "revokedEntries": 0
+    }
+  ]
+}

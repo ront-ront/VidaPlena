@@ -1,0 +1,42 @@
+{
+  "scope": "functional local video, one synthetic pair/5s, no load test",
+  "startedAt": "2026-12-11T16:46:25.168205+00:00",
+  "temporaryRoot": "/dev/shm/vp-dev-video-smoke-diwmqhn_",
+  "ownedControlDatabase": "vp_dev_video_fe9324c9eab24cf886c9e7213fd5cb83_test",
+  "budgetBytes": 5000000000,
+  "peakDirectoryBytes": 72290304,
+  "commands": [
+    {
+      "stage": "cli",
+      "exitCode": 0,
+      "summary": []
+    },
+    {
+      "stage": "functional",
+      "exitCode": 0,
+      "summary": [
+        "# tests 1",
+        "# pass 1",
+        "# fail 0",
+        "# skipped 0"
+      ]
+    }
+  ],
+  "result": {
+    "connectedInitially": 1,
+    "failedPairs": 0,
+    "requestedCapacityMaintained": true,
+    "bothEndpointsReceiveAudio": true,
+    "bothEndpointsReceiveVideo": true,
+    "dtlsConnected": true,
+    "syntheticDevices": true
+  },
+  "controlDatabaseRemoved": true,
+  "exitCode": 0,
+  "temporaryRootRemoved": true,
+  "finishedAt": "2026-12-11T16:47:29.159029+00:00",
+  "independentCleanup": {
+    "controlDatabaseAbsent": true,
+    "temporaryRootAbsent": true
+  }
+}
