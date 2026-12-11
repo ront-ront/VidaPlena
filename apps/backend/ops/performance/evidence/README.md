@@ -34,3 +34,8 @@ Estado/hashes/limites em [83-lcp-application-results.md](../../../../specs/_work
 ## Base após BE-010/P-108 —11/12/2026
 
 Relatório, comparação e limpeza em local-5gb-after-be010-base-20261211/. Resultados/limites em [103-api-invitation-results.md](../../../../../specs/_work/103-api-invitation-results.md). Não equivale a homologação oficial BE-051/052.
+
+
+## Base após BE-030/P-109 —11/12/2026
+
+Relatório, comparação e limpeza em local-5gb-after-be030-base-20261211/. Resultados/limites em [113-api-care-basis-results.md](../../../../../specs/_work/113-api-care-basis-results.md). Não equivale a homologação oficial BE-051/052.

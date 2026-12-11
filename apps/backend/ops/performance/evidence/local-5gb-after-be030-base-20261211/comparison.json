@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "before": "apps/backend/ops/performance/evidence/local-5gb-after-be010-base-20261211/base.report.json",
+  "after": "apps/backend/ops/performance/evidence/local-5gb-after-be030-base-20261211/base.report.json",
+  "sameDatasetAndPolicy": true,
+  "unchangedPerformanceTypeScriptSources": true,
+  "referenceConformity": false,
+  "limitation": "One run per revision; neither run has an auxiliary SQL observer. No isolated causal attribution or statistical stability.",
+  "operations": [
+    {
+      "operation": "chart",
+      "targetKey": "perf.chart_p95_ms",
+      "targetP95Ms": 2000,
+      "beforeP95Ms": 3303,
+      "afterP95Ms": 3501.1999999999953,
+      "observedReductionPercent": -6.000605510142152,
+      "targetMet": false,
+      "beforeCount": 301,
+      "afterCount": 309
+    },
+    {
+      "operation": "heavy_chart",
+      "targetKey": "perf.heavy_chart_p95_ms",
+      "targetP95Ms": 4000,
+      "beforeP95Ms": 19001.4,
+      "afterP95Ms": 18602.6,
+      "observedReductionPercent": 2.0987927205363963,
+      "targetMet": false,
+      "beforeCount": 299,
+      "afterCount": 300
+    },
+    {
+      "operation": "patient_search",
+      "targetKey": "perf.patient_search_p95_ms",
+      "targetP95Ms": 1000,
+      "beforeP95Ms": 1655.6499999999992,
+      "afterP95Ms": 1655,
+      "observedReductionPercent": 0.039259505330183415,
+      "targetMet": false,
+      "beforeCount": 2690,
+      "afterCount": 2721
+    },
+    {
+      "operation": "availability",
+      "targetKey": "perf.availability_p95_ms",
+      "targetP95Ms": 1500,
+      "beforeP95Ms": 1117.199999999999,
+      "afterP95Ms": 1106,
+      "observedReductionPercent": 1.0025062656640638,
+      "targetMet": true,
+      "beforeCount": 2690,
+      "afterCount": 2721
+    },
+    {
+      "operation": "booking",
+      "targetKey": "perf.booking_p95_ms",
+      "targetP95Ms": 1500,
+      "beforeP95Ms": 1405,
+      "afterP95Ms": 1431,
+      "observedReductionPercent": -1.8505338078291813,
+      "targetMet": true,
+      "beforeCount": 2690,
+      "afterCount": 2721
+    },
+    {
+      "operation": "agenda",
+      "targetKey": "perf.read_p95_ms",
+      "targetP95Ms": 1000,
+      "beforeP95Ms": 1888.5499999999997,
+      "afterP95Ms": 1898,
+      "observedReductionPercent": -0.50038389240424,
+      "targetMet": false,
+      "beforeCount": 2690,
+      "afterCount": 2721
+    },
+    {
+      "operation": "report_request",
+      "targetKey": "perf.write_p95_ms",
+      "targetP95Ms": 2000,
+      "beforeP95Ms": 5489,
+      "afterP95Ms": 5556,
+      "observedReductionPercent": -1.2206230643104392,
+      "targetMet": false,
+      "beforeCount": 2665,
+      "afterCount": 2721
+    }
+  ]
+}

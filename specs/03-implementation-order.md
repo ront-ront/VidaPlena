@@ -307,3 +307,11 @@ BE-051/P-106 concluída em 11/12/2026: quatro cenários reduzidos com 120 s de a
 
 
 **Complemento BE-030/P-109 — 11/12/2026:** seleção por prioridade potencial e expiração estável, com validação integral do primeiro candidato elegível; sem cache, mudança de política, corte de vínculos, query, lock ou auditoria. Use case/regra antiga a1636ec: 1.200 cenários equivalentes,708 autorizações/492 negações.165 integrações distintas aprovadas em lotes (164/165 inicial; asserção BigInt antiga corrigida e arquivo12/12),73/73 Node,lint549 e escopo6. Microensaio20 vínculos1,729→0,097ms;304 vínculos21,110→0,116ms, medianas de médias por lote, sem ganho HTTP/SLO presumido. Dois ambientes próprios removidos com prova independente; teto máximo instrumentado897.888.256bytes <5GB. Plano/provas105–107 e resultado `_work/108-care-basis-results.md`. BE-051/052 oficiais continuam parciais; próxima etapa mede a mesma base integral.
+
+
+**BE-051 — base após BE-030/P-109 (11/12/2026):** revisão 4f65e8c, mesma massa/fingerprint/política/workload,50 identidades,120s+600s. Erro 0%; 5 metas de latência ainda falham; k6 exit99. Pico observado 1397346304bytes; teto conservador com overhead/margem 2654556160bytes <5GB. Dados/container/diretórios/k6/processos próprios removidos e ausência conferida independentemente. Plano/provas109–112 e resultado `_work/113-api-care-basis-results.md`. Comparação sem observador SQL auxiliar em ambas as execuções; não inferir causalidade isolada. BE-051/052 oficiais e P-107 permanecem parciais.
+
+
+## Encerramento para apresentação local — 11/12/2026
+
+Usuário definiu finalidade exclusiva de apresentação acadêmica local e pediu esclarecimento sobre a necessidade dos ensaios. As nove specs M4 têm código; sete fecham aceites locais, e BE-051/052 conservam resultados/aceites de referência parciais. Encerrar a sequência de medições/otimizações para esse uso, sem iniciar o candidato114. Funcionalidades da M4 entregues para demonstração; nenhuma meta original foi declarada aprovada por esta decisão. Último ensaio coletado e todos os recursos próprios removidos, teto conservador2,65GB. Estado final e evidências em `_work/115-local-demo-closeout.md`. Não retomar novos ensaios sem novo pedido.

@@ -771,3 +771,8 @@ Refinamento técnico sem política nova: separar a classificação potencial de 
 
 
 P-109 verificada em11/12/2026:1.200 cenários equivalentes,165 integrações distintas em lotes,73 Node e lint549/escopo6. Falhas de fixtures/asserção antigas preservadas e corrigidas sem mudança da política clínica; dois ambientes próprios removidos. Resultado `_work/108-care-basis-results.md`; BE-051/052 e validação clínica P-06 continuam parciais, sem ganho HTTP/SLO presumido.
+
+
+## P-110 — finalidade acadêmica local e encerramento
+
+Em11/12/2026 o usuário esclareceu que fará apenas apresentação local da disciplina e não pretende manutenção posterior. Encerrar ensaios pesados e otimizações de homologação. Nove specs M4 têm implementação; metas/referência BE-051/052 e demais portões produtivos permanecem como limites históricos, sem impedir o encerramento desta entrega para demonstração. Não declarar essas metas atingidas nem iniciar o candidato114 sem novo pedido. Registro final `_work/115-local-demo-closeout.md`; último ensaio já terminou e os temporários próprios foram removidos com prova independente.
