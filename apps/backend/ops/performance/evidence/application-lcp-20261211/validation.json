@@ -1,0 +1,105 @@
+{
+  "sessions": {
+    "total": 6,
+    "mfaVerified": 6
+  },
+  "authAudit": [
+    {
+      "_count": 1,
+      "action": "auth.mfa_enrollment_viewed"
+    },
+    {
+      "_count": 8,
+      "action": "auth.refreshed"
+    },
+    {
+      "_count": 6,
+      "action": "auth.mfa_challenged"
+    },
+    {
+      "_count": 6,
+      "action": "auth.login_succeeded"
+    },
+    {
+      "_count": 6,
+      "action": "auth.mfa_succeeded"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@base-ui/react",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "@fix-webm-duration/fix",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "@fix-webm-duration/parser",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "@js-temporal/polyfill",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "class-variance-authority",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "cn",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "lucide-react",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "next",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "qrcode.react",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "react",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "react-dom",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "shadcn",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "tw-animate-css",
+      "mode": "package-manifest-css-only",
+      "sameResolvedPackage": true
+    },
+    {
+      "name": "zod",
+      "mode": "entry",
+      "sameResolvedPackage": true
+    }
+  ],
+  "postgres": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "srcPublicHashesStillEqual": true,
+  "sourceFileCount": 220,
+  "node": "v22.22.0",
+  "browserBinarySha256": "377a9fc07b495c3b8d0ab8ec1fdfd153641759f9756fea34d8dfce4de82f5025"
+}

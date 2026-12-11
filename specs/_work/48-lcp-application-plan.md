@@ -1,6 +1,6 @@
 # BE-051 — próxima medição LCP do aplicativo
 
-Estado: preparação por leitura; nenhum browser ou servidor frontend iniciado nesta etapa. O ensaio HTTP da sessão39316 continua isolado. Executar este roteiro somente depois de coletar seu relatório e conferir a limpeza.
+Estado atual: roteiro executado em 11/12/2026, depois do término e limpeza dos ensaios HTTP. Seis coletas reais e validação em73–83; ambiente temporário removido. As seções abaixo preservam o plano de preparação, sem representar processos atualmente ativos.
 
 ## Evidência atual e lacuna
 

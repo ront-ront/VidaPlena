@@ -1,0 +1,60 @@
+{
+  "format": "vidaplena.browser-lcp.v1",
+  "status": "parcial",
+  "referenceConformity": false,
+  "scope": "application",
+  "measuredAt": "2026-12-11T05:56:43.286Z",
+  "path": "/prontuarios/a7b78343-f7f3-8a9b-a74e-6c6bd1b5e6e9",
+  "cliVersion": "0.1.25",
+  "library": "web-vitals6.2.3",
+  "viewport": {
+    "width": 1365,
+    "height": 768
+  },
+  "network": {
+    "emulated": true,
+    "mbps": 50,
+    "latencyMs": 40
+  },
+  "observationAfterReadyMs": 1500,
+  "supported": true,
+  "valueMs": 1124,
+  "fcpMs": 184,
+  "ttfbMs": 82.80000000074506,
+  "browserVersion": "156.0.8078.4",
+  "networkApplied": true,
+  "limitation": "LCP observado em laborat\u00f3rio; validar alvo autenticado, infraestrutura e distribui\u00e7\u00e3o antes de homologa\u00e7\u00e3o. N\u00e3o mede tempo do servidor.",
+  "sourceRevision": "0c82d829a069062547aa8af6cf5b32f77d1174c5",
+  "dataset": {
+    "profile": "local-5gb-base",
+    "seed": "vidaplena-m4-v1",
+    "baseDate": "2026-12-12",
+    "fingerprint": "1de7d1829b5955224ed63ef71324a0a2dc43e7555e507fae428aa3b299f21c60",
+    "schema": "948793eee1d201fb87f26606061794237b5fc96e71446e2782cd34263fecf061",
+    "counts": {
+      "patients": 250,
+      "professionals": 30,
+      "historical": 5000,
+      "future": 500,
+      "evolutions": 5000,
+      "attachments": 1000,
+      "bytes": 1048576000
+    }
+  },
+  "frontendMode": "development",
+  "bundler": "Turbopack",
+  "compilationCache": "warmed",
+  "browserCache": "fresh isolated context",
+  "concurrentBrowserUsers": 1,
+  "authentication": "normal UI login, TOTP MFA and refresh bootstrap; fresh state per sample",
+  "readySelector": "div[data-clinical-workspace] section[aria-labelledby=\"timeline-title\"] ol > li:first-child",
+  "chartKind": "heavy",
+  "sample": 3,
+  "sourceCopy": {
+    "files": 220,
+    "sha256": "e3d8f3c17735ad38da076d7ffa9486a97793069732200362358b94dd890300d8",
+    "src_public_identical": true,
+    "cache_isolated": true
+  },
+  "sourceLibrarySha256": "5f7e0ff44dffd2cb9d01b0ad1da88261fc8a2bbf14e68a56c51c6fa1efe45eb2"
+}

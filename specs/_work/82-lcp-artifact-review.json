@@ -1,0 +1,210 @@
+{
+  "cleanup": {
+    "independentlyVerifiedAt": "2026-12-11T12:09:59.182510+00:00",
+    "dockerCommandSucceeded": true,
+    "exactContainerListingEmpty": true,
+    "ownRootAbsent": true,
+    "ownSourceCopyAbsent": true,
+    "ownRuntimeProcessesAbsent": true,
+    "privateStateSnapshotsAndCredentialsRemovedWithRoot": true,
+    "preexistingBrowserBinaryUnchanged": true,
+    "tmpfsFreeBytes": 8256061440
+  },
+  "artifactScan": [
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/heavy-1.json",
+      "sha256": "0f975fd4de7324480b9760533960907bbac7bd49e2ba714f5b079c82d6cadce1",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/heavy-2.json",
+      "sha256": "47df81981d567d173b03df418865b09ce44333749edf1475543c303f8ccc5d1b",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/heavy-3.json",
+      "sha256": "665a2b94cdd87c92e12de150cdfc201fb798d58e85170bef7842b72939799671",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/medium-1.json",
+      "sha256": "46156fd275c608605369703df667bd02936984c2a81fbaa1dd85d4a5ab7e8360",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/medium-2.json",
+      "sha256": "6e73d61c01d201c732cd072c0d230303e3f891222a7d193cd0eb08ef3d2b44b1",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/medium-3.json",
+      "sha256": "973a9ba3aef1d3b05521e40f3c002f8c208a4c99cf64c996ba24c8c5465e8367",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/summary.json",
+      "sha256": "18b7ae3102ed3ebecc18d09bf8c460ca6b5eb0e5f19724004e1ef056fa88ca7d",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "apps/backend/ops/performance/evidence/application-lcp-20261211/validation.json",
+      "sha256": "3b3eeb79da57afaebd3a8872824507f9cf4e0191f118803746ab86025396a917",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "specs/_work/75-lcp-api.log.gz",
+      "sha256": "170508abe4a137621e71f71b8d97a433a6800d08af6dbff870dfc717769ff1a9",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "specs/_work/75-lcp-frontend.log.gz",
+      "sha256": "ba0acf61f7b5053014cc13130eba249f2af33d4d6edd1a906992b2f5b5b51910",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "specs/_work/75-lcp-migrations.log.gz",
+      "sha256": "02e7b40778556da4fee785c1ddb7f91f7b214bd69685eb436771d4f29a90f787",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "specs/_work/75-lcp-seed.log.gz",
+      "sha256": "615bc52942b67b8577edbdb42140c6f3e81088bc41d8b847ab119889c8c0f90b",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    },
+    {
+      "file": "specs/_work/75-lcp-tools.log.gz",
+      "sha256": "9407f44d55b7319a1b1ef79f001041ce375091d9a9ee107f2dc38b234bd38c7f",
+      "secretPatternHits": {
+        "fixture_password": 0,
+        "totp_secret": 0,
+        "jwt": 0,
+        "database_credentials": 0
+      }
+    }
+  ],
+  "statement": "Scan is an additional check; only metrics, metadata and technical logs selected. No snapshots or auth state copied.",
+  "formattedReportEquality": [
+    {
+      "file": "heavy-3.json",
+      "rawSha256": "665a2b94cdd87c92e12de150cdfc201fb798d58e85170bef7842b72939799671",
+      "currentSha256": "665a2b94cdd87c92e12de150cdfc201fb798d58e85170bef7842b72939799671",
+      "sameValues": true
+    },
+    {
+      "file": "validation.json",
+      "rawSha256": "3b3eeb79da57afaebd3a8872824507f9cf4e0191f118803746ab86025396a917",
+      "currentSha256": "3b3eeb79da57afaebd3a8872824507f9cf4e0191f118803746ab86025396a917",
+      "sameValues": true
+    },
+    {
+      "file": "heavy-1.json",
+      "rawSha256": "0f975fd4de7324480b9760533960907bbac7bd49e2ba714f5b079c82d6cadce1",
+      "currentSha256": "0f975fd4de7324480b9760533960907bbac7bd49e2ba714f5b079c82d6cadce1",
+      "sameValues": true
+    },
+    {
+      "file": "medium-3.json",
+      "rawSha256": "973a9ba3aef1d3b05521e40f3c002f8c208a4c99cf64c996ba24c8c5465e8367",
+      "currentSha256": "973a9ba3aef1d3b05521e40f3c002f8c208a4c99cf64c996ba24c8c5465e8367",
+      "sameValues": true
+    },
+    {
+      "file": "summary.json",
+      "rawSha256": "18b7ae3102ed3ebecc18d09bf8c460ca6b5eb0e5f19724004e1ef056fa88ca7d",
+      "currentSha256": "112338e68b94b791610d690acf56d5bd983ceae17547110d09d6545830a1a0b0",
+      "sameValues": true
+    },
+    {
+      "file": "medium-2.json",
+      "rawSha256": "6e73d61c01d201c732cd072c0d230303e3f891222a7d193cd0eb08ef3d2b44b1",
+      "currentSha256": "6e73d61c01d201c732cd072c0d230303e3f891222a7d193cd0eb08ef3d2b44b1",
+      "sameValues": true
+    },
+    {
+      "file": "medium-1.json",
+      "rawSha256": "46156fd275c608605369703df667bd02936984c2a81fbaa1dd85d4a5ab7e8360",
+      "currentSha256": "46156fd275c608605369703df667bd02936984c2a81fbaa1dd85d4a5ab7e8360",
+      "sameValues": true
+    },
+    {
+      "file": "heavy-2.json",
+      "rawSha256": "47df81981d567d173b03df418865b09ce44333749edf1475543c303f8ccc5d1b",
+      "currentSha256": "47df81981d567d173b03df418865b09ce44333749edf1475543c303f8ccc5d1b",
+      "sameValues": true
+    }
+  ],
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "input_digest_sha256": "3fa3f31f547496fc604f468fcefd12518068d2f11dab10852ee210111cf52c9a",
+    "errors": []
+  },
+  "verification": {
+    "reportLint": "8 JSON files passed including formatter",
+    "helperLint": "81-lcp-validation.cjs checked separately",
+    "productCodeChanged": false,
+    "existingFunctionalChecksRepeated": false,
+    "reason": "No product or measurement library changes; six real application navigations and live fixture validation provide new evidence."
+  }
+}

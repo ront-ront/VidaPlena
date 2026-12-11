@@ -1,0 +1,13 @@
+{
+  "spec": "BE-051 application LCP",
+  "state": "completed",
+  "completed": [
+    "medium-2",
+    "heavy-2",
+    "medium-3",
+    "heavy-3"
+  ],
+  "stage": "measurement",
+  "sample": "heavy-3",
+  "at": "2026-12-11T05:56:43.825721+00:00"
+}

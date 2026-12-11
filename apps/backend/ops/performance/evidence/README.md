@@ -12,8 +12,15 @@ O smoke mede funcionamento do roteiro; não comprova RNF-009/010 em escala de re
 | agenda | 3 | 153 | 157.5 | 157.9 | `perf.read_p95_ms` |
 | report_request | 3 | 168 | 263.4 | 271.88 | `perf.write_p95_ms` |
 
-Erro inesperado0%; k6 exit0. Tempos Pino e amostras de CPU/RSS/conexões/cache/banco estão em local-smoke.json. ps informa CPU média da vida do processo, não CPU instantânea; host compartilhado não é infraestrutura de referência. Sem dado de paciente real/credenciais/connstring no relatório. A medição de LCP clínico continua pendente: somente a instrumentação em página estática foi verificada, com sessão de navegador isolada.
+Erro inesperado0%; k6 exit0. Tempos Pino e amostras de CPU/RSS/conexões/cache/banco estão em local-smoke.json. ps informa CPU média da vida do processo, não CPU instantânea; host compartilhado não é infraestrutura de referência. Sem dado de paciente real/credenciais/connstring no relatório. Na etapa inicial, somente a instrumentação LCP em página estática havia sido verificada. A medição real local foi acrescentada em 11/12/2026, conforme a seção abaixo.
 
 local-collision.json registra3×16 requisições HTTP concorrentes: por caso1 confirma e15 retornam409 SLOT_UNAVAILABLE, sem reserva parcial ou pares sobrepostos. Cobre mesmo profissional/sala, profissional único com salas diferentes e sala única com profissionais diferentes. Essa evidência estrutural RF-008 não comprova latência sob150 usuários.
 
 reference-status.json conserva p50/p95/p99 como null para base/pico/carga3x/massa3x/internos até executar em ambiente equivalente. Não substituir null por métricas do smoke. RNF-006/007 e aprovação de infraestrutura/rede P-07 permanecem separados.
+
+
+## LCP real do produto — 11/12/2026
+
+`application-lcp-20261211/` contém seis coletas de prontuário, três por tipo, e prova de autenticação/dependências/limpeza. Medianas de LCP: médio 1156 ms, pesado 1124 ms. Next development/Turbopack com compilação aquecida, Chrome for Testing156, CDP50Mbps/40ms, contexto isolado novo e um usuário. Não há meta LCP específica definida; três amostras não comprovam p95/SLO nem representam distribuição de produção.
+
+Estado/hashes/limites em [83-lcp-application-results.md](../../../../specs/_work/83-lcp-application-results.md). Todos os temporários próprios removidos; o ambiente de apoio atingiu timeout após concluir as amostras, preservado no relatório. A primeira tela no navegador não substitui a operação HTTP integral nem fecha BE-051/052 de referência.

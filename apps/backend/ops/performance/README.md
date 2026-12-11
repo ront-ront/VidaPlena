@@ -57,7 +57,7 @@ export PERF_BROWSER_STORAGE_STATE='/diretorio-privado/estado-da-fixture.json'
 yarn perf:browser
 ```
 
-A ferramenta recusa redirecionamento do alvo (por exemplo login), aguarda conteúdo pronto, usa CDP para o perfil de rede e web-vitals para LCP. Registra versão/viewport/rede/janela de observação, sem texto clínico/cookies. Artefatos ficam em output/playwright dentro do diretório privado do ensaio. O teste automatizado usa HTML sintético apenas para validar a instrumentação; o LCP real do VidaPlena permanece pendente de ambiente. Firefox/WebKit/Safari e vídeo pertencem também às evidências BE-052/RNF-023; não inferir compatibilidade completa deste teste Chromium.
+A ferramenta recusa redirecionamento do alvo (por exemplo login), aguarda conteúdo pronto, usa CDP para o perfil de rede e web-vitals para LCP. Registra versão/viewport/rede/janela de observação, sem texto clínico/cookies. Artefatos ficam em output/playwright dentro do diretório privado do ensaio. O teste automatizado usa HTML sintético apenas para validar a instrumentação. A coleta real local do prontuário médio/pesado foi acrescentada em 11/12/2026: [resultado](../../../../specs/_work/83-lcp-application-results.md). Produção e distribuição representativa continuam pendentes de homologação. Firefox/WebKit/Safari e vídeo pertencem também às evidências BE-052/RNF-023; não inferir compatibilidade completa deste teste Chromium.
 
 ## Verificação
 

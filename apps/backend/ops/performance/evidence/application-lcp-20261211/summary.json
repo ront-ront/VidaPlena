@@ -1,0 +1,121 @@
+{
+  "format": "vidaplena.application-lcp-summary.v1",
+  "scope": "application",
+  "referenceConformity": false,
+  "status": "medido localmente; homologa\u00e7\u00e3o parcial",
+  "sourceRevision": "0c82d829a069062547aa8af6cf5b32f77d1174c5",
+  "dataset": {
+    "profile": "local-5gb-base",
+    "seed": "vidaplena-m4-v1",
+    "baseDate": "2026-12-12",
+    "fingerprint": "1de7d1829b5955224ed63ef71324a0a2dc43e7555e507fae428aa3b299f21c60",
+    "schema": "948793eee1d201fb87f26606061794237b5fc96e71446e2782cd34263fecf061",
+    "counts": {
+      "patients": 250,
+      "professionals": 30,
+      "historical": 5000,
+      "future": 500,
+      "evolutions": 5000,
+      "attachments": 1000,
+      "bytes": 1048576000
+    }
+  },
+  "frontendMode": "development",
+  "bundler": "Turbopack",
+  "compilationCache": "warmed",
+  "browserContext": "fresh isolated context per sample",
+  "browserVersion": "156.0.8078.4",
+  "cliVersion": "0.1.25",
+  "library": "web-vitals6.2.3",
+  "viewport": {
+    "width": 1365,
+    "height": 768
+  },
+  "network": {
+    "emulated": true,
+    "mbps": 50,
+    "latencyMs": 40
+  },
+  "concurrentBrowserUsers": 1,
+  "observationAfterReadyMs": 1500,
+  "operations": [
+    {
+      "chartKind": "medium",
+      "samples": 3,
+      "lcpValuesMs": [1192, 1156, 1092],
+      "lcpMinMs": 1092,
+      "lcpMedianMs": 1156,
+      "lcpMaxMs": 1192,
+      "fcpMedianMs": 252,
+      "navigationTtfbMedianMs": 117.90000000037253,
+      "targetKey": null,
+      "targetMet": null
+    },
+    {
+      "chartKind": "heavy",
+      "samples": 3,
+      "lcpValuesMs": [1064, 1392, 1124],
+      "lcpMinMs": 1064,
+      "lcpMedianMs": 1124,
+      "lcpMaxMs": 1392,
+      "fcpMedianMs": 212,
+      "navigationTtfbMedianMs": 104.59999999962747,
+      "targetKey": null,
+      "targetMet": null
+    }
+  ],
+  "sampleSources": [
+    {
+      "file": "medium-1.json",
+      "sha256": "46156fd275c608605369703df667bd02936984c2a81fbaa1dd85d4a5ab7e8360"
+    },
+    {
+      "file": "medium-2.json",
+      "sha256": "6e73d61c01d201c732cd072c0d230303e3f891222a7d193cd0eb08ef3d2b44b1"
+    },
+    {
+      "file": "medium-3.json",
+      "sha256": "973a9ba3aef1d3b05521e40f3c002f8c208a4c99cf64c996ba24c8c5465e8367"
+    },
+    {
+      "file": "heavy-1.json",
+      "sha256": "0f975fd4de7324480b9760533960907bbac7bd49e2ba714f5b079c82d6cadce1"
+    },
+    {
+      "file": "heavy-2.json",
+      "sha256": "47df81981d567d173b03df418865b09ce44333749edf1475543c303f8ccc5d1b"
+    },
+    {
+      "file": "heavy-3.json",
+      "sha256": "665a2b94cdd87c92e12de150cdfc201fb798d58e85170bef7842b72939799671"
+    }
+  ],
+  "authenticationProof": "validation.json:6 normal UI/MFA logins; six MFA-verified sessions",
+  "budgetBytes": 5000000000,
+  "peakConservativeBytesIncludingMargin": 2773512192,
+  "supportEnvironmentExit": {
+    "exitCode": 1,
+    "failure": "RuntimeError:UI_PREPARATION_TIMEOUT",
+    "finishedAt": "2026-12-11T06:20:52.140189+00:00",
+    "invalidatesCompletedSamples": false,
+    "reason": "All six samples and source/session validation completed before timeout; finally cleanup independently confirmed."
+  },
+  "cleanup": {
+    "independentlyVerifiedAt": "2026-12-11T12:09:59.182510+00:00",
+    "dockerCommandSucceeded": true,
+    "exactContainerListingEmpty": true,
+    "ownRootAbsent": true,
+    "ownSourceCopyAbsent": true,
+    "ownRuntimeProcessesAbsent": true,
+    "privateStateSnapshotsAndCredentialsRemovedWithRoot": true,
+    "preexistingBrowserBinaryUnchanged": true,
+    "tmpfsFreeBytes": 8256061440
+  },
+  "limitations": [
+    "Next dev with warmed compilation; not a production distribution.",
+    "Three samples per route and one browser user; no p95/SLO or statistically representative population.",
+    "No specific LCP target is defined; target fields remain null.",
+    "First screen with actual header and nonempty timeline; does not replace integral HTTP chart operation or server timing.",
+    "Official dataset/infrastructure and video quality/capacity remain partial."
+  ]
+}

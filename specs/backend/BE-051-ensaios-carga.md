@@ -33,7 +33,7 @@ Gerador determinístico, consulta de contagens, corrida real no PostgreSQL, scri
 ## 8. Suposições e pontos em aberto
 Infraestrutura e metas finais pendem P-07; exceções RNF-009/010 Q-22 documentadas.
 
-Evidências: `../../apps/backend/ops/performance/evidence/README.md`; gerador real2/2, k6 real1/1, corrida PostgreSQL1/1 (três disputas), instrumentação LCP1/1,54/54 Node e lint471. Não foram executadas massas/cargas oficiais nem LCP do produto; esses resultados permanecem null/pendentes P-07, conforme o quarto aceite.
+Evidências iniciais: `../../apps/backend/ops/performance/evidence/README.md`; gerador real2/2, k6 real1/1, corrida PostgreSQL1/1 (três disputas), instrumentação LCP1/1,54/54 Node e lint471. Naquele checkpoint, massas/cargas oficiais e LCP do produto não haviam sido medidos; o LCP local foi acrescentado em 11/12/2026, conforme o registro83 abaixo. A referência de produção permanece pendente P-07.
 
 Revisão final10/12/2026: terceiro aceite explicitamente parcial. Smoke/gerador/relatório instrumentado não comprovam execução dos cenários oficiais. O quarto aceite registra corretamente a falta de ambiente, mas não substitui o terceiro. Nenhuma meta ou massa foi reduzida; preflight exige espaço real para anexos e banco.
 
@@ -48,3 +48,6 @@ Revisão final10/12/2026: terceiro aceite explicitamente parcial. Smoke/gerador/
 
 
 **BE-051 — repetição base após BE-002/BE-005 (11/12/2026):** revisão1073266, mesma massa/fingerprint/schema/política/fontes do workload,50 identidades e120s+600s. Erro0%; disponibilidade p95=1249,50ms atende esta base. Seis outras latências ainda falham: prontuário3358,10ms,pesado20244,90ms,busca2182ms,reserva1656ms,agenda1983ms,relatório5788ms. Busca piorou4,09%; não atribuir causalidade isolada dos ajustes. k6 exit99 preservado. Pico observado1,39GB/conservador2,31GB, overhead amostrado/margem ainda abaixo de5GB; banco, arquivos, k6 e processos próprios removidos com prova independente. Plano68,proveniência69–71 e resultado `../_work/72-api-principal-results.md`. Sem novo código de produto; aceites oficiais BE-051/052 e LCP do produto permanecem parciais/pendentes.
+
+
+**BE-051 — LCP real local (11/12/2026):** seis navegações autenticadas do prontuário médio/pesado, três de cada. Medianas 1156/1124 ms; Next16.3.6 development/Turbopack aquecido, Chromium156, viewport1365×768, CDP50Mbps/40ms, um usuário e contexto novo por amostra. Mesmos220 arquivos src/public e dependências; seis logins UI/TOTP auditados. Primeira tela real com histórico não vazio, sem alterar a medição HTTP integral/P-107. Não existe meta LCP definida; sem p95/SLO ou homologação. Limite conservador2.773.512.192bytes <5GB; banco, fonte/cache, ferramentas e estado privado removidos e ausência conferida. Apoio terminou por timeout depois das coletas, sem apagar esse resultado negativo do encerramento. Evidências73–83 em `../_work/83-lcp-application-results.md`. Aceites oficiais BE-051/052, seis latências HTTP e qualidade/capacidade de vídeo continuam parciais.

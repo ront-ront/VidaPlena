@@ -1,0 +1,95 @@
+{
+  "spec": "BE-051 application LCP",
+  "phase": "terminal",
+  "owner": "06418bcd-4035-4d7e-86f1-91047647aa8f",
+  "source_revision": "0c82d829a069062547aa8af6cf5b32f77d1174c5",
+  "started_at": "2026-12-11T05:47:13.112459+00:00",
+  "owned_root": "/dev/shm/vidaplena-lcp-2ov1el9x",
+  "owned_source_copy": "/home/yan/Documentos/Code/VidaPlena/specs/_work/.lcp-source-06418bcd-4035-4d7e-86f1-91047647aa8f",
+  "owned_container": "vidaplena-lcp-06418bcd-4035-4d7e-86f1-91047647aa8f",
+  "wrapper_pid": 724437,
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 1157693440,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 2773512192,
+  "measurement_retries": 1,
+  "referenceConformity": false,
+  "commands": [
+    {
+      "stage": "tools",
+      "pid": 724443,
+      "exit_code": 0
+    },
+    {
+      "stage": "migrations",
+      "pid": 725137,
+      "exit_code": 0
+    },
+    {
+      "stage": "seed",
+      "pid": 725282,
+      "exit_code": 0
+    },
+    {
+      "stage": "api",
+      "pid": 728545
+    },
+    {
+      "stage": "frontend",
+      "pid": 729962
+    }
+  ],
+  "source_copy": {
+    "files": 220,
+    "sha256": "e3d8f3c17735ad38da076d7ffa9486a97793069732200362358b94dd890300d8",
+    "src_public_identical": true,
+    "cache_isolated": true
+  },
+  "cli": "/dev/shm/vidaplena-lcp-2ov1el9x/playwright-cli",
+  "cli_version": "0.1.25",
+  "front_origin": "http://127.0.0.1:33255",
+  "api_origin": "http://127.0.0.1:38269",
+  "dataset_directory": "/dev/shm/vidaplena-lcp-2ov1el9x/dataset",
+  "browser_executable": "/home/yan/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome",
+  "dataset": {
+    "profile": "local-5gb-base",
+    "seed": "vidaplena-m4-v1",
+    "baseDate": "2026-12-12",
+    "fingerprint": "1de7d1829b5955224ed63ef71324a0a2dc43e7555e507fae428aa3b299f21c60",
+    "schema": "948793eee1d201fb87f26606061794237b5fc96e71446e2782cd34263fecf061",
+    "counts": {
+      "patients": 250,
+      "professionals": 30,
+      "historical": 5000,
+      "future": 500,
+      "evolutions": 5000,
+      "attachments": 1000,
+      "bytes": 1048576000
+    }
+  },
+  "subjects": {
+    "heavyPatientId": "a7b78343-f7f3-8a9b-a74e-6c6bd1b5e6e9",
+    "mediumPatientId": "e7e53fe1-b774-8e3d-a788-46c078b09553"
+  },
+  "frontend_mode": "development",
+  "cache_condition": "compilation warmed by normal requests",
+  "failure": "RuntimeError:UI_PREPARATION_TIMEOUT",
+  "exit_code": 1,
+  "own_source_absent": true,
+  "own_root_absent": true,
+  "exact_container_absent": true,
+  "own_runtime_absent": true,
+  "finished_at": "2026-12-11T06:20:52.140189+00:00",
+  "independent_cleanup": {
+    "independentlyVerifiedAt": "2026-12-11T12:09:59.182510+00:00",
+    "dockerCommandSucceeded": true,
+    "exactContainerListingEmpty": true,
+    "ownRootAbsent": true,
+    "ownSourceCopyAbsent": true,
+    "ownRuntimeProcessesAbsent": true,
+    "privateStateSnapshotsAndCredentialsRemovedWithRoot": true,
+    "preexistingBrowserBinaryUnchanged": true,
+    "tmpfsFreeBytes": 8256061440
+  },
+  "measurement_status": "six application samples completed before support-environment timeout"
+}
