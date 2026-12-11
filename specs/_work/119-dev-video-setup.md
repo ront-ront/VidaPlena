@@ -24,12 +24,12 @@ PlaywrightCLI0.1.25/Chromium existente, cliente WebRTC de produto, API/WS reais 
 
 O diretório temporário, npm cache/ferramenta temporária e banco de controle próprio foram removidos; ausência do diretório/banco conferida independentemente. O fixture remove sua base filha no encerramento. Pico de72.290.304bytes medido somente nos arquivos temporários do wrapper; não equivale a pico total de PostgreSQL/memória do navegador. O aplicativo de DEV permanece disponível para a demonstração, separado do teste.
 
-## Participantes escolhidos e pendência
+## Participantes escolhidos e resolução
 
 O usuário escolheu usar cadastros existentes: paciente Arthur e profissional Junior. Busca pelos nomes, por aproximação e sem acentos não encontrou esses participantes na base configurada: vida-plena em localhost:15435. Contagens atuais:1 PatientProfile,0 ProfessionalProfile,2 User; sem profissional remoto ativo e sem consulta remota futura ativa. Não foram criados participantes substitutos, alterados perfis ou agendadas consultas arbitrárias.
 
-Pergunta pendente ao usuário: confirmar em qual banco/computador estão Arthur e Junior. A configuração/chamada local já funciona; a preparação do agendamento com esses cadastros depende dessa informação. Não imprimir DATABASE_URL, dados pessoais completos, senhas, tokens, MFA ou chaves neste documento.
+O usuário autorizou posteriormente criar os dois participantes nesta base (“Pode adiciona los”). A preparação foi realizada como dados fictícios separados, sem modificar os cadastros anteriores. A resolução e as instruções atuais estão em `120-dev-video-participants.md`. Não imprimir DATABASE_URL, dados pessoais completos, senhas, tokens, MFA ou chaves neste documento.
 
 ## Operação nos dois navegadores
 
-Após confirmar a base/participantes: habilitar modalidade/grade online do profissional, reservar consulta online sem sobreposição e abrir o mesmo agendamento em sessões de navegador distintas. Paciente: Consultas → Preparar teleconsulta → aceitar termo → testar dispositivos → entrar. Profissional: agenda clínica → preparo → entrar. Usar localhost:3000 nos dois navegadores e permitir câmera/microfone; consentimento de gravação é separado e opcional. Não compartilhar cookies de login entre participantes.
+Abrir o agendamento demonstrativo em sessões de navegador distintas. Paciente: Consultas → Preparar teleconsulta → aceitar termo → testar dispositivos → entrar. Profissional: agenda clínica → preparo → entrar. Usar localhost:3000 nos dois navegadores e permitir câmera/microfone; consentimento de gravação é separado e opcional. Não compartilhar cookies de login entre participantes.
