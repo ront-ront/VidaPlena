@@ -1,0 +1,64 @@
+{
+  "spec": "BE-051 after BE-010/P-108",
+  "state": "completed",
+  "tool_session": 11364,
+  "source_revision": "d7928a8443d470453054b46d5103900e5bd18867",
+  "wrapper_sha256": "f14852f674a3ca873bf6255e3023b8d384238550485ee56adf86634c211b42a9",
+  "outer_directory": "/dev/shm/vidaplena-perf-after-be010-ws10jnye",
+  "at": "2026-12-11T13:03:28.400103+00:00",
+  "instruction": "Poll same session11364; no restart because observation ended. Read101. No browser/profiler/tests/SQL observer in parallel. On terminal compare after-be032 baseline, preserve original hashes, verify exact own cleanup, update docs and commit. BE-051/052 official remain partial.",
+  "stage": "load",
+  "runner_pid": 203210,
+  "owned_container": "vidaplena-perf5gb-5fc6c956-2100-494f-92bf-4cf8da371629",
+  "owned_inner_directory": "/dev/shm/vidaplena-perf-after-be010-ws10jnye/vidaplena-perf5gb-v8AlPO",
+  "outer_overhead_sample": {
+    "at": "2026-12-11T13:03:44.037579+00:00",
+    "items": [
+      {
+        "name": "tsx-1000",
+        "bytes": 4194304
+      },
+      {
+        "name": "runner.log",
+        "bytes": 4096
+      },
+      {
+        "name": "tools",
+        "bytes": 72339456
+      }
+    ],
+    "bytes_including_already_counted_k6": 76537856,
+    "note": "Sampled; k6 counted again if added in full to core conservative bound."
+  },
+  "same_dataset_fingerprint": true,
+  "independent_storage_sample": {
+    "at": "2026-12-11T13:05:37.460545+00:00",
+    "allocatedOuterDirectoryBytes": 1133604864,
+    "postgresCapacityReservedBytes": 1157693440,
+    "marginBytes": 268435456,
+    "conservativeSampleBytes": 2559733760,
+    "budgetBytes": 5000000000,
+    "scope": "Point sample, not additional continuous peak telemetry; includes own k6/cache/logs."
+  },
+  "runner_exit_code": 0,
+  "k6_exit_code": 99,
+  "cleanup_verified": true,
+  "independent_cleanup": {
+    "docker_command_success": true,
+    "exact_container_absent": true,
+    "inner_directory_absent": true,
+    "outer_directory_absent": true,
+    "own_processes_absent": true,
+    "temporary_binary_absent": true
+  },
+  "reference_acceptance_closed": false,
+  "failed_latency_targets": [
+    "chart",
+    "heavy_chart",
+    "patient_search",
+    "agenda",
+    "report_request"
+  ],
+  "tool_session_terminal_collected": true,
+  "collector_sha256": "b1a9375f81da889067f3451e25cb14e4cb0305b510f8bc8a57453a1d1d52fe77"
+}

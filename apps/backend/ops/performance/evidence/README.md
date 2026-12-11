@@ -29,3 +29,8 @@ Estado/hashes/limites em [83-lcp-application-results.md](../../../../specs/_work
 ## Repetição base após BE-032 — 11/12/2026
 
 `local-5gb-after-be032-base-20261211/` preserva relatório integral, comparação e limpeza com originais comprimidos. Mesma massa/política,50 identidades,120s+600s. Erro0%; disponibilidade atende esta base; seis latências ainda falham. Teto conservador com overhead/margem2,66GB, temporários próprios removidos e ausência conferida. Observador auxiliar só nesta revisão limita comparação de recursos; detalhe em [93-api-timeline-results.md](../../../../../specs/_work/93-api-timeline-results.md). Sem aprovação de referência BE-051/052.
+
+
+## Base após BE-010/P-108 —11/12/2026
+
+Relatório, comparação e limpeza em local-5gb-after-be010-base-20261211/. Resultados/limites em [103-api-invitation-results.md](../../../../../specs/_work/103-api-invitation-results.md). Não equivale a homologação oficial BE-051/052.
