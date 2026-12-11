@@ -41,3 +41,6 @@ Designação formal de quem detém `privacy.dpo` é P-08. Campos clínicos entre
 ## Evidência de implementação
 
 Guard HTTP, política de domínio e alteração transacional com advisory lock; 6 testes Node e 7 testes PostgreSQL/HTTP aprovados, lint aprovado. A composição do autenticador criptográfico ocorre em BE-008; até lá o router exige uma porta verificadora injetada e não é exposto sem autenticação. Vínculo clínico permanece bloqueado até BE-030.
+
+
+Complemento de desempenho11/12/2026: snapshot parametrizado de sessão/conta/papéis/permissões no adaptador, sem cache. Mantém MFA, consentimento, inatividade, touch condicional e locks/revalidações existentes.125 integrações distintas aprovadas em lotes (não uma rodada única),66 Node e lint520/escopo7; benchmark62 observa4→1 SELECTs e equivalência. Asserções de auditoria dos consumidores corrigidas para BigInt e para os dois eventos existentes de perda de transporte, sempre do mesmo participante. Evidências e falhas iniciais preservadas em `_work/61-principal-snapshot-plan.md` e60–67. Não prova SLO HTTP; nenhuma mudança de contrato/schema.

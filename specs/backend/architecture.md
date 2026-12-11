@@ -85,3 +85,6 @@ Portas SignatureProvider/CanonicalDocuments na aplicação; adaptadores dev/disa
 
 
 Prisma/BE-002: a factory usa errorFormat=minimal para evitar captura de callsite por consulta no runtime instalado, mantendo tradução HTTP e metadados de erro. Benchmark e regressões56–59 documentam equivalência funcional; nenhuma homologação de desempenho é inferida dessa configuração. O modo modifica a apresentação interna do erro, não códigos, constraints ou políticas de autorização.
+
+
+BE-005: readPrincipal projeta apenas atividade, MFA e arrays de grants atuais em um SELECT parametrizado PostgreSQL via Prisma tagged template. Dados da sessão/conta/papéis/permissões pertencem ao mesmo snapshot; sem cache entre requisições. Consentimento segue o helper existente e o touch mantém updateMany condicional. Locks de mutações e guards de negócio não mudam. Evidências60–67 demonstram equivalência/menos comandos; não homologam desempenho HTTP.

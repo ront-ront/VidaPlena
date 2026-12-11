@@ -1,0 +1,78 @@
+{
+  "spec": "BE-005 pre-change count",
+  "owned_container": "vidaplena-principal-count-a2688041-2c73-477a-b41c-d67873f4dec8",
+  "owned_directory": "/dev/shm/vidaplena-principal-count-0zvsfkai",
+  "count": {
+    "withoutTouch": {
+      "queryCount": 4,
+      "events": [
+        {
+          "kind": "SELECT",
+          "tables": [
+            "Session",
+            "User"
+          ]
+        },
+        {
+          "kind": "SELECT",
+          "tables": [
+            "User"
+          ]
+        },
+        {
+          "kind": "SELECT",
+          "tables": [
+            "UserRoleAssignment"
+          ]
+        },
+        {
+          "kind": "SELECT",
+          "tables": [
+            "UserPermissionGrant"
+          ]
+        }
+      ]
+    },
+    "withTouch": {
+      "queryCount": 5,
+      "events": [
+        {
+          "kind": "SELECT",
+          "tables": [
+            "Session",
+            "User"
+          ]
+        },
+        {
+          "kind": "SELECT",
+          "tables": [
+            "User"
+          ]
+        },
+        {
+          "kind": "SELECT",
+          "tables": [
+            "UserRoleAssignment"
+          ]
+        },
+        {
+          "kind": "SELECT",
+          "tables": [
+            "UserPermissionGrant"
+          ]
+        },
+        {
+          "kind": "UPDATE",
+          "tables": [
+            "Session"
+          ]
+        }
+      ]
+    },
+    "principalReturned": true,
+    "roles": [
+      "admin"
+    ]
+  },
+  "cleanup_verified": true
+}

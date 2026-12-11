@@ -1,0 +1,57 @@
+{
+  "spec": "BE-005",
+  "started_at": "2026-12-11T05:09:18.539697+00:00",
+  "owned_container": "vidaplena-principal-2334beea-454d-493e-b4cc-7be79151604f",
+  "owned_directory": "/tmp/vidaplena-principal-_ki9h5su",
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.015229874999932,
+      "log_sha256": "c6efd7bc9fead18d6f748c48e8b05ebd2d893293f1643e7a05f7ba75197c0f58",
+      "archive_sha256": "bd94e2de8b234c0bb5a3fbae7e136f0b4f58be677f7698ffac0eb628c00ad6ee",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "snapshot",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/integration/principal-snapshot.test.ts"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 5.032827188000738,
+      "log_sha256": "293fb735f6b1992bc27f7cf8e38f9dc6b92a3e198b7e65be090f857d2e8a7440",
+      "archive_sha256": "f679c43e9650515b75f8d6953729bc47bd3adf97e20be26e859b980d722177e0",
+      "summary_lines": [
+        "# tests 6",
+        "# pass 5",
+        "# fail 1",
+        "# skipped 0",
+        "# duration_ms 4900.252384"
+      ],
+      "failure_names": [
+        "not ok 1 - snapshot usa um SELECT e reflete grants/revoga\u00e7\u00f5es sem cache"
+      ]
+    }
+  ],
+  "storage_limit_bytes": 5000000000,
+  "pg_filesystem_capacity_bytes": 620822528,
+  "peak_conservative_bytes": 893009920,
+  "measurement_retries": 0,
+  "legacy_git_revision": "ff2f7cb80786f105d7c8c260160d6def44731ad8",
+  "legacy_original_sha256": "65a8381c4fd3ef6dc64a656df405c123446f161f1d7984474dddf58bbbce9b06",
+  "failure": "RuntimeError:FAILED_snapshot",
+  "exit_code": 1,
+  "finished_at": "2026-12-11T05:09:29.870627+00:00",
+  "cleanup_verified": true
+}

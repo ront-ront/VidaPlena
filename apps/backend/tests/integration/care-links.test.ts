@@ -379,6 +379,7 @@ test('BE-030: HTTP compartilhamento, cursor alheio, RBAC, integridade e OpenAPI'
   assert.ok(doc.paths['/admin/care-links/substitution'])
   const audit = JSON.stringify(
     await f.db.auditEvent.findMany({ where: { resourceId: shared.id } }),
+    (_key, value) => (typeof value === 'bigint' ? value.toString() : value),
   )
   assert.ok(!audit.includes('Compartilhamento fictício'))
 })

@@ -575,6 +575,7 @@ test('BE-032: índice clínico cifrado filtra por tipo/especialidade e preserva 
       await f.db.auditEvent.findMany({
         where: { subjectPatientId: p.patientId },
       }),
+      (_key, value) => (typeof value === 'bigint' ? value.toString() : value),
     ).includes(summary),
   )
 })

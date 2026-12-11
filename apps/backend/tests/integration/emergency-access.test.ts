@@ -162,7 +162,11 @@ test('BE-031: grant, outbox e auditoria são atômicos, cifrados e sem conteúdo
       (audit.metadataSafe as { reasonCode: string }).reasonCode,
     'no_dpo',
   )
-  assert.ok(!JSON.stringify(audit).includes(justification))
+  assert.ok(
+    !JSON.stringify(audit, (_key, value) =>
+      typeof value === 'bigint' ? value.toString() : value,
+    ).includes(justification),
+  )
   const response = await detail(row.id).expect(200)
   emergencyDetailSchema.parse(response.body)
   assert.equal(response.body.justification, justification)

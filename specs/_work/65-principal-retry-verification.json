@@ -1,0 +1,115 @@
+{
+  "spec": "BE-005",
+  "started_at": "2026-12-11T05:09:43.440578+00:00",
+  "owned_container": "vidaplena-principal-6a3bf357-2fff-4376-b215-0f8273e513e2",
+  "owned_directory": "/tmp/vidaplena-principal-enikikyp",
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.0164160709991847,
+      "log_sha256": "fc76de0e0801f7e00fe70225d04aa53e49ba55bd56cf31dd25eb408958472b41",
+      "archive_sha256": "0fa8d74fc006c0d0df9aa54bffbeee2f47d3258c374c167016c53dd0c641086c",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "snapshot",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/integration/principal-snapshot.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.537173390999669,
+      "log_sha256": "4ef011674a5029d9b3e0058a0185536224816d35a3f4fbc5c850f32b26a83b63",
+      "archive_sha256": "5c948c568eab03e5f12bc976c9ef0b184460f48705d100a68ae7a340422305c8",
+      "summary_lines": [
+        "# tests 6",
+        "# pass 6",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 5114.482434"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "benchmark",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/benchmarks/principal-snapshot.ts",
+        "/home/yan/Documentos/Code/VidaPlena/specs/_work/62-principal-snapshot-benchmark.json",
+        "<owned-temp>/legacy-access-store.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.084176007998394,
+      "log_sha256": "6af7d5926c8b44d8a060989f3a52e0bc5d8af982cee3370fd41bafc34256d24e",
+      "archive_sha256": "1634dc540d87fb5cd420d6efd9b320e573260c2befbfe5d19440b3e3e27af7a4",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/identity.test.ts",
+        "tests/integration/access.test.ts",
+        "tests/integration/auth.test.ts",
+        "tests/integration/audit.test.ts",
+        "tests/integration/consent.test.ts",
+        "tests/integration/consent-publication.test.ts",
+        "tests/integration/reservations.test.ts",
+        "tests/integration/booking.test.ts",
+        "tests/integration/care-links.test.ts",
+        "tests/integration/clinical-records.test.ts",
+        "tests/integration/clinical-evolutions.test.ts",
+        "tests/integration/emergency-access.test.ts",
+        "tests/integration/management-indicators.test.ts",
+        "tests/integration/management-reports.test.ts",
+        "tests/integration/audit-queries.test.ts",
+        "tests/integration/video-sessions.test.ts",
+        "tests/integration/recording-consent.test.ts"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 240.29899100699913,
+      "log_sha256": "d9c1d4260e9bb73ceb1ea51e151ead373da809ccd56a8f17c6fff359bf7e1dd3",
+      "archive_sha256": "faa082e855359cf8b06024b5566efec4b3c28dbaebeeca74378b647b2d2e29a4",
+      "summary_lines": [
+        "# tests 119",
+        "# pass 116",
+        "# fail 3",
+        "# skipped 0",
+        "# duration_ms 239778.55265"
+      ],
+      "failure_names": [
+        "not ok 26 - BE-030: HTTP compartilhamento, cursor alheio, RBAC, integridade e OpenAPI",
+        "not ok 52 - BE-032: \u00edndice cl\u00ednico cifrado filtra por tipo/especialidade e preserva origem",
+        "not ok 60 - BE-031: grant, outbox e auditoria s\u00e3o at\u00f4micos, cifrados e sem conte\u00fado nas mensagens"
+      ]
+    }
+  ],
+  "storage_limit_bytes": 5000000000,
+  "pg_filesystem_capacity_bytes": 620822528,
+  "peak_conservative_bytes": 896942080,
+  "measurement_retries": 0,
+  "legacy_git_revision": "ff2f7cb80786f105d7c8c260160d6def44731ad8",
+  "legacy_original_sha256": "65a8381c4fd3ef6dc64a656df405c123446f161f1d7984474dddf58bbbce9b06",
+  "failure": "RuntimeError:FAILED_integration",
+  "exit_code": 1,
+  "finished_at": "2026-12-11T05:14:08.668802+00:00",
+  "cleanup_verified": true
+}

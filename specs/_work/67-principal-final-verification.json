@@ -1,0 +1,161 @@
+{
+  "spec": "BE-005",
+  "started_at": "2026-12-11T05:20:16.759864+00:00",
+  "owned_container": "vidaplena-principal-f94c7c35-018f-4884-8248-bce9900584c4",
+  "owned_directory": "/tmp/vidaplena-principal-a_dj80pz",
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.0153449210010876,
+      "log_sha256": "ab1c8205d6c536b686bea076aa72003f8dc3214669b41b9c0968b5bb85562090",
+      "archive_sha256": "8e267f8f29815c48cb6d6b967fc70aeeff327c44237b8133b1c494564e0971f8",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/video-sessions.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 22.690517597000508,
+      "log_sha256": "1abfbcfafce92a6bb28da18f1dd6838d7ab9055d708a8e722e8949dff84056f3",
+      "archive_sha256": "5bb0813ee785bbdbd7fb60f763ca1490fcabb2dd79a0e89f8f78b5c2606e2c37",
+      "summary_lines": [
+        "# tests 11",
+        "# pass 11",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 22415.870705"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "node",
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.629213390999212,
+      "log_sha256": "95d21e2f18a5d01f1328c9e3b099d89ac775fc30b3ecece4d2d4fd78e5c65c39",
+      "archive_sha256": "de18eca11a8bd000c980b67026a68ce2401f85ce765a5ad8fdcc5837d44a919f",
+      "summary_lines": [
+        "# tests 66",
+        "# pass 66",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 4206.445383"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src",
+        "tests",
+        "prisma",
+        "ops/performance",
+        "ops/video",
+        "--formatter-enabled=false"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.0165748660001555,
+      "log_sha256": "822ec07df74cde0a28448033563b46338f5ababb25407b35bd93ba79bc5996d4",
+      "archive_sha256": "19ca85ad3b3b62b89ef1e96207c1e748d0061356373b7ad07561514177f962cf",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "scope-lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src/infrastructure/persistence/prisma/access-store.ts",
+        "tests/integration/principal-snapshot.test.ts",
+        "tests/benchmarks/principal-snapshot.ts",
+        "tests/integration/care-links.test.ts",
+        "tests/integration/clinical-records.test.ts",
+        "tests/integration/emergency-access.test.ts",
+        "tests/integration/video-sessions.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5065606660009507,
+      "log_sha256": "5d1e01e169e4e497ada9693eebb9ae65e10ee3bbeff54c9588b61294d76d3a0c",
+      "archive_sha256": "3db6e94c729a93facca5bdc600d2165f59094098987ee11d71f3737ca7ab8ffa",
+      "summary_lines": [],
+      "failure_names": []
+    }
+  ],
+  "storage_limit_bytes": 5000000000,
+  "pg_filesystem_capacity_bytes": 620822528,
+  "peak_conservative_bytes": 896143360,
+  "measurement_retries": 1,
+  "legacy_git_revision": "ff2f7cb80786f105d7c8c260160d6def44731ad8",
+  "legacy_original_sha256": "65a8381c4fd3ef6dc64a656df405c123446f161f1d7984474dddf58bbbce9b06",
+  "earlier_benchmark_sha256": "620ad6295a55177b900c84ea4691366d650841e74242bb67fef4de5963c261e0",
+  "exit_code": 0,
+  "finished_at": "2026-12-11T05:20:51.868492+00:00",
+  "cleanup_verified": true,
+  "source_sha256": "88d42d907594490beae3e67e807540171ff9080d074b530bc028c533a21d9be5",
+  "independent_cleanup_at": "2026-12-11T05:21:40.981625+00:00",
+  "independent_cleanup": [
+    {
+      "record": "60-principal-query-count.json",
+      "container_absent": true,
+      "directory_absent": true
+    },
+    {
+      "record": "63-principal-verification.json",
+      "container_absent": true,
+      "directory_absent": true
+    },
+    {
+      "record": "65-principal-retry-verification.json",
+      "container_absent": true,
+      "directory_absent": true
+    },
+    {
+      "record": "66-principal-regression-verification.json",
+      "container_absent": true,
+      "directory_absent": true
+    },
+    {
+      "record": "67-principal-final-verification.json",
+      "container_absent": true,
+      "directory_absent": true
+    }
+  ],
+  "distinct_integration_cases_passed": 125,
+  "single_full125_run_claimed": false,
+  "final_source_hashes": {
+    "src/infrastructure/persistence/prisma/access-store.ts": "88d42d907594490beae3e67e807540171ff9080d074b530bc028c533a21d9be5",
+    "tests/benchmarks/principal-snapshot.ts": "592d3b9095a1188a1e4c573b55171d7b8830891c37dbeef10b20424492a40d48",
+    "tests/integration/principal-snapshot.test.ts": "a3806fac61d61fff55edf9df1527a4acc3c9b4e1d6249517f684b3ea933a2117",
+    "tests/integration/care-links.test.ts": "8e71794155a0b4eaf0ef77daf9903866b1556b7e5f3e102bb74126fc1f71cce5",
+    "tests/integration/clinical-records.test.ts": "8ad7ba87c8750b70ca82f52446c14897ef0a7f9aa2ca561cfa7793206d1f52c3",
+    "tests/integration/emergency-access.test.ts": "03470a549df374f11d7fc5bf5b403aa53a9615db3c93b31e0046d22cf2db911c",
+    "tests/integration/video-sessions.test.ts": "46c97b0a35aa99968d3ff22a0379d82b4dbaee0d77d6d2f0f78eac3d6c5c0ab8"
+  },
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "input_digest_sha256": "edda24969637a5acc5f72013998d055522ed236002bbaa69627ae1731b42d3fa",
+    "errors": []
+  }
+}

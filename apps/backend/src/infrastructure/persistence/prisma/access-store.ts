@@ -152,33 +152,32 @@ export async function readPrincipal(
   now = new Date(),
   touchActivity = true,
 ) {
-  const session = await db.session.findFirst({
-    where: {
-      id: sessionId,
-      userId,
-      revokedAt: null,
-      expiresAt: { gt: now },
-      user: { status: 'active' },
-    },
-    include: {
-      user: {
-        include: {
-          roles: { where: { revokedAt: null } },
-          permissions: { where: { revokedAt: null } },
-        },
-      },
-    },
-  })
+  // One database snapshot for session/account/grants, without a shared cache.
+  const [session] = await db.$queryRaw<
+    {
+      lastActivityAt: Date
+      mfaVerifiedAt: Date | null
+      roles: Role[]
+      permissions: string[]
+    }[]
+  >`
+    SELECT s."lastActivityAt", s."mfaVerifiedAt",
+      ARRAY(SELECT r."roleCode" FROM "UserRoleAssignment" r
+        WHERE r."userId" = u.id AND r."revokedAt" IS NULL) AS roles,
+      ARRAY(SELECT p."permissionCode" FROM "UserPermissionGrant" p
+        WHERE p."userId" = u.id AND p."revokedAt" IS NULL) AS permissions
+    FROM "Session" s JOIN "User" u ON u.id = s."userId"
+    WHERE s.id = ${sessionId}::uuid AND s."userId" = ${userId}::uuid
+      AND s."revokedAt" IS NULL AND s."expiresAt" > ${now}
+      AND u.status = 'active'
+    LIMIT 1
+  `
   if (!session) return null
-  const consentState = session.user.roles.some(
-    (role) => role.roleCode === 'patient',
-  )
+  const consentState = session.roles.includes('patient')
     ? await userDataConsentState(db, userId, now)
     : undefined
   if (consentState === 'revoked') return null
-  const internal = session.user.roles.some(
-    (role) => role.roleCode !== 'patient',
-  )
+  const internal = session.roles.some((role) => role !== 'patient')
   const idleMinutes = internal
     ? idlePolicy.internalMinutes
     : idlePolicy.patientMinutes
@@ -200,8 +199,8 @@ export async function readPrincipal(
   return {
     userId,
     sessionId,
-    roles: session.user.roles.map((r) => r.roleCode as Role),
-    permissions: session.user.permissions.map((p) => p.permissionCode),
+    roles: session.roles,
+    permissions: session.permissions,
     mfaVerified: session.mfaVerifiedAt !== null,
     consentState,
   }

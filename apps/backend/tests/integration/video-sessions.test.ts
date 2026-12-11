@@ -263,7 +263,7 @@ test('BE-045: ticket hash/uso único vincula Origin, usuário e sessão; erro n�
   assert.equal(ended.body.status, 'ended')
 })
 
-test('BE-045: sinalização isola salas; reconexão mantém sessão e não persiste SDP/ICE', async () => {
+test('BE-045: sinalização isola salas; reconexão mantém sessão e não persiste SDP/ICE', async (t) => {
   const a = await remote(),
     b = await remote()
   const ga = (await create(a, a.patient).expect(201)).body,
@@ -327,9 +327,20 @@ test('BE-045: sinalização isola salas; reconexão mantém sessão e não persi
   const audit = await f.db.auditEvent.findMany({
     where: { action: { startsWith: 'video.' } },
   })
-  assert.ok(
-    audit.some((row) => row.action === 'video.participant_disconnected'),
+  // Reconciliation may observe transport loss before the socket close callback.
+  const transportAudit = audit.find(
+    (row) =>
+      row.resourceId === ga.participantId &&
+      (row.action === 'video.participant_disconnected' ||
+        (row.action === 'video.connection_recovered' &&
+          (row.metadataSafe as { reasonCode?: string } | null)?.reasonCode ===
+            'transport_lost')),
   )
+  assert.ok(
+    transportAudit,
+    'Perda de transporte do participante deve ser auditada',
+  )
+  t.diagnostic(`transportAudit=${transportAudit.action}`)
   assert.ok(!databaseJson(audit).includes('do-not-persist'))
   await request(f.app)
     .post(`${a.base}/sessions/${ga.sessionId}/end`)
