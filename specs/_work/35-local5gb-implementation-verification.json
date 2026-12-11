@@ -65,5 +65,16 @@
   },
   "completion": false,
   "referenceConformity": false,
-  "review_followup": "After the live series, strengthen cleanup absence proof: require successful Docker container listing with empty exact-name result; inspect nonzero alone cannot distinguish daemon failure. Recheck targeted cleanup paths; do not change or restart the live workload solely for this report-proof change."
+  "review_followup": "Resolved: cleanup now requires successful exact-name Docker listing with empty result; unavailability is not absence. Live parent remains original ae10aa0/c3bbcb54 launcher, so final cleanup will also be checked independently.",
+  "cleanup_probe_verification": {
+    "recorded_at": "2026-12-11T02:28:39.569780+00:00",
+    "test": "1/1 passed; daemon unavailable/present/absent and invalid ownership name",
+    "test_log_sha256": "bb04bf35b5ba63f12c5ce1d0b5824faebcfe3ebf81a4e44a9df6422da1018cca",
+    "lint": "3 files passed",
+    "live_docker_probe": {
+      "active_reported_absent": false,
+      "nonexistent_reported_absent": true
+    },
+    "live_launcher_commit": "ae10aa0"
+  }
 }

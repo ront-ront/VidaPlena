@@ -15,6 +15,7 @@ import { isAbsolute, join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
 import { compareGrowth } from './growth'
+import { localContainerAbsent } from './local-cleanup'
 
 const budget = 5_000_000_000
 const postgresCapacity = 1_073_741_824 + 16_777_216 + 65_536
@@ -367,11 +368,7 @@ async function main() {
           () => false,
           (e: NodeJS.ErrnoException) => e.code === 'ENOENT',
         )
-        const containerGone =
-          spawnSync('docker', ['inspect', name], {
-            stdio: 'ignore',
-            timeout: 10000,
-          }).status !== 0
+        const containerGone = localContainerAbsent(name)
         cleanupVerified = rootGone && containerGone
         const after = await statfs(tmpdir())
         const result = {
