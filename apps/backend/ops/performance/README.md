@@ -99,3 +99,6 @@ Correção do monitor P-106: a primeira tentativa de massa3× foi interrompida e
 
 
 Resultados da série reduzida de11/12/2026: [resumo](../../../../specs/_work/39-local5gb-results.md) e [limpeza](../../../../specs/_work/40-local5gb-final-cleanup.json). Quatro cenários completos, pico observado3,51GB/limite superior4,40GB, dados e ferramentas temporários próprios removidos. Latências falharam em todos os cenários; resultados são negativos, sem homologação de referência. Três relatórios originais em evidence/local-5gb-20261210; repetição data-3x e comparação combinada com fontes/hashes em evidence/local-5gb-data3x-retry-20261211. A primeira tentativa inválida e sua classificação incorreta continuam preservadas, com correção documentada em38-local5gb-monitor-fix.json.
+
+
+Repetição base após b4222d7: [comparação](../../../../specs/_work/50-api-after-availability-results.md), com mesma massa/política e limpeza própria. Disponibilidade atingiu p95 local; seis operações continuam acima das metas, sem aceite de referência. Os relatórios anteriores não foram sobrescritos.

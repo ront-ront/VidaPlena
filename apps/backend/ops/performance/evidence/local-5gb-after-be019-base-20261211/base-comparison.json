@@ -1,0 +1,104 @@
+{
+  "format": "vidaplena.availability-api-comparison.v1",
+  "at": "2026-12-11T04:24:17.001009+00:00",
+  "sources": {
+    "before": {
+      "path": "apps/backend/ops/performance/evidence/local-5gb-20261210/base.report.json",
+      "sha256": "28bedc2e6b011c0224cd72ff0851725a48c75da3a38a2ba9e84dc2bdb7e25a01",
+      "revision": "ae10aa0"
+    },
+    "after": {
+      "path": "/home/yan/Documentos/Code/VidaPlena/apps/backend/ops/performance/evidence/local-5gb-after-be019-base-20261211/base.report.json",
+      "sha256": "994459e52d7e448f8b94d5f75b712a5a64793cd6a8185bc0a488eacd95cb971a",
+      "revision": "b4222d7c7e71d9d17c378d860d0053f0ea01f7cf"
+    }
+  },
+  "sameDatasetFingerprint": true,
+  "samePolicy": true,
+  "sameUsersAndWindows": true,
+  "onlyProductionChange": "BE-019 find-availability.ts (b4222d7)",
+  "workloadChanged": false,
+  "beforeErrorRatePercent": 0.10452961672473868,
+  "afterErrorRatePercent": 0,
+  "operations": [
+    {
+      "operation": "chart",
+      "targetKey": "perf.chart_p95_ms",
+      "targetP95Ms": 2000,
+      "beforeP95Ms": 6938.049999999988,
+      "afterP95Ms": 3866.8499999999995,
+      "p95ReductionPercent": 44.266040169788255,
+      "targetMet": false,
+      "beforeSamples": 190,
+      "afterSamples": 270
+    },
+    {
+      "operation": "heavy_chart",
+      "targetKey": "perf.heavy_chart_p95_ms",
+      "targetP95Ms": 4000,
+      "beforeP95Ms": 30150.299999999985,
+      "afterP95Ms": 21487.5,
+      "p95ReductionPercent": 28.732052417388843,
+      "targetMet": false,
+      "beforeSamples": 190,
+      "afterSamples": 260
+    },
+    {
+      "operation": "patient_search",
+      "targetKey": "perf.patient_search_p95_ms",
+      "targetP95Ms": 1000,
+      "beforeP95Ms": 3422,
+      "afterP95Ms": 2096.3499999999995,
+      "p95ReductionPercent": 38.73904149620107,
+      "targetMet": false,
+      "beforeSamples": 1646,
+      "afterSamples": 2312
+    },
+    {
+      "operation": "availability",
+      "targetKey": "perf.availability_p95_ms",
+      "targetP95Ms": 1500,
+      "beforeP95Ms": 2655.75,
+      "afterP95Ms": 1383.4499999999998,
+      "p95ReductionPercent": 47.90737079920927,
+      "targetMet": true,
+      "beforeSamples": 1646,
+      "afterSamples": 2312
+    },
+    {
+      "operation": "booking",
+      "targetKey": "perf.booking_p95_ms",
+      "targetP95Ms": 1500,
+      "beforeP95Ms": 2521.25,
+      "afterP95Ms": 1731.8999999999996,
+      "p95ReductionPercent": 31.307882994546365,
+      "targetMet": false,
+      "beforeSamples": 1646,
+      "afterSamples": 2312
+    },
+    {
+      "operation": "agenda",
+      "targetKey": "perf.read_p95_ms",
+      "targetP95Ms": 1000,
+      "beforeP95Ms": 3496,
+      "afterP95Ms": 2048,
+      "p95ReductionPercent": 41.41876430205949,
+      "targetMet": false,
+      "beforeSamples": 1646,
+      "afterSamples": 2312
+    },
+    {
+      "operation": "report_request",
+      "targetKey": "perf.write_p95_ms",
+      "targetP95Ms": 2000,
+      "beforeP95Ms": 8844.75,
+      "afterP95Ms": 6302.2,
+      "p95ReductionPercent": 28.746431498911782,
+      "targetMet": false,
+      "beforeSamples": 1646,
+      "afterSamples": 2299
+    }
+  ],
+  "referenceConformity": false,
+  "limitation": "Laboratório compartilhado, massa reduzida e PostgreSQL tmpfs. Não isola variações externas do host; não comprova pico,3x,rede ou homologação oficial."
+}
