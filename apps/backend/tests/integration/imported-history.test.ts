@@ -17,6 +17,7 @@ import {
   importedHistoryDetail,
   importedHistoryReceipt,
 } from '../../src/shared/infra/http/contracts/imported-history'
+import { databaseJson } from '../support/database-json'
 import { createBookingFixture } from '../support/m1-bookings'
 
 let f: Awaited<ReturnType<typeof createBookingFixture>>
@@ -249,7 +250,7 @@ test('BE-033: conferência concorrente é única; adendo preserva original e tri
   assert.ok(
     events.some((e) => e.action === 'imported_history.addendum_created'),
   )
-  assert.ok(!JSON.stringify(events).includes('Correção fictícia'))
+  assert.ok(!databaseJson(events).includes('Correção fictícia'))
   for (const operation of [
     f.db.importedHistory.update({
       where: { id: r.id },
@@ -524,7 +525,7 @@ test('P-77: candidato exato e política expõem somente apoio à entrada cega', 
   const event = await f.db.auditEvent.findFirstOrThrow({
     where: { action: 'patient.import_lookup', subjectPatientId: p.patientId },
   })
-  assert.ok(!JSON.stringify(event).includes(patient.cpf))
+  assert.ok(!databaseJson(event).includes(patient.cpf))
   const doc = (await request(f.app).get('/v1/openapi.json').expect(200)).body
   assert.ok(doc.paths['/patients/import-candidate'].get)
   assert.ok(doc.paths['/clinical/imported-history/policy'].get)

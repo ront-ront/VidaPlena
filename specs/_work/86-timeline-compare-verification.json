@@ -1,0 +1,93 @@
+{
+  "spec": "BE-032",
+  "mode": "compare",
+  "started_at": "2026-12-11T12:25:15.844234+00:00",
+  "owned_container": "vidaplena-timeline-d29d567d-67f6-4d61-be16-b152b7d33070",
+  "owned_directory": "/dev/shm/vidaplena-timeline-xuh7ynxy",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 897028096,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.5863945419996526,
+      "log_sha256": "ad78813c0b075e6fd74ee9a1439ca12023a4826e19f7d9ef1776cc5d906a5189",
+      "archive_sha256": "b035ff6b231b585ae64bfce9f5daffe4cfd3c57921bb932fa349fc9f8f15c59c",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "benchmark",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/benchmarks/timeline-projection.ts",
+        "compare",
+        "/home/yan/Documentos/Code/VidaPlena/specs/_work/87-timeline-comparison.json",
+        "<owned-temp>/legacy-clinical-record-store.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 24.762274802999855,
+      "log_sha256": "5589085ff701743883dd4a40248d0eb3e1e694b2625d13abf131ab9db7e3947d",
+      "archive_sha256": "3ac4428f25d29703a6f6b1709b2a001013443e5fa6f8f9ade15003a20e55e8ff",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/timeline-projection.test.ts",
+        "tests/integration/clinical-records.test.ts",
+        "tests/integration/care-links.test.ts",
+        "tests/integration/emergency-access.test.ts",
+        "tests/integration/imported-history.test.ts",
+        "tests/integration/clinical-evolutions.test.ts",
+        "tests/integration/clinical-alerts.test.ts",
+        "tests/integration/clinical-documents.test.ts",
+        "tests/integration/prescriptions.test.ts",
+        "tests/integration/exam-orders.test.ts",
+        "tests/integration/exam-results.test.ts",
+        "tests/integration/patient-publications.test.ts",
+        "tests/integration/session-files.test.ts",
+        "tests/integration/video-sessions.test.ts"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 213.9675434439996,
+      "log_sha256": "6308615f75a038500b62fa1248a5ca56bd6f2ed4f0a8972557518eabe80ba06b",
+      "archive_sha256": "0225d29c6ef3b5c2402c79f0154d0f85fbd373a0492009834d1158b6a0db7c09",
+      "summary_lines": [
+        "# tests 156",
+        "# pass 155",
+        "# fail 1",
+        "# skipped 0",
+        "# duration_ms 213397.281636"
+      ],
+      "failure_names": [
+        "not ok 11 - BE-037: quatro tipos cifrados, relato expl\u00edcito e alertas ativos no header"
+      ]
+    }
+  ],
+  "legacy_revision": "23cc0b4",
+  "legacy_original_sha256": "39be3c084a8ac3ac0bcb600a351128c559ba0aa5f5b7b1401bc3a3fe76a5eb83",
+  "failure": "RuntimeError:FAILED_integration",
+  "exit_code": 1,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T12:29:22.919504+00:00",
+  "product_source_sha256": "69976e749d5fb1cd0c4312421193b3454831571599c34b61a67b2be48dc1120e"
+}

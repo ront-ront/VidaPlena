@@ -9,6 +9,7 @@ import {
   alertResponse,
 } from '../../src/shared/infra/http/contracts/clinical-alerts'
 import { recordHeaderResponse } from '../../src/shared/infra/http/contracts/clinical-records'
+import { databaseJson } from '../support/database-json'
 import { createClinicalFixture } from '../support/m2-clinical'
 
 let f: Awaited<ReturnType<typeof createClinicalFixture>>
@@ -167,7 +168,7 @@ test('BE-037: quatro tipos cifrados, relato explícito e alertas ativos no heade
         a.authorizationBasis === `care_link:${v.linkId}`,
     ),
   )
-  assert.ok(!JSON.stringify(audit).includes(input.term))
+  assert.ok(!databaseJson(audit).includes(input.term))
 })
 test('BE-037: confirmação explícita preserva autor/data e desativação preserva original/histórico', async () => {
   const v = await f.visit(),

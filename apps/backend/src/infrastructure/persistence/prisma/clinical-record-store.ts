@@ -22,6 +22,8 @@ type TimelineRow = {
   date: Date
   professionalId: string | null
   specialtyId: string | null
+  professionalName: string | null
+  specialtyName: string | null
   modality: 'onsite' | 'remote' | null
   summaryEncrypted: string | null
   importedOriginEncrypted: string | null
@@ -187,36 +189,29 @@ export class PrismaClinicalRecordStore implements ClinicalRecordStore {
     let seek = Prisma.sql`TRUE`
     if (query.cursor) {
       const [type, id] = query.cursor.split(':')
-      const [cursor] = await tx.$queryRaw<TimelineRow[]>(
-        Prisma.sql`SELECT * FROM ${source} WHERE ${filters} AND items."id"=${id}::uuid AND items."type"=${type} LIMIT 1`,
+      const [cursor] = await tx.$queryRaw<
+        Pick<TimelineRow, 'id' | 'type' | 'date'>[]
+      >(
+        Prisma.sql`SELECT items."id",items."type",items."date" FROM ${source} WHERE ${filters} AND items."id"=${id}::uuid AND items."type"=${type} LIMIT 1`,
       )
       if (!cursor) throw new ApplicationError('NOT_FOUND_OR_FORBIDDEN')
       seek = Prisma.sql`(items."date",items."id",items."type")<(${cursor.date},${cursor.id}::uuid,${cursor.type})`
     }
     const rows = await tx.$queryRaw<TimelineRow[]>(
-      Prisma.sql`SELECT * FROM ${source} WHERE ${filters} AND ${seek} ORDER BY items."date" DESC,items."id" DESC,items."type" DESC LIMIT 31`,
+      Prisma.sql`
+        WITH page AS (
+          SELECT * FROM ${source} WHERE ${filters} AND ${seek}
+          ORDER BY items."date" DESC,items."id" DESC,items."type" DESC LIMIT 31
+        )
+        SELECT page.*,u."fullName" AS "professionalName",s."name" AS "specialtyName"
+        FROM page
+        LEFT JOIN "ProfessionalProfile" p ON p."id"=page."professionalId"
+        LEFT JOIN "User" u ON u."id"=p."userId"
+        LEFT JOIN "Specialty" s ON s."id"=page."specialtyId"
+        ORDER BY page."date" DESC,page."id" DESC,page."type" DESC
+      `,
     )
     const selected = rows.slice(0, 30)
-    const professionals = await tx.professionalProfile.findMany({
-      where: {
-        id: {
-          in: selected.flatMap((r) =>
-            r.professionalId ? [r.professionalId] : [],
-          ),
-        },
-      },
-      select: { id: true, user: { select: { fullName: true } } },
-    })
-    const specialties = await tx.specialty.findMany({
-      where: {
-        id: {
-          in: selected.flatMap((r) => (r.specialtyId ? [r.specialtyId] : [])),
-        },
-      },
-      select: { id: true, name: true },
-    })
-    const names = new Map(professionals.map((r) => [r.id, r.user.fullName])),
-      specialtyNames = new Map(specialties.map((r) => [r.id, r.name]))
     const items: TimelineItem[] = selected.map((row) => ({
       id: row.id,
       resourceId: row.resourceId,
@@ -225,13 +220,13 @@ export class PrismaClinicalRecordStore implements ClinicalRecordStore {
       professional: row.professionalId
         ? {
             id: row.professionalId,
-            name: names.get(row.professionalId) ?? 'Profissional',
+            name: row.professionalName ?? 'Profissional',
           }
         : null,
       specialty: row.specialtyId
         ? {
             id: row.specialtyId,
-            name: specialtyNames.get(row.specialtyId) ?? 'Especialidade',
+            name: row.specialtyName ?? 'Especialidade',
           }
         : null,
       modality: row.modality,

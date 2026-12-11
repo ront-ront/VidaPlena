@@ -2,7 +2,7 @@
 
 - **Software:** back
 - **Milestone:** M2 Prontuário
-- **Status:** implementada e verificada localmente; alertas e recursos M2 integrados; p95 real BE-051 pendente
+- **Status:** implementada e verificada localmente; alertas e recursos M2 integrados; metas p95 BE-051 ainda não comprovadas
 - **Depende de:** BE-030, BE-004, BE-013
 - **Requisitos cobertos:** RF-016, RF-022, RN-007, RNF-009
 
@@ -46,3 +46,6 @@ ClinicalRecord/ClinicalEncounter e índice cifrado append-only, GET header/timel
 O primeiro aceite permanece aberto na parte dos alertas reais até BE-037. ImportedHistory, evoluções/documentos/resultados concretos entram no índice nas respectivas specs BE-033/035–043; nenhum conteúdo foi inventado para declarar esses módulos concluídos. BE-030 ainda aguarda leitura de evolução própria fora do vínculo. Sem tsc ou banco dev.
 
 **Integração BE-037:** header com alertas reais/relatados/confirmados, sem inativos ou eventos restritos, aprovado nas integrações de alertas e leitura clínica. Primeiro aceite concluído; a nota anterior sobre BE-037/autor é histórica (autoria BE-036 também integrada). p95 BE-051 e demais recursos futuros permanecem pendentes.
+
+
+**Complemento BE-032 — 11/12/2026:** projeção SQL da página com nomes de profissional/usuário e especialidade; cursor lê somente ID/tipo/data. Leituras SQL4→1 na primeira página e5→2 com cursor, resposta dos70 itens e erros de paciente/filtros iguais à classe anterior. Microensaio de médias por lote11,623→8,461ms /13,812→10,444ms, sem ganho HTTP/SLO presumido.156 integrações distintas aprovadas em lotes (155/156 inicial com uma asserção BigInt antiga; repetição dos três arquivos afetados38/38),66 Node e lint535/escopo7. Três containers/diretórios próprios removidos; teto conservador máximo897.028.096bytes. Plano/provas84–87 e resultado `../_work/88-timeline-projection-results.md`. Contrato, autorização, locks e auditoria inalterados; próxima etapa mede o mesmo cenário BE-051, mantendo P-107/aceites oficiais parciais.

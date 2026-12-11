@@ -1,0 +1,517 @@
+{
+  "format": "vidaplena.timeline-projection-benchmark.v1",
+  "mode": "compare",
+  "measuredAt": "2026-12-11T12:25:47.334Z",
+  "node": "v22.22.0",
+  "prisma": "7.10.0",
+  "legacySourceSha256": "f0df723b8fd8f51128d4da5fecae1884806068f1d80a8f1216ba5a52620ccbf7",
+  "currentSourceSha256": "69976e749d5fb1cd0c4312421193b3454831571599c34b61a67b2be48dc1120e",
+  "benchmarkSourceSha256": "191b58d935b543622cde6188256f0135c48240990a1d5a4a55079064f59d85f9",
+  "checks": [
+    {
+      "name": "first",
+      "items": 30,
+      "responsesEqual": true,
+      "responseSha256": "7af5e86a9b44005755fb12f4d2e83f4ae958154241f8d444430bc44761f6eb88",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 5,
+          "readCommands": 4,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 2,
+          "readCommands": 1,
+          "events": [
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "next",
+      "items": 30,
+      "responsesEqual": true,
+      "responseSha256": "1dbd4b55dfe1bb8d9d786014fbb3bcb73bc59891af763c7e845360cf647e09c5",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 6,
+          "readCommands": 5,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 3,
+          "readCommands": 2,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "imported",
+      "items": 30,
+      "responsesEqual": true,
+      "responseSha256": "7222251afe90228947c69cef252c20e849e97b175816f601423507172f1d12cf",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 5,
+          "readCommands": 4,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 2,
+          "readCommands": 1,
+          "events": [
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encounters",
+      "items": 3,
+      "responsesEqual": true,
+      "responseSha256": "39171dcd983c5fdfa47520d72aa0b5af43b94409ed96adb0e040d55571ac7b21",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 5,
+          "readCommands": 4,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 2,
+          "readCommands": 1,
+          "events": [
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "specialty",
+      "items": 30,
+      "responsesEqual": true,
+      "responseSha256": "54eb51044299f87c07277102f19d54791def3a788e1a396770fc83d361478aa8",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 5,
+          "readCommands": 4,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 2,
+          "readCommands": 1,
+          "events": [
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "items": 8,
+      "responsesEqual": true,
+      "responseSha256": "b55799730021c2f5942cca3fb3a97f22dbdbecc3994fb2774223d5eac4da6238",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 5,
+          "readCommands": 4,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 2,
+          "readCommands": 1,
+          "events": [
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "items": 0,
+      "responsesEqual": true,
+      "responseSha256": "d47160c01f441269d023ff1a0e5126668c511828d22da948a5f6f4ed033367a5",
+      "counts": [
+        {
+          "variant": "baseline",
+          "totalCommands": 5,
+          "readCommands": 4,
+          "events": [
+            {
+              "kind": "SELECT",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry"
+              ]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["ProfessionalProfile"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["User"]
+            },
+            {
+              "kind": "SELECT",
+              "tables": ["Specialty"]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "totalCommands": 2,
+          "readCommands": 1,
+          "events": [
+            {
+              "kind": "WITH",
+              "tables": [
+                "Appointment",
+                "ClinicalEncounter",
+                "ClinicalTimelineEntry",
+                "ProfessionalProfile",
+                "User",
+                "Specialty"
+              ]
+            },
+            {
+              "kind": "COMMIT",
+              "tables": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all70ItemsEqual": true,
+  "scopedCursorErrorsEqual": true,
+  "timings": [
+    {
+      "name": "first",
+      "baseline": {
+        "msPerPageByBatch": [
+          12.606016466666672, 12.665708833333337, 12.274922499999956,
+          11.636045900000015, 11.68528166666668, 11.609912266666713,
+          11.377131266666705, 11.405821433333342, 11.517401900000005,
+          11.720348400000027, 11.336195600000003, 11.592816766666692
+        ],
+        "p50Ms": 11.622979083333364,
+        "p95Ms": 12.632878031666671
+      },
+      "current": {
+        "msPerPageByBatch": [
+          9.168826433333319, 9.075344633333286, 8.750131733333365,
+          5.836425933333278, 8.672860833333349, 8.540650133333353,
+          6.733357700000003, 5.934383566666656, 8.406208133333287,
+          8.516735933333377, 5.1171680666666965, 8.088527133333324
+        ],
+        "p50Ms": 8.461472033333333,
+        "p95Ms": 9.117411443333301
+      },
+      "medianRatio": 1.3736355846294253
+    },
+    {
+      "name": "next",
+      "baseline": {
+        "msPerPageByBatch": [
+          14.097320666666686, 10.213838533333304, 13.918768899999971,
+          13.751485566666695, 14.005094666666627, 14.359852066666644,
+          14.14227423333335, 10.769411499999963, 11.736348033333343,
+          13.642389166666666, 13.872291799999948, 13.43545046666659
+        ],
+        "p50Ms": 13.811888683333322,
+        "p95Ms": 14.240184258333333
+      },
+      "current": {
+        "msPerPageByBatch": [
+          9.006662233333433, 10.12007509999991, 10.768859000000036,
+          11.312318866666708, 6.902298066666723, 8.691946733333316,
+          10.881181766666607, 10.804039799999979, 10.937466833333383,
+          11.07042516666673, 8.358636833333367, 6.866248266666662
+        ],
+        "p50Ms": 10.444467049999973,
+        "p95Ms": 11.17927733166672
+      },
+      "medianRatio": 1.3224120117582598
+    }
+  ],
+  "timingProtocol": {
+    "warmupPages": 10,
+    "batches": 12,
+    "pagesPerBatch": 30,
+    "alternated": true
+  },
+  "diagnosticOnly": true,
+  "sloAcceptance": false,
+  "limitation": "Adaptador com índice de resumos sintéticos em banco pequeno; não mede HTTP, segurança dos guards ou50/150 usuários. Regressões HTTP são verificadas separadamente.",
+  "fixtureRemoved": true
+}

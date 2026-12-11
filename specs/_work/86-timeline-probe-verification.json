@@ -1,0 +1,54 @@
+{
+  "spec": "BE-032",
+  "mode": "probe",
+  "started_at": "2026-12-11T12:23:27.988538+00:00",
+  "owned_container": "vidaplena-timeline-3eca3cb7-682f-4c4d-ace7-d97d4849cc25",
+  "owned_directory": "/dev/shm/vidaplena-timeline-kk8bmz0b",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 895700992,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.076538191000509,
+      "log_sha256": "51405511a6d84868ffb854f956adf718ff71c43967294dcb256f0be616e4818f",
+      "archive_sha256": "da13ce24483cb2232e9c622d0644478326a82e1d6f4308f4a433ec7e9cbadae5",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "benchmark",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/benchmarks/timeline-projection.ts",
+        "probe",
+        "/home/yan/Documentos/Code/VidaPlena/specs/_work/85-timeline-baseline.json",
+        "<owned-temp>/legacy-clinical-record-store.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.119209444999797,
+      "log_sha256": "4af89e12040780b41bd2803e9c2956241e21916b50a03201671511772bc8fa40",
+      "archive_sha256": "a5c9baa76584f50d0e9cd2e4a3babf66fb7823ce8835c9b8258e31cc4f41d5a1",
+      "summary_lines": [],
+      "failure_names": []
+    }
+  ],
+  "legacy_revision": "23cc0b4",
+  "legacy_original_sha256": "39be3c084a8ac3ac0bcb600a351128c559ba0aa5f5b7b1401bc3a3fe76a5eb83",
+  "exit_code": 0,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T12:23:45.347686+00:00",
+  "product_source_sha256": "39be3c084a8ac3ac0bcb600a351128c559ba0aa5f5b7b1401bc3a3fe76a5eb83"
+}

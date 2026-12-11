@@ -1,0 +1,177 @@
+{
+  "spec": "BE-032",
+  "mode": "regression",
+  "started_at": "2026-12-11T12:29:31.436392+00:00",
+  "owned_container": "vidaplena-timeline-10d7f559-d44d-4036-9d10-56ebce89d337",
+  "owned_directory": "/dev/shm/vidaplena-timeline-lmw8_um3",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 896561152,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.0647418400003517,
+      "log_sha256": "0e7fd0ccfc4774f283307f0b4f18101b17c1a4de0a7bf54e33b49bc794bf8b2c",
+      "archive_sha256": "6a0b6e4cd1fe35942d95765192ae6455d138d14caaf57084a9b79dfc988cf854",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/clinical-alerts.test.ts",
+        "tests/integration/imported-history.test.ts",
+        "tests/integration/exam-results.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 47.95899500999985,
+      "log_sha256": "46eec1e7524e0ba6cd250466d288c7229a4bc94bea9cf064d1081f9c3e6f77ab",
+      "archive_sha256": "6e93fec25ac71d62aff664748145cf5f9dd6572dcba6ea7d1ee610b012eb476a",
+      "summary_lines": [
+        "# tests 38",
+        "# pass 38",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 47439.272699"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "node",
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.104417466000086,
+      "log_sha256": "ab6fde5b14ba45bb88df385bc4c89d361179a0be5d31ca9c5f8d76a66d1eb41f",
+      "archive_sha256": "3d6d2fb6e7dd46fde1c0ad01361ea775ee89bba0cd7f43b883872989d3ed4c18",
+      "summary_lines": [
+        "# tests 66",
+        "# pass 66",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 3719.583783"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src",
+        "tests",
+        "prisma",
+        "ops/performance",
+        "ops/video",
+        "--formatter-enabled=false"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.0610267100000783,
+      "log_sha256": "934e9c9ffd7a62778117671d389a27f34afdd7162df38ec652a4f805fb7a85bc",
+      "archive_sha256": "1f98373bc6768de8d88bfb33ae493b0cbe6180420175b34219aba9d6664c7f55",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "scope-lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src/infrastructure/persistence/prisma/clinical-record-store.ts",
+        "tests/support/timeline-projection.ts",
+        "tests/benchmarks/timeline-projection.ts",
+        "tests/integration/timeline-projection.test.ts",
+        "tests/integration/clinical-alerts.test.ts",
+        "tests/integration/imported-history.test.ts",
+        "tests/integration/exam-results.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.556942010000057,
+      "log_sha256": "60106d28d1538e3727338bc690891cea9dce8c738867ce61e30513a50b01e59f",
+      "archive_sha256": "2f98903c62e1eb33be4370432656c5ed9344ff8c3bb29c41439be232ee2b3336",
+      "summary_lines": [],
+      "failure_names": []
+    }
+  ],
+  "legacy_revision": "23cc0b4",
+  "legacy_original_sha256": "39be3c084a8ac3ac0bcb600a351128c559ba0aa5f5b7b1401bc3a3fe76a5eb83",
+  "earlier_benchmark_sha256": "4f0a6b4fe14c729c8dc02d3f3c99052d46a1e8ccb26255cac89fb84ea40ef91d",
+  "exit_code": 0,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T12:30:31.514836+00:00",
+  "product_source_sha256": "69976e749d5fb1cd0c4312421193b3454831571599c34b61a67b2be48dc1120e",
+  "independentCleanup": {
+    "at": "2026-12-11T12:32:19.657897+00:00",
+    "resources": [
+      {
+        "mode": "probe",
+        "record": "86-timeline-probe-verification.json",
+        "containerAbsent": true,
+        "directoryAbsent": true
+      },
+      {
+        "mode": "compare",
+        "record": "86-timeline-compare-verification.json",
+        "containerAbsent": true,
+        "directoryAbsent": true
+      },
+      {
+        "mode": "regression",
+        "record": "86-timeline-regression-verification.json",
+        "containerAbsent": true,
+        "directoryAbsent": true
+      }
+    ]
+  },
+  "distinctIntegrationCasesPassedAcrossBatches": 156,
+  "singleFinal156RunClaimed": false,
+  "finalSourceHashes": {
+    "src/infrastructure/persistence/prisma/clinical-record-store.ts": "69976e749d5fb1cd0c4312421193b3454831571599c34b61a67b2be48dc1120e",
+    "tests/support/timeline-projection.ts": "af02877cf7a09314f1778eb73da6abcad8e92b19261dbb80d3ddce2aeb7fd404",
+    "tests/benchmarks/timeline-projection.ts": "191b58d935b543622cde6188256f0135c48240990a1d5a4a55079064f59d85f9",
+    "tests/integration/timeline-projection.test.ts": "4bc41498f8bbf23ed150061e35b91156d4f65212c1c1073695e795cd022d62ff",
+    "tests/integration/clinical-alerts.test.ts": "96668f5b4384d9765685ecb8194960434b55738a052181e6d56aa81c2f40dbdc",
+    "tests/integration/imported-history.test.ts": "a32e41fc76a1afc662ce75ede7b7e56d78454506a61dbec0be603470cc3d85a2",
+    "tests/integration/exam-results.test.ts": "b9494115ef14598140e52a47ef5cf29b442cf94abf838ecc553f65edb8c0f692"
+  },
+  "benchmarkFormatting": [
+    {
+      "file": "85-timeline-baseline.json",
+      "originalSha256": "46a63edcaaf34cf501b725931a338eb96fe2f71a964ebc515fa9ed7b7a03539f",
+      "currentSha256": "44445ecd2131c0252bfc72b06a235705cbc4db393f927b0982cee753aabc5d1a",
+      "sameValues": true
+    },
+    {
+      "file": "87-timeline-comparison.json",
+      "originalSha256": "4f0a6b4fe14c729c8dc02d3f3c99052d46a1e8ccb26255cac89fb84ea40ef91d",
+      "currentSha256": "9ff0740fec300ae1ccd6eb4ca8b12874928c91dd5fbbc6c94b797a6b7014133d",
+      "sameValues": true
+    }
+  ],
+  "lintCodeFilesPassed": 535,
+  "scopeFilesPassed": 7,
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "input_digest_sha256": "226f6d0e95b1c21cad00d4ad2b9966082b06c2f8d5030cd1a5c85b30ac80c21d",
+    "errors": []
+  }
+}

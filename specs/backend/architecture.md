@@ -88,3 +88,6 @@ Prisma/BE-002: a factory usa errorFormat=minimal para evitar captura de callsite
 
 
 BE-005: readPrincipal projeta apenas atividade, MFA e arrays de grants atuais em um SELECT parametrizado PostgreSQL via Prisma tagged template. Dados da sessão/conta/papéis/permissões pertencem ao mesmo snapshot; sem cache entre requisições. Consentimento segue o helper existente e o touch mantém updateMany condicional. Locks de mutações e guards de negócio não mudam. Evidências60–67 demonstram equivalência/menos comandos; não homologam desempenho HTTP.
+
+
+BE-032: a projeção paginada da timeline usa LEFT JOINs de nomes após limitar os candidatos e mantém ORDER BY explícito no resultado. O cursor busca somente os campos de posicionamento e continua escopado ao paciente/filtros. Não altera portas, política, locks, auditoria ou cifragem; não cria cache. Comparação de resposta/quantidade de consultas e regressões em84–88, sem homologação de p95 HTTP.

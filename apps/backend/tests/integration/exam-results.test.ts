@@ -27,6 +27,7 @@ import {
   examResultReceipt,
   examUploadContextResponse,
 } from '../../src/shared/infra/http/contracts/exam-results'
+import { databaseJson } from '../support/database-json'
 import { createClinicalFixture } from '../support/m2-clinical'
 
 let f: Awaited<ReturnType<typeof createClinicalFixture>>
@@ -858,7 +859,7 @@ test('P-78: contexto e identificação da recepção expõem limites e metadados
       subjectPatientId: p.patientId,
     },
   })
-  assert.ok(!JSON.stringify(event).includes(profile.cpf))
+  assert.ok(!databaseJson(event).includes(profile.cpf))
 })
 test('P-78: seleção publicada limita portal e recepção nunca recebe payload ou arquivo', async () => {
   const v = await order(),
