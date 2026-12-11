@@ -3,7 +3,7 @@ import { dirname, isAbsolute, join, resolve, sep } from 'node:path'
 import { z } from 'zod'
 import type { PrismaClient } from '../../src/generated/prisma/client'
 import type { AppConfig } from '../../src/shared/config/environment'
-import type { PerformancePlan } from './plan'
+import { type PerformancePlan, performanceProfile } from './plan'
 
 export const seedEnvironment = z.object({
   PERF_DATABASE_URL: z.url().refine((value) => {
@@ -17,9 +17,7 @@ export const seedEnvironment = z.object({
     .string()
     .min(1)
     .refine(isAbsolute, 'Use um diretório absoluto novo.'),
-  PERF_PROFILE: z
-    .enum(['reference-base', 'reference-data-3x', 'smoke'])
-    .default('reference-base'),
+  PERF_PROFILE: performanceProfile.default('reference-base'),
   PERF_SEED: z.string().min(1).max(100).default('vidaplena-m4-v1'),
   PERF_BASE_DATE: z.iso.date(),
 })

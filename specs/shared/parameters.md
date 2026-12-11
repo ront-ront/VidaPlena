@@ -347,3 +347,15 @@ Defaults técnicos de desenvolvimento/testes, aguardando decisão após ensaio d
 | `video.audio_retry_seconds` | 15 s; verificado no heartbeat seguinte | NEXT_PUBLIC_VIDEO_AUDIO_RETRY_SECONDS | RNF-011/P-104 | Equipe técnica/clínica | aguardando decisão |
 
 Entrar em áudio abaixo de pause; enquanto em áudio, retomar ao alcançar resume ou tentar vídeo após retry, sem religar câmera desligada manualmente. A tentativa não promete qualidade/restauração: nova estimativa baixa volta a priorizar áudio. Sem getStats válido, preservar estado/áudio; não fabricar métrica. Testes/aceites referenciam estas chaves.
+
+
+## Validação local reduzida BE-051/P-106
+
+| Chave | Padrão | Origem/decisor | Aplicação |
+| --- | --- | --- | --- |
+| perf.local_storage_budget_bytes | 5000000000 | Usuário10/12/2026; teto autorizado | Total do ensaio: arquivos, banco e temporários; não pode aumentar neste runner |
+| perf.local_postgres_storage_bytes | 1073741824 | Equipe técnica/P-106 | Limite tmpfs do PostgreSQL descartável; laboratório explicitamente identificado |
+| perf.local_artifact_margin_bytes | 268435456 | Equipe técnica/P-106 | Margem de interrupção antes do teto; inclui logs/intermediários |
+| perf.local_base_patients | 250 | Equipe técnica/P-106 | local-5gb-base; local-5gb-data-3x multiplica por perf.growth_multiplier |
+
+Essas chaves descrevem perfil local autorizado, não metas clínicas ou nova infraestrutura de produção. Aquecimento/carga/usuários e latências usam as chaves perf.* existentes; relatórios registram desvios explícitos quando o operador configurar um diagnóstico mais curto. Validação de ambiente continua Zod; perfis oficiais não são alterados.

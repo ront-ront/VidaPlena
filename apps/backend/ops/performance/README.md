@@ -71,3 +71,25 @@ yarn test:performance
 Os testes geram/removem bases aleatórias e diretórios próprios; têm custo de cerca de64MiB por massa smoke, reutilizados sequencialmente. Os testes k6/browser são explicitamente skipped quando suas variáveis de binário não forem fornecidas: não declarar esse skip como evidência. PERF_REPORT_OUTPUT e PERF_COLLISION_REPORT_OUTPUT opcionais exportam somente relatórios sanitizados, com flag wx (não sobrescreve). Não há tsc/build na validação.
 
 Referências: [k6 — custom summary](https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/), [release k6](https://github.com/grafana/k6/releases/tag/v1.8.3), [LCP e web-vitals](https://web.dev/articles/lcp). O formato de summary é fixado como legado no k6 usado; não atualizar versão/schema silenciosamente.
+
+
+## Ensaio local reduzido com limpeza — P-106
+
+`yarn perf:local` cria recursos novos por cenário e os remove antes de iniciar o próximo. Não usa `DATABASE_URL`, bancos ou containers existentes. Requer Docker Linux e a imagem PostgreSQL17 por SHA já presente; `PERF_LOCAL_POSTGRES_IMAGE` permite outro SHA explícito. O padrão corresponde à imagem local verificada neste laboratório. O runner recusa um diretório de relatórios que já existe.
+
+```bash
+# apps/backend, Node22. Binário k6 oficial v1.8.3 já verificado.
+PERF_K6_BIN='/caminho/do/k6' \
+PERF_LOCAL_REPORT_DIR='/caminho/absoluto/novo/relatorios-locais' \
+yarn perf:local
+# Com pouco disco e RAM disponível, optar explicitamente por tmpfs:
+# TMPDIR=/dev/shm <mesmas variáveis> yarn perf:local
+```
+
+Perfis `local-5gb-base` e `local-5gb-data-3x`:250/750 pacientes,30 profissionais,5000/15000 evoluções e500/1500 futuros. PDFs reais cifrados1MiB em cada quinta evolução, prontuário pesado300 e identidades distintas20/80. A soma do maior conjunto de anexos é cerca de3,15GB. O orçamento total `perf.local_storage_budget_bytes` inclui arquivos, relatórios, binário k6 e reserva conservadora de todos os tmpfs do PostgreSQL. PostgreSQL usa PGDATA limitado a1GiB, memória2GiB,2CPUs e log Docker desativado; não grava volume permanente. Medições de uso e reserva/capacidade são distintas, ambas registradas. Um guard interrompe a execução antes do teto, com `perf.local_artifact_margin_bytes` de folga. Não encher disco nem apagar recursos alheios para executar.
+
+Cenários padrão `base,peak,load-3x,data-3x`, executados sequencialmente com massa nova e políticas perf.* existentes (120s de aquecimento,600s estáveis,50/150 usuários). `PERF_LOCAL_SCENARIOS` seleciona subconjunto explícito; duração/usuários podem ser configurados pelas chaves existentes, com os valores efetivos no relatório. Perfis reduzidos exigem `PERF_REDUCED_DATASET=true` no runner genérico; `perf:local` já passa essa decisão. Sem esse opt-in, não podem passar por massa oficial. `reference=false`, mesmo quando as metas locais forem atingidas. `growth.json` compara os relatórios existentes, mantendo ausências pendentes.
+
+`cleanup.json` registra tamanho de pico observado e limite superior conservador, cenário, falhas e conferência de remoção do diretório/container. A limpeza ocorre em finally e em SIGINT/SIGTERM; somente UUID/label criados pelo runner podem autorizar remoção. `PERF_LOCAL_TEST_FAILURE=before-seed|after-seed` exercita o caminho de falha controlada, sem executar carga; o teste de integração verifica ambos e a recusa de diretório preexistente. SIGKILL/quebra de energia não executam finally: nesse caso, conferir o label de posse e limpar somente os recursos próprios antes de repetir.
+
+Quando `TMPDIR=/dev/shm`, os arquivos também ficam em memória temporária: é necessário espaço tmpfs e RAM disponíveis. Isso deve constar como característica de laboratório, sem alegar desempenho de disco ou equivalência produtiva. A massa reduzida não fecha o aceite dos cenários originais nem altera BE-052. Preservar apenas os relatórios sanitizados; credenciais, anexos e banco são removidos.

@@ -1,8 +1,15 @@
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 
+export const performanceProfile = z.enum([
+  'reference-base',
+  'reference-data-3x',
+  'local-5gb-base',
+  'local-5gb-data-3x',
+  'smoke',
+])
 export const performancePlanInput = z.strictObject({
-  profile: z.enum(['reference-base', 'reference-data-3x', 'smoke']),
+  profile: performanceProfile,
   seed: z.string().min(1).max(100).default('vidaplena-m4-v1'),
   baseDate: z.iso.date(),
 })
@@ -27,12 +34,14 @@ export function syntheticCpf(index: number) {
 }
 export function makePerformancePlan(raw: z.input<typeof performancePlanInput>) {
   const input = performancePlanInput.parse(raw)
-  const multiplier = input.profile === 'reference-data-3x' ? 3 : 1
-  const patients = input.profile === 'smoke' ? 16 : 5000 * multiplier
+  const multiplier = input.profile.endsWith('data-3x') ? 3 : 1
+  const local = input.profile.startsWith('local-5gb-')
+  const patients =
+    input.profile === 'smoke' ? 16 : (local ? 250 : 5000) * multiplier
   const professionals = input.profile === 'smoke' ? 2 : 30
   const historical = patients * 20,
     heavy = 300
-  const future = input.profile === 'smoke' ? 16 : 10000 * multiplier
+  const future = input.profile === 'smoke' ? 16 : patients * 2
   const attachments = Math.floor(historical / 5),
     attachmentBytes = 1024 * 1024
   // IDs/content/relationships are deterministic; encrypted IVs/storage keys/credentials stay random.
@@ -69,7 +78,7 @@ export function makePerformancePlan(raw: z.input<typeof performancePlanInput>) {
   return {
     ...input,
     version: 'vidaplena-perf-v1',
-    reference: input.profile !== 'smoke',
+    reference: input.profile.startsWith('reference-'),
     patients,
     professionals,
     historical,

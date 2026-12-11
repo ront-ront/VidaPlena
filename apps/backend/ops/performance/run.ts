@@ -22,6 +22,7 @@ export const runEnvironment = z.object({
     .enum(['smoke', 'base', 'peak', 'load-3x', 'data-3x', 'internal'])
     .default('smoke'),
   PERF_SMOKE_SECONDS: z.coerce.number().int().min(3).max(60).default(5),
+  PERF_REDUCED_DATASET: z.enum(['true', 'false']).default('false'),
 })
 export async function runPerformance(
   environment: Record<string, string | undefined>,
@@ -42,9 +43,12 @@ export async function runPerformance(
     smoke = env.PERF_SCENARIO === 'smoke'
   if (
     !smoke &&
-    (!dataset.reference ||
-      (env.PERF_SCENARIO === 'data-3x') !==
-        (dataset.profile === 'reference-data-3x'))
+    ((!dataset.reference &&
+      !(
+        dataset.profile.startsWith('local-5gb-') &&
+        env.PERF_REDUCED_DATASET === 'true'
+      )) ||
+      (env.PERF_SCENARIO === 'data-3x') !== dataset.profile.endsWith('data-3x'))
   )
     throw new Error(
       'Cenário de referência exige a massa correspondente; smoke não a substitui.',
@@ -187,7 +191,7 @@ export async function runPerformance(
     )
     const result = {
       ...summary,
-      state: smoke ? 'parcial' : 'pendente de ambiente',
+      state: smoke || !dataset.reference ? 'parcial' : 'pendente de ambiente',
       k6ExitCode: code,
       endedAt,
       startupMs,

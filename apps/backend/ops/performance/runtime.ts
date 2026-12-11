@@ -5,7 +5,11 @@ import { z } from 'zod'
 import type { Prisma, PrismaClient } from '../../src/generated/prisma/client'
 import { JwtAccessTokens } from '../../src/infrastructure/security/access-tokens'
 import { type AppConfig, loadConfig } from '../../src/shared/config/environment'
-import { deterministicId, makePerformancePlan } from './plan'
+import {
+  deterministicId,
+  makePerformancePlan,
+  performanceProfile,
+} from './plan'
 import type { generatePerformanceFixture } from './seed'
 
 export type DatasetManifest = Awaited<
@@ -15,7 +19,7 @@ const uuid = z.uuid()
 export const datasetManifestSchema = z
   .object({
     version: z.literal('vidaplena-perf-v1'),
-    profile: z.enum(['reference-base', 'reference-data-3x', 'smoke']),
+    profile: performanceProfile,
     reference: z.boolean(),
     seed: z.string().min(1),
     baseDate: z.iso.date(),
@@ -53,7 +57,7 @@ export const datasetManifestSchema = z
   })
   .refine(
     (value) =>
-      value.reference === (value.profile !== 'smoke') &&
+      value.reference === value.profile.startsWith('reference-') &&
       value.actors.professionalUserIds.length === value.counts.professionals,
     'Perfil/identidades do manifest divergentes.',
   )
@@ -135,7 +139,7 @@ export async function prepareCredentials(
     )
   const neededProfessionals = Math.ceil(users / 5)
   if (
-    dataset.reference &&
+    dataset.profile !== 'smoke' &&
     (neededProfessionals > dataset.actors.professionalUserIds.length ||
       users - neededProfessionals > dataset.actors.operationalUserIds.length)
   )
@@ -168,7 +172,7 @@ export async function prepareCredentials(
     sessionIds.push(id)
     return `Bearer ${await issuer.issue({ userId, sessionId: id }, expiresAt)}`
   }
-  if (!dataset.reference) {
+  if (dataset.profile === 'smoke') {
     const professional = await token(dataset.actors.professionalUserIds[0]),
       reception = await token(dataset.actors.operationalUserIds[0])
     for (let i = 0; i < users; i++)

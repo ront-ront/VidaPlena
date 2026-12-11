@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-12-11T02:18:16.777860+00:00",
+  "spec": "BE-051",
+  "decision": "P-106; user approved total temporary data budget5GB and cleanup",
+  "tests": {
+    "plans": {
+      "result": "57/57",
+      "log_sha256": "f3f2f565157c7dce508f59bd260b96fce7ef446d9b6bfb24ace0b4dc3a35ce5d"
+    },
+    "cleanup": {
+      "result": "1/1; controlled failure before and after seed",
+      "log_sha256": "600e97be562ab6ffe4a5c7332d4c3c674e98c972f0e7d7376fa5e782133f39c8"
+    },
+    "scope_lint": {
+      "result": "25 files passed",
+      "log_sha256": "916b9ba67571c7bdabcd22644e9aa0b2d36ecf4a6882e2e85882ac56a221a39e"
+    },
+    "code_lint": {
+      "result": "492 files passed; formatter disabled",
+      "log_sha256": "a668693da41afb816150e1c819435162d0552aa3301ace23fa3c59a24dbd330d"
+    }
+  },
+  "limits": [
+    "Full formatter lint finds four frozen preexisting video JSON artifacts; files/hashes left unchanged. Scope formatting and code lint passed.",
+    "First cleanup test on persistent storage refused insufficient free space. Explicit TMPDIR=/dev/shm used after checking8.2GB tmpfs and10GB MemAvailable.",
+    "Local profiles are reduced, reference=false; PostgreSQL tmpfs and shared host are not production-equivalent."
+  ],
+  "k6": {
+    "source": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-linux-amd64.tar.gz",
+    "sha256": "c4f9525c6fbd544a27e9bd72edbb318627ecdb16a4b9cd0ffd8b6ea1006bd8a3",
+    "checksums_source": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-checksums.txt"
+  },
+  "harness_source": {
+    "files": 20,
+    "sha256": "c3bbcb540f8182ffe1461309bb344d61710bdd22d52d147b6629521cde0cfba2"
+  },
+  "measurement": {
+    "session": 52373,
+    "state": "running",
+    "scenarios": [
+      "base",
+      "peak",
+      "load-3x",
+      "data-3x"
+    ],
+    "warmup_seconds": 120,
+    "steady_seconds": 600,
+    "users_base": 50,
+    "users_peak": 150,
+    "report_directory": "apps/backend/ops/performance/evidence/local-5gb-20261210",
+    "tmp_parent": "/dev/shm",
+    "budget_bytes": 5000000000,
+    "cleanup_verified_for_completed_measurements": null,
+    "last_verified_live_at": "2026-12-11T02:23:42.104659+00:00",
+    "current_stage": "base/load",
+    "first_dataset_counts": {
+      "patients": 250,
+      "professionals": 30,
+      "historical": 5000,
+      "future": 500,
+      "evolutions": 5000,
+      "attachments": 1000,
+      "bytes": 1048576000
+    }
+  },
+  "completion": false,
+  "referenceConformity": false,
+  "review_followup": "After the live series, strengthen cleanup absence proof: require successful Docker container listing with empty exact-name result; inspect nonzero alone cannot distinguish daemon failure. Recheck targeted cleanup paths; do not change or restart the live workload solely for this report-proof change."
+}

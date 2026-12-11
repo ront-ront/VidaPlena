@@ -42,6 +42,7 @@
 | Ciclo de backup operacional | `yarn workspace vida-plena-backend backup:cycle full` ou `backup:cycle incremental` (ambiente protegido; runbook em `apps/backend/ops/backup/README.md`) |
 | Restauração de arquivos | `yarn workspace vida-plena-backend backup:files restore <repo> <diretório-vazio>` |
 | Planejar/gerar/medir massa M4 | `yarn workspace vida-plena-backend perf:plan`, `perf:seed`, `perf:run`; preparar `PERF_DATABASE_URL`/diretório novos conforme `apps/backend/ops/performance/README.md` |
+| Ensaio local M4 até 5 GB e limpeza | `yarn workspace vida-plena-backend perf:local`; configurar k6/diretório novo conforme `apps/backend/ops/performance/README.md`; `TMPDIR=/dev/shm` somente com espaço/RAM disponíveis |
 | Testes dos ensaios API/LCP M4 | `yarn workspace vida-plena-backend test:performance` (k6/Chromium explícitos; skips não comprovam metas) |
 | Conferência documental e grafo das specs | `python3 specs/_work/check-structure.py` (estrutura/cobertura, não homologação) |
 | Ensaios de vídeo M4 | `yarn workspace vida-plena-backend perf:video` e `test:video-performance`; preparar ambiente conforme `apps/backend/ops/video/PERFORMANCE.md` |

@@ -148,7 +148,7 @@ export async function seedFoundation(db: PrismaClient, plan: PerformancePlan) {
     })
   }
   const operationalUserIds: string[] = []
-  for (let i = 0; i < (plan.reference ? 120 : 1); i++) {
+  for (let i = 0; i < (plan.profile === 'smoke' ? 1 : 120); i++) {
     const userId = id('operational-user', i)
     await db.user.create({
       data: {

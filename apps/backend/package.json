@@ -35,7 +35,8 @@
     "perf:browser": "tsx ops/performance/cli.ts browser",
     "test:performance": "node --import tsx --test --test-concurrency=1 tests/integration/performance-*.test.ts",
     "perf:video": "tsx ops/video/performance-cli.ts",
-    "test:video-performance": "node --import tsx --test tests/integration/video-performance.test.ts"
+    "test:video-performance": "node --import tsx --test tests/integration/video-performance.test.ts",
+    "perf:local": "tsx ops/performance/local-run.ts"
   },
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1",

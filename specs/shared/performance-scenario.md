@@ -42,3 +42,10 @@ Perfis reference-base e reference-data-3x usam as contagens acima;300 evoluçõe
 Ensaios locais devem registrar pendente de ambiente para massa/rede/infra de referência ausentes. Roteiro oficial:2min de aquecimento e10min estáveis por cenário; medições de aquecimento separadas das de carga, p50/p95/p99 por operação, conflitos esperados separados, métricas do servidor/banco/host e LCP como evidências distintas. Credenciais/manifest de execução ficam em diretório privado ignorado; apenas relatório sanitizado é versionado.
 
 BE-051/P-94 — operação chart/medium e heavy no k6 mede do início do GET header até a última página da timeline (sem cortar silenciosamente as300 evoluções/atendimentos). Não baixa todos os anexos nem equivale a abrir cada detalhe de evolução: esse escopo deve permanecer explícito no relatório, sujeito à validação do responsável por RNF-009/P-07. Latência de cada HTTP e duração do conjunto são medidas distintas. O LCP do frontend exige ensaio de navegador separado. report_request mede solicitação200/202, não declara tempo de conclusão do worker. Conflitos inesperados desse roteiro de slots únicos são falhas; conflitos deliberados ficam no teste de colisão separado.
+
+
+## Perfil local com teto de armazenamento — P-106
+
+Usuário autorizou execução reduzida em10/12/2026 (_work/34-local-5gb-goal.md). local-5gb-base usa250pacientes,30profissionais,5000históricos/evoluções e500agendamentos futuros; local-5gb-data-3x usa750/30/15000/1500. Cada quinta evolução mantém PDF real1MiB cifrado, pesado300 e média20 compensada. Os anexos do maior perfil somam3145812000bytes cifrados, deixando margem para PostgreSQL limitado e temporários dentro de perf.local_storage_budget_bytes.
+
+Mesmas metas de operação, identidades20/80 e cenários sequenciais com massa nova; não usar smoke1VU como substituto. Runner remove os dados próprios antes da próxima massa e preserva apenas relatórios sanitizados/medição de pico/limpeza. reference=false e resultados separados dos relatórios oficiais; PostgreSQL tmpfs limitado é explicitamente registrado. BE-052 não muda de escopo por esta decisão.

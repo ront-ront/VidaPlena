@@ -265,3 +265,6 @@ BE-050 concluída/verificada localmente09/12/2026, dependência técnica adicion
 **FE-037 verificada localmente:**8/9 M4 com código. Auditoria somente metadados, filtros/cursor/flags, exportação justificada e autorização atual;30/30 Firefox finais,17 relatórios em rodada anterior,lint267. Próxima FE-038 e auditoria final da M4. P-95 e metas de homologação continuam pendentes/falhas, sem conformidade presumida.
 
 **FE-038 verificada localmente10/12/2026:** as9 specs M4 possuem implementação/roteiro,8 com aceites locais fechados; BE-052 mantém3 aceites parciais. Quatro telas concluídas,77/77 Firefox conjuntos,3/3 privacidade,56/56 Node e lint274/484. P-100 commit e216846. Não há M5 no plano. Prosseguir apenas na investigação/validação dos critérios remanescentes BE-052/P-07/P-95, sem declarar qualidade/capacidade integralmente atendidas.
+
+
+Complemento BE-051/P-106: usuário autorizou ensaio local até5GB e limpeza dos dados próprios (_work/34-local-5gb-goal.md). Runner/perfis implementados e testes de planos/limpeza aprovados; medição completa local em andamento. BE-052 só será retomada depois deste complemento, uma spec por vez. Resultados reduzidos não substituem relatórios oficiais nem homologação.

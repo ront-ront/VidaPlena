@@ -532,3 +532,9 @@ BE-052 após8d49c7e/P-104:3/3 sustentados30s, zero recusas/pausas na janela, ada
 BE-052/P-105: tentativas reais de40pares sob cotas locais (OOM emA;0/40 emB/C/E), sem fonte de produto alterada. Controle separado80POSTs201/40salas sem mídia não é capacidade de vídeo. Nenhum aceite/RNF adicional aprovado; infraestrutura de referência P-07 ainda necessária. Dados _work/28-video40-lab-verification.json, análise29-video40-lab-diagnosis.md.
 
 BE-052/RNF-023, complemento de compatibilidade: 99/99 testes FE-030/031/032 em Chrome 159 e Edge 157/158 Stable oficiais, 33 por versão, sem retry/skip. Pacotes/binários verificados; perfis isolados, API/WS simulados e mídia sintética, peers nativos nos casos existentes. Não confundir com as engines anteriores. Segunda versão Chrome e duas Firefox/Safari distribuídos ainda pendentes; matriz RNF-023 parcial e aceites BE-052 inalterados. Evidências _work/32-browser-compatibility.md e 33-vendor-browser-verification.json.
+
+
+BE-051/P-106 em preparação: usuário autorizou massa local até5GB com limpeza final. Perfis locais proporcionais e execução isolada estão sendo implementados; nenhuma medição nova aprovada. Perfis e metas oficiais permanecem separados. Plano _work/34-local-5gb-goal.md.
+
+
+BE-051/P-106 — perfil/runner implementados:57/57 Node,1/1 integração com duas falhas controladas e proteção de diretório preexistente, lint do escopo aprovado. Teto total de5GB, PostgreSQL limitado, limpeza por UUID/label e referência=false. A medição local completa está em execução; resultados ainda não aprovados, aceite oficial parcial inalterado. Nenhum código de produto/contrato alterado.

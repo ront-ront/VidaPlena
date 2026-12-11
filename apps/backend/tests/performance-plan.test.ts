@@ -49,3 +49,25 @@ test('BE-051: mesma seed/baseDate gera IDs/fingerprint iguais, smoke não é ref
   for (let i = 0; i < 15000; i++)
     assert.equal(normalizeCpf(syntheticCpf(i)), syntheticCpf(i))
 })
+
+test('BE-051 P-106: massa reduzida preserva distribuição e cabe com banco reservado em 5 GB', () => {
+  for (const [profile, multiplier] of [
+    ['local-5gb-base', 1],
+    ['local-5gb-data-3x', 3],
+  ] as const) {
+    const plan = makePerformancePlan({ profile, baseDate: '2027-01-04' })
+    assert.equal(plan.reference, false)
+    assert.equal(plan.patients, 250 * multiplier)
+    assert.equal(plan.historical, 5000 * multiplier)
+    assert.equal(plan.future, 500 * multiplier)
+    assert.equal(plan.professionals, 30)
+    assert.equal(plan.perPatient(0), 300)
+    assert.equal(
+      Array.from({ length: plan.patients }, (_, i) =>
+        plan.perPatient(i),
+      ).reduce((a, b) => a + b, 0),
+      plan.historical,
+    )
+    assert.ok(plan.estimatedFileBytes + 1073741824 + 268435456 < 5000000000)
+  }
+})
