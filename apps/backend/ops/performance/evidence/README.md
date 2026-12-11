@@ -24,3 +24,8 @@ reference-status.json conserva p50/p95/p99 como null para base/pico/carga3x/mass
 `application-lcp-20261211/` contém seis coletas de prontuário, três por tipo, e prova de autenticação/dependências/limpeza. Medianas de LCP: médio 1156 ms, pesado 1124 ms. Next development/Turbopack com compilação aquecida, Chrome for Testing156, CDP50Mbps/40ms, contexto isolado novo e um usuário. Não há meta LCP específica definida; três amostras não comprovam p95/SLO nem representam distribuição de produção.
 
 Estado/hashes/limites em [83-lcp-application-results.md](../../../../specs/_work/83-lcp-application-results.md). Todos os temporários próprios removidos; o ambiente de apoio atingiu timeout após concluir as amostras, preservado no relatório. A primeira tela no navegador não substitui a operação HTTP integral nem fecha BE-051/052 de referência.
+
+
+## Repetição base após BE-032 — 11/12/2026
+
+`local-5gb-after-be032-base-20261211/` preserva relatório integral, comparação e limpeza com originais comprimidos. Mesma massa/política,50 identidades,120s+600s. Erro0%; disponibilidade atende esta base; seis latências ainda falham. Teto conservador com overhead/margem2,66GB, temporários próprios removidos e ausência conferida. Observador auxiliar só nesta revisão limita comparação de recursos; detalhe em [93-api-timeline-results.md](../../../../../specs/_work/93-api-timeline-results.md). Sem aprovação de referência BE-051/052.

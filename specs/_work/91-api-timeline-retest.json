@@ -1,0 +1,98 @@
+{
+  "spec": "BE-051 after BE-032",
+  "phase": "terminal",
+  "scenario": "base",
+  "started_at": "2026-12-11T12:34:14.603320+00:00",
+  "source_revision": "3fe822ff624899610f58c41d09fd733babf9826b",
+  "temporary_parent": "/dev/shm/vidaplena-perf-after-be032-c_4f4llm",
+  "report_directory": "/home/yan/Documentos/Code/VidaPlena/apps/backend/ops/performance/evidence/local-5gb-after-be032-base-20261211",
+  "k6_release": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-linux-amd64.tar.gz",
+  "k6_archive_sha256": "c4f9525c6fbd544a27e9bd72edbb318627ecdb16a4b9cd0ffd8b6ea1006bd8a3",
+  "referenceConformity": false,
+  "wrapper_pid": 117634,
+  "previous_report": "apps/backend/ops/performance/evidence/local-5gb-after-be005-base-20261211/base.report.json",
+  "runner_pid": 117695,
+  "stage": "load",
+  "owned_container": "vidaplena-perf5gb-04883af2-ba91-4d3c-a453-988ef523091e",
+  "owned_inner_directory": "/dev/shm/vidaplena-perf-after-be032-c_4f4llm/vidaplena-perf5gb-IAocnK",
+  "runner_exit_code": 0,
+  "runner_cleanup": [
+    {
+      "scenario": "base",
+      "stage": "load",
+      "failure": null,
+      "storageGuardTriggered": false,
+      "storageMeasurementFailure": null,
+      "postgresUsageSamplesMissing": 0,
+      "budgetBytes": 5000000000,
+      "postgresCapacityBytes": 1157693440,
+      "peakDirectoryBytes": 1148555264,
+      "peakObservedBytes": 1389395968,
+      "conservativePeakBytes": 2306248704,
+      "beforeFreeBytes": 8177774592,
+      "afterFreeBytes": 8156385280,
+      "cleanupVerified": true,
+      "rootGone": true,
+      "containerGone": true,
+      "validReport": true,
+      "referenceConformity": false,
+      "k6BinaryBytes": 72339456,
+      "temporaryFilesystemType": 16914836,
+      "databaseStorage": "tmpfs limitado; n\u00e3o equivale a disco de homologa\u00e7\u00e3o"
+    }
+  ],
+  "current_report_sha256": "9b0e1b68ea421eafe386ce485879636a40f05a4155d8fcde317c3c0e861ca98f",
+  "previous_report_sha256": "50086defb8ce01e4e356689eaa335f6df2f2aebb3aee361c568e24220aa1ad6c",
+  "result_recorded": true,
+  "runner_log_sha256": "a7008161a3d1f2c92c74796e211d30294e6e37f6c32605d40d9b789b877d1b4a",
+  "exit_code": 0,
+  "own_directory_absent": true,
+  "own_runtime_processes_absent": true,
+  "temporary_binary_removed": true,
+  "exact_docker_listing_empty": true,
+  "finished_at": "2026-12-11T12:48:39.509348+00:00",
+  "independent_cleanup_at": "2026-12-11T12:49:17.476655+00:00",
+  "independent_cleanup": {
+    "docker_command_returned_success": true,
+    "exact_listing_empty": true,
+    "inner_directory_absent": true,
+    "outer_directory_absent": true,
+    "own_runtime_processes_absent": true,
+    "temporary_binary_absent": true,
+    "tmpfs_free_bytes": 8236134400
+  },
+  "same_dataset_and_policy": true,
+  "unchanged_performance_typescript_sources": true,
+  "preserved_reports": [
+    {
+      "file": "base.report.json",
+      "original_sha256": "9b0e1b68ea421eafe386ce485879636a40f05a4155d8fcde317c3c0e861ca98f",
+      "current_sha256": "e4306ec39cb933fdac388f7a843d98b0a21cd984f25530fb030e202b576685b8",
+      "semantic_equality_after_formatting": true
+    },
+    {
+      "file": "cleanup.json",
+      "original_sha256": "54c9fd9792d00f9c717e647f506a426941412b57ed8d3845f8ca77af6a1bd6fd",
+      "current_sha256": "838b12b0a1b0890b3fb982342b65fb6d0296d6174ec330616c32a6a094a04699",
+      "semantic_equality_after_formatting": true
+    },
+    {
+      "file": "comparison.json",
+      "original_sha256": "29f2bbcbf76d65ebee856ef267c096dcdcb2c58d72c82deff2f3f78d18087bda",
+      "current_sha256": "29f2bbcbf76d65ebee856ef267c096dcdcb2c58d72c82deff2f3f78d18087bda",
+      "semantic_equality_after_formatting": true
+    },
+    {
+      "file": "growth.json",
+      "original_sha256": "5a6ac89cc4a6445c4a51fd4eb5eb0e4c13028320765c635cf7f2e57b73c365da",
+      "current_sha256": "30b6f8a0a9b9224025c1ff276fde4e77796a66de2ca35449b7a1fa1c1f4dfa0b",
+      "semantic_equality_after_formatting": true
+    }
+  ],
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "errors": []
+  }
+}

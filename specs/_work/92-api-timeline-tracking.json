@@ -1,0 +1,171 @@
+{
+  "spec": "BE-051 after BE-032",
+  "state": "completed",
+  "tool_session": 7355,
+  "runner_pid": 117695,
+  "source_revision": "3fe822ff624899610f58c41d09fd733babf9826b",
+  "outer_directory": "/dev/shm/vidaplena-perf-after-be032-c_4f4llm",
+  "owned_container": "vidaplena-perf5gb-04883af2-ba91-4d3c-a453-988ef523091e",
+  "owned_inner_directory": "/dev/shm/vidaplena-perf-after-be032-c_4f4llm/vidaplena-perf5gb-IAocnK",
+  "wrapper_sha256": "b0ee6127be186d82ab0fc280ed1854d048f1bd5de7d2e0060ba6f7c3df606d7e",
+  "at": "2026-12-11T12:35:36.716766+00:00",
+  "instruction": "Poll same session7355; never restart solely on observation timeout. Read91 state. Collect final report, compare to after-be005 baseline with unchanged fingerprint/policy/workload, verify exact own cleanup, update docs/matrix, commit evidence. Keep official BE-051/052 partial.",
+  "previous_turn": "Progress: commit3fe822f,156 integration cases across batches,66 unit tests, lint535; projection read count4\u21921/5\u21922; all three own verification environments removed.",
+  "stage": "load",
+  "same_dataset_fingerprint": true,
+  "exploratory_database_observation": {
+    "waitSamples": [
+      {
+        "at": "2026-12-11T12:39:38.596800+00:00",
+        "counts": [
+          [
+            "active",
+            "Client",
+            "ClientRead",
+            "1"
+          ],
+          [
+            "active",
+            "Lock",
+            "advisory",
+            "6"
+          ],
+          [
+            "active",
+            "none",
+            "none",
+            "1"
+          ],
+          [
+            "idle",
+            "Client",
+            "ClientRead",
+            "2"
+          ],
+          [
+            "idle in transaction",
+            "none",
+            "none",
+            "1"
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-11T12:39:39.777051+00:00",
+        "counts": [
+          [
+            "active",
+            "Lock",
+            "advisory",
+            "8"
+          ],
+          [
+            "idle",
+            "Client",
+            "ClientRead",
+            "2"
+          ],
+          [
+            "idle in transaction",
+            "Client",
+            "ClientRead",
+            "1"
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-11T12:39:40.958925+00:00",
+        "counts": [
+          [
+            "active",
+            "Lock",
+            "advisory",
+            "1"
+          ],
+          [
+            "active",
+            "none",
+            "none",
+            "1"
+          ],
+          [
+            "idle",
+            "Client",
+            "ClientRead",
+            "1"
+          ],
+          [
+            "idle in transaction",
+            "Client",
+            "ClientRead",
+            "8"
+          ]
+        ]
+      }
+    ],
+    "heavySubjectLinkCounts": {
+      "allLinks": 304,
+      "withinStoredWindow": 302,
+      "appointmentLinks": 303
+    },
+    "initialAuxiliaryQuerySyntaxError": true,
+    "initialErrorScope": "Auxiliary observer ORDER BY spacing; no API request or workload change. DB rollback counters can include this observer.",
+    "limitation": "Three point samples and one aggregate in own fixture. No query text/parameters/content captured. Exploratory read-only observer added to this run; not proof of causal bottleneck or SLO.",
+    "advisoryLockSample": {
+      "at": "2026-12-11T12:40:49.114159+00:00",
+      "groups": [
+        [
+          "constant_775001",
+          "ExclusiveLock",
+          "f",
+          "4"
+        ],
+        [
+          "constant_775001",
+          "ShareLock",
+          "t",
+          "5"
+        ],
+        [
+          "other_hashed",
+          "ExclusiveLock",
+          "t",
+          "10"
+        ]
+      ]
+    }
+  },
+  "outer_overhead_sample": {
+    "items": [
+      {
+        "name": "tsx-1000",
+        "bytes": 4194304
+      },
+      {
+        "name": "runner.log",
+        "bytes": 4096
+      },
+      {
+        "name": "tools",
+        "bytes": 72339456
+      }
+    ],
+    "bytes_including_already_counted_k6": 76537856,
+    "note": "k6 is already counted by core runner; adding this sample in full is conservative."
+  },
+  "tool_session_terminal_collected": true,
+  "runner_exit_code": 0,
+  "k6_exit_code": 99,
+  "cleanup_verified": true,
+  "reference_acceptance_closed": false,
+  "independent_cleanup": {
+    "docker_command_returned_success": true,
+    "exact_listing_empty": true,
+    "inner_directory_absent": true,
+    "outer_directory_absent": true,
+    "own_runtime_processes_absent": true,
+    "temporary_binary_absent": true,
+    "tmpfs_free_bytes": 8236134400
+  },
+  "result": "Complete reduced base; availability meets p95; six latency targets failed; zero operation errors. Own data/tools removed."
+}
