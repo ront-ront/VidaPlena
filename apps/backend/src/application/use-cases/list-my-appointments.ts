@@ -1,3 +1,4 @@
+import { Temporal } from '@js-temporal/polyfill'
 import { mayAccess, type Principal } from '../../domain/rules/access'
 import {
   isPatientChangeLate,
@@ -64,7 +65,11 @@ export class ListMyAppointments {
         }
         const now = this.now()
         const page = await tx.ownAppointments(current, {
-          referenceAt: now,
+          referenceDayStart: new Date(
+            Temporal.Instant.from(now.toISOString())
+              .toZonedDateTimeISO(this.timeZone)
+              .startOfDay().epochMilliseconds,
+          ),
           ...query,
           from,
           to,

@@ -52,3 +52,12 @@ A alternativa de RF-014 estende a remarcação assistida a `waiting` com check-i
 ### Correção de projeção P-41 — 13/11/2026
 
 Lista própria acrescenta fuso/relógio, política derivada da mesma função RN-004 das mutações e última origem administrativa, sem motivo/autor/snapshots. Filtro view separa futuras/histórico antes do cursor, incluindo canceladas futuras no histórico. Correção isolada verificada: lote inicial22/22 (P-41, confirmação/projeção, cancelamento e remarcação); complemento view12/12 (3 novas +9 remarcação), lint216 arquivos. Sem migração ou ampliação de permissões.
+
+### Correção de consultas atrasadas do dia — 11/12/2026
+
+A pedido do usuário, a projeção P-41 usa o início do dia civil no fuso da clínica para separar as visões. Uma consulta `confirmed`, `waiting` ou `in_service` de hoje permanece em `upcoming`, mesmo depois do término previsto; consultas de dias anteriores ou em estado encerrado ficam em `history`. O filtro continua no SQL antes do cursor/paginação. RN-003/RN-004, reservas e permissões não são alteradas. Ver contrato compartilhado e `specs/_work/125-patient-appointments-today.md`.
+
+- [x] Dada consulta ativa de hoje atrasada, quando listar `upcoming`, então ela permanece visível sem aparecer também em `history`.
+- [x] Dada virada do dia UTC anterior à meia-noite da clínica, quando listar, então a consulta continua no dia civil correto; após a meia-noite local, passa ao histórico.
+- [x] Dada consulta concluída, cancelada ou com falta registrada, quando listar, então aparece somente no histórico, mesmo com horário futuro no dia atual.
+- [x] Dada consulta atrasada visível, quando consultar sua política, então cancelamento/remarcação seguem bloqueados pelo prazo RN-004; outro paciente não recebe seus dados.

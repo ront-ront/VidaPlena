@@ -205,7 +205,7 @@ export default function MyAppointmentsPage() {
                 setChange(null)
               }}
             >
-              {item === 'upcoming' ? 'Futuras' : 'Histórico'}
+              {item === 'upcoming' ? 'Hoje e próximas' : 'Histórico'}
             </Button>
           ))}
         </fieldset>
@@ -263,10 +263,10 @@ export default function MyAppointmentsPage() {
             <EmptyState
               title={
                 view === 'upcoming'
-                  ? 'Nenhuma consulta futura'
+                  ? 'Nenhuma consulta de hoje ou futura'
                   : 'Nenhum atendimento no histórico'
               }
-              description="Atendimentos cancelados permanecem no histórico. Para agendar, consulte os horários disponíveis."
+              description="Consultas ativas de hoje continuam na lista mesmo com atraso. Consultas de dias anteriores, concluídas, canceladas e faltas registradas ficam no histórico."
             />
           )}
           <div className="grid min-w-0 gap-4">

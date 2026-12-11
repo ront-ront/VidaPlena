@@ -353,7 +353,7 @@ export function bookingTransaction(
           query.view === 'upcoming'
             ? [
                 {
-                  startsAt: { gte: query.referenceAt },
+                  startsAt: { gte: query.referenceDayStart },
                   status: { in: ['confirmed', 'waiting', 'in_service'] },
                 },
               ]
@@ -361,7 +361,7 @@ export function bookingTransaction(
               ? [
                   {
                     OR: [
-                      { startsAt: { lt: query.referenceAt } },
+                      { startsAt: { lt: query.referenceDayStart } },
                       { status: { in: ['cancelled', 'completed', 'no_show'] } },
                     ],
                   },

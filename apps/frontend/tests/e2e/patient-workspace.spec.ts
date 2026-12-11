@@ -21,7 +21,7 @@ test('FE-045: consulta do dependente vai de agendamento a cancelamento dentro do
   const api = await setupPatientWorkspaceApi(page)
   await page.goto('/paciente')
   await expect(
-    page.getByRole('heading', { name: 'Nenhuma consulta futura' }),
+    page.getByRole('heading', { name: 'Nenhuma consulta de hoje ou futura' }),
   ).toBeVisible()
   await choose(page)
   await page.getByLabel('Para quem é a consulta?').selectOption(id(4))

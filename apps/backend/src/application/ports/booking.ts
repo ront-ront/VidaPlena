@@ -84,7 +84,7 @@ export type RescheduleInput = {
 }
 export type OwnAppointmentsQuery = {
   view?: 'upcoming' | 'history'
-  referenceAt?: Date
+  referenceDayStart: Date
   patientId?: string
   status?: AppointmentStatus
   from?: Date

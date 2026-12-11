@@ -9,7 +9,7 @@ import { createBookingFixture } from '../support/m1-bookings'
 
 let f: Awaited<ReturnType<typeof createBookingFixture>>
 before(async () => {
-  f = await createBookingFixture()
+  f = await createBookingFixture({ CLINIC_TIME_ZONE: 'America/Fortaleza' })
 })
 after(async () => {
   if (f) await f.close()
@@ -112,4 +112,97 @@ test('BE-022/P-41: filtro de visão inclui cancelada futura no histórico antes 
     .get('/v1/me/appointments?view=all')
     .set('Authorization', p.token)
     .expect(400)
+})
+
+test('BE-022: consulta ativa atrasada permanece hoje, sem duplicar no histórico, pelo fuso da clínica', async () => {
+  const p = await f.patient(),
+    yesterday = await f.book(p, 5),
+    today = await f.book(p, 6, { confirmDuplicateSpecialty: true }),
+    tomorrow = await f.book(p, 7, { confirmDuplicateSpecialty: true })
+  // 23:30 em Fortaleza já é o dia seguinte em UTC, e o intervalo previsto acabou.
+  const now = new Date(f.at(6, '23:30'))
+  const service = new ListMyAppointments(
+    f.store,
+    f.config.clinicTimeZone,
+    new PrismaAuditWriter(f.db),
+    () => now,
+  )
+  const list = (view: 'upcoming' | 'history', extra = {}) =>
+    service.execute(
+      f.principal(p, 'patient'),
+      { view, ...extra },
+      { requestId: randomUUID(), actorRoles: [], authorizationBasis: 'test' },
+    )
+  for (const status of ['confirmed', 'waiting', 'in_service'] as const) {
+    await f.db.appointment.update({ where: { id: today.id }, data: { status } })
+    const upcoming = await list('upcoming')
+    myAppointmentsResponse.parse(upcoming)
+    assert.deepEqual(
+      upcoming.items.map((item) => item.id),
+      [today.id, tomorrow.id],
+    )
+    assert.deepEqual(
+      (await list('history')).items.map((item) => item.id),
+      [yesterday.id],
+    )
+    assert.equal(upcoming.items[0].selfService.cancelAllowed, false)
+    assert.equal(upcoming.items[0].selfService.rescheduleAllowed, false)
+  }
+  assert.deepEqual(
+    (
+      await list('upcoming', { from: f.day.add({ days: 7 }).toString() })
+    ).items.map((item) => item.id),
+    [tomorrow.id],
+  )
+  const other = await f.patient()
+  const foreign = await service.execute(
+    f.principal(other, 'patient'),
+    { view: 'upcoming' },
+    { requestId: randomUUID(), actorRoles: [], authorizationBasis: 'test' },
+  )
+  assert.deepEqual(foreign.items, [])
+  // A virada considerada é a meia-noite da clínica, não a meia-noite UTC.
+  now.setTime(Date.parse(f.at(7, '00:00')))
+  assert.deepEqual(
+    (await list('upcoming')).items.map((item) => item.id),
+    [tomorrow.id],
+  )
+  assert.deepEqual(
+    (await list('history')).items.map((item) => item.id),
+    [yesterday.id, today.id],
+  )
+})
+
+test('BE-022: estados encerrados de hoje aparecem somente no histórico', async () => {
+  const p = await f.patient(),
+    appointment = await f.book(p, 8)
+  const service = new ListMyAppointments(
+    f.store,
+    f.config.clinicTimeZone,
+    new PrismaAuditWriter(f.db),
+    () => new Date(f.at(8, '07:00')),
+  )
+  for (const status of ['completed', 'no_show', 'cancelled'] as const) {
+    await f.db.$transaction(async (tx) => {
+      await tx.appointment.update({
+        where: { id: appointment.id },
+        data: { status },
+      })
+      await tx.slotReservation.updateMany({
+        where: { appointmentId: appointment.id },
+        data: { state: 'released' },
+      })
+    })
+    for (const view of ['upcoming', 'history'] as const) {
+      const result = await service.execute(
+        f.principal(p, 'patient'),
+        { view },
+        { requestId: randomUUID(), actorRoles: [], authorizationBasis: 'test' },
+      )
+      assert.deepEqual(
+        result.items.map((item) => item.id),
+        view === 'history' ? [appointment.id] : [],
+      )
+    }
+  }
 })

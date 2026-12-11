@@ -589,3 +589,6 @@ Usuário definiu finalidade exclusiva de apresentação acadêmica local e pediu
 ## Massa para apresentação — complemento operacional de 11/12/2026
 
 Pedido explícito do usuário atendido por `db:seed:demo`, separado do admin: dados fictícios para os fluxos já implementados de identidade, agenda, prontuário, publicação e gestão. Sem requisitos de negócio novos, alteração de contrato/schema ou aumento de cobertura/conformidade dos RF/RNF. Seed executado em DEV e reexecutado sem duplicação, com registros anteriores preservados; 5/5 testes isolados e lint. Escopo e limites em `_work/122-presentation-seed.md`; evidência sanitizada em `_work/123-presentation-seed-verification.json`. Não substitui BE-051/052 nem validações clínicas/jurídicas pendentes.
+
+
+**Correção BE-022/FE-014 — 11/12/2026:** lista própria usa início do dia no fuso da clínica; consultas ativas de hoje atrasadas permanecem em “Hoje e próximas”, sem duplicar no histórico. Encerradas/dias anteriores seguem no histórico; RN-003/RN-004 e autorização preservadas. PostgreSQL7/7, Firefox20 cenários aprovados (19+1 após correção do locator do teste novo), lint src/tests backend472/front275. Checagem ampliada aponta quatro JSONs antigos de evidência de vídeo com formatação pendente. Detalhes em `_work/125-patient-appointments-today.md`. Sem ampliar a cobertura de produção.

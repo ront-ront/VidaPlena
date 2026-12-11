@@ -37,11 +37,22 @@ async function setup(
   options: {
     expired?: boolean
     expiring?: boolean
+    overdue?: boolean
     role?: string
     paged?: boolean
   } = {},
 ) {
-  let current = { ...base },
+  let current = {
+      ...base,
+      ...(options.overdue
+        ? {
+            modality: 'remote',
+            status: 'waiting',
+            roomId: null,
+            roomName: null,
+          }
+        : {}),
+    },
     mode = 'success',
     lastChange: unknown = {
       action: 'rescheduled',
@@ -109,17 +120,25 @@ async function setup(
       const history = url.searchParams.get('view') === 'history',
         cursor = url.searchParams.get('cursor'),
         selected = url.searchParams.get('patientId')
-      const now = options.expired
-        ? '2030-05-11T11:00:00.000Z'
-        : options.expiring
-          ? '2030-05-11T07:59:57.000Z'
-          : '2030-05-01T12:00:00.000Z'
+      const now = options.overdue
+        ? '2030-05-11T15:00:00.000Z'
+        : options.expired
+          ? '2030-05-11T11:00:00.000Z'
+          : options.expiring
+            ? '2030-05-11T07:59:57.000Z'
+            : '2030-05-01T12:00:00.000Z'
       const row = {
         ...current,
         selfService: {
           deadline: '2030-05-11T08:00:00.000Z',
-          rescheduleAllowed: current.status === 'confirmed' && !options.expired,
-          cancelAllowed: current.status === 'confirmed' && !options.expired,
+          rescheduleAllowed:
+            current.status === 'confirmed' &&
+            !options.expired &&
+            !options.overdue,
+          cancelAllowed:
+            current.status === 'confirmed' &&
+            !options.expired &&
+            !options.overdue,
         },
         lastChange,
       }
@@ -235,11 +254,35 @@ test('FE-014: futuras e detalhes da origem, paginação e filtro de dependente',
   expect(api.reads.at(-1)?.get('cursor')).toBe(id(1))
   await page.getByLabel('Paciente', { exact: true }).selectOption(id(7))
   await expect(
-    page.getByRole('heading', { name: 'Nenhuma consulta futura' }),
+    page.getByRole('heading', { name: 'Nenhuma consulta de hoje ou futura' }),
   ).toBeVisible()
   expect(api.reads.at(-1)?.get('patientId')).toBe(id(7))
   await page.getByRole('button', { name: 'Histórico', exact: true }).click()
   expect(api.reads.at(-1)?.get('view')).toBe('history')
+  expect(api.writes).toHaveLength(0)
+})
+
+test('FE-014: consulta de hoje atrasada continua visível e permite preparar teleconsulta', async ({
+  page,
+}) => {
+  const api = await setup(page, { overdue: true })
+  await open(page)
+  await expect(
+    page.getByRole('button', { name: 'Hoje e próximas', exact: true }),
+  ).toBeVisible()
+  await expect(
+    card(page).getByText('Aguardando atendimento', { exact: true }),
+  ).toBeVisible()
+  await expect(
+    card(page).getByRole('button', { name: 'Preparar teleconsulta' }),
+  ).toHaveAttribute('href', `/teleconsultas/${id(1)}/preparo`)
+  await expect(
+    page.getByRole('button', { name: 'Reagendar', exact: true }),
+  ).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Cancelar', exact: true }),
+  ).toHaveCount(0)
+  expect(api.reads.at(-1)?.get('view')).toBe('upcoming')
   expect(api.writes).toHaveLength(0)
 })
 
