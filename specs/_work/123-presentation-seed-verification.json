@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-12-11T17:58:32.889Z",
+  "tests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "liveSeed": {
+    "patients": 30,
+    "professionals": 5,
+    "appointments": 215,
+    "finalizedEvolutions": 120,
+    "draftEvolutions": 1,
+    "results": 10,
+    "documents": 5,
+    "files": 15,
+    "fileBytes": 70333
+  },
+  "existingRecordsPreserved": {
+    "user": true,
+    "patientProfile": true,
+    "professionalProfile": true,
+    "specialty": true,
+    "room": true,
+    "appointment": true,
+    "consentDocumentVersion": true
+  },
+  "idempotentRerun": true,
+  "credentialsMode": "600",
+  "activeSeedSessions": 0,
+  "ownedControlDatabasesRemaining": 0,
+  "applicationServersStarted": false
+}

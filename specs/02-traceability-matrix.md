@@ -585,3 +585,7 @@ BE-051/P-106 concluída em 11/12/2026: quatro cenários reduzidos com 120 s de a
 ## Encerramento para apresentação local — 11/12/2026
 
 Usuário definiu finalidade exclusiva de apresentação acadêmica local e pediu esclarecimento sobre a necessidade dos ensaios. As nove specs M4 têm código; sete fecham aceites locais, e BE-051/052 conservam resultados/aceites de referência parciais. Encerrar a sequência de medições/otimizações para esse uso, sem iniciar o candidato114. Funcionalidades da M4 entregues para demonstração; nenhuma meta original foi declarada aprovada por esta decisão. Último ensaio coletado e todos os recursos próprios removidos, teto conservador2,65GB. Estado final e evidências em `_work/115-local-demo-closeout.md`. Não retomar novos ensaios sem novo pedido.
+
+## Massa para apresentação — complemento operacional de 11/12/2026
+
+Pedido explícito do usuário atendido por `db:seed:demo`, separado do admin: dados fictícios para os fluxos já implementados de identidade, agenda, prontuário, publicação e gestão. Sem requisitos de negócio novos, alteração de contrato/schema ou aumento de cobertura/conformidade dos RF/RNF. Seed executado em DEV e reexecutado sem duplicação, com registros anteriores preservados; 5/5 testes isolados e lint. Escopo e limites em `_work/122-presentation-seed.md`; evidência sanitizada em `_work/123-presentation-seed-verification.json`. Não substitui BE-051/052 nem validações clínicas/jurídicas pendentes.

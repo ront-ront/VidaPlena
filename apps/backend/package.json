@@ -19,6 +19,8 @@
     "test:integration": "node --import tsx --test --test-concurrency=1 tests/integration/*.test.ts",
     "care-links:reconcile": "tsx src/shared/infra/cli/care-links.ts reconcile",
     "db:seed": "tsx src/shared/infra/cli/accounts.ts seed",
+    "db:seed:demo": "tsx ops/demo/cli.ts",
+    "test:demo-seed": "node --import tsx --test tests/integration/presentation-seed.test.ts",
     "accounts:review": "tsx src/shared/infra/cli/accounts.ts review",
     "test:vitest": "vitest run --config vitest.config.mts",
     "backup:cycle": "tsx ops/backup/backup-cycle.ts",

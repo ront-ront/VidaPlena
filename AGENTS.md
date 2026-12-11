@@ -27,7 +27,8 @@
 | Desenvolvimento frontend | `yarn dev:frontend` |
 | Build frontend | `yarn workspace vida-plena-frontend build` |
 | Lint do monorepo | `yarn lint` |
-| Lint por aplicação | `yarn workspace vida-plena-backend lint src tests prisma ops/performance ops/video` ou `yarn workspace vida-plena-frontend lint src tests` |
+| Lint por aplicação | `yarn workspace vida-plena-backend lint src tests prisma ops/performance ops/video ops/demo` ou `yarn workspace vida-plena-frontend lint src tests` |
+| Dados fictícios para apresentação | `yarn workspace vida-plena-backend db:seed:demo` (separado do admin, somente development); guia em `apps/backend/ops/demo/README.md` |
 | Testes backend existentes | `yarn workspace vida-plena-backend test` e `yarn workspace vida-plena-backend test:integration` (com `TEST_DATABASE_URL` de banco isolado `_test`) |
 | Testes de fuso/validação da grade frontend | `yarn workspace vida-plena-frontend test:schedule` |
 | Testes do cliente HTTP frontend | `yarn workspace vida-plena-frontend test:api` |
