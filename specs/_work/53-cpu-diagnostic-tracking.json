@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-11T04:30:23.017976+00:00",
+  "session": 70574,
+  "state": "completed_interrupted_diagnostic",
+  "wrapper_pid": 515514,
+  "runner_pid": 515544,
+  "temporary_parent": "/dev/shm/vidaplena-cpu-run-kyovh_3j",
+  "tool_directory": "/tmp/vidaplena-cpu-k6-2smlqz5u",
+  "report_directory": "/home/yan/Documentos/Code/VidaPlena/apps/backend/ops/performance/evidence/diagnostic-cpu-20261211",
+  "diagnosticOnly": true,
+  "sloAcceptance": false,
+  "poll_instruction": "Both70574 and48222 terminal/collected. Do not restart; analyze preserved API main-thread profile.",
+  "auxiliary_capture_session": 48222,
+  "api_pid": 522538,
+  "owned_container": "vidaplena-perf5gb-0807972e-88e0-438c-8ae1-1c4f583d98a3",
+  "main_profile_selection": "Exact API PID and thread0; initial wrapper PID-only uniqueness assumption may fail. Capture is independent; no profile moved/modified.",
+  "main_session_exit_code": 1,
+  "auxiliary_capture_session_exit_code": 0,
+  "owned_directories_removed": true,
+  "independent_container_absent": true,
+  "analysis_complete": true,
+  "slo_acceptance": false
+}

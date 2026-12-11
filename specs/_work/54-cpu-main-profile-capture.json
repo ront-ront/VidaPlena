@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-11T04:34:14.529934+00:00",
+  "api_pid": 522538,
+  "thread": 0,
+  "source_name": "CPU.20261211.013105.522538.0.001.cpuprofile",
+  "profile_sha256": "bf889543bef0dffafbc58a105d62bd589b960913637f52b10e1448720e3325c0",
+  "archive_sha256": "f549edba25f2ad67022333f71d2b693c499d345b4676c6974a5ae2725b3ce419",
+  "bytes": 6979608,
+  "archive_bytes": 816395,
+  "method": "Exact API PID and main thread0; preserve main profile independently before original wrapper cleanup. No profile moved or changed."
+}

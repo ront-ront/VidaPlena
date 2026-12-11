@@ -1,0 +1,1514 @@
+{
+  "format": "vidaplena.cpu-diagnostic.v1",
+  "diagnosticOnly": true,
+  "sloAcceptance": false,
+  "interrupted": true,
+  "source_revision": "146c7b6af7da93517c832d21d8888e11a1567c95",
+  "apiPid": 522538,
+  "thread": 0,
+  "apiProfileSha256": "bf889543bef0dffafbc58a105d62bd589b960913637f52b10e1448720e3325c0",
+  "apiProfileArchiveSha256": "f549edba25f2ad67022333f71d2b693c499d345b4676c6974a5ae2725b3ce419",
+  "profileBytes": 6979608,
+  "profileDurationMs": 187833.772,
+  "sampleCount": 172561,
+  "activeSamples": 119947,
+  "idleSamples": 52614,
+  "gcSamples": 5375,
+  "wasmSelfSamples": 1024,
+  "wasmWithPrismaAncestorSamples": 962,
+  "negativeTimeDeltas": {
+    "count": 1,
+    "totalMicroseconds": -3,
+    "policy": "Primary percentages count samples and do not depend on timestamp normalization."
+  },
+  "topSelf": [
+    {
+      "function": "writev",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 7625,
+      "percentActiveSamples": 6.356974330329229
+    },
+    {
+      "function": "Hn",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 1808,
+      "samples": 5626,
+      "percentActiveSamples": 4.690404928843573
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 5375,
+      "percentActiveSamples": 4.481145839412407
+    },
+    {
+      "function": "addFields",
+      "url": "node_modules/pg/lib/result.js",
+      "runtimeLine": 82,
+      "runtimeColumn": 12,
+      "samples": 3694,
+      "percentActiveSamples": 3.079693531309662
+    },
+    {
+      "function": "runMicrotasks",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 3313,
+      "percentActiveSamples": 2.76205324018108
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 3178,
+      "percentActiveSamples": 2.649503530726071
+    },
+    {
+      "function": "interpretNode",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 69347,
+      "samples": 2113,
+      "percentActiveSamples": 1.761611378358775
+    },
+    {
+      "function": "request",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 58,
+      "runtimeColumn": 1878,
+      "samples": 1725,
+      "percentActiveSamples": 1.4381351763695631
+    },
+    {
+      "function": "execute",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2246,
+      "samples": 1601,
+      "percentActiveSamples": 1.3347561839812583
+    },
+    {
+      "function": "get",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 10,
+      "runtimeColumn": 13554,
+      "samples": 1396,
+      "percentActiveSamples": 1.163847365919948
+    },
+    {
+      "function": "Mt",
+      "url": "node_modules/@js-temporal/polyfill/dist/index.cjs",
+      "runtimeLine": 1,
+      "runtimeColumn": 11706,
+      "samples": 1336,
+      "percentActiveSamples": 1.1138252728288327
+    },
+    {
+      "function": "br",
+      "url": "node_modules/@js-temporal/polyfill/dist/index.cjs",
+      "runtimeLine": 1,
+      "runtimeColumn": 37471,
+      "samples": 1167,
+      "percentActiveSamples": 0.9729297106221915
+    },
+    {
+      "function": "r",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 1,
+      "runtimeColumn": 7345,
+      "samples": 1151,
+      "percentActiveSamples": 0.9595904857978941
+    },
+    {
+      "function": "runCallSync",
+      "url": "node_modules/esbuild/lib/main.js",
+      "runtimeLine": 2428,
+      "runtimeColumn": 21,
+      "samples": 1106,
+      "percentActiveSamples": 0.9220739159795577
+    },
+    {
+      "function": "utf8Slice",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 1100,
+      "percentActiveSamples": 0.9170717066704461
+    },
+    {
+      "function": "ge",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 25237,
+      "samples": 1076,
+      "percentActiveSamples": 0.897062869434
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 1,
+      "runtimeColumn": 6919,
+      "samples": 1066,
+      "percentActiveSamples": 0.8887258539188141
+    },
+    {
+      "function": "JSBI",
+      "url": "node_modules/jsbi/dist/jsbi-cjs.js",
+      "runtimeLine": 1,
+      "runtimeColumn": 50,
+      "samples": 1061,
+      "percentActiveSamples": 0.8845573461612212
+    },
+    {
+      "function": "nestArgument",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 10,
+      "runtimeColumn": 12105,
+      "samples": 964,
+      "percentActiveSamples": 0.8036882956639182
+    },
+    {
+      "function": "vp",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 13275,
+      "samples": 946,
+      "percentActiveSamples": 0.7886816677365837
+    },
+    {
+      "function": "writeBuffer",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 921,
+      "percentActiveSamples": 0.7678391289486189
+    },
+    {
+      "function": "(anonymous)",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 894,
+      "percentActiveSamples": 0.7453291870576171
+    },
+    {
+      "function": "Zs",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 21019,
+      "samples": 893,
+      "percentActiveSamples": 0.7444954855060986
+    },
+    {
+      "function": "slice",
+      "url": "node:buffer",
+      "runtimeLine": 636,
+      "runtimeColumn": 12,
+      "samples": 878,
+      "percentActiveSamples": 0.7319899622333197
+    },
+    {
+      "function": "mapQueryEngineResult",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 7779,
+      "samples": 846,
+      "percentActiveSamples": 0.7053115125847249
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1221,
+      "samples": 791,
+      "percentActiveSamples": 0.6594579272512027
+    },
+    {
+      "function": "de",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 60107,
+      "samples": 789,
+      "percentActiveSamples": 0.6577905241481654
+    },
+    {
+      "function": "normalize_timestamptz",
+      "url": "node_modules/@prisma/adapter-pg/dist/index.js",
+      "runtimeLine": 310,
+      "runtimeColumn": 31,
+      "samples": 766,
+      "percentActiveSamples": 0.638615388463238
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 980,
+      "samples": 758,
+      "percentActiveSamples": 0.6319457760510893
+    },
+    {
+      "function": "snapshot",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 57498,
+      "samples": 742,
+      "percentActiveSamples": 0.6186065512267919
+    },
+    {
+      "function": "request",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 4097,
+      "samples": 731,
+      "percentActiveSamples": 0.6094358341600874
+    },
+    {
+      "function": "debugCall",
+      "url": "node_modules/@prisma/debug/dist/index.js",
+      "runtimeLine": 161,
+      "runtimeColumn": 21,
+      "samples": 718,
+      "percentActiveSamples": 0.5985977139903458
+    },
+    {
+      "function": "Ni",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 61853,
+      "samples": 709,
+      "percentActiveSamples": 0.5910944000266785
+    },
+    {
+      "function": "#s",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 84794,
+      "samples": 709,
+      "percentActiveSamples": 0.5910944000266785
+    },
+    {
+      "function": "Oe",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 10,
+      "runtimeColumn": 1441,
+      "samples": 708,
+      "percentActiveSamples": 0.5902606984751598
+    },
+    {
+      "function": "Fd",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 63001,
+      "samples": 707,
+      "percentActiveSamples": 0.5894269969236413
+    },
+    {
+      "function": "Va",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 77221,
+      "samples": 697,
+      "percentActiveSamples": 0.5810899814084554
+    },
+    {
+      "function": "getPlaceholderValues",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 84385,
+      "samples": 693,
+      "percentActiveSamples": 0.5777551752023811
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 4255,
+      "samples": 688,
+      "percentActiveSamples": 0.5735866674447881
+    },
+    {
+      "function": "emit",
+      "url": "node:events",
+      "runtimeLine": 466,
+      "runtimeColumn": 44,
+      "samples": 679,
+      "percentActiveSamples": 0.5660833534811208
+    },
+    {
+      "function": "a",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 6769,
+      "samples": 628,
+      "percentActiveSamples": 0.5235645743536729
+    },
+    {
+      "function": "getOwnPropertyDescriptor",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 10,
+      "runtimeColumn": 13960,
+      "samples": 616,
+      "percentActiveSamples": 0.5135601557354498
+    },
+    {
+      "function": "queryRaw",
+      "url": "node_modules/@prisma/adapter-pg/dist/index.js",
+      "runtimeLine": 628,
+      "runtimeColumn": 17,
+      "samples": 610,
+      "percentActiveSamples": 0.5085579464263383
+    },
+    {
+      "function": "cs",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 10,
+      "runtimeColumn": 8778,
+      "samples": 591,
+      "percentActiveSamples": 0.4927176169474851
+    },
+    {
+      "function": "#n",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 73136,
+      "samples": 590,
+      "percentActiveSamples": 0.49188391539596654
+    },
+    {
+      "function": "_executeRequest",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 7380,
+      "samples": 521,
+      "percentActiveSamples": 0.434358508341184
+    },
+    {
+      "function": "parse",
+      "url": "node_modules/pg-protocol/dist/parser.js",
+      "runtimeLine": 26,
+      "runtimeColumn": 10,
+      "samples": 495,
+      "percentActiveSamples": 0.41268226800170077
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/debug/dist/index.js",
+      "runtimeLine": 130,
+      "runtimeColumn": 64,
+      "samples": 481,
+      "percentActiveSamples": 0.4010104462804405
+    },
+    {
+      "function": "_pulseQueryQueue",
+      "url": "node_modules/pg/lib/client.js",
+      "runtimeLine": 616,
+      "runtimeColumn": 19,
+      "samples": 468,
+      "percentActiveSamples": 0.3901723261106989
+    },
+    {
+      "function": "Od",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 60602,
+      "samples": 462,
+      "percentActiveSamples": 0.38517011680158736
+    },
+    {
+      "function": "Fp",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 24962,
+      "samples": 458,
+      "percentActiveSamples": 0.381835310595513
+    },
+    {
+      "function": "performIO",
+      "url": "node_modules/@prisma/adapter-pg/dist/index.js",
+      "runtimeLine": 677,
+      "runtimeColumn": 18,
+      "samples": 433,
+      "percentActiveSamples": 0.36099277180754835
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/pg-protocol/dist/index.js",
+      "runtimeLine": 12,
+      "runtimeColumn": 23,
+      "samples": 431,
+      "percentActiveSamples": 0.35932536870451115
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 70418,
+      "samples": 416,
+      "percentActiveSamples": 0.34681984543173233
+    },
+    {
+      "function": "Ae",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 13119,
+      "samples": 402,
+      "percentActiveSamples": 0.33514802371047214
+    },
+    {
+      "function": "<computed>.v.<computed>",
+      "url": "node_modules/@js-temporal/polyfill/dist/index.cjs",
+      "runtimeLine": 1,
+      "runtimeColumn": 1288,
+      "samples": 400,
+      "percentActiveSamples": 0.33348062060743494
+    },
+    {
+      "function": "dispatchBatches",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 4403,
+      "samples": 398,
+      "percentActiveSamples": 0.3318132175043978
+    },
+    {
+      "function": "stringify",
+      "url": "node_modules/express/lib/response.js",
+      "runtimeLine": 1029,
+      "runtimeColumn": 20,
+      "samples": 386,
+      "percentActiveSamples": 0.32180879888617475
+    },
+    {
+      "function": "#o",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 84425,
+      "samples": 379,
+      "percentActiveSamples": 0.31597288802554463
+    },
+    {
+      "function": "processTicksAndRejections",
+      "url": "node:internal/process/task_queues",
+      "runtimeLine": 72,
+      "runtimeColumn": 35,
+      "samples": 378,
+      "percentActiveSamples": 0.315139186474026
+    }
+  ],
+  "topInclusive": [
+    {
+      "function": "(root)",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 119947,
+      "percentActiveSamples": 100.0
+    },
+    {
+      "function": "processTicksAndRejections",
+      "url": "node:internal/process/task_queues",
+      "runtimeLine": 72,
+      "runtimeColumn": 35,
+      "samples": 87215,
+      "percentActiveSamples": 72.7112808156936
+    },
+    {
+      "function": "runMicrotasks",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 83943,
+      "percentActiveSamples": 69.98340933912478
+    },
+    {
+      "function": "interpretNode",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 69347,
+      "samples": 22148,
+      "percentActiveSamples": 18.464821963033675
+    },
+    {
+      "function": "emit",
+      "url": "node:events",
+      "runtimeLine": 466,
+      "runtimeColumn": 44,
+      "samples": 16980,
+      "percentActiveSamples": 14.156252344785614
+    },
+    {
+      "function": "Readable.push",
+      "url": "node:internal/streams/readable",
+      "runtimeLine": 387,
+      "runtimeColumn": 35,
+      "samples": 15914,
+      "percentActiveSamples": 13.2675264908668
+    },
+    {
+      "function": "onStreamRead",
+      "url": "node:internal/stream_base_commons",
+      "runtimeLine": 166,
+      "runtimeColumn": 22,
+      "samples": 15911,
+      "percentActiveSamples": 13.265025386212244
+    },
+    {
+      "function": "readableAddChunkPushByteMode",
+      "url": "node:internal/streams/readable",
+      "runtimeLine": 463,
+      "runtimeColumn": 38,
+      "samples": 15712,
+      "percentActiveSamples": 13.099118777460045
+    },
+    {
+      "function": "addChunk",
+      "url": "node:internal/streams/readable",
+      "runtimeLine": 550,
+      "runtimeColumn": 18,
+      "samples": 15669,
+      "percentActiveSamples": 13.063269610744745
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/pg-protocol/dist/index.js",
+      "runtimeLine": 12,
+      "runtimeColumn": 23,
+      "samples": 14914,
+      "percentActiveSamples": 12.433824939348213
+    },
+    {
+      "function": "parse",
+      "url": "node_modules/pg-protocol/dist/parser.js",
+      "runtimeLine": 26,
+      "runtimeColumn": 10,
+      "samples": 14353,
+      "percentActiveSamples": 11.966118368946285
+    },
+    {
+      "function": "_pulseQueryQueue",
+      "url": "node_modules/pg/lib/client.js",
+      "runtimeLine": 616,
+      "runtimeColumn": 19,
+      "samples": 13657,
+      "percentActiveSamples": 11.385862089089347
+    },
+    {
+      "function": "Wr",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 26965,
+      "samples": 13654,
+      "percentActiveSamples": 11.383360984434791
+    },
+    {
+      "function": "run",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 69091,
+      "samples": 13485,
+      "percentActiveSamples": 11.24246542222815
+    },
+    {
+      "function": "#u",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 75863,
+      "samples": 13240,
+      "percentActiveSamples": 11.038208542106096
+    },
+    {
+      "function": "submit",
+      "url": "node_modules/pg/lib/query.js",
+      "runtimeLine": 152,
+      "runtimeColumn": 9,
+      "samples": 13162,
+      "percentActiveSamples": 10.973179821087648
+    },
+    {
+      "function": "#d",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 76651,
+      "samples": 13051,
+      "percentActiveSamples": 10.880638948869084
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 70418,
+      "samples": 12779,
+      "percentActiveSamples": 10.653872126856028
+    },
+    {
+      "function": "execute",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 57,
+      "runtimeColumn": 657,
+      "samples": 12752,
+      "percentActiveSamples": 10.631362184965026
+    },
+    {
+      "function": "query",
+      "url": "node_modules/pg/lib/client.js",
+      "runtimeLine": 668,
+      "runtimeColumn": 8,
+      "samples": 12653,
+      "percentActiveSamples": 10.548825731364687
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 70507,
+      "samples": 11852,
+      "percentActiveSamples": 9.881030788598297
+    },
+    {
+      "function": "performIO",
+      "url": "node_modules/@prisma/adapter-pg/dist/index.js",
+      "runtimeLine": 677,
+      "runtimeColumn": 18,
+      "samples": 11312,
+      "percentActiveSamples": 9.430831950778261
+    },
+    {
+      "function": "queryRaw",
+      "url": "node_modules/@prisma/adapter-pg/dist/index.js",
+      "runtimeLine": 628,
+      "runtimeColumn": 17,
+      "samples": 10934,
+      "percentActiveSamples": 9.115692764304235
+    },
+    {
+      "function": "then",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 1131,
+      "samples": 10563,
+      "percentActiveSamples": 8.806389488690838
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/pg/lib/connection.js",
+      "runtimeLine": 132,
+      "runtimeColumn": 19,
+      "samples": 10553,
+      "percentActiveSamples": 8.798052473175652
+    },
+    {
+      "function": "o",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 994,
+      "samples": 10516,
+      "percentActiveSamples": 8.767205515769465
+    },
+    {
+      "function": "runInChildSpan",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 2872,
+      "samples": 10110,
+      "percentActiveSamples": 8.428722685852918
+    },
+    {
+      "function": "request",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 58,
+      "runtimeColumn": 1878,
+      "samples": 10095,
+      "percentActiveSamples": 8.41621716258014
+    },
+    {
+      "function": "runInChildSpan",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 65,
+      "runtimeColumn": 2554,
+      "samples": 10083,
+      "percentActiveSamples": 8.406212743961916
+    },
+    {
+      "function": "Socket._writeGeneric",
+      "url": "node:net",
+      "runtimeLine": 935,
+      "runtimeColumn": 42,
+      "samples": 9403,
+      "percentActiveSamples": 7.839295688929277
+    },
+    {
+      "function": "_request",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 6422,
+      "samples": 9032,
+      "percentActiveSamples": 7.529992413315881
+    },
+    {
+      "function": "runInAsyncScope",
+      "url": "node:async_hooks",
+      "runtimeLine": 207,
+      "runtimeColumn": 18,
+      "samples": 8768,
+      "percentActiveSamples": 7.309895203714974
+    },
+    {
+      "function": "a",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 6769,
+      "samples": 8725,
+      "percentActiveSamples": 7.274046036999675
+    },
+    {
+      "function": "clearBuffer",
+      "url": "node:internal/streams/writable",
+      "runtimeLine": 744,
+      "runtimeColumn": 21,
+      "samples": 8703,
+      "percentActiveSamples": 7.255704602866266
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 7282,
+      "samples": 8697,
+      "percentActiveSamples": 7.250702393557154
+    },
+    {
+      "function": "Writable.uncork",
+      "url": "node:internal/streams/writable",
+      "runtimeLine": 520,
+      "runtimeColumn": 37,
+      "samples": 8694,
+      "percentActiveSamples": 7.248201288902599
+    },
+    {
+      "function": "doWrite",
+      "url": "node:internal/streams/writable",
+      "runtimeLine": 587,
+      "runtimeColumn": 17,
+      "samples": 8599,
+      "percentActiveSamples": 7.168999641508333
+    },
+    {
+      "function": "Socket._writev",
+      "url": "node:net",
+      "runtimeLine": 972,
+      "runtimeColumn": 36,
+      "samples": 8539,
+      "percentActiveSamples": 7.1189775484172175
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 7348,
+      "samples": 8454,
+      "percentActiveSamples": 7.0481129165381375
+    },
+    {
+      "function": "jd",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 78548,
+      "samples": 8397,
+      "percentActiveSamples": 7.000591928101578
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 69151,
+      "samples": 8305,
+      "percentActiveSamples": 6.923891385361868
+    },
+    {
+      "function": "writevGeneric",
+      "url": "node:internal/stream_base_commons",
+      "runtimeLine": 121,
+      "runtimeColumn": 23,
+      "samples": 8235,
+      "percentActiveSamples": 6.865532276755567
+    },
+    {
+      "function": "Fs",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 9548,
+      "samples": 7982,
+      "percentActiveSamples": 6.654605784221364
+    },
+    {
+      "function": "writev",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 7704,
+      "percentActiveSamples": 6.422836752899197
+    },
+    {
+      "function": "_executeRequest",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 7380,
+      "samples": 7502,
+      "percentActiveSamples": 6.254429039492442
+    },
+    {
+      "function": "e._createPrismaPromise.action",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 5172,
+      "samples": 7448,
+      "percentActiveSamples": 6.209409155710439
+    },
+    {
+      "function": "execute",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2246,
+      "samples": 6067,
+      "percentActiveSamples": 5.05806731306327
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 4255,
+      "samples": 5976,
+      "percentActiveSamples": 4.982200471875078
+    },
+    {
+      "function": "je",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 2346,
+      "samples": 5637,
+      "percentActiveSamples": 4.699575645910277
+    },
+    {
+      "function": "Hn",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 1808,
+      "samples": 5626,
+      "percentActiveSamples": 4.690404928843573
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "runtimeLine": 0,
+      "runtimeColumn": 0,
+      "samples": 5375,
+      "percentActiveSamples": 4.481145839412407
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 11,
+      "runtimeColumn": 71595,
+      "samples": 5353,
+      "percentActiveSamples": 4.462804405278998
+    },
+    {
+      "function": "careWindow",
+      "url": "apps/backend/src/domain/rules/care-link.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 980,
+      "samples": 5348,
+      "percentActiveSamples": 4.458635897521405
+    },
+    {
+      "function": "(anonymous)",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 99,
+      "runtimeColumn": 7601,
+      "samples": 4474,
+      "percentActiveSamples": 3.7299807414941597
+    },
+    {
+      "function": "_handleRowDescription",
+      "url": "node_modules/pg/lib/client.js",
+      "runtimeLine": 444,
+      "runtimeColumn": 24,
+      "samples": 4223,
+      "percentActiveSamples": 3.5207216520629947
+    },
+    {
+      "function": "_handleReadyForQuery",
+      "url": "node_modules/pg/lib/client.js",
+      "runtimeLine": 373,
+      "runtimeColumn": 23,
+      "samples": 4200,
+      "percentActiveSamples": 3.501546516378067
+    },
+    {
+      "function": "Vr",
+      "url": "node_modules/@prisma/client/runtime/client.js",
+      "runtimeLine": 10,
+      "runtimeColumn": 5393,
+      "samples": 4029,
+      "percentActiveSamples": 3.3589835510683885
+    },
+    {
+      "function": "handleRowDescription",
+      "url": "node_modules/pg/lib/query.js",
+      "runtimeLine": 76,
+      "runtimeColumn": 23,
+      "samples": 4010,
+      "percentActiveSamples": 3.3431432215895356
+    },
+    {
+      "function": "addFields",
+      "url": "node_modules/pg/lib/result.js",
+      "runtimeLine": 82,
+      "runtimeColumn": 12,
+      "samples": 4000,
+      "percentActiveSamples": 3.3348062060743495
+    },
+    {
+      "function": "basis",
+      "url": "apps/backend/src/application/use-cases/manage-care-links.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2531,
+      "samples": 3938,
+      "percentActiveSamples": 3.283116709880197
+    }
+  ],
+  "topApplicationInclusive": [
+    {
+      "function": "execute",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2246,
+      "samples": 6067,
+      "percentActiveSamples": 5.05806731306327
+    },
+    {
+      "function": "careWindow",
+      "url": "apps/backend/src/domain/rules/care-link.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 980,
+      "samples": 5348,
+      "percentActiveSamples": 4.458635897521405
+    },
+    {
+      "function": "basis",
+      "url": "apps/backend/src/application/use-cases/manage-care-links.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2531,
+      "samples": 3938,
+      "percentActiveSamples": 3.283116709880197
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/manage-care-links.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2795,
+      "samples": 3721,
+      "percentActiveSamples": 3.102203473200664
+    },
+    {
+      "function": "phase",
+      "url": "apps/backend/src/application/use-cases/manage-care-links.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2001,
+      "samples": 3681,
+      "percentActiveSamples": 3.06885541113992
+    },
+    {
+      "function": "carePhase",
+      "url": "apps/backend/src/domain/rules/care-link.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1668,
+      "samples": 3668,
+      "percentActiveSamples": 3.0580172909701786
+    },
+    {
+      "function": "syncAppointmentCareLink",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/care-link-store.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2617,
+      "samples": 3596,
+      "percentActiveSamples": 2.99799077926084
+    },
+    {
+      "function": "localInstant",
+      "url": "apps/backend/src/domain/rules/schedule.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1125,
+      "samples": 3299,
+      "percentActiveSamples": 2.7503814184598196
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 3492,
+      "samples": 2738,
+      "percentActiveSamples": 2.2826748480578924
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/bootstrap.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 99,
+      "samples": 2682,
+      "percentActiveSamples": 2.2359875611728515
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/bootstrap.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 1,
+      "samples": 2682,
+      "percentActiveSamples": 2.2359875611728515
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/composition/root.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 95,
+      "samples": 2665,
+      "percentActiveSamples": 2.2218146347970356
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/composition/root.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 1,
+      "samples": 2665,
+      "percentActiveSamples": 2.2218146347970356
+    },
+    {
+      "function": "dataConsentState",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/consent-state.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1283,
+      "samples": 2219,
+      "percentActiveSamples": 1.8499837428197454
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/operational-store.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1766,
+      "samples": 2137,
+      "percentActiveSamples": 1.7816202155952212
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/middleware/access.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1277,
+      "samples": 1675,
+      "percentActiveSamples": 1.396450098793634
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/operational-store.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2823,
+      "samples": 1504,
+      "percentActiveSamples": 1.2538871334839554
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/care-link-store.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 7697,
+      "samples": 1331,
+      "percentActiveSamples": 1.10965676507124
+    },
+    {
+      "function": "readPrincipal",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/access-store.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 3762,
+      "samples": 1197,
+      "percentActiveSamples": 0.9979407571677491
+    },
+    {
+      "function": "currentDataDocument",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/consent-state.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1032,
+      "samples": 1186,
+      "percentActiveSamples": 0.9887700401010446
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/composition/container.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 100,
+      "samples": 1183,
+      "percentActiveSamples": 0.9862689354464889
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/composition/container.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 1,
+      "samples": 1183,
+      "percentActiveSamples": 0.9862689354464889
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/availability-router.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1533,
+      "samples": 980,
+      "percentActiveSamples": 0.8170275204882156
+    },
+    {
+      "function": "civilWindow",
+      "url": "apps/backend/src/domain/rules/schedule.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2763,
+      "samples": 856,
+      "percentActiveSamples": 0.7136485280999108
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1221,
+      "samples": 791,
+      "percentActiveSamples": 0.6594579272512027
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/find-availability.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 6013,
+      "samples": 789,
+      "percentActiveSamples": 0.6577905241481654
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/clinical-record-router.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1745,
+      "samples": 684,
+      "percentActiveSamples": 0.5702518612387137
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/middleware/errors.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 3757,
+      "samples": 627,
+      "percentActiveSamples": 0.5227308728021542
+    },
+    {
+      "function": "timeline",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/clinical-record-store.ts",
+      "runtimeLine": 12,
+      "runtimeColumn": 31,
+      "samples": 604,
+      "percentActiveSamples": 0.5035557371172268
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/read-clinical-record.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 3435,
+      "samples": 572,
+      "percentActiveSamples": 0.476877287468632
+    },
+    {
+      "function": "append",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/audit-writer.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1130,
+      "samples": 562,
+      "percentActiveSamples": 0.4685402719534461
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/book-appointment.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2312,
+      "samples": 543,
+      "percentActiveSamples": 0.45269994247459294
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/observability/operational-telemetry.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 3148,
+      "samples": 533,
+      "percentActiveSamples": 0.44436292695940705
+    },
+    {
+      "function": "basis",
+      "url": "apps/backend/src/application/use-cases/authorize-clinical.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1423,
+      "samples": 479,
+      "percentActiveSamples": 0.3993430431774034
+    },
+    {
+      "function": "composeBackendApplication",
+      "url": "apps/backend/src/shared/composition/root.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 5966,
+      "samples": 467,
+      "percentActiveSamples": 0.3893386245591803
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/app.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1830,
+      "samples": 464,
+      "percentActiveSamples": 0.38683751990462456
+    },
+    {
+      "function": "execute",
+      "url": "apps/backend/src/application/use-cases/authorize.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1137,
+      "samples": 419,
+      "percentActiveSamples": 0.3493209500862881
+    },
+    {
+      "function": "read",
+      "url": "apps/backend/src/infrastructure/files/local-encrypted-file-storage.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 3379,
+      "samples": 397,
+      "percentActiveSamples": 0.33097951595287917
+    },
+    {
+      "function": "request",
+      "url": "apps/backend/src/application/use-cases/manage-reports.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 2538,
+      "samples": 379,
+      "percentActiveSamples": 0.31597288802554463
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/composition/container.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 36794,
+      "samples": 374,
+      "percentActiveSamples": 0.31180438026795165
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/report-store.ts",
+      "runtimeLine": 9,
+      "runtimeColumn": 974,
+      "samples": 351,
+      "percentActiveSamples": 0.2926292445830242
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/application/use-cases/manage-arrivals.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 4886,
+      "samples": 350,
+      "percentActiveSamples": 0.29179554303150557
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/clinical-record-store.ts",
+      "runtimeLine": 12,
+      "runtimeColumn": 1724,
+      "samples": 337,
+      "percentActiveSamples": 0.28095742286176395
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/operational-router.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1826,
+      "samples": 333,
+      "percentActiveSamples": 0.2776226166556896
+    },
+    {
+      "function": "rows",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/report-csv-renderer.ts",
+      "runtimeLine": 11,
+      "runtimeColumn": 4339,
+      "samples": 329,
+      "percentActiveSamples": 0.27428781044961525
+    },
+    {
+      "function": "execute",
+      "url": "apps/backend/src/application/use-cases/read-management-indicators.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1430,
+      "samples": 322,
+      "percentActiveSamples": 0.26845189958898513
+    },
+    {
+      "function": "eligibleBookingSlot",
+      "url": "apps/backend/src/application/use-cases/booking-policy.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1122,
+      "samples": 310,
+      "percentActiveSamples": 0.2584474809707621
+    },
+    {
+      "function": "open",
+      "url": "apps/backend/src/infrastructure/security/aes-secret-box.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1547,
+      "samples": 309,
+      "percentActiveSamples": 0.2576137794192435
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/openapi.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 97,
+      "samples": 301,
+      "percentActiveSamples": 0.2509441670070948
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/openapi.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 1,
+      "samples": 301,
+      "percentActiveSamples": 0.2509441670070948
+    },
+    {
+      "function": "parseInput",
+      "url": "apps/backend/src/shared/infra/http/parse-input.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 995,
+      "samples": 299,
+      "percentActiveSamples": 0.24927676390405762
+    },
+    {
+      "function": "loadAvailability",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/availability-store.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1006,
+      "samples": 285,
+      "percentActiveSamples": 0.2376049421827974
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/patient-router.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 5650,
+      "samples": 282,
+      "percentActiveSamples": 0.23510383752824163
+    },
+    {
+      "function": "verify",
+      "url": "apps/backend/src/infrastructure/security/access-tokens.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1518,
+      "samples": 269,
+      "percentActiveSamples": 0.2242657173585
+    },
+    {
+      "function": "indicatorRows",
+      "url": "apps/backend/src/infrastructure/persistence/prisma/report-csv-renderer.ts",
+      "runtimeLine": 11,
+      "runtimeColumn": 3169,
+      "samples": 268,
+      "percentActiveSamples": 0.2234320158069814
+    },
+    {
+      "function": "write",
+      "url": "apps/backend/src/infrastructure/files/local-encrypted-file-storage.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1998,
+      "samples": 265,
+      "percentActiveSamples": 0.22093091115242566
+    },
+    {
+      "function": "reserve",
+      "url": "apps/backend/src/application/use-cases/reserve-slot.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1138,
+      "samples": 264,
+      "percentActiveSamples": 0.22009720960090706
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/documents/clinical-document-pdf-renderer.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 127,
+      "samples": 251,
+      "percentActiveSamples": 0.20925908943116542
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/infrastructure/documents/clinical-document-pdf-renderer.ts",
+      "runtimeLine": 1,
+      "runtimeColumn": 1,
+      "samples": 251,
+      "percentActiveSamples": 0.20925908943116542
+    },
+    {
+      "function": "(anonymous)",
+      "url": "apps/backend/src/shared/infra/http/report-router.ts",
+      "runtimeLine": 2,
+      "runtimeColumn": 1868,
+      "samples": 250,
+      "percentActiveSamples": 0.20842538787964685
+    }
+  ],
+  "method": "Exact API PID/main thread0. Count each active node sample; exclude idle. Inclusive counts a runtime frame once per stack. Counts conserve all samples. Entire API lifetime, not endpoint wall time; runtime positions are not source-map validated.",
+  "interruption": "Extra wrapper du raced a transient mailbox filename; runner interrupted. Original cleanup raced descendant finally deletion. Same API main profile captured independently before cleanup; no finalized HTTP report or SLO acceptance.",
+  "selfCategories": [
+    {
+      "category": "Prisma",
+      "samples": 51679,
+      "percentActiveSamples": 43.084862480929075
+    },
+    {
+      "category": "native/other",
+      "samples": 26505,
+      "percentActiveSamples": 22.09725962300016
+    },
+    {
+      "category": "Node internals",
+      "samples": 11978,
+      "percentActiveSamples": 9.98607718408964
+    },
+    {
+      "category": "PostgreSQL driver",
+      "samples": 10265,
+      "percentActiveSamples": 8.5579464263383
+    },
+    {
+      "category": "application",
+      "samples": 6885,
+      "percentActiveSamples": 5.7400351822054745
+    },
+    {
+      "category": "Temporal",
+      "samples": 6236,
+      "percentActiveSamples": 5.198962875269911
+    },
+    {
+      "category": "GC",
+      "samples": 5375,
+      "percentActiveSamples": 4.481145839412407
+    },
+    {
+      "category": "WASM",
+      "samples": 1024,
+      "percentActiveSamples": 0.8537103887550335
+    }
+  ]
+}
