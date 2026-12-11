@@ -755,3 +755,11 @@ Runner usa container PostgreSQL17 novo, identificado por UUID/label, PGDATA tmpf
 Pergunta enviada ao usuário em11/12/2026, ainda sem resposta: a meta Q-22 de2s/4s para abrir prontuário médio/pesado vale para cabeçalho mais todas as páginas do histórico, como o harness BE-051 atualmente mede, ou para a primeira tela pronta, mantendo o histórico paginado e medindo sua leitura integral separadamente? Origem: Q-22/RNF-009, concretização técnica P-94 em shared/performance-scenario.md e resultado _work/50-api-after-availability-results.md.
 
 Estado: aguardando esclarecimento do responsável pelo requisito. Não é aprovação para reduzir o teste; até resposta explícita, manter o escopo integral atual, metas, massa e relatórios históricos. A pergunta não bloqueia diagnóstico de CPU, melhorias equivalentes de implementação ou medição LCP independente. Se a definição mudar, atualizar contrato compartilhado, relatórios e testes antes de nova medição, preservando resultados anteriores.
+
+
+## P-108 — leitura da elegibilidade de convite BE-010/P-67
+
+Refinamento técnico, sem política nova: somente a consulta de elegibilidade do cadastro presencial usa porta estreita principal/patientAccount em transação com lock775001 compartilhado. Reenvio e todas as escritas existentes continuam exclusivos e revalidam elegibilidade; leitura não concede autorização para envio. Consentimento/papéis/status/MFA frescos, sem cache. Não adquirir lock de destinatário nessa leitura; mutações de consentimento/identidade coordenam pelo lock global exclusivo. readPrincipal pode tocar atividade de sessão; não usar READ ONLY. Plano antes do código em `_work/95-invitation-status-plan.md`; resultado e regressões ainda pendentes. Nenhuma meta de desempenho aprovada por esta decisão.
+
+
+P-108 verificada em11/12/2026:14 cenários equivalentes à classe anterior, nove testes de concorrência PostgreSQL e regressão final31/31,66 Node e lint542/escopo7. Falhas anteriores do script/fixture preservadas em96, sem alterar regras do produto. Três ambientes próprios removidos com prova independente, teto máximo0,90GB. Resultado `_work/98-invitation-status-results.md`; BE-051/052 oficiais seguem parciais, sem ganho HTTP/SLO presumido.

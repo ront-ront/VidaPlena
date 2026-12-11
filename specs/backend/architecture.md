@@ -91,3 +91,6 @@ BE-005: readPrincipal projeta apenas atividade, MFA e arrays de grants atuais em
 
 
 BE-032: a projeção paginada da timeline usa LEFT JOINs de nomes após limitar os candidatos e mantém ORDER BY explícito no resultado. O cursor busca somente os campos de posicionamento e continua escopado ao paciente/filtros. Não altera portas, política, locks, auditoria ou cifragem; não cria cache. Comparação de resposta/quantidade de consultas e regressões em84–88, sem homologação de p95 HTTP.
+
+
+BE-010/P-108: elegibilidade de convite presencial tem porta PatientInvitationReader (principal/patientAccount) e transação com lock775001 compartilhado. Escritas continuam exclusivas, com lock de destinatário quando aplicável; nenhuma autorização é cacheada. A atividade da sessão ainda pode ser atualizada; não usar SQL READ ONLY. Reenvio não confia no GET e revalida estado atual. Provas95–98; microensaio não equivale a p95 HTTP.

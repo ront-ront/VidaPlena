@@ -3,6 +3,7 @@ import { ApplicationError } from '../errors/application-error'
 import type { AuditContext } from '../ports/audit-writer'
 import type { OpaqueTokens, Passwords } from '../ports/passwords'
 import type {
+  PatientInvitationReader,
   ProvisioningStore,
   ProvisioningTransaction,
 } from '../ports/provisioning-store'
@@ -72,7 +73,7 @@ export class ProvisionAccounts {
   }
 
   private async patientInvitation(
-    tx: ProvisioningTransaction,
+    tx: PatientInvitationReader,
     actor: Principal,
     patientId: string,
   ) {
@@ -101,7 +102,7 @@ export class ProvisionAccounts {
   }
 
   patientInvitationStatus(actor: Principal, patientId: string) {
-    return this.store.transaction(
+    return this.store.readPatientInvitation(
       async (tx) =>
         (await this.patientInvitation(tx, actor, patientId)).invitation,
     )

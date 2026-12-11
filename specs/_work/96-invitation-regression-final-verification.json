@@ -1,0 +1,150 @@
+{
+  "spec": "BE-010/P-108",
+  "mode": "regression",
+  "started_at": "2026-12-11T12:57:40.413869+00:00",
+  "owned_container": "vidaplena-invitation-0432c413-2a5b-48f3-ba75-bf32936fbd62",
+  "owned_directory": "/dev/shm/vidaplena-invitation-m4v2b9r_",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 896286720,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.067420469999888,
+      "log_sha256": "74d15f7e366d2decdfe79e8e46a0b23aa1c5d5db52c4f83ed4537fc4c23369ff",
+      "archive_sha256": "53cd1029bcfaa2002dbf41b69b4518702ba5165253f907357fac4c4024362f4c",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/invitation-status.test.ts",
+        "tests/integration/patient-invitations.test.ts",
+        "tests/integration/provisioning.test.ts",
+        "tests/integration/consent.test.ts",
+        "tests/integration/consent-publication.test.ts",
+        "tests/integration/patient-registration.test.ts",
+        "tests/integration/auth.test.ts",
+        "tests/integration/access.test.ts",
+        "tests/integration/recovery.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 58.01845813499949,
+      "log_sha256": "8e5709dafdd95c23df6630ebe5e6b8a72cf025b71b3446299eaffca09029d6b8",
+      "archive_sha256": "ae2835671c85d6c020954d86df6b210db3f81dd6372b346b3c8ce1fd2d799a6b",
+      "summary_lines": [
+        "# tests 31",
+        "# pass 31",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 57417.869725"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "node",
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.095828557000459,
+      "log_sha256": "a4ad9ca4f607824821d0e8db6e654d5ca3006e6a03d3c7b3acdb2ea785707bd1",
+      "archive_sha256": "e87be8e0ce23b8313244003644a9e2bc0e2010003ce775f24291af3081941abd",
+      "summary_lines": [
+        "# tests 66",
+        "# pass 66",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 3681.468827"
+      ],
+      "failure_names": []
+    },
+    {
+      "stage": "lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src",
+        "tests",
+        "prisma",
+        "ops/performance",
+        "ops/video",
+        "--formatter-enabled=false"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.0676601209997898,
+      "log_sha256": "d5965521da975f14dc5072982728e556321fec013f7daa2053d747a8c3023358",
+      "archive_sha256": "d750919197ed2d3121439b90373cdc92433625439352dec896fb72d315230c76",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "scope-lint",
+      "command": [
+        "yarn",
+        "lint",
+        "src/application/ports/provisioning-store.ts",
+        "src/application/use-cases/provision-accounts.ts",
+        "src/infrastructure/persistence/prisma/provisioning-store.ts",
+        "tests/support/invitation-status.ts",
+        "tests/benchmarks/invitation-status.ts",
+        "tests/integration/invitation-status.test.ts",
+        "tests/integration/patient-registration.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5575090370002727,
+      "log_sha256": "e5817b95bfeec9b05ad6e89a92f13ddf47c6a6d36a3208e3e5d00e9e199d22fc",
+      "archive_sha256": "f46859fadcc85c2d2b725068e740869ffe833a7939e42efbda2bf6679081902d",
+      "summary_lines": [],
+      "failure_names": []
+    }
+  ],
+  "legacy_revision": "766f754",
+  "legacy_original_sha256": "6d12f6bf551cfe7d5f985b7e70c2cc67107530f4292ce082aed054d684ffcdf3",
+  "earlier_benchmark_sha256": "3c57c90d81d0e6dbe7cca01c04dfd3453f50b25e9f86fce68e616096cda4f461",
+  "exit_code": 0,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T12:58:50.567124+00:00",
+  "product_source_sha256": "e2128bcf997e3795636709beaa79c81b32732bc5aea1b70ce0aa59afee00a157",
+  "independent_cleanup": {
+    "docker_command_success": true,
+    "exact_container_absent": true,
+    "owned_directory_absent": true,
+    "own_processes_absent": true
+  },
+  "independently_verified_at": "2026-12-11T12:59:41.472877+00:00",
+  "executed_runner_sha256": "b19a3276263db393218d52f9299bdc8b0cecccee391926ce39a6baa6a56a363c",
+  "verified_source_hashes": {
+    "src/application/ports/provisioning-store.ts": "d602e83321eea624cf00838599c6dd5761ef294a66ab5473d873b0ec3a863ce5",
+    "src/application/use-cases/provision-accounts.ts": "b46007377a96108f3de21d06bd131f2fc4dbd0399a624614c0dcc38330779933",
+    "src/infrastructure/persistence/prisma/provisioning-store.ts": "e2128bcf997e3795636709beaa79c81b32732bc5aea1b70ce0aa59afee00a157",
+    "tests/support/invitation-status.ts": "1c5df62cdfb13c207daa91e6b9b579551cef90c39addf0441e7bbce9958240d6",
+    "tests/benchmarks/invitation-status.ts": "a7c34b012d484e75eff25aeeb382e071f6d024d41ff05cd87cb93d54db572116",
+    "tests/integration/invitation-status.test.ts": "8571231138159c4c393429a43911e04a8186526897c9f4a3163640a8dc6dda70",
+    "tests/integration/patient-registration.test.ts": "b0d1fd2611afa057a697c8f60a43a0551055e5f15e90a554dfe769ad46e0c1cf"
+  },
+  "benchmark_sha256": "3c57c90d81d0e6dbe7cca01c04dfd3453f50b25e9f86fce68e616096cda4f461",
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "errors": []
+  }
+}

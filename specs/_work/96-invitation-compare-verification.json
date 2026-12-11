@@ -1,0 +1,60 @@
+{
+  "spec": "BE-010/P-108",
+  "mode": "compare",
+  "started_at": "2026-12-11T12:55:22.133724+00:00",
+  "owned_container": "vidaplena-invitation-f4224cc8-59e7-4fd8-ace1-b85c14a76daa",
+  "owned_directory": "/dev/shm/vidaplena-invitation-15vf3pel",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 891617280,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.5708979199998794,
+      "log_sha256": "cc04c29e47060c2fec527cee5b56ce7cb27e88650aebcaff58cab88820c5172d",
+      "archive_sha256": "1c83694205b0bbd45457b4704a423c668ebabd13e7c967f5c6f3fa0423357fcd",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "benchmark",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/benchmarks/invitation-status.ts",
+        "/home/yan/Documentos/Code/VidaPlena/specs/_work/97-invitation-comparison.json",
+        "<owned-temp>/legacy-provisioning-store.ts"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.5548406039997644,
+      "log_sha256": "c9bf07e8da7928f1c60d3d301b1b8c1fc39e6f36717f7e89bfe6dad4f079e5de",
+      "archive_sha256": "4d510553edd7a89d7f885eed419575d542daecd64cbb53038d2c6047df23df06",
+      "summary_lines": [],
+      "failure_names": []
+    }
+  ],
+  "legacy_revision": "766f754",
+  "legacy_original_sha256": "6d12f6bf551cfe7d5f985b7e70c2cc67107530f4292ce082aed054d684ffcdf3",
+  "failure": "RuntimeError:FAILED_benchmark",
+  "exit_code": 1,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T12:55:29.764778+00:00",
+  "product_source_sha256": "e2128bcf997e3795636709beaa79c81b32732bc5aea1b70ce0aa59afee00a157",
+  "executed_runner_sha256": "78336b0efa8aeb343989328bf96b88866b31bf69b785b790bc2be0bf2fe82416",
+  "independent_cleanup": {
+    "docker_command_success": true,
+    "exact_container_absent": true,
+    "owned_directory_absent": true
+  }
+}

@@ -10,14 +10,16 @@ export interface ProvisionedAccount {
   status: string
   roles: Role[]
 }
-export interface ProvisioningTransaction {
+export interface PatientInvitationReader {
   principal(proof: SessionProof): Promise<Principal | null>
-  firstAdmin(): Promise<ProvisionedAccount | null>
-  account(id: string): Promise<ProvisionedAccount | null>
   patientAccount(patientId: string): Promise<{
     account: ProvisionedAccount | null
     consentState: 'active' | 'pending' | 'revoked'
   } | null>
+}
+export interface ProvisioningTransaction extends PatientInvitationReader {
+  firstAdmin(): Promise<ProvisionedAccount | null>
+  account(id: string): Promise<ProvisionedAccount | null>
   byEmail(email: string): Promise<ProvisionedAccount | null>
   create(input: {
     email: string
@@ -46,6 +48,9 @@ export interface ProvisioningTransaction {
   audit: AuditWriter
 }
 export interface ProvisioningStore {
+  readPatientInvitation<T>(
+    run: (reader: PatientInvitationReader) => Promise<T>,
+  ): Promise<T>
   transaction<T>(run: (tx: ProvisioningTransaction) => Promise<T>): Promise<T>
   list(
     actor: Principal,

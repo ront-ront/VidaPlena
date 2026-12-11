@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
+import { mkdtempSync } from 'node:fs'
+import { rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import request from 'supertest'
 import { PreparePatientRegistration } from '../../src/application/use-cases/prepare-patient-registration'
@@ -19,12 +23,15 @@ const control = createPrismaClient(base)
 const databaseName = `vp_${randomUUID().replaceAll('-', '')}_test`
 const url = new URL(base)
 url.pathname = `/${databaseName}`
+const directory = mkdtempSync(join(tmpdir(), 'vida-registration-'))
 const config = loadConfig({
   APP_ENV: 'test',
   DATABASE_URL: url.toString(),
   CORS_ORIGINS: 'http://localhost:3000',
   JWT_SECRET: randomBytes(32).toString('hex'),
   FILE_ENCRYPTION_KEY: randomBytes(32).toString('base64'),
+  FILE_STORAGE_PATH: join(directory, 'files'),
+  EMAIL_MAILBOX_PATH: join(directory, 'mail'),
 })
 const db = createPrismaClient(config.databaseUrl)
 const secret = new AesSecretBox(config.encryptionKey, 'notification')
@@ -55,6 +62,7 @@ after(async () => {
   if (created)
     await control.$executeRawUnsafe(`DROP DATABASE "${databaseName}"`)
   await control.$disconnect()
+  await rm(directory, { recursive: true, force: true })
 })
 
 function cpf(prefix: string) {

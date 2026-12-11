@@ -1,0 +1,92 @@
+{
+  "spec": "BE-010/P-108",
+  "mode": "compare",
+  "started_at": "2026-12-11T12:55:57.555685+00:00",
+  "owned_container": "vidaplena-invitation-85e71b3f-f0b2-4365-96be-a96063a030d7",
+  "owned_directory": "/dev/shm/vidaplena-invitation-n3wasfzs",
+  "budget_bytes": 5000000000,
+  "postgres_capacity_bytes": 620822528,
+  "margin_bytes": 268435456,
+  "peak_conservative_bytes": 895983616,
+  "measurement_retries": 0,
+  "commands": [
+    {
+      "stage": "migrations",
+      "command": [
+        "yarn",
+        "prisma",
+        "migrate",
+        "deploy"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.064554051000414,
+      "log_sha256": "02e0c085cc1bd375cf9306ea772b94ba16efe61f807866d884c0a1a222d6300a",
+      "archive_sha256": "0a22221c1b0a5b8df770f1e51b36f0107f3e2baa924905551ea1783d1f90f7fa",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "benchmark",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/benchmarks/invitation-status.ts",
+        "/home/yan/Documentos/Code/VidaPlena/specs/_work/97-invitation-comparison.json",
+        "<owned-temp>/legacy-provisioning-store.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.601860597000268,
+      "log_sha256": "097f5ce6d1078d8984fcdb0a66de5214214b069538cf592dd2dd63bc4db2e37c",
+      "archive_sha256": "36d9ccd612bf8884077c59fddc42ee4c749cd41f55070e7b137aabcd9ee6b7a1",
+      "summary_lines": [],
+      "failure_names": []
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/invitation-status.test.ts",
+        "tests/integration/patient-invitations.test.ts",
+        "tests/integration/provisioning.test.ts",
+        "tests/integration/consent.test.ts",
+        "tests/integration/consent-publication.test.ts",
+        "tests/integration/patient-registration.test.ts",
+        "tests/integration/auth.test.ts",
+        "tests/integration/access.test.ts",
+        "tests/integration/recovery.test.ts"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 57.50813785099945,
+      "log_sha256": "c71a1727d195e6792a01484937f618e8fb6cbda4415c935a3296f800d989bdce",
+      "archive_sha256": "88d34a43f3b82df8aa45c8ae21f1c0083e40992a83f91071b41f057fbee69190",
+      "summary_lines": [
+        "# tests 31",
+        "# pass 30",
+        "# fail 1",
+        "# skipped 0",
+        "# duration_ms 56996.145116"
+      ],
+      "failure_names": [
+        "not ok 26 - dois dependentes s\u00e3o isolados por respons\u00e1vel e CPF concorrente s\u00f3 cria um perfil"
+      ]
+    }
+  ],
+  "legacy_revision": "766f754",
+  "legacy_original_sha256": "6d12f6bf551cfe7d5f985b7e70c2cc67107530f4292ce082aed054d684ffcdf3",
+  "failure": "RuntimeError:FAILED_integration",
+  "exit_code": 1,
+  "cleanup_verified": true,
+  "own_groups_drained": true,
+  "finished_at": "2026-12-11T12:57:10.347373+00:00",
+  "product_source_sha256": "e2128bcf997e3795636709beaa79c81b32732bc5aea1b70ce0aa59afee00a157",
+  "independent_cleanup": {
+    "docker_command_success": true,
+    "exact_container_absent": true,
+    "owned_directory_absent": true
+  }
+}
