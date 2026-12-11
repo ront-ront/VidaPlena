@@ -1,0 +1,175 @@
+{
+  "format": "vidaplena.growth-comparison.v1",
+  "referenceConformity": false,
+  "comparisons": [
+    {
+      "scenario": "load-3x",
+      "state": "falhou",
+      "comparable": true,
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "baseP95Ms": 6938.049999999988,
+          "currentP95Ms": 15049.05,
+          "degradationPercent": 116.90604708815914,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "baseP95Ms": 30150.299999999985,
+          "currentP95Ms": 91389.4,
+          "degradationPercent": 203.11273851338143,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "baseP95Ms": 3422,
+          "currentP95Ms": 8169.599999999999,
+          "degradationPercent": 138.73758036236117,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "baseP95Ms": 2655.75,
+          "currentP95Ms": 6144.15,
+          "degradationPercent": 131.3527252188647,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "baseP95Ms": 2521.25,
+          "currentP95Ms": 6063.999999999999,
+          "degradationPercent": 140.5156172533465,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "baseP95Ms": 3496,
+          "currentP95Ms": 6788,
+          "degradationPercent": 94.16475972540046,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "baseP95Ms": 8844.75,
+          "currentP95Ms": 28001,
+          "degradationPercent": 216.58328386896181,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        }
+      ]
+    },
+    {
+      "scenario": "data-3x",
+      "state": "pendente de ambiente",
+      "comparable": false,
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "baseP95Ms": 6938.049999999988,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "baseP95Ms": 30150.299999999985,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "baseP95Ms": 3422,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "baseP95Ms": 2655.75,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "baseP95Ms": 2521.25,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "baseP95Ms": 3496,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "baseP95Ms": 8844.75,
+          "currentP95Ms": null,
+          "degradationPercent": null,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": null,
+          "withinAbsoluteTarget": null
+        }
+      ]
+    }
+  ],
+  "limitation": "Comparação matemática local não certifica infraestrutura/rede, disponibilidade, backup ou homologação P-07."
+}

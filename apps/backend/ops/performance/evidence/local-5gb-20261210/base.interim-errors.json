@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-12-11T02:28:39.490447+00:00",
+  "scenario": "base",
+  "interim_only": true,
+  "source_prefix_bytes": 3009561,
+  "source_prefix_sha256": "4573d4204253178ae2ad8d62daf6b60a1ff848bb8bef30e2f9fea76305c6b4ba",
+  "observed_requests": 12601,
+  "errors": [
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2781,
+      "offset_from_first_http_ms": 125235
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2763,
+      "offset_from_first_http_ms": 125235
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2724,
+      "offset_from_first_http_ms": 125235
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2744,
+      "offset_from_first_http_ms": 125235
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2683,
+      "offset_from_first_http_ms": 125235
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2702,
+      "offset_from_first_http_ms": 125236
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2661,
+      "offset_from_first_http_ms": 125236
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2641,
+      "offset_from_first_http_ms": 125236
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2614,
+      "offset_from_first_http_ms": 125236
+    }
+  ],
+  "limits": "Snapshot before cleanup; no IDs, parameters, private manifests or contents. Final report remains authoritative for thresholds."
+}

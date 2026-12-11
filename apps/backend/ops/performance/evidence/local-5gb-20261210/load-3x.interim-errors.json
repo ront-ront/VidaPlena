@@ -1,0 +1,1715 @@
+{
+  "recorded_at": "2026-12-11T02:57:56.053190+00:00",
+  "scenario": "load-3x",
+  "interim_only": true,
+  "source_prefix_bytes": 4301454,
+  "source_prefix_sha256": "83f2d201812819d90c331580904d45f9947d362e62e7f8c369c04507355d5b16",
+  "observed_requests": 13641,
+  "errors": [
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6666,
+      "offset_from_first_http_ms": 10099
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6651,
+      "offset_from_first_http_ms": 10100
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6659,
+      "offset_from_first_http_ms": 10100
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6631,
+      "offset_from_first_http_ms": 10100
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6645,
+      "offset_from_first_http_ms": 10101
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6639,
+      "offset_from_first_http_ms": 10101
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6626,
+      "offset_from_first_http_ms": 10101
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6618,
+      "offset_from_first_http_ms": 10102
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6481,
+      "offset_from_first_http_ms": 10102
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6491,
+      "offset_from_first_http_ms": 10102
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6469,
+      "offset_from_first_http_ms": 10103
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6457,
+      "offset_from_first_http_ms": 10103
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6434,
+      "offset_from_first_http_ms": 10103
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6446,
+      "offset_from_first_http_ms": 10104
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6410,
+      "offset_from_first_http_ms": 10104
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6530,
+      "offset_from_first_http_ms": 10210
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6470,
+      "offset_from_first_http_ms": 10210
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6497,
+      "offset_from_first_http_ms": 10221
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6465,
+      "offset_from_first_http_ms": 10222
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6621,
+      "offset_from_first_http_ms": 10329
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6540,
+      "offset_from_first_http_ms": 10329
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6557,
+      "offset_from_first_http_ms": 10330
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6520,
+      "offset_from_first_http_ms": 10330
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6500,
+      "offset_from_first_http_ms": 10330
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6482,
+      "offset_from_first_http_ms": 10331
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6443,
+      "offset_from_first_http_ms": 10331
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6464,
+      "offset_from_first_http_ms": 10331
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6424,
+      "offset_from_first_http_ms": 10332
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6264,
+      "offset_from_first_http_ms": 10332
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6250,
+      "offset_from_first_http_ms": 10332
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6237,
+      "offset_from_first_http_ms": 10332
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6193,
+      "offset_from_first_http_ms": 10333
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6182,
+      "offset_from_first_http_ms": 10333
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6166,
+      "offset_from_first_http_ms": 10333
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6221,
+      "offset_from_first_http_ms": 10334
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6150,
+      "offset_from_first_http_ms": 10334
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6209,
+      "offset_from_first_http_ms": 10334
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5979,
+      "offset_from_first_http_ms": 10342
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6250,
+      "offset_from_first_http_ms": 10450
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6215,
+      "offset_from_first_http_ms": 10451
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6195,
+      "offset_from_first_http_ms": 10451
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6232,
+      "offset_from_first_http_ms": 10451
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6178,
+      "offset_from_first_http_ms": 10452
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6158,
+      "offset_from_first_http_ms": 10452
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6137,
+      "offset_from_first_http_ms": 10452
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6105,
+      "offset_from_first_http_ms": 10452
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6081,
+      "offset_from_first_http_ms": 10453
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6063,
+      "offset_from_first_http_ms": 10453
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6045,
+      "offset_from_first_http_ms": 10453
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6024,
+      "offset_from_first_http_ms": 10457
+    },
+    {
+      "route": "/clinical/records/:patientId",
+      "status": 500,
+      "duration_ms": 4916,
+      "offset_from_first_http_ms": 15366
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2901,
+      "offset_from_first_http_ms": 34478
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2886,
+      "offset_from_first_http_ms": 34478
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2872,
+      "offset_from_first_http_ms": 34478
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2857,
+      "offset_from_first_http_ms": 34478
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2841,
+      "offset_from_first_http_ms": 34479
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2826,
+      "offset_from_first_http_ms": 34482
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2808,
+      "offset_from_first_http_ms": 34482
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2731,
+      "offset_from_first_http_ms": 34482
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2799,
+      "offset_from_first_http_ms": 34490
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2781,
+      "offset_from_first_http_ms": 34490
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2720,
+      "offset_from_first_http_ms": 34490
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2766,
+      "offset_from_first_http_ms": 34495
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2625,
+      "offset_from_first_http_ms": 34495
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2680,
+      "offset_from_first_http_ms": 34499
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2708,
+      "offset_from_first_http_ms": 34499
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2637,
+      "offset_from_first_http_ms": 34500
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2658,
+      "offset_from_first_http_ms": 34500
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2717,
+      "offset_from_first_http_ms": 34607
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2706,
+      "offset_from_first_http_ms": 34607
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2656,
+      "offset_from_first_http_ms": 34612
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2637,
+      "offset_from_first_http_ms": 34612
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2613,
+      "offset_from_first_http_ms": 34612
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2698,
+      "offset_from_first_http_ms": 34616
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2669,
+      "offset_from_first_http_ms": 34616
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2647,
+      "offset_from_first_http_ms": 34617
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 2630,
+      "offset_from_first_http_ms": 34617
+    },
+    {
+      "route": "/clinical/records/:patientId",
+      "status": 500,
+      "duration_ms": 2661,
+      "offset_from_first_http_ms": 37272
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2656,
+      "offset_from_first_http_ms": 37274
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 2653,
+      "offset_from_first_http_ms": 37293
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 4946,
+      "offset_from_first_http_ms": 37295
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 4949,
+      "offset_from_first_http_ms": 37298
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3300,
+      "offset_from_first_http_ms": 37971
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 5775,
+      "offset_from_first_http_ms": 40866
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 5776,
+      "offset_from_first_http_ms": 40866
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 5774,
+      "offset_from_first_http_ms": 40868
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 5774,
+      "offset_from_first_http_ms": 40869
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 5773,
+      "offset_from_first_http_ms": 40871
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5438,
+      "offset_from_first_http_ms": 46580
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5425,
+      "offset_from_first_http_ms": 46580
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5890,
+      "offset_from_first_http_ms": 47059
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 12387,
+      "offset_from_first_http_ms": 56230
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4622,
+      "offset_from_first_http_ms": 72678
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5694,
+      "offset_from_first_http_ms": 89022
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 8792,
+      "offset_from_first_http_ms": 89022
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5678,
+      "offset_from_first_http_ms": 89022
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5700,
+      "offset_from_first_http_ms": 89025
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4318,
+      "offset_from_first_http_ms": 129105
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4300,
+      "offset_from_first_http_ms": 129105
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4280,
+      "offset_from_first_http_ms": 129105
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4263,
+      "offset_from_first_http_ms": 129105
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4251,
+      "offset_from_first_http_ms": 129106
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4239,
+      "offset_from_first_http_ms": 129106
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4223,
+      "offset_from_first_http_ms": 129106
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4207,
+      "offset_from_first_http_ms": 129106
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4198,
+      "offset_from_first_http_ms": 129107
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4183,
+      "offset_from_first_http_ms": 129107
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4176,
+      "offset_from_first_http_ms": 129107
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4191,
+      "offset_from_first_http_ms": 129107
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4169,
+      "offset_from_first_http_ms": 129108
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4163,
+      "offset_from_first_http_ms": 129108
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4147,
+      "offset_from_first_http_ms": 129108
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4156,
+      "offset_from_first_http_ms": 129108
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4141,
+      "offset_from_first_http_ms": 129109
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4135,
+      "offset_from_first_http_ms": 129109
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4128,
+      "offset_from_first_http_ms": 129109
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4110,
+      "offset_from_first_http_ms": 129109
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4121,
+      "offset_from_first_http_ms": 129109
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4097,
+      "offset_from_first_http_ms": 129110
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4103,
+      "offset_from_first_http_ms": 129110
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4089,
+      "offset_from_first_http_ms": 129110
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4055,
+      "offset_from_first_http_ms": 129110
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4064,
+      "offset_from_first_http_ms": 129110
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4072,
+      "offset_from_first_http_ms": 129111
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4082,
+      "offset_from_first_http_ms": 129111
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4041,
+      "offset_from_first_http_ms": 129111
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4048,
+      "offset_from_first_http_ms": 129111
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4031,
+      "offset_from_first_http_ms": 129112
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4018,
+      "offset_from_first_http_ms": 129112
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4005,
+      "offset_from_first_http_ms": 129112
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4118,
+      "offset_from_first_http_ms": 129239
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4236,
+      "offset_from_first_http_ms": 129372
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4221,
+      "offset_from_first_http_ms": 129377
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4206,
+      "offset_from_first_http_ms": 129377
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4188,
+      "offset_from_first_http_ms": 129378
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5591,
+      "offset_from_first_http_ms": 131104
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5784,
+      "offset_from_first_http_ms": 131354
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5766,
+      "offset_from_first_http_ms": 131355
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6096,
+      "offset_from_first_http_ms": 131710
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6058,
+      "offset_from_first_http_ms": 131711
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6040,
+      "offset_from_first_http_ms": 131711
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6077,
+      "offset_from_first_http_ms": 131711
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6021,
+      "offset_from_first_http_ms": 131711
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6003,
+      "offset_from_first_http_ms": 131711
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5984,
+      "offset_from_first_http_ms": 131712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5965,
+      "offset_from_first_http_ms": 131712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5946,
+      "offset_from_first_http_ms": 131712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5928,
+      "offset_from_first_http_ms": 131712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5891,
+      "offset_from_first_http_ms": 131712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5829,
+      "offset_from_first_http_ms": 131712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5853,
+      "offset_from_first_http_ms": 131713
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5813,
+      "offset_from_first_http_ms": 131713
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5910,
+      "offset_from_first_http_ms": 131713
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5873,
+      "offset_from_first_http_ms": 131713
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5742,
+      "offset_from_first_http_ms": 131713
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5761,
+      "offset_from_first_http_ms": 131714
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5779,
+      "offset_from_first_http_ms": 131714
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5796,
+      "offset_from_first_http_ms": 131714
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5669,
+      "offset_from_first_http_ms": 131714
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5725,
+      "offset_from_first_http_ms": 131714
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5687,
+      "offset_from_first_http_ms": 131714
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5707,
+      "offset_from_first_http_ms": 131715
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5651,
+      "offset_from_first_http_ms": 131715
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5634,
+      "offset_from_first_http_ms": 131715
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5616,
+      "offset_from_first_http_ms": 131715
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5596,
+      "offset_from_first_http_ms": 131715
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5578,
+      "offset_from_first_http_ms": 131715
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5559,
+      "offset_from_first_http_ms": 131716
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5534,
+      "offset_from_first_http_ms": 131716
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5511,
+      "offset_from_first_http_ms": 131716
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5483,
+      "offset_from_first_http_ms": 131716
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5582,
+      "offset_from_first_http_ms": 134959
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5449,
+      "offset_from_first_http_ms": 134968
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 3572,
+      "offset_from_first_http_ms": 146031
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 3560,
+      "offset_from_first_http_ms": 146074
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 3568,
+      "offset_from_first_http_ms": 146077
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 3529,
+      "offset_from_first_http_ms": 146087
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 3453,
+      "offset_from_first_http_ms": 146093
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 3517,
+      "offset_from_first_http_ms": 146100
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4829,
+      "offset_from_first_http_ms": 148250
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4807,
+      "offset_from_first_http_ms": 148259
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4781,
+      "offset_from_first_http_ms": 148266
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3737,
+      "offset_from_first_http_ms": 154873
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3760,
+      "offset_from_first_http_ms": 154873
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3638,
+      "offset_from_first_http_ms": 154873
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3623,
+      "offset_from_first_http_ms": 154873
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3865,
+      "offset_from_first_http_ms": 154991
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3853,
+      "offset_from_first_http_ms": 154991
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3830,
+      "offset_from_first_http_ms": 154991
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3845,
+      "offset_from_first_http_ms": 154992
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3817,
+      "offset_from_first_http_ms": 154992
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3804,
+      "offset_from_first_http_ms": 154992
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3792,
+      "offset_from_first_http_ms": 154992
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3778,
+      "offset_from_first_http_ms": 154992
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3761,
+      "offset_from_first_http_ms": 154992
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3860,
+      "offset_from_first_http_ms": 155111
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3959,
+      "offset_from_first_http_ms": 155238
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4010,
+      "offset_from_first_http_ms": 166668
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4014,
+      "offset_from_first_http_ms": 166673
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3996,
+      "offset_from_first_http_ms": 166673
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4004,
+      "offset_from_first_http_ms": 166681
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3996,
+      "offset_from_first_http_ms": 166687
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3985,
+      "offset_from_first_http_ms": 166687
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3969,
+      "offset_from_first_http_ms": 166687
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3879,
+      "offset_from_first_http_ms": 166687
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 5303,
+      "offset_from_first_http_ms": 166698
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3805,
+      "offset_from_first_http_ms": 166701
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3795,
+      "offset_from_first_http_ms": 166701
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3825,
+      "offset_from_first_http_ms": 166702
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3790,
+      "offset_from_first_http_ms": 166703
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3791,
+      "offset_from_first_http_ms": 166708
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3786,
+      "offset_from_first_http_ms": 166712
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 3746,
+      "offset_from_first_http_ms": 166716
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5348,
+      "offset_from_first_http_ms": 169268
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 10262,
+      "offset_from_first_http_ms": 176966
+    },
+    {
+      "route": "/onsite-patients",
+      "status": 500,
+      "duration_ms": 9940,
+      "offset_from_first_http_ms": 176968
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 10341,
+      "offset_from_first_http_ms": 177055
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3989,
+      "offset_from_first_http_ms": 192374
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3936,
+      "offset_from_first_http_ms": 192374
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5307,
+      "offset_from_first_http_ms": 209962
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 5996,
+      "offset_from_first_http_ms": 227771
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 6255,
+      "offset_from_first_http_ms": 410107
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 5809,
+      "offset_from_first_http_ms": 410107
+    },
+    {
+      "route": "/clinical/records/:patientId",
+      "status": 500,
+      "duration_ms": 3737,
+      "offset_from_first_http_ms": 410107
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4132,
+      "offset_from_first_http_ms": 414935
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4102,
+      "offset_from_first_http_ms": 414935
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4053,
+      "offset_from_first_http_ms": 414935
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4073,
+      "offset_from_first_http_ms": 414938
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4104,
+      "offset_from_first_http_ms": 414938
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4051,
+      "offset_from_first_http_ms": 414938
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4316,
+      "offset_from_first_http_ms": 433595
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 3968,
+      "offset_from_first_http_ms": 502394
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4059,
+      "offset_from_first_http_ms": 502661
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4299,
+      "offset_from_first_http_ms": 515588
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 4288,
+      "offset_from_first_http_ms": 515595
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 6512,
+      "offset_from_first_http_ms": 515780
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 4148,
+      "offset_from_first_http_ms": 515794
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 6520,
+      "offset_from_first_http_ms": 515800
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 6659,
+      "offset_from_first_http_ms": 554392
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 7889,
+      "offset_from_first_http_ms": 554392
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5893,
+      "offset_from_first_http_ms": 554393
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 7873,
+      "offset_from_first_http_ms": 554393
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 7842,
+      "offset_from_first_http_ms": 554393
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 7870,
+      "offset_from_first_http_ms": 554393
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6741,
+      "offset_from_first_http_ms": 573981
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6730,
+      "offset_from_first_http_ms": 573981
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6712,
+      "offset_from_first_http_ms": 573981
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 8567,
+      "offset_from_first_http_ms": 573982
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6766,
+      "offset_from_first_http_ms": 573988
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6744,
+      "offset_from_first_http_ms": 573988
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6734,
+      "offset_from_first_http_ms": 573988
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6726,
+      "offset_from_first_http_ms": 573988
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6710,
+      "offset_from_first_http_ms": 573989
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6698,
+      "offset_from_first_http_ms": 573989
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 8560,
+      "offset_from_first_http_ms": 573989
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6011,
+      "offset_from_first_http_ms": 573989
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6351,
+      "offset_from_first_http_ms": 573993
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6166,
+      "offset_from_first_http_ms": 573993
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6006,
+      "offset_from_first_http_ms": 573993
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 8733,
+      "offset_from_first_http_ms": 574165
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5670,
+      "offset_from_first_http_ms": 574165
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5685,
+      "offset_from_first_http_ms": 574165
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5655,
+      "offset_from_first_http_ms": 574166
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5945,
+      "offset_from_first_http_ms": 574549
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5934,
+      "offset_from_first_http_ms": 574551
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 9050,
+      "offset_from_first_http_ms": 574665
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 8732,
+      "offset_from_first_http_ms": 592283
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5711,
+      "offset_from_first_http_ms": 592284
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5611,
+      "offset_from_first_http_ms": 592360
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5811,
+      "offset_from_first_http_ms": 592579
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 5809,
+      "offset_from_first_http_ms": 592582
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 7879,
+      "offset_from_first_http_ms": 592629
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 7876,
+      "offset_from_first_http_ms": 592635
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 5695,
+      "offset_from_first_http_ms": 592645
+    },
+    {
+      "route": "/management/reports",
+      "status": 500,
+      "duration_ms": 9623,
+      "offset_from_first_http_ms": 610592
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6500,
+      "offset_from_first_http_ms": 610592
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6509,
+      "offset_from_first_http_ms": 610596
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6491,
+      "offset_from_first_http_ms": 610596
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6492,
+      "offset_from_first_http_ms": 610769
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6457,
+      "offset_from_first_http_ms": 610770
+    },
+    {
+      "route": "/clinical/records/:patientId/timeline",
+      "status": 500,
+      "duration_ms": 6454,
+      "offset_from_first_http_ms": 610770
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6486,
+      "offset_from_first_http_ms": 610774
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6472,
+      "offset_from_first_http_ms": 610774
+    },
+    {
+      "route": "/availability",
+      "status": 500,
+      "duration_ms": 6451,
+      "offset_from_first_http_ms": 610774
+    }
+  ],
+  "limits": "Snapshot before cleanup; no private data. Final report authoritative."
+}

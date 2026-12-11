@@ -1,0 +1,25 @@
+[
+  {
+    "scenario": "data-3x",
+    "stage": "load",
+    "failure": null,
+    "storageGuardTriggered": false,
+    "storageMeasurementFailure": null,
+    "postgresUsageSamplesMissing": 0,
+    "budgetBytes": 5000000000,
+    "postgresCapacityBytes": 1157693440,
+    "peakDirectoryBytes": 3246592000,
+    "peakObservedBytes": 3513065472,
+    "conservativePeakBytes": 4404285440,
+    "beforeFreeBytes": 8258236416,
+    "afterFreeBytes": 8245526528,
+    "cleanupVerified": true,
+    "rootGone": true,
+    "containerGone": true,
+    "validReport": true,
+    "referenceConformity": false,
+    "k6BinaryBytes": 72343552,
+    "temporaryFilesystemType": 16914836,
+    "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+  }
+]

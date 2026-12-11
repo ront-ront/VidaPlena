@@ -538,3 +538,6 @@ BE-051/P-106 em preparação: usuário autorizou massa local até5GB com limpeza
 
 
 BE-051/P-106 — perfil/runner implementados:57/57 Node,1/1 integração com duas falhas controladas e proteção de diretório preexistente, lint do escopo aprovado. Teto total de5GB, PostgreSQL limitado, limpeza por UUID/label e referência=false. A medição local completa está em execução; resultados ainda não aprovados, aceite oficial parcial inalterado. Nenhum código de produto/contrato alterado.
+
+
+BE-051/P-106 concluída em 11/12/2026: quatro cenários reduzidos com 120 s de aquecimento/600 s estáveis e 50/150 identidades distintas. Sete latências falharam em todos os cenários; taxa de erro dentro da meta na base/massa 3×, acima dela no pico/carga 3×. Pico observado máximo 3.513.065.472 bytes, limite superior conservador 4.404.285.440 bytes, abaixo de 5 GB. Limpeza independente confirmou ausência de todos os dados/containers/processos próprios; k6 e 17 logs temporários removidos. Resultado `_work/39-local5gb-results.md`, prova `_work/40-local5gb-final-cleanup.json`. 60/60 Node e 2/2 integrações (um caso reexecutado 1/1) passaram. Nenhuma alteração de API/workload ou meta; aceite oficial BE-051 e BE-052 permanecem parciais.

@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-11T03:52:50.206973+00:00",
+  "temporary_k6_directory_removed": true,
+  "temporary_k6_pointer_removed": true,
+  "temporary_k6_allocated_bytes_released": 72351744,
+  "own_temporary_logs_removed": [
+    {
+      "path": "/tmp/vidaplena-local5gb-async-monitor-final.log",
+      "bytes": 372,
+      "sha256": "581399a8085256346faf6163e53a5e1ecfd0afd3a6f8d5999aee58a6f748f898"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-benchmark.log",
+      "bytes": 3060,
+      "sha256": "d2cc4f424e5c49de5a6c7c5495b193c2f2f9d60a3ceee65f4103ec7c6398b90b"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-cleanup-afterseed-test.log",
+      "bytes": 394,
+      "sha256": "600e97be562ab6ffe4a5c7332d4c3c674e98c972f0e7d7376fa5e782133f39c8"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-cleanup-fixed-test.log",
+      "bytes": 644,
+      "sha256": "6af6eb6a87a020ba7c6d0d1f722c8a762b3c53177d1e561fc63c9f7dd2728775"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-cleanup-shm-test.log",
+      "bytes": 390,
+      "sha256": "3d314d753ffe9843e958d3c11fb9085e344b624eef3ca7d60ad80516f8fa170d"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-cleanup-test.log",
+      "bytes": 1108,
+      "sha256": "f597ba2b15d3294fd1e4b7ae2e965f64e6285561f62c0c2227f60a89061a1b35"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-code-monitor-fixed-lint.log",
+      "bytes": 162,
+      "sha256": "06c2adf795d5fe4bb055cf5745ba725d8537fa2fa2db734186e420152a51dbb8"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-daemon-proof-lint.log",
+      "bytes": 180,
+      "sha256": "207fd5385e9e0f23e10969f24362fde8942073d65af62e29a5c5dcdab9c10267"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-daemon-proof-test.log",
+      "bytes": 349,
+      "sha256": "bb04bf35b5ba63f12c5ce1d0b5824faebcfe3ebf81a4e44a9df6422da1018cca"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-data-retry.log",
+      "bytes": 856,
+      "sha256": "6bb2ab48eb98d8b1eee829498c52743c67c9759d23ae1d3f50361e6a97543878"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-lint-code.log",
+      "bytes": 162,
+      "sha256": "a668693da41afb816150e1c819435162d0552aa3301ace23fa3c59a24dbd330d"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-monitor-scope-lint.log",
+      "bytes": 224,
+      "sha256": "cd62ebfdaea1e095623c59ca78a5279d89a4d9c139c8b883f81c285773b55159"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-node-final.log",
+      "bytes": 13426,
+      "sha256": "f3f2f565157c7dce508f59bd260b96fce7ef446d9b6bfb24ace0b4dc3a35ce5d"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-node-monitor-final.log",
+      "bytes": 14136,
+      "sha256": "5ebc5b6f6e82bc0359b0d9b25f74a36f630f09f845b44a2f235a965d383758bc"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-node-monitor-fixed.log",
+      "bytes": 14132,
+      "sha256": "0de6ae0a210bc663acc0a1bd7f3fbbb5dfc80da55d836ec338de524ff682f4b1"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-scope-lint.log",
+      "bytes": 182,
+      "sha256": "916b9ba67571c7bdabcd22644e9aa0b2d36ecf4a6882e2e85882ac56a221a39e"
+    },
+    {
+      "path": "/tmp/vidaplena-local5gb-storage-regression.log",
+      "bytes": 2274,
+      "sha256": "d8197465ea7ea66542708a8bf837647d8c9834dc8d3faa663fd15654921882d5"
+    }
+  ],
+  "all_owned_datasets_removed": true,
+  "all_owned_containers_removed": true,
+  "unrelated_resources_deleted": false,
+  "light_evidence_bytes": 1897383
+}

@@ -1,0 +1,190 @@
+{
+  "format": "vidaplena.growth-comparison.v1",
+  "referenceConformity": false,
+  "comparisons": [
+    {
+      "scenario": "load-3x",
+      "state": "falhou",
+      "comparable": true,
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "baseP95Ms": 6938.049999999988,
+          "currentP95Ms": 15049.05,
+          "degradationPercent": 116.90604708815914,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "baseP95Ms": 30150.299999999985,
+          "currentP95Ms": 91389.4,
+          "degradationPercent": 203.11273851338143,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "baseP95Ms": 3422,
+          "currentP95Ms": 8169.599999999999,
+          "degradationPercent": 138.73758036236117,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "baseP95Ms": 2655.75,
+          "currentP95Ms": 6144.15,
+          "degradationPercent": 131.3527252188647,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "baseP95Ms": 2521.25,
+          "currentP95Ms": 6063.999999999999,
+          "degradationPercent": 140.5156172533465,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "baseP95Ms": 3496,
+          "currentP95Ms": 6788,
+          "degradationPercent": 94.16475972540046,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "baseP95Ms": 8844.75,
+          "currentP95Ms": 28001,
+          "degradationPercent": 216.58328386896181,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": false,
+          "withinAbsoluteTarget": false
+        }
+      ]
+    },
+    {
+      "scenario": "data-3x",
+      "state": "falhou",
+      "comparable": true,
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "baseP95Ms": 6938.049999999988,
+          "currentP95Ms": 6785.65,
+          "degradationPercent": -2.196582613270137,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "baseP95Ms": 30150.299999999985,
+          "currentP95Ms": 35812.799999999996,
+          "degradationPercent": 18.78090765266023,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "baseP95Ms": 3422,
+          "currentP95Ms": 3543.25,
+          "degradationPercent": 3.543249561659856,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "baseP95Ms": 2655.75,
+          "currentP95Ms": 2782.05,
+          "degradationPercent": 4.755718723524427,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "baseP95Ms": 2521.25,
+          "currentP95Ms": 2799.2,
+          "degradationPercent": 11.024293505205751,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "baseP95Ms": 3496,
+          "currentP95Ms": 3573.2999999999997,
+          "degradationPercent": 2.211098398169331,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "baseP95Ms": 8844.75,
+          "currentP95Ms": 9718.5,
+          "degradationPercent": 9.878741626388532,
+          "degradationLimitKey": "perf.growth_degradation_percent_max",
+          "degradationLimitPercent": 20,
+          "withinDegradationLimit": true,
+          "withinAbsoluteTarget": false
+        }
+      ]
+    }
+  ],
+  "limitation": "Comparação matemática local não certifica infraestrutura/rede, disponibilidade, backup ou homologação P-07.",
+  "sources": {
+    "base": {
+      "path": "ops/performance/evidence/local-5gb-20261210/base.report.json",
+      "sha256": "28bedc2e6b011c0224cd72ff0851725a48c75da3a38a2ba9e84dc2bdb7e25a01"
+    },
+    "load": {
+      "path": "ops/performance/evidence/local-5gb-20261210/load-3x.report.json",
+      "sha256": "5c93bf916bc38fe6a260a81f44934cbcf7894b575f926dc8a58571f8f50375be"
+    },
+    "data": {
+      "path": "ops/performance/evidence/local-5gb-data3x-retry-20261211/data-3x.report.json",
+      "sha256": "7e8eb382675ba306ce647f43ffd340128149690de9d8293816706347fa2fb3ed"
+    }
+  },
+  "seriesCombination": "Três cenários originais ae10aa0 e repetição isolada data-3x em0bb8138 após correção do monitor; API/workload não alterados."
+}

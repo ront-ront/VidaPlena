@@ -1,0 +1,36 @@
+{
+  "format": "vidaplena.local5gb-verification.v1",
+  "logs": [
+    {
+      "name": "vidaplena-local5gb-node-monitor-final.log",
+      "original_sha256": "5ebc5b6f6e82bc0359b0d9b25f74a36f630f09f845b44a2f235a965d383758bc",
+      "archive_sha256": "9a7c5d2a2298970a3b9b906df1bbdea5685f7e5dc44ed30256c99f5c5b67f469",
+      "bytes": 14136
+    },
+    {
+      "name": "vidaplena-local5gb-cleanup-fixed-test.log",
+      "original_sha256": "6af6eb6a87a020ba7c6d0d1f722c8a762b3c53177d1e561fc63c9f7dd2728775",
+      "archive_sha256": "45e534aac6c9e06faaf24110f94745a6b137813737ac711698bc2c854e6c2818",
+      "bytes": 644
+    },
+    {
+      "name": "vidaplena-local5gb-async-monitor-final.log",
+      "original_sha256": "581399a8085256346faf6163e53a5e1ecfd0afd3a6f8d5999aee58a6f748f898",
+      "archive_sha256": "fcc64100f87e03fa959a5b0d7cf9e62ea63912afc9b9b7bed70dc673d1c5bd2d",
+      "bytes": 372
+    },
+    {
+      "name": "vidaplena-local5gb-code-monitor-fixed-lint.log",
+      "original_sha256": "06c2adf795d5fe4bb055cf5745ba725d8537fa2fa2db734186e420152a51dbb8",
+      "archive_sha256": "6efa3f8eff6a482f111ec5a0cad74f72826a0acfbaceb1eab8731fa7ed09c2b1",
+      "bytes": 162
+    },
+    {
+      "name": "vidaplena-local5gb-monitor-scope-lint.log",
+      "original_sha256": "cd62ebfdaea1e095623c59ca78a5279d89a4d9c139c8b883f81c285773b55159",
+      "archive_sha256": "d047376485079645f74501d7f16ab4ac6a9e08e572e0cef26ebbdcd8d2c19732",
+      "bytes": 224
+    }
+  ],
+  "limitation": "Logs de testes próprios sem credenciais; resultados negativos de desempenho permanecem nos relatórios de carga."
+}

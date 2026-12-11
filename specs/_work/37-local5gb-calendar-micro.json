@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-12-11T03:00:05.596Z",
+  "scope": "Isolated calendar diagnostic during data-3x seed, never during HTTP measurement",
+  "trials": [
+    {
+      "uncached": {
+        "durationMs": 177.74434899992775,
+        "calls": 1200,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      },
+      "cached": {
+        "durationMs": 3.590026000048965,
+        "calls": 40,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      }
+    },
+    {
+      "uncached": {
+        "durationMs": 106.33573500008788,
+        "calls": 1200,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      },
+      "cached": {
+        "durationMs": 3.3850620000157505,
+        "calls": 40,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      }
+    },
+    {
+      "uncached": {
+        "durationMs": 93.83478400006425,
+        "calls": 1200,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      },
+      "cached": {
+        "durationMs": 2.6282740000169724,
+        "calls": 40,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      }
+    },
+    {
+      "uncached": {
+        "durationMs": 81.56523399997968,
+        "calls": 1200,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      },
+      "cached": {
+        "durationMs": 2.515694999950938,
+        "calls": 40,
+        "outputSha256": "1a6ec6512ac813f7555e7bb80c941bb5c0c10ecfb1e7d20f8ab49d4df594b837"
+      }
+    }
+  ],
+  "medianUncachedMs": 100.08525950007606,
+  "medianCachedMs": 3.0066680000163615,
+  "speedupRatio": 33.28776555959335,
+  "sourceSha256": "e573e8d120a58c91b1f6e4f72a6783d8534d6e4478e1817f3bb7715e2cfdda86",
+  "node": "v22.22.0",
+  "limits": [
+    "Pure helper only; not endpoint benchmark or proof of sole cause.",
+    "Normal date only; DST and fresh clinical authorization remain to be verified before product change.",
+    "No product or workload change."
+  ],
+  "method": {
+    "date": "2027-01-04",
+    "time_zone": "America/Fortaleza",
+    "inputs": 1200,
+    "distinct_inputs": 40,
+    "time_pattern": "08:00 through17:45 every15 minutes, repeated30 times",
+    "pairs": 4,
+    "warmup": "40 original helper calls before timing",
+    "script_sha256": "eae620e26a29c23700356e153d6d163d3b5a443302af202c6af89c4edf9082f6",
+    "session": 71717,
+    "exit_code": 0
+  }
+}

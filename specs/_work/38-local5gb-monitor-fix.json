@@ -41,14 +41,57 @@
   },
   "api_or_workload_changed": false,
   "retry": {
-    "state": "not_started",
+    "state": "completed",
     "scenarios": [
       "data-3x"
     ],
     "same_users": 50,
     "same_warmup_seconds": 120,
     "same_steady_seconds": 600,
-    "same_profiles_and_targets": true
+    "same_profiles_and_targets": true,
+    "session": 57822,
+    "verified_at": "2026-12-11T03:36:30.129121+00:00",
+    "source_revision": "0bb8138f71c08e72bab4b110155bfeb867129431",
+    "scenario": "data-3x",
+    "container": "vidaplena-perf5gb-855b39fd-f59d-4dc4-9961-da06a6b1b53f",
+    "directory": "/dev/shm/vidaplena-perf5gb-I6oEXh",
+    "report_directory": "apps/backend/ops/performance/evidence/local-5gb-data3x-retry-20261211",
+    "postgres_filesystem_capacity_bytes": 1157693440,
+    "exit_code": 0,
+    "report_k6_exit_code": 99,
+    "cleanup": {
+      "scenario": "data-3x",
+      "stage": "load",
+      "failure": null,
+      "storageGuardTriggered": false,
+      "storageMeasurementFailure": null,
+      "postgresUsageSamplesMissing": 0,
+      "budgetBytes": 5000000000,
+      "postgresCapacityBytes": 1157693440,
+      "peakDirectoryBytes": 3246592000,
+      "peakObservedBytes": 3513065472,
+      "conservativePeakBytes": 4404285440,
+      "beforeFreeBytes": 8258236416,
+      "afterFreeBytes": 8245526528,
+      "cleanupVerified": true,
+      "rootGone": true,
+      "containerGone": true,
+      "validReport": true,
+      "referenceConformity": false,
+      "k6BinaryBytes": 72343552,
+      "temporaryFilesystemType": 16914836,
+      "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+    },
+    "independent_cleanup": {
+      "at": "2026-12-11T03:52:08.745052+00:00",
+      "session": 57822,
+      "runner_exit_code": 0,
+      "directory_absent": true,
+      "successful_exact_docker_listing_empty": true,
+      "successful_label_listing_empty": true,
+      "owned_shm_directories_absent": true,
+      "owned_runtime_processes_absent": true
+    }
   },
   "workload_sha256": "a220231a6a1e7885bdaf39c251c64c2c9e427dc5b53767236e305ab205912191"
 }

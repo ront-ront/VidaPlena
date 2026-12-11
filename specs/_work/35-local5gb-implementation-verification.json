@@ -18,6 +18,14 @@
     "code_lint": {
       "result": "492 files passed; formatter disabled",
       "log_sha256": "a668693da41afb816150e1c819435162d0552aa3301ace23fa3c59a24dbd330d"
+    },
+    "latest_node": {
+      "result": "60/60; no skips",
+      "log_sha256": "5ebc5b6f6e82bc0359b0d9b25f74a36f630f09f845b44a2f235a965d383758bc"
+    },
+    "latest_cleanup": {
+      "result": "2/2 plus final async regression1/1 (overlapping case, not additive)",
+      "log_sha256": "6af6eb6a87a020ba7c6d0d1f722c8a762b3c53177d1e561fc63c9f7dd2728775"
     }
   },
   "limits": [
@@ -36,7 +44,7 @@
   },
   "measurement": {
     "session": 52373,
-    "state": "running",
+    "state": "original_series_terminal_failure",
     "scenarios": [
       "base",
       "peak",
@@ -50,9 +58,9 @@
     "report_directory": "apps/backend/ops/performance/evidence/local-5gb-20261210",
     "tmp_parent": "/dev/shm",
     "budget_bytes": 5000000000,
-    "cleanup_verified_for_completed_measurements": null,
-    "last_verified_live_at": "2026-12-11T02:23:42.104659+00:00",
-    "current_stage": "base/load",
+    "cleanup_verified_for_completed_measurements": true,
+    "last_verified_live_at": "2026-12-11T03:05:25.595728+00:00",
+    "current_stage": "data-3x/interrupted",
     "first_dataset_counts": {
       "patients": 250,
       "professionals": 30,
@@ -61,11 +69,450 @@
       "evolutions": 5000,
       "attachments": 1000,
       "bytes": 1048576000
+    },
+    "completed_scenarios": {
+      "base": {
+        "users": 50,
+        "distinctSimulatedIdentities": 50,
+        "warmupSeconds": 120,
+        "steadySeconds": 600,
+        "k6ExitCode": 99,
+        "errorRatePercent": 0.10452961672473868,
+        "errorTargetMet": true,
+        "localMeasurementsComplete": true,
+        "operations": [
+          {
+            "operation": "chart",
+            "targetKey": "perf.chart_p95_ms",
+            "targetP95Ms": 2000,
+            "count": 190,
+            "p50Ms": 4016.5,
+            "p95Ms": 6938.049999999988,
+            "p99Ms": 7387.639999999999,
+            "throughputPerSecond": 0.31666666666666665,
+            "targetMet": false
+          },
+          {
+            "operation": "heavy_chart",
+            "targetKey": "perf.heavy_chart_p95_ms",
+            "targetP95Ms": 4000,
+            "count": 190,
+            "p50Ms": 27661.5,
+            "p95Ms": 30150.299999999985,
+            "p99Ms": 30948.079999999998,
+            "throughputPerSecond": 0.31666666666666665,
+            "targetMet": false
+          },
+          {
+            "operation": "patient_search",
+            "targetKey": "perf.patient_search_p95_ms",
+            "targetP95Ms": 1000,
+            "count": 1646,
+            "p50Ms": 2173,
+            "p95Ms": 3422,
+            "p99Ms": 4191.15,
+            "throughputPerSecond": 2.743333333333333,
+            "targetMet": false
+          },
+          {
+            "operation": "availability",
+            "targetKey": "perf.availability_p95_ms",
+            "targetP95Ms": 1500,
+            "count": 1646,
+            "p50Ms": 1533.5,
+            "p95Ms": 2655.75,
+            "p99Ms": 3487.1499999999996,
+            "throughputPerSecond": 2.743333333333333,
+            "targetMet": false
+          },
+          {
+            "operation": "booking",
+            "targetKey": "perf.booking_p95_ms",
+            "targetP95Ms": 1500,
+            "count": 1646,
+            "p50Ms": 1669,
+            "p95Ms": 2521.25,
+            "p99Ms": 3153.6499999999987,
+            "throughputPerSecond": 2.743333333333333,
+            "targetMet": false
+          },
+          {
+            "operation": "agenda",
+            "targetKey": "perf.read_p95_ms",
+            "targetP95Ms": 1000,
+            "count": 1646,
+            "p50Ms": 2157.5,
+            "p95Ms": 3496,
+            "p99Ms": 4184.1,
+            "throughputPerSecond": 2.743333333333333,
+            "targetMet": false
+          },
+          {
+            "operation": "report_request",
+            "targetKey": "perf.write_p95_ms",
+            "targetP95Ms": 2000,
+            "count": 1646,
+            "p50Ms": 6849,
+            "p95Ms": 8844.75,
+            "p99Ms": 9376.15,
+            "throughputPerSecond": 2.743333333333333,
+            "targetMet": false
+          }
+        ]
+      },
+      "peak": {
+        "users": 150,
+        "distinctSimulatedIdentities": 150,
+        "warmupSeconds": 120,
+        "steadySeconds": 600,
+        "k6ExitCode": 99,
+        "errorRatePercent": 3.148506339995702,
+        "errorTargetMet": false,
+        "localMeasurementsComplete": true,
+        "operations": [
+          {
+            "operation": "chart",
+            "targetKey": "perf.chart_p95_ms",
+            "targetP95Ms": 2000,
+            "count": 209,
+            "p50Ms": 11861,
+            "p95Ms": 14899.6,
+            "p99Ms": 15815.919999999996,
+            "throughputPerSecond": 0.34833333333333333,
+            "targetMet": false
+          },
+          {
+            "operation": "heavy_chart",
+            "targetKey": "perf.heavy_chart_p95_ms",
+            "targetP95Ms": 4000,
+            "count": 184,
+            "p50Ms": 84440,
+            "p95Ms": 97459.25,
+            "p99Ms": 99816.14,
+            "throughputPerSecond": 0.30666666666666664,
+            "targetMet": false
+          },
+          {
+            "operation": "patient_search",
+            "targetKey": "perf.patient_search_p95_ms",
+            "targetP95Ms": 1000,
+            "count": 1830,
+            "p50Ms": 5646,
+            "p95Ms": 7887.699999999999,
+            "p99Ms": 8819.11,
+            "throughputPerSecond": 3.05,
+            "targetMet": false
+          },
+          {
+            "operation": "availability",
+            "targetKey": "perf.availability_p95_ms",
+            "targetP95Ms": 1500,
+            "count": 1799,
+            "p50Ms": 4173,
+            "p95Ms": 6756.299999999999,
+            "p99Ms": 7816.559999999999,
+            "throughputPerSecond": 2.9983333333333335,
+            "targetMet": false
+          },
+          {
+            "operation": "booking",
+            "targetKey": "perf.booking_p95_ms",
+            "targetP95Ms": 1500,
+            "count": 1782,
+            "p50Ms": 4003,
+            "p95Ms": 6037.9,
+            "p99Ms": 7313.14,
+            "throughputPerSecond": 2.97,
+            "targetMet": false
+          },
+          {
+            "operation": "agenda",
+            "targetKey": "perf.read_p95_ms",
+            "targetP95Ms": 1000,
+            "count": 1785,
+            "p50Ms": 5042,
+            "p95Ms": 7940,
+            "p99Ms": 8724.800000000001,
+            "throughputPerSecond": 2.975,
+            "targetMet": false
+          },
+          {
+            "operation": "report_request",
+            "targetKey": "perf.write_p95_ms",
+            "targetP95Ms": 2000,
+            "count": 1717,
+            "p50Ms": 23503,
+            "p95Ms": 28434.6,
+            "p99Ms": 30001,
+            "throughputPerSecond": 2.861666666666667,
+            "targetMet": false
+          }
+        ]
+      },
+      "load-3x": {
+        "users": 150,
+        "distinctSimulatedIdentities": 150,
+        "warmupSeconds": 120,
+        "steadySeconds": 600,
+        "k6ExitCode": 99,
+        "errorRatePercent": 2.6142378740412657,
+        "errorTargetMet": false,
+        "localMeasurementsComplete": true,
+        "operations": [
+          {
+            "operation": "chart",
+            "targetKey": "perf.chart_p95_ms",
+            "targetP95Ms": 2000,
+            "count": 218,
+            "p50Ms": 12259.5,
+            "p95Ms": 15049.05,
+            "p99Ms": 15277.47,
+            "throughputPerSecond": 0.36333333333333334,
+            "targetMet": false
+          },
+          {
+            "operation": "heavy_chart",
+            "targetKey": "perf.heavy_chart_p95_ms",
+            "targetP95Ms": 4000,
+            "count": 189,
+            "p50Ms": 84937,
+            "p95Ms": 91389.4,
+            "p99Ms": 92295.88,
+            "throughputPerSecond": 0.315,
+            "targetMet": false
+          },
+          {
+            "operation": "patient_search",
+            "targetKey": "perf.patient_search_p95_ms",
+            "targetP95Ms": 1000,
+            "count": 1815,
+            "p50Ms": 5921,
+            "p95Ms": 8169.599999999999,
+            "p99Ms": 8669.039999999999,
+            "throughputPerSecond": 3.025,
+            "targetMet": false
+          },
+          {
+            "operation": "availability",
+            "targetKey": "perf.availability_p95_ms",
+            "targetP95Ms": 1500,
+            "count": 1790,
+            "p50Ms": 4233,
+            "p95Ms": 6144.15,
+            "p99Ms": 6769.4299999999985,
+            "throughputPerSecond": 2.9833333333333334,
+            "targetMet": false
+          },
+          {
+            "operation": "booking",
+            "targetKey": "perf.booking_p95_ms",
+            "targetP95Ms": 1500,
+            "count": 1773,
+            "p50Ms": 4029,
+            "p95Ms": 6063.999999999999,
+            "p99Ms": 6665,
+            "throughputPerSecond": 2.955,
+            "targetMet": false
+          },
+          {
+            "operation": "agenda",
+            "targetKey": "perf.read_p95_ms",
+            "targetP95Ms": 1000,
+            "count": 1776,
+            "p50Ms": 4970,
+            "p95Ms": 6788,
+            "p99Ms": 7281.75,
+            "throughputPerSecond": 2.96,
+            "targetMet": false
+          },
+          {
+            "operation": "report_request",
+            "targetKey": "perf.write_p95_ms",
+            "targetP95Ms": 2000,
+            "count": 1696,
+            "p50Ms": 22850,
+            "p95Ms": 28001,
+            "p99Ms": 29764.399999999998,
+            "throughputPerSecond": 2.8266666666666667,
+            "targetMet": false
+          }
+        ]
+      }
+    },
+    "cleanup_results_so_far": [
+      {
+        "scenario": "base",
+        "stage": "load",
+        "failure": null,
+        "storageGuardTriggered": false,
+        "budgetBytes": 5000000000,
+        "postgresCapacityBytes": 1090584576,
+        "peakDirectoryBytes": 1142308864,
+        "peakObservedBytes": 1346076672,
+        "conservativePeakBytes": 2232893440,
+        "beforeFreeBytes": 8248680448,
+        "afterFreeBytes": 8245997568,
+        "cleanupVerified": true,
+        "rootGone": true,
+        "containerGone": true,
+        "validReport": true,
+        "referenceConformity": false,
+        "k6BinaryBytes": 72343552,
+        "temporaryFilesystemType": 16914836,
+        "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+      },
+      {
+        "scenario": "peak",
+        "stage": "load",
+        "failure": null,
+        "storageGuardTriggered": false,
+        "budgetBytes": 5000000000,
+        "postgresCapacityBytes": 1090584576,
+        "peakDirectoryBytes": 1139965952,
+        "peakObservedBytes": 1341628416,
+        "conservativePeakBytes": 2230550528,
+        "beforeFreeBytes": 8245997568,
+        "afterFreeBytes": 8245997568,
+        "cleanupVerified": true,
+        "rootGone": true,
+        "containerGone": true,
+        "validReport": true,
+        "referenceConformity": false,
+        "k6BinaryBytes": 72343552,
+        "temporaryFilesystemType": 16914836,
+        "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+      },
+      {
+        "scenario": "load-3x",
+        "stage": "load",
+        "failure": null,
+        "storageGuardTriggered": false,
+        "budgetBytes": 5000000000,
+        "postgresCapacityBytes": 1090584576,
+        "peakDirectoryBytes": 1140617216,
+        "peakObservedBytes": 1342509056,
+        "conservativePeakBytes": 2231201792,
+        "beforeFreeBytes": 8245997568,
+        "afterFreeBytes": 8245997568,
+        "cleanupVerified": true,
+        "rootGone": true,
+        "containerGone": true,
+        "validReport": true,
+        "referenceConformity": false,
+        "k6BinaryBytes": 72343552,
+        "temporaryFilesystemType": 16914836,
+        "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+      },
+      {
+        "scenario": "data-3x",
+        "stage": "load",
+        "failure": "STORAGE_BUDGET_EXCEEDED",
+        "storageGuardTriggered": true,
+        "budgetBytes": 5000000000,
+        "postgresCapacityBytes": 1090584576,
+        "peakDirectoryBytes": 3245309952,
+        "peakObservedBytes": 3506061312,
+        "conservativePeakBytes": 4335894528,
+        "beforeFreeBytes": 8245997568,
+        "afterFreeBytes": 8250195968,
+        "cleanupVerified": true,
+        "rootGone": true,
+        "containerGone": true,
+        "validReport": false,
+        "referenceConformity": false,
+        "k6BinaryBytes": 72343552,
+        "temporaryFilesystemType": 16914836,
+        "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+      }
+    ],
+    "independent_base_cleanup_probe": {
+      "recorded_at": "2026-12-11T02:35:35.725902+00:00",
+      "directory_gone": true,
+      "successful_docker_listing_confirms_absent": true
+    },
+    "owned_resources": {
+      "base": {
+        "container": "vidaplena-perf5gb-7d73f57a-4bf7-4257-a446-8f42bab037e6",
+        "directory": "/dev/shm/vidaplena-perf5gb-SrEd8N",
+        "removed": true
+      },
+      "peak": {
+        "container": "vidaplena-perf5gb-ded4fc9e-dbc6-4909-8445-1db852b56527",
+        "directory": "/dev/shm/vidaplena-perf5gb-A9oOYP",
+        "removed": true
+      },
+      "load-3x": {
+        "container": "vidaplena-perf5gb-280fd949-32e8-4998-97f0-b05ddc42b42b",
+        "directory": "/dev/shm/vidaplena-perf5gb-5lPZPI",
+        "removed": true
+      },
+      "data-3x": {
+        "container": "vidaplena-perf5gb-75175298-0d7f-406d-a69a-cb19d8bc9b84",
+        "directory": "/dev/shm/vidaplena-perf5gb-P6lOph",
+        "removed": true
+      }
+    },
+    "verified_lab_environment": {
+      "postgres_image": "sha256:1bea307dfb3ee30541a7acf7de14b58bcd6948da98e5d31a04c627c4d35ec64b",
+      "postgres_version": "17.11",
+      "postgres_memory_limit_bytes": 2147483648,
+      "postgres_cpu_quota": 2,
+      "postgres_read_only_rootfs": true,
+      "postgres_tmpfs_capacity_bytes": 1090584576
+    },
+    "independent_peak_cleanup_probe": {
+      "recorded_at": "2026-12-11T02:56:51.330747+00:00",
+      "directory_gone": true,
+      "successful_docker_listing_confirms_absent": true
+    },
+    "calendar_diagnostic": {
+      "session": 71717,
+      "pid": 196002,
+      "state": "completed",
+      "script": "/tmp/vidaplena-perf5g-k6-gapqd9yq/calendar-micro.cjs",
+      "output": "specs/_work/37-local5gb-calendar-micro.json",
+      "cleanup": "Poll same handle; if main series terminates without safe window, stop only this owned PID after verifying command path. Remove its parent temp directory only after both handles terminal.",
+      "exit_code": 0,
+      "observed_median_original_ms": 100.08525950007606,
+      "observed_median_cached_ms": 3.0066680000163615,
+      "endpoint_improvement_claimed": false
+    },
+    "independent_load_cleanup_probe": {
+      "recorded_at": "2026-12-11T03:05:25.595728+00:00",
+      "directory_gone": true,
+      "successful_docker_listing_confirms_absent": true
+    },
+    "publication_artifacts": {
+      "base": {
+        "original_sha256": "87ee24f247e5efc8fd02054e1c5f5991d743d8facf859bd3f8c5e49e16bce208",
+        "archive_sha256": "8fced20a9e0e6348c1f5c125dbd42914bcfa556a1a0dbd4fa86b375400f350b0",
+        "published_sha256": "28bedc2e6b011c0224cd72ff0851725a48c75da3a38a2ba9e84dc2bdb7e25a01",
+        "numeric_values_unchanged": true
+      },
+      "peak": {
+        "original_sha256": "26528f54f7d731428a723f9d830083662bd989f37be35999b85b19dea84925b6",
+        "archive_sha256": "76819ec237689a587229449931214291cd0a59f08fd1d94052fe73a5b71a6866",
+        "published_sha256": "31d504ec2b7f0ce43d1737630650b654955a9ac9e3d8b2f7d5929ce65967c029",
+        "numeric_values_unchanged": true
+      },
+      "load-3x": {
+        "original_sha256": "0e6f6ffa4c10ea5beaad4cc1b06912d0df30d1ca0d8d2f1518841ab9dc9f1d54",
+        "archive_sha256": "133f50b6d80d7eaa8aaa09f8a1f6ea183c013ed7c78af61c025704260a0cc819",
+        "published_sha256": "5c93bf916bc38fe6a260a81f44934cbcf7894b575f926dc8a58571f8f50375be",
+        "numeric_values_unchanged": true
+      }
+    },
+    "exit_code": 1,
+    "failed_attempt_analysis": "38-local5gb-monitor-fix.json",
+    "independent_final_failed_attempt_cleanup": {
+      "recorded_at": "2026-12-11T03:33:19.001342+00:00",
+      "all_four_directories_absent": true,
+      "docker_listing_confirmed_no_owned_containers": true
     }
   },
   "completion": false,
   "referenceConformity": false,
-  "review_followup": "Resolved: cleanup now requires successful exact-name Docker listing with empty result; unavailability is not absence. Live parent remains original ae10aa0/c3bbcb54 launcher, so final cleanup will also be checked independently.",
+  "review_followup": "Original launcher used ae10aa0; cleanup independently confirmed for all original cases. Retry0bb8138 passed monitor checks and independent resource absence proof. All owned binaries/logs removed.",
   "cleanup_probe_verification": {
     "recorded_at": "2026-12-11T02:28:39.569780+00:00",
     "test": "1/1 passed; daemon unavailable/present/absent and invalid ownership name",
@@ -76,5 +523,176 @@
       "nonexistent_reported_absent": true
     },
     "live_launcher_commit": "ae10aa0"
+  },
+  "retry": {
+    "state": "completed",
+    "scenarios": [
+      "data-3x"
+    ],
+    "same_users": 50,
+    "same_warmup_seconds": 120,
+    "same_steady_seconds": 600,
+    "same_profiles_and_targets": true,
+    "session": 57822,
+    "verified_at": "2026-12-11T03:36:30.129121+00:00",
+    "source_revision": "0bb8138f71c08e72bab4b110155bfeb867129431",
+    "scenario": "data-3x",
+    "container": "vidaplena-perf5gb-855b39fd-f59d-4dc4-9961-da06a6b1b53f",
+    "directory": "/dev/shm/vidaplena-perf5gb-I6oEXh",
+    "report_directory": "apps/backend/ops/performance/evidence/local-5gb-data3x-retry-20261211",
+    "postgres_filesystem_capacity_bytes": 1157693440,
+    "exit_code": 0,
+    "report_k6_exit_code": 99,
+    "cleanup": {
+      "scenario": "data-3x",
+      "stage": "load",
+      "failure": null,
+      "storageGuardTriggered": false,
+      "storageMeasurementFailure": null,
+      "postgresUsageSamplesMissing": 0,
+      "budgetBytes": 5000000000,
+      "postgresCapacityBytes": 1157693440,
+      "peakDirectoryBytes": 3246592000,
+      "peakObservedBytes": 3513065472,
+      "conservativePeakBytes": 4404285440,
+      "beforeFreeBytes": 8258236416,
+      "afterFreeBytes": 8245526528,
+      "cleanupVerified": true,
+      "rootGone": true,
+      "containerGone": true,
+      "validReport": true,
+      "referenceConformity": false,
+      "k6BinaryBytes": 72343552,
+      "temporaryFilesystemType": 16914836,
+      "databaseStorage": "tmpfs limitado; não equivale a disco de homologação"
+    },
+    "independent_cleanup": {
+      "at": "2026-12-11T03:52:08.745052+00:00",
+      "session": 57822,
+      "runner_exit_code": 0,
+      "directory_absent": true,
+      "successful_exact_docker_listing_empty": true,
+      "successful_label_listing_empty": true,
+      "owned_shm_directories_absent": true,
+      "owned_runtime_processes_absent": true
+    },
+    "completed_report_summary": {
+      "users": 50,
+      "distinctSimulatedIdentities": 50,
+      "warmupSeconds": 120,
+      "steadySeconds": 600,
+      "k6ExitCode": 99,
+      "errorRatePercent": 0.10381520892810796,
+      "errorTargetMet": true,
+      "localMeasurementsComplete": true,
+      "operations": [
+        {
+          "operation": "chart",
+          "targetKey": "perf.chart_p95_ms",
+          "targetP95Ms": 2000,
+          "count": 170,
+          "p50Ms": 4335,
+          "p95Ms": 6785.65,
+          "p99Ms": 7066.16,
+          "throughputPerSecond": 0.2833333333333333,
+          "targetMet": false
+        },
+        {
+          "operation": "heavy_chart",
+          "targetKey": "perf.heavy_chart_p95_ms",
+          "targetP95Ms": 4000,
+          "count": 164,
+          "p50Ms": 30561,
+          "p95Ms": 35812.799999999996,
+          "p99Ms": 36592.81,
+          "throughputPerSecond": 0.2733333333333333,
+          "targetMet": false
+        },
+        {
+          "operation": "patient_search",
+          "targetKey": "perf.patient_search_p95_ms",
+          "targetP95Ms": 1000,
+          "count": 1480,
+          "p50Ms": 2164,
+          "p95Ms": 3543.25,
+          "p99Ms": 4158.31,
+          "throughputPerSecond": 2.466666666666667,
+          "targetMet": false
+        },
+        {
+          "operation": "availability",
+          "targetKey": "perf.availability_p95_ms",
+          "targetP95Ms": 1500,
+          "count": 1480,
+          "p50Ms": 1642.5,
+          "p95Ms": 2782.05,
+          "p99Ms": 3527.21,
+          "throughputPerSecond": 2.466666666666667,
+          "targetMet": false
+        },
+        {
+          "operation": "booking",
+          "targetKey": "perf.booking_p95_ms",
+          "targetP95Ms": 1500,
+          "count": 1477,
+          "p50Ms": 1775,
+          "p95Ms": 2799.2,
+          "p99Ms": 3331.2,
+          "throughputPerSecond": 2.4616666666666664,
+          "targetMet": false
+        },
+        {
+          "operation": "agenda",
+          "targetKey": "perf.read_p95_ms",
+          "targetP95Ms": 1000,
+          "count": 1479,
+          "p50Ms": 2218,
+          "p95Ms": 3573.2999999999997,
+          "p99Ms": 4262.9800000000005,
+          "throughputPerSecond": 2.465,
+          "targetMet": false
+        },
+        {
+          "operation": "report_request",
+          "targetKey": "perf.write_p95_ms",
+          "targetP95Ms": 2000,
+          "count": 1456,
+          "p50Ms": 8285.5,
+          "p95Ms": 9718.5,
+          "p99Ms": 10466.950000000003,
+          "throughputPerSecond": 2.4266666666666667,
+          "targetMet": false
+        }
+      ]
+    },
+    "published_report_sha256": "7e8eb382675ba306ce647f43ffd340128149690de9d8293816706347fa2fb3ed",
+    "raw_report_archive_sha256": "f31fa28461ae44128eeefc6cea07d1a07ed10288bd96de35f257d7daf189dec6"
+  },
+  "localValidationFinished": true,
+  "localPerformanceTargetsMet": false,
+  "allTemporaryResourcesCleaned": true,
+  "final_cleanup_record": "40-local5gb-final-cleanup.json",
+  "finished_at": "2026-12-11T03:53:39.125151+00:00",
+  "final_verification": {
+    "at": "2026-12-11T03:55:05.663464+00:00",
+    "four_final_reports_valid": true,
+    "combined_growth_source_hashes_verified": true,
+    "archived_originals_parse_equal_to_formatted_reports": true,
+    "verification_log_hashes_and_roundtrips_verified": true,
+    "no_owned_container_or_fixture_directory_remaining": true,
+    "temporary_tool_and_logs_absent": true,
+    "scope_json_lint": "13 files passed (formatting only; raw originals preserved)",
+    "diff_check": "passed",
+    "structure": {
+      "command": "python3 specs/_work/check-structure.py",
+      "result": "passed",
+      "spec_count": 100,
+      "requirement_count": 85,
+      "matrix_rows": 85,
+      "screen_rows": 36,
+      "distinct_routes": 43,
+      "errors": [],
+      "input_digest_sha256": "3f4d3dcbfb6cd04e3c818106cf15f3bed643b394ae9d7782d1363f7973a1ed0f"
+    }
   }
 }

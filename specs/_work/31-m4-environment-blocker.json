@@ -2,18 +2,18 @@
   "recorded_at": "2026-12-10T12:14:48.047611+00:00",
   "goal": "Pode iniciar a M4 que acredito que seja a fase final.",
   "previous_goal_turn_classification": "progress",
-  "current_goal_turn_classification": "verified_wait",
-  "current_result": "Same live session52373 confirmed running; local base load ongoing after real250-patient/5000-evolution seed, no completed scenario report yet. Await original handle without restart.",
+  "current_goal_turn_classification": "progress",
+  "current_result": "Four reduced5GB scenarios measured with full windows; all latency targets failed. All own datasets/containers/k6/logs cleaned and independently checked. Local P-106 delivery complete; official/reference/video criteria remain partial.",
   "remaining_specs": [
     "BE-051",
     "BE-052"
   ],
-  "condition": "No suitable reference environment/storage supplied; current disk insufficient for official datasets and coupled local video generator did not sustain forty calls.",
+  "condition": "Reduced local run finished without additional storage. Performance corrections and remaining reference/video acceptance are separate follow-ups.",
   "first_explicit_post_experiments_impasse_audit": true,
   "consecutive_verified_impasse_turns": 0,
-  "active_owned_measurements": true,
-  "required_input": "Target environment and storage volume for official datasets; separate load generators/signaler/database and documented network/devices for video reference. No credentials requested.",
-  "pending_question": "Environment/storage requested asynchronously during previous goal turn; no answer received.",
+  "active_owned_measurements": false,
+  "required_input": "No extra storage required for the active reduced local run. Any remaining external video/reference needs will be assessed after its completion.",
+  "pending_question": "Original storage request superseded by user-approved5GB local validation; no answer required for this run.",
   "evidence": [
     "specs/_work/28-video40-lab-verification.json",
     "specs/_work/29-video40-lab-diagnosis.md",
@@ -34,16 +34,17 @@
     "real_browser_profiles_used": false,
     "reports_and_logs_archived_and_hash_verified": true
   },
-  "updated_at": "2026-12-11T02:23:42.104659+00:00",
+  "updated_at": "2026-12-11T03:53:39.125151+00:00",
   "latest_audit": {
-    "audited_at": "2026-12-11T02:23:42.104659+00:00",
-    "source_revision": "8873e9c5b39fd4a1f3a0f408eb5fc842ce6c4fde",
-    "active_owned_measurements": true,
-    "session": 52373,
+    "audited_at": "2026-12-11T03:53:39.125151+00:00",
+    "source_revision": "0bb8138f71c08e72bab4b110155bfeb867129431",
+    "active_owned_measurements": false,
+    "session": null,
     "safe_dependent_action_available": true,
-    "reason": "Reduced5GB profile authorized; real full-duration local load series running with explicit tmpfs and cleanup between scenarios. Await same live handle, do not restart.",
+    "reason": "Completed reduced measurement and cleanup. Read-only diagnosis identifies availability calculation as a candidate for a separate BE-019 complement; no production source changed during this series.",
     "impasse_turn": 0,
-    "administrative_record_is_goal_progress": false
+    "administrative_record_is_goal_progress": false,
+    "auxiliary_session": null
   },
   "audit_history": [
     {

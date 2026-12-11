@@ -1,6 +1,6 @@
 # Conferência final M4 — gestão, privacidade e ensaios
 
-Revisão10/12/2026; medições anteriores preservam suas datas. Quatro telas M4 verificadas, ensaios BE-051/BE-052 ainda parciais; não confundir entrega de código/roteiro com aprovação das metas de vídeo ou homologação clínica.
+Revisão11/12/2026; medições anteriores preservam suas datas. Quatro telas M4 verificadas, ensaios BE-051/BE-052 ainda parciais; não confundir entrega de código/roteiro com aprovação das metas de vídeo ou homologação clínica.
 
 ## Entregas e evidências por spec
 
@@ -64,3 +64,10 @@ Container próprio vidaplena-m4-test-20261209 parado após os ensaios; fixtures 
 ## Compatibilidade adicional após retomada
 
 99/99 casos existentes FE-030/031/032 passaram em Chrome 159 e Edge 157/158 Stable oficiais: 33 por versão, sem retries/skips. Pacotes/binários identificados por hash; perfis temporários próprios, API/WS simulados e tracks sintéticos, peers nativos nos casos existentes. Nenhuma fonte de produto mudou. Plano 32-browser-compatibility.md e dados 33-vendor-browser-verification.json. RNF-023 recebe evidência funcional dessas três versões; segunda Chrome e duas Firefox/Safari de distribuição continuam pendentes. Não comprova integração real/rede, capacidade ou qualidade; sete das nove specs M4 continuam com todos os aceites locais e quatro checkboxes de referência permanecem parciais.
+
+
+## Validação reduzida com teto de 5 GB — P-106
+
+Quatro cenários completos medidos, após corrigir e repetir somente a tentativa inválida de massa 3×. O pico observado foi 3,51 GB e o limite superior conservador 4,40 GB. Dados, bancos, containers, processos, k6 e logs de trabalho próprios removidos; cerca de 1,9 MB de relatórios sanitizados preservados. Resultado [39-local5gb-results.md](39-local5gb-results.md), limpeza [40-local5gb-final-cleanup.json](40-local5gb-final-cleanup.json), proveniência em35/38. 60/60 testes Node,2/2 integrações e1/1 repetição do caso final passaram; lint de código aprovado.
+
+As sete operações ultrapassaram metas p95 em todos os cenários; pico/carga 3× também excederam a taxa de erro. Há medição negativa real, sem aprovação de desempenho. O terceiro aceite BE-051 permanece parcial quanto à massa/rede de referência e o LCP do produto continua pendente. Sete das nove specs M4 conservam todos os aceites locais; BE-051/BE-052 e quatro checkboxes de referência continuam parciais. O pedido antigo de volume adicional não bloqueia mais o ensaio reduzido, já concluído. A investigação de disponibilidade em36 é candidata a complemento BE-019 separado; nenhum código de produção mudou nesta série.

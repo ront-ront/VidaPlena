@@ -1,0 +1,5 @@
+{
+  "source": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-linux-amd64.tar.gz",
+  "sha256": "c4f9525c6fbd544a27e9bd72edbb318627ecdb16a4b9cd0ffd8b6ea1006bd8a3",
+  "checksums_source": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-checksums.txt"
+}

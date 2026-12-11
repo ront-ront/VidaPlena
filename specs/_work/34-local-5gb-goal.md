@@ -1,7 +1,7 @@
 # Objetivo revisado — validação local da M4 com até 5 GB
 
 **Origem:** instrução do usuário em 10/12/2026 para reduzir o teste a 5 GB e liberar o espaço depois da validação.
-**Estado:** em implementação na BE-051/P-106; perfis locais e runner escritos, verificação/ensaios em andamento.
+**Estado:** validação reduzida BE-051/P-106 concluída em 11/12/2026, com quatro cenários medidos e todos os temporários próprios removidos. Metas de latência falharam; M4 integral permanece parcial. Resultado em `39-local5gb-results.md`, limpeza em `40-local5gb-final-cleanup.json`.
 
 > Retomar a validação local da M4 com uma massa reduzida, usando no máximo 5 GB de dados temporários do ensaio. Executar os testes pertinentes, registrar resultados e limites, corrigir os problemas encontrados dentro da spec responsável e remover os arquivos e bancos criados exclusivamente pelo teste ao terminar, inclusive em caso de falha.
 

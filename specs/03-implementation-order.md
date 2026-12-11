@@ -268,3 +268,6 @@ BE-050 concluída/verificada localmente09/12/2026, dependência técnica adicion
 
 
 Complemento BE-051/P-106: usuário autorizou ensaio local até5GB e limpeza dos dados próprios (_work/34-local-5gb-goal.md). Runner/perfis implementados e testes de planos/limpeza aprovados; medição completa local em andamento. BE-052 só será retomada depois deste complemento, uma spec por vez. Resultados reduzidos não substituem relatórios oficiais nem homologação.
+
+
+BE-051/P-106 concluída em 11/12/2026: quatro cenários reduzidos com 120 s de aquecimento/600 s estáveis e 50/150 identidades distintas. Sete latências falharam em todos os cenários; taxa de erro dentro da meta na base/massa 3×, acima dela no pico/carga 3×. Pico observado máximo 3.513.065.472 bytes, limite superior conservador 4.404.285.440 bytes, abaixo de 5 GB. Limpeza independente confirmou ausência de todos os dados/containers/processos próprios; k6 e 17 logs temporários removidos. Resultado `_work/39-local5gb-results.md`, prova `_work/40-local5gb-final-cleanup.json`. 60/60 Node e 2/2 integrações (um caso reexecutado 1/1) passaram. Nenhuma alteração de API/workload ou meta; aceite oficial BE-051 e BE-052 permanecem parciais.
