@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -58,5 +58,51 @@ test('BE-051 P-106: falha após criar PostgreSQL remove somente recursos própri
     }
   } finally {
     await rm(parent, { recursive: true, force: true })
+  }
+})
+
+test('BE-051 P-106: falha assíncrona de medição não é orçamento excedido e limpa os dados', async () => {
+  const parent = await mkdtemp(
+    join(tmpdir(), 'vidaplena-local-measurement-test-'),
+  )
+  const commands = await mkdtemp('/tmp/vidaplena-du-commands-')
+  const report = join(parent, 'reports')
+  try {
+    await writeFile(
+      join(commands, 'du'),
+      '#!/bin/sh\ncount=0\nif [ -f "$0.count" ]; then read -r count < "$0.count"; fi\ncount=$((count + 1))\nprintf "%s\\n" "$count" > "$0.count"\nif [ "$count" -ge 3 ]; then exit 1; fi\nexec /usr/bin/du "$@"\n',
+      { mode: 0o700 },
+    )
+    const result = spawnSync(
+      process.execPath,
+      ['--import', 'tsx', resolve('ops/performance/local-run.ts')],
+      {
+        env: {
+          ...process.env,
+          PATH: `${commands}:${process.env.PATH ?? ''}`,
+          PERF_K6_BIN: '/bin/false',
+          PERF_LOCAL_REPORT_DIR: report,
+          PERF_LOCAL_SCENARIOS: 'base',
+          PERF_LOCAL_TEST_FAILURE: 'none',
+        },
+        encoding: 'utf8',
+        timeout: 120000,
+      },
+    )
+    assert.equal(result.status, 1, result.stderr)
+    const [cleanup] = JSON.parse(
+      await readFile(join(report, 'cleanup.json'), 'utf8'),
+    )
+    assert.equal(cleanup.failure, 'STORAGE_MEASUREMENT_FAILED')
+    assert.equal(
+      cleanup.storageMeasurementFailure,
+      'STORAGE_MEASUREMENT_FAILED',
+    )
+    assert.equal(cleanup.storageGuardTriggered, false)
+    assert.equal(cleanup.cleanupVerified, true)
+    assert.ok(cleanup.conservativePeakBytes < cleanup.budgetBytes)
+  } finally {
+    await rm(parent, { recursive: true, force: true })
+    await rm(commands, { recursive: true, force: true })
   }
 })

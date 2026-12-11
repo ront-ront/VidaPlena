@@ -68,6 +68,8 @@ test('BE-051 P-106: massa reduzida preserva distribuição e cabe com banco rese
       ).reduce((a, b) => a + b, 0),
       plan.historical,
     )
-    assert.ok(plan.estimatedFileBytes + 1073741824 + 268435456 < 5000000000)
+    assert.ok(
+      plan.estimatedFileBytes + 1157693440 + 268435456 + 268435456 < 5000000000,
+    )
   }
 })

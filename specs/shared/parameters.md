@@ -359,3 +359,6 @@ Entrar em áudio abaixo de pause; enquanto em áudio, retomar ao alcançar resum
 | perf.local_base_patients | 250 | Equipe técnica/P-106 | local-5gb-base; local-5gb-data-3x multiplica por perf.growth_multiplier |
 
 Essas chaves descrevem perfil local autorizado, não metas clínicas ou nova infraestrutura de produção. Aquecimento/carga/usuários e latências usam as chaves perf.* existentes; relatórios registram desvios explícitos quando o operador configurar um diagnóstico mais curto. Validação de ambiente continua Zod; perfis oficiais não são alterados.
+
+
+Complemento P-106 de medição: `perf.local_postgres_shm_bytes` =67108864 bytes para `/dev/shm` do PostgreSQL, explícito no Docker, além de PGDATA/tmp/socket já limitados. O cálculo conservador usa1157693440 bytes para os quatro filesystems graváveis do banco. Falha de observação não é excesso de orçamento; ausência de telemetria é registrada, sem zero fictício. O orçamento reserva a capacidade kernel dos mounts; falha persistente ao medir os arquivos do host continua interrompendo o ensaio.

@@ -16,9 +16,10 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
 import { compareGrowth } from './growth'
 import { localContainerAbsent } from './local-cleanup'
+import { directoryBytes, postgresTmpfsUsage } from './local-storage'
 
 const budget = 5_000_000_000
-const postgresCapacity = 1_073_741_824 + 16_777_216 + 65_536
+const postgresCapacity = 1_073_741_824 + 16_777_216 + 65_536 + 67_108_864
 const margin = 268_435_456
 const scenario = z.enum(['base', 'peak', 'load-3x', 'data-3x'])
 const environment = z.object({
@@ -49,18 +50,6 @@ function docker(args: string[], env?: NodeJS.ProcessEnv) {
   })
   if (result.status !== 0) throw new Error('DOCKER_COMMAND_FAILED')
   return result.stdout.trim()
-}
-async function directoryBytes(root: string) {
-  const result = spawnSync('du', ['-s', '-B1', root], {
-    encoding: 'utf8',
-    timeout: 10000,
-  })
-  if (result.status !== 0) throw new Error('STORAGE_MEASUREMENT_FAILED')
-  return z.coerce
-    .number()
-    .int()
-    .nonnegative()
-    .parse(result.stdout.split(/\s/)[0])
 }
 async function main() {
   const env = environment.parse(process.env)
@@ -135,8 +124,10 @@ async function main() {
       let timer: ReturnType<typeof setInterval> | undefined
       let sampling = Promise.resolve()
       let peakDirectoryBytes = 0,
-        peakObservedBytes = 0,
+        peakObservedBytes: number | null = null,
         storageGuardTriggered = false
+      let storageMeasurementFailure: string | null = null
+      let postgresUsageSamplesMissing = 0
       let stage = 'preflight',
         failure: string | null = null
       let report: unknown = null
@@ -154,24 +145,47 @@ async function main() {
           throw new Error('STORAGE_BUDGET_EXCEEDED')
         }
         if (container) {
-          const pg = docker([
-            'exec',
-            container,
-            'du',
-            '-sk',
-            '/var/lib/postgresql/data',
-            '/var/run/postgresql',
-            '/tmp',
-          ])
-          const bytes = pg
-            .split('\n')
-            .reduce((sum, line) => sum + Number(line.split(/\s/)[0]) * 1024, 0)
-          peakObservedBytes = Math.max(peakObservedBytes, files + bytes)
+          // The budget reserves the kernel-enforced capacity, independent of this telemetry.
+          // df reads filesystem counters instead of racing WAL/temp file removal with du.
+          let usage: ReturnType<typeof postgresTmpfsUsage>
+          try {
+            usage = postgresTmpfsUsage(
+              docker([
+                'exec',
+                container,
+                'df',
+                '-Pk',
+                '/var/lib/postgresql/data',
+                '/var/run/postgresql',
+                '/tmp',
+                '/dev/shm',
+              ]),
+            )
+          } catch {
+            postgresUsageSamplesMissing++
+            return
+          }
+          if (usage.capacityBytes !== postgresCapacity)
+            throw new Error('POSTGRES_STORAGE_CAPACITY_MISMATCH')
+          peakObservedBytes = Math.max(
+            peakObservedBytes ?? 0,
+            files + usage.usedBytes,
+          )
         }
       }
       const sampleSafe = () => {
-        sampling = sampling.then(sample).catch(() => {
-          storageGuardTriggered = true
+        sampling = sampling.then(sample).catch((error: unknown) => {
+          if (
+            error instanceof Error &&
+            error.message === 'STORAGE_BUDGET_EXCEEDED'
+          )
+            storageGuardTriggered = true
+          else
+            storageMeasurementFailure =
+              error instanceof Error &&
+              error.message === 'POSTGRES_STORAGE_CAPACITY_MISMATCH'
+                ? error.message
+                : 'STORAGE_MEASUREMENT_FAILED'
           stopChild()
         })
       }
@@ -194,6 +208,7 @@ async function main() {
             '--memory=2147483648',
             '--memory-swap=2147483648',
             '--cpus=2',
+            '--shm-size=67108864',
             '--tmpfs',
             '/var/lib/postgresql/data:rw,size=1073741824',
             '--tmpfs',
@@ -310,6 +325,8 @@ async function main() {
         await sample()
         if (env.PERF_LOCAL_TEST_FAILURE === 'after-seed')
           throw new Error('CONTROLLED_FAILURE')
+        if (storageMeasurementFailure)
+          throw new Error(storageMeasurementFailure)
         if (storageGuardTriggered) throw new Error('STORAGE_BUDGET_EXCEEDED')
         stage = 'load'
         process.stdout.write(
@@ -321,6 +338,8 @@ async function main() {
         )
         await sample()
         if (interrupted) throw new Error('INTERRUPTED')
+        if (storageMeasurementFailure)
+          throw new Error(storageMeasurementFailure)
         if (storageGuardTriggered) throw new Error('STORAGE_BUDGET_EXCEEDED')
         const reports = (await readdir(data)).filter((p) =>
           p.endsWith('.report.json'),
@@ -334,7 +353,10 @@ async function main() {
         )
       } catch (error) {
         const code = error instanceof Error ? error.message : ''
-        failure = /^[A-Z_]+$/.test(code) ? code : 'LOCAL_RUN_FAILED'
+        failure = storageGuardTriggered
+          ? 'STORAGE_BUDGET_EXCEEDED'
+          : (storageMeasurementFailure ??
+            (/^[A-Z_]+$/.test(code) ? code : 'LOCAL_RUN_FAILED'))
       } finally {
         if (timer) clearInterval(timer)
         await sampling
@@ -376,6 +398,8 @@ async function main() {
           stage,
           failure,
           storageGuardTriggered,
+          storageMeasurementFailure,
+          postgresUsageSamplesMissing,
           budgetBytes: budget,
           postgresCapacityBytes: postgresCapacity,
           peakDirectoryBytes,
