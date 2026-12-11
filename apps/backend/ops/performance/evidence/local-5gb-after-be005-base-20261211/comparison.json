@@ -1,0 +1,78 @@
+{
+  "format": "vidaplena.local-api-comparison.v1",
+  "before": "apps/backend/ops/performance/evidence/local-5gb-after-be019-base-20261211/base.report.json",
+  "beforeSha256": "994459e52d7e448f8b94d5f75b712a5a64793cd6a8185bc0a488eacd95cb971a",
+  "after": "base.report.json",
+  "afterOriginalSha256": "992f48e452feec61aa6592b2a0c710c00ecaaecd999233e285ee291262750108",
+  "sameDataset": true,
+  "samePolicy": true,
+  "sameUsersAndWindows": true,
+  "unchangedWorkloadSources": true,
+  "rows": [
+    {
+      "operation": "chart",
+      "targetKey": "perf.chart_p95_ms",
+      "targetP95Ms": 2000,
+      "beforeP95Ms": 3866.8499999999995,
+      "afterP95Ms": 3358.1,
+      "observedReductionPercent": 13.15670377697608,
+      "targetMet": false
+    },
+    {
+      "operation": "heavy_chart",
+      "targetKey": "perf.heavy_chart_p95_ms",
+      "targetP95Ms": 4000,
+      "beforeP95Ms": 21487.5,
+      "afterP95Ms": 20244.9,
+      "observedReductionPercent": 5.7828970331588065,
+      "targetMet": false
+    },
+    {
+      "operation": "patient_search",
+      "targetKey": "perf.patient_search_p95_ms",
+      "targetP95Ms": 1000,
+      "beforeP95Ms": 2096.3499999999995,
+      "afterP95Ms": 2182,
+      "observedReductionPercent": -4.085672716865055,
+      "targetMet": false
+    },
+    {
+      "operation": "availability",
+      "targetKey": "perf.availability_p95_ms",
+      "targetP95Ms": 1500,
+      "beforeP95Ms": 1383.4499999999998,
+      "afterP95Ms": 1249.5,
+      "observedReductionPercent": 9.68231594925728,
+      "targetMet": true
+    },
+    {
+      "operation": "booking",
+      "targetKey": "perf.booking_p95_ms",
+      "targetP95Ms": 1500,
+      "beforeP95Ms": 1731.8999999999996,
+      "afterP95Ms": 1656,
+      "observedReductionPercent": 4.3824701195218925,
+      "targetMet": false
+    },
+    {
+      "operation": "agenda",
+      "targetKey": "perf.read_p95_ms",
+      "targetP95Ms": 1000,
+      "beforeP95Ms": 2048,
+      "afterP95Ms": 1983,
+      "observedReductionPercent": 3.173828125,
+      "targetMet": false
+    },
+    {
+      "operation": "report_request",
+      "targetKey": "perf.write_p95_ms",
+      "targetP95Ms": 2000,
+      "beforeP95Ms": 6302.2,
+      "afterP95Ms": 5788,
+      "observedReductionPercent": 8.159055567896923,
+      "targetMet": false
+    }
+  ],
+  "referenceConformity": false,
+  "limitation": "Uma execu\u00e7\u00e3o por revis\u00e3o no mesmo laborat\u00f3rio tmpfs; ru\u00eddo do host e maior throughput podem alterar p95. N\u00e3o atribuir causalidade isolada a BE-002 ou BE-005, nem fechar aceite oficial."
+}

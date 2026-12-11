@@ -1,0 +1,46 @@
+{
+  "spec": "BE-051",
+  "state": "completed",
+  "tool_session": 3382,
+  "runner_pid": 651289,
+  "owned_container": "vidaplena-perf5gb-d6bc0e12-6918-47ca-b0fe-b10ad1d6198e",
+  "owned_inner_directory": "/dev/shm/vidaplena-perf-after-be005-syo487g0/vidaplena-perf5gb-DkS76w",
+  "owned_outer_directory": "/dev/shm/vidaplena-perf-after-be005-syo487g0",
+  "source_revision": "10732667e8dfa294ca47cd01b956f61f82d4f572",
+  "wrapper_executed_sha256": "64f4048e3f0857be399d3ef302fd786ecb32e9abfbbd2337a4403daa8257a608",
+  "at": "2026-12-11T05:27:14.910096+00:00",
+  "poll_instruction": "Poll same session3382 when terminal; do not restart. Runner protects5GB and removes its own data. Read70 state and own report; confirm cleanup independently before commit.",
+  "scope": "Same base50 identities,120s warmup/600s steady, same fingerprint/policy. No profiler/browser. Header plus all timeline pages unchanged while P-107 unanswered.",
+  "next": "Finish this retest/comparison/cleanup and commit evidence. Product LCP remains feasible under plan48; no browser started. Official BE-051/052 remain partial; goal active.",
+  "known_wrapper_diagnostic": "Wrapper replays historical seed/load stdout lines; use final stage in70/core runner log rather than duplicate console events. Does not restart/reseed the workload.",
+  "outer_overhead_samples": [
+    {
+      "at": "2026-12-11T05:31:16.203519+00:00",
+      "items": [
+        {
+          "name": "tsx-1000",
+          "bytes": 4194304
+        },
+        {
+          "name": "runner.log",
+          "bytes": 4096
+        },
+        {
+          "name": "tools",
+          "bytes": 72339456
+        }
+      ],
+      "bytes_including_already_counted_k6": 76537856
+    }
+  ],
+  "tool_session_terminal_collected": true,
+  "runner_exit_code": 0,
+  "k6_exit_code": 99,
+  "cleanup_verified": true,
+  "reference_acceptance_closed": false,
+  "independently_verified_at": "2026-12-11T05:39:15.288035+00:00",
+  "result": "Complete reduced base; one latency target met, six failed; zero operation errors. Own data/tools removed.",
+  "wrapper_executed_archive": "69-api-principal-wrapper-executed.py.gz",
+  "wrapper_current_sha256": "999e012cf16758ffb590a4fc2aa5789bb916b3a5e3fe94cde8a201d5269507e6",
+  "wrapper_output_fix": "After terminal: emit only last stage from cumulative log; no load rerun. Executed source preserved by gzip/hash."
+}

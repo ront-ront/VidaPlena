@@ -102,3 +102,6 @@ Resultados da série reduzida de11/12/2026: [resumo](../../../../specs/_work/39-
 
 
 Repetição base após b4222d7: [comparação](../../../../specs/_work/50-api-after-availability-results.md), com mesma massa/política e limpeza própria. Disponibilidade atingiu p95 local; seis operações continuam acima das metas, sem aceite de referência. Os relatórios anteriores não foram sobrescritos.
+
+
+Repetição base após1073266 (factory Prisma minimal e snapshot BE-005): [resultado](../../../../specs/_work/72-api-principal-results.md). Mesma massa/política/fontes e50 identidades/120s+600s; disponibilidade local dentro da meta, outras seis latências acima e busca ligeiramente pior. Erro0%,k6 exit99. Recursos próprios removidos; originais e comparação em evidence/local-5gb-after-be005-base-20261211. Não substitui referência, pico/3x ou LCP do produto.
