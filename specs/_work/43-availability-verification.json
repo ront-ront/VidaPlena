@@ -1,0 +1,74 @@
+{
+  "spec": "BE-019",
+  "at": "2026-12-11T04:02:35.153980+00:00",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-concurrency=1",
+    "tests/integration/catalog.test.ts",
+    "tests/integration/schedule-editor.test.ts",
+    "tests/integration/reservations.test.ts",
+    "tests/integration/booking.test.ts",
+    "tests/integration/booking-display.test.ts",
+    "tests/integration/rescheduling.test.ts",
+    "tests/integration/cancellation.test.ts",
+    "tests/integration/waitlist.test.ts",
+    "tests/integration/appointment-imports.test.ts"
+  ],
+  "owned_container": "vidaplena-availability-405aabf6-7ad7-4c17-bc71-74d4874e9f5c",
+  "owned_directory": "/dev/shm/vidaplena-availability-integration-6hogzivx",
+  "postgres_filesystem_capacity_bytes": 620822528,
+  "exit_code": 1,
+  "peak_owned_directory_bytes": 6815744,
+  "log_sha256": "b1ff69787b8bdae3876814307a9df37e230a20871e98c6e47b82dac8ee200145",
+  "summary_lines": [
+    "# tests 74",
+    "# pass 73",
+    "# fail 1",
+    "# skipped 0",
+    "# duration_ms 92832.803288"
+  ],
+  "failure_names": [
+    "not ok 1 - BE-029: prévia sem writes e confirmação preservam origem sem conta, consentimento, mensagem ou lembrete"
+  ],
+  "archive_sha256": "42f01af9f00de67fdf1fc32d82f3b699f53db46fc023ba80900d48bed15c303d",
+  "cleanup_verified": true,
+  "node_and_lint": [
+    {
+      "name": "node",
+      "sha256": "ed8b7cd33a958e8d6cec83a9ae277e4c54a893135b76dbe9c0c90921156241bd",
+      "archive_sha256": "382c06b2053af7d96910b542bead0c5550c327c2db8f6c948c424b9532527e1e"
+    },
+    {
+      "name": "lint",
+      "sha256": "3da24acf4405ac3c3556bce31a0a705ecac107de898164be55fc837389604ab3",
+      "archive_sha256": "e64831e8aa1d71d719425f5fbeae77eefb7f5908bfb823fcd4c1d5786e797daa"
+    }
+  ],
+  "node_result": "66/66, no skips",
+  "code_lint": "510 files passed; formatter disabled (four frozen preexisting video artifacts)",
+  "scope_lint": "4 changed files passed including formatter",
+  "postgres_wal_limit_mib": {
+    "max": 128,
+    "min": 32,
+    "scope": "owned test container only; reloaded during run"
+  },
+  "final_fixture_regression": "45-availability-import-regression.json",
+  "distinct_cases_passed_across_runs": 74,
+  "single_final_full_suite_claimed": false,
+  "source_files_sha256": {
+    "apps/backend/src/application/use-cases/find-availability.ts": "c27bc32285595aacb08fdf2bb51f4856693812b3cbeb22d46725e827f9b39324",
+    "apps/backend/tests/availability.test.ts": "ba50a7e44121434aa5d5d69db11762c7572f78888ac14ca53c48efc199c118d8",
+    "apps/backend/tests/integration/appointment-imports.test.ts": "06094f54ccd9b75a0a72b5c55efcea6bbfdd77bf9ebcf720a090fe666260b15b",
+    "apps/backend/tests/benchmarks/availability.ts": "e3fc23164b49a0c05b0d540826dc51f86c0b2d38230fde79c5048ceb7f0a14f9"
+  },
+  "structural_check": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "input_digest_sha256": "43d0469688e3b71bcf88feacd7994caf5235345ef2d2141e179d248c0c06c48b",
+    "errors": []
+  }
+}

@@ -213,6 +213,7 @@ test('BE-029: prévia sem writes e confirmação preservam origem sem conta, con
   )
   const audit = JSON.stringify(
     await f.db.auditEvent.findMany({ where: { resourceId: batch.batchId } }),
+    (_key, value) => (typeof value === 'bigint' ? value.toString() : value),
   )
   assert.ok(!audit.includes(cpfOf(p)))
   assert.ok(!audit.includes(p.fullName))

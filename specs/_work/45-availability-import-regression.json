@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-11T04:04:54.118748+00:00",
+  "spec": "BE-019 regression fixture",
+  "owned_container": "vidaplena-availability-d2801bb3-7162-42c8-a87e-8fd799eb78c5",
+  "owned_directory": "/dev/shm/vidaplena-availability-retry-d4ctnpkw",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "tests/integration/appointment-imports.test.ts"
+  ],
+  "exit_code": 0,
+  "log_sha256": "3a7fd9966e1ee6686f5814f972819c52c4abc849d2fd3f37855187c0642fc6aa",
+  "summary_lines": [
+    "# tests 14",
+    "# pass 14",
+    "# fail 0",
+    "# skipped 0",
+    "# duration_ms 15677.397803"
+  ],
+  "failure_names": [],
+  "archive_sha256": "03bce85b42b22e045e8674fdd0e97ee9778d0b7c99459ff9f9220a8f3b3fbbfc",
+  "cleanup_verified": true
+}

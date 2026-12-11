@@ -137,3 +137,215 @@ test('janela vazia só aponta próxima data verificada e usa duração de retorn
     { code: 'VALIDATION_ERROR' },
   )
 })
+
+function fixedService(data: AvailabilityData, timeZone = 'America/Fortaleza') {
+  return new FindAvailability(
+    { load: async () => data },
+    timeZone,
+    31,
+    0,
+    () => new Date('2026-01-01T00:00:00Z'),
+  )
+}
+
+test('mesmo horário em datas e fusos diferentes mantém instantes e ordenação próprios', async () => {
+  const data = fixture()
+  data.professionals = ['UTC', 'America/Fortaleza'].map((zone, index) => {
+    const professional = structuredClone(fixture().professionals[0])
+    professional.id = `pro-${index}`
+    if (professional.schedule) {
+      professional.schedule.clinicTimeZone = zone
+      professional.schedule.rules = [1, 2].map((weekday) => ({
+        weekday,
+        localStart: '09:00',
+        localEnd: '11:00',
+        effectiveFrom: '2026-01-01',
+        effectiveTo: null,
+        modality: 'onsite',
+      }))
+    }
+    return professional
+  })
+  const result = await fixedService(data).execute(reception, {
+    ...query,
+    to: '2026-11-10',
+  })
+  assert.deepEqual(
+    result.days.map((day) => day.slots.map((slot) => slot.startsAt)),
+    ['2026-11-09', '2026-11-10'].map((day) =>
+      ['09', '10', '12', '13'].map((hour) => `${day}T${hour}:00:00.000Z`),
+    ),
+  )
+  assert.equal(result.nearestAvailableAt, '2026-11-09T09:00:00.000Z')
+})
+
+for (const scenario of [
+  {
+    date: '2026-03-08',
+    opening: '01:00',
+    closing: '04:00',
+    hours: ['06:00', '06:30', '07:00', '07:30'],
+  },
+  {
+    date: '2026-11-01',
+    opening: '00:00',
+    closing: '03:00',
+    hours: ['04:00', '04:30', '07:00', '07:30'],
+  },
+]) {
+  test(`DST ${scenario.date}: horários inexistentes/ambíguos não são ofertados`, async () => {
+    const data = fixture()
+    if (data.specialty) data.specialty.first = 30
+    data.professionals = ['a', 'b'].map((id) => {
+      const professional = structuredClone(fixture().professionals[0])
+      professional.id = id
+      if (professional.schedule) {
+        professional.schedule.clinicTimeZone = 'America/New_York'
+        professional.schedule.rules = [
+          {
+            weekday: 7,
+            localStart: scenario.opening,
+            localEnd: scenario.closing,
+            effectiveFrom: '2026-01-01',
+            effectiveTo: null,
+            modality: 'onsite',
+          },
+        ]
+      }
+      return professional
+    })
+    const result = await fixedService(data, 'America/New_York').execute(
+      reception,
+      { ...query, from: scenario.date, to: scenario.date },
+    )
+    assert.deepEqual(
+      result.days[0].slots.map(({ startsAt, professionalId }) => ({
+        startsAt,
+        professionalId,
+      })),
+      scenario.hours.flatMap((hour) =>
+        ['a', 'b'].map((professionalId) => ({
+          startsAt: `${scenario.date}T${hour}:00.000Z`,
+          professionalId,
+        })),
+      ),
+    )
+    for (const professional of data.professionals)
+      if (professional.schedule)
+        professional.schedule.rules[0].localEnd =
+          scenario.date === '2026-03-08' ? '02:30' : '01:30'
+    assert.deepEqual(
+      (
+        await fixedService(data, 'America/New_York').execute(reception, {
+          ...query,
+          from: scenario.date,
+          to: scenario.date,
+        })
+      ).days,
+      [],
+    )
+  })
+}
+
+test('fechamento24:00 preserva slots adjacentes até a meia-noite seguinte', async () => {
+  const data = fixture()
+  if (data.specialty) data.specialty.first = 30
+  const schedule = data.professionals[0].schedule
+  assert.ok(schedule)
+  schedule.rules[0].localStart = '23:00'
+  schedule.rules[0].localEnd = '24:00'
+  const result = await fixedService(data).execute(reception, query)
+  assert.deepEqual(
+    result.days[0].slots.map(({ startsAt, endsAt }) => ({ startsAt, endsAt })),
+    [
+      {
+        startsAt: '2026-11-10T02:00:00.000Z',
+        endsAt: '2026-11-10T02:30:00.000Z',
+      },
+      {
+        startsAt: '2026-11-10T02:30:00.000Z',
+        endsAt: '2026-11-10T03:00:00.000Z',
+      },
+    ],
+  )
+})
+
+test('sala ocupada por outro profissional é considerada; remoto respeita ocupação própria sem sala', async () => {
+  const data = fixture()
+  data.roomIds.push('second-room')
+  data.occupied = [
+    {
+      professionalId: 'other-specialty',
+      roomId: 'room',
+      startsAt: new Date('2026-11-09T13:00:00Z'),
+      endsAt: new Date('2026-11-09T14:00:00Z'),
+    },
+    {
+      professionalId: 'other-pro',
+      roomId: 'second-room',
+      startsAt: new Date('2026-11-09T12:00:00Z'),
+      endsAt: new Date('2026-11-09T14:00:00Z'),
+    },
+    {
+      professionalId: 'pro',
+      roomId: null,
+      startsAt: new Date('2026-11-09T14:00:00Z'),
+      endsAt: new Date('2026-11-09T15:00:00Z'),
+    },
+  ]
+  const result = await fixedService(data).execute(reception, query)
+  assert.deepEqual(
+    result.days[0].slots.map((s) => s.startsAt),
+    ['2026-11-09T11:00:00.000Z', '2026-11-09T12:00:00.000Z'],
+  )
+  const schedule = data.professionals[0].schedule
+  assert.ok(schedule)
+  schedule.rules[0].modality = 'remote'
+  const remote = await fixedService(data).execute(reception, {
+    ...query,
+    modality: 'remote',
+  })
+  assert.deepEqual(
+    remote.days[0].slots.map((s) => s.startsAt),
+    [
+      '2026-11-09T11:00:00.000Z',
+      '2026-11-09T12:00:00.000Z',
+      '2026-11-09T13:00:00.000Z',
+    ],
+  )
+})
+
+test('nova execução recarrega reservas e grade, sem reutilizar resultado anterior', async () => {
+  const data = fixture()
+  let loads = 0
+  const find = new FindAvailability(
+    {
+      load: async () => {
+        loads++
+        return data
+      },
+    },
+    'America/Fortaleza',
+    31,
+    0,
+    () => new Date('2026-01-01T00:00:00Z'),
+  )
+  assert.equal((await find.execute(reception, query)).days[0].slots.length, 4)
+  data.occupied.push({
+    professionalId: 'pro',
+    roomId: 'room',
+    startsAt: new Date('2026-11-09T11:00:00Z'),
+    endsAt: new Date('2026-11-09T15:00:00Z'),
+  })
+  assert.equal((await find.execute(reception, query)).nearestAvailableAt, null)
+  data.occupied = []
+  const schedule = data.professionals[0].schedule
+  assert.ok(schedule)
+  schedule.rules[0].localStart = '09:00'
+  schedule.rules[0].localEnd = '10:00'
+  assert.deepEqual(
+    (await find.execute(reception, query)).days[0].slots.map((s) => s.startsAt),
+    ['2026-11-09T12:00:00.000Z'],
+  )
+  assert.equal(loads, 3)
+})

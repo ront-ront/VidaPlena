@@ -46,3 +46,6 @@ Endpoint sem cache, leitura consistente de catálogo/grade/bloqueios/salas, gera
 ### Contexto temporal P-48 —13/11/2026
 
 GET /scheduling/context retorna apenas fuso, instante e dia civil da clínica, com o guard de sessão existente. Não carrega agenda nem dados pessoais. Teste HTTP/PostgreSQL1/1 cobre os cinco perfis, ausência de sessão, MFA interno e OpenAPI; lint220 arquivos aprovado. Critérios de disponibilidade permanecem inalterados. FE-017 segue pendente.
+
+
+**Complemento BE-019 —11/12/2026:** geração de disponibilidade reduz repetições de calendário/salas no mesmo snapshot e indexa ocupação por profissional/sala, sem cache entre requisições. 66/66 Node (nove disponibilidade), lint/formatter do escopo e código510 aprovados. Regressão73/74 inicial, único teste com JSON.stringify/BigInt corrigido e arquivo14/14 repetido;74 casos distintos aprovados em lotes. Benchmark do use case com respostas idênticas: mediana presencial267,34→33,46ms, remoto123,91→25,52ms. Não comprova p95 HTTP; próximo BE-051 mede o mesmo perfil até5GB com limpeza. Plano/evidências `../_work/41-availability-optimization.md`,42–45.

@@ -90,6 +90,54 @@ export class FindAvailability {
     const earliest = new Date(
       now.getTime() + (actor.roles.includes('patient') ? 2 * 3_600_000 : 0),
     )
+    // Reuse only pure calendar calculations within this snapshot/request.
+    const instants = new Map<string, number | null>()
+    const instantAt = (date: string, time: string, timeZone: string) => {
+      const key = JSON.stringify([date, time, timeZone])
+      let epoch = instants.get(key)
+      if (epoch === undefined) {
+        try {
+          epoch = localInstant(date, time, timeZone).getTime()
+        } catch {
+          epoch = null
+        }
+        instants.set(key, epoch)
+      }
+      return epoch === null ? null : new Date(epoch)
+    }
+    const occupiedByProfessional = new Map<string, OccupiedInterval[]>()
+    const occupiedByRoom = new Map<string, OccupiedInterval[]>()
+    for (const interval of data.occupied) {
+      const professional = occupiedByProfessional.get(interval.professionalId)
+      if (professional) professional.push(interval)
+      else occupiedByProfessional.set(interval.professionalId, [interval])
+      if (interval.roomId !== null) {
+        const room = occupiedByRoom.get(interval.roomId)
+        if (room) room.push(interval)
+        else occupiedByRoom.set(interval.roomId, [interval])
+      }
+    }
+    const roomsAvailable = new Map<string, boolean>()
+    const hasRoom = (startsAt: Date, endsAt: Date) => {
+      const key = `${startsAt.getTime()}:${endsAt.getTime()}`
+      let available = roomsAvailable.get(key)
+      if (available === undefined) {
+        available = data.roomIds.some((id) =>
+          roomFree(id, startsAt, endsAt, occupiedByRoom.get(id) ?? []),
+        )
+        roomsAvailable.set(key, available)
+      }
+      return available
+    }
+    const professionals = data.professionals.map((professional) => ({
+      ...professional,
+      occupied: occupiedByProfessional.get(professional.id) ?? [],
+      blocks:
+        professional.schedule?.blocks.map((block) => ({
+          startsAt: new Date(block.startsAt),
+          endsAt: new Date(block.endsAt),
+        })) ?? [],
+    }))
     const days: {
       localDate: string
       slots: {
@@ -112,7 +160,7 @@ export class FindAvailability {
         professionalId: string
         roomAvailable: boolean
       }[] = []
-      for (const professional of data.professionals) {
+      for (const professional of professionals) {
         if (
           !professional.modalities.includes(query.modality) ||
           !professional.schedule
@@ -126,16 +174,12 @@ export class FindAvailability {
             (rule.effectiveTo && rule.effectiveTo < localDate)
           )
             continue
-          let ruleEnd: Date
-          try {
-            ruleEnd = localInstant(
-              localDate,
-              rule.localEnd,
-              professional.schedule.clinicTimeZone,
-            )
-          } catch {
-            continue
-          }
+          const ruleEnd = instantAt(
+            localDate,
+            rule.localEnd,
+            professional.schedule.clinicTimeZone,
+          )
+          if (!ruleEnd) continue
           const [hour, minute] = rule.localStart.split(':').map(Number)
           const [endHour, endMinute] = rule.localEnd.split(':').map(Number)
           for (
@@ -143,42 +187,28 @@ export class FindAvailability {
             at + duration <= endHour * 60 + endMinute;
             at += duration
           ) {
-            let startsAt: Date
-            try {
-              startsAt = localInstant(
-                localDate,
-                `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`,
-                professional.schedule.clinicTimeZone,
-              )
-            } catch {
-              continue
-            }
+            const startsAt = instantAt(
+              localDate,
+              `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`,
+              professional.schedule.clinicTimeZone,
+            )
+            if (!startsAt) continue
             const endsAt = new Date(startsAt.getTime() + duration * 60_000)
             if (startsAt < earliest || endsAt > ruleEnd) continue
             if (
-              professional.schedule.blocks.some((b) =>
-                overlaps(
-                  startsAt,
-                  endsAt,
-                  new Date(b.startsAt),
-                  new Date(b.endsAt),
-                ),
+              professional.blocks.some((b) =>
+                overlaps(startsAt, endsAt, b.startsAt, b.endsAt),
               )
             )
               continue
             if (
-              data.occupied.some(
-                (r) =>
-                  r.professionalId === professional.id &&
-                  overlaps(startsAt, endsAt, r.startsAt, r.endsAt),
+              professional.occupied.some((r) =>
+                overlaps(startsAt, endsAt, r.startsAt, r.endsAt),
               )
             )
               continue
             const roomAvailable =
-              query.modality === 'remote' ||
-              data.roomIds.some((id) =>
-                roomFree(id, startsAt, endsAt, data.occupied),
-              )
+              query.modality === 'remote' || hasRoom(startsAt, endsAt)
             if (!roomAvailable) continue
             slots.push({
               startsAt: startsAt.toISOString(),
