@@ -37,3 +37,6 @@ Migração em banco de teste vazio, constraints únicas/FK e leitura das relaç�
 
 ## 8. Suposições e pontos em aberto
 Reuso de e-mail de conta inativa e quantidade de senhas anteriores (P-05) não estão decididos; schema admite histórico sem fixar a política.
+
+
+**Complemento BE-002 —11/12/2026:** factory Prisma com errorFormat=minimal, preservando códigos/metadados de erro em benchmark real P2002/P2003/P2025. Consultas equivalentes; mediana5,25→5,06ms em microensaio, sem ganho HTTP/SLO comprovado.48 casos distintos de integração aprovados em lotes (42/48 inicial com falhas de preparação/fixture,8/8 afetados após correção),66/66 Node e lint518/escopo3 aprovados. Fixture auth isolado; dois containers/diretórios próprios removidos. Fontes/resultados `../_work/56-prisma-error-format.md`,57–59. Sem mudança de esquema ou contrato; demais metas M4 continuam parciais.

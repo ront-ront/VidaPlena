@@ -1,0 +1,108 @@
+{
+  "spec": "BE-002",
+  "phase": "terminal",
+  "started_at": "2026-12-11T04:51:29.237853+00:00",
+  "owned_container": "vidaplena-prisma-format-4e4e370f-7611-4512-842f-bdd1c5d13457",
+  "owned_directory": "/dev/shm/vidaplena-prisma-format-04u6omqa",
+  "source_revision_before_change": "97d825830f842d1b126a46735af1c5a4180a4352",
+  "source_sha256": "ce1d0757d9bc170470bbf85a82c0e7e0f3f0dd139cc214c72bfcda820a92ab30",
+  "pg_filesystem_capacity_bytes": 1157693440,
+  "peak_conservative_bytes": 1164525568,
+  "commands": [
+    {
+      "stage": "benchmark",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/benchmarks/prisma-error-format.ts",
+        "/home/yan/Documentos/Code/VidaPlena/specs/_work/57-prisma-format-benchmark.json"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b20d2d4b54b6ae4e2d7c4fd82acd9d8a17e11681358386113dede6c49709316f",
+      "summary_lines": [],
+      "failure_names": [],
+      "elapsed_seconds": 12.038219600999582,
+      "archive_sha256": "c714cbfc18da9743875518732b9dad4c33bfaf24b0ea85cc2fefcd11a32d9aa3"
+    },
+    {
+      "stage": "integration",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "tests/integration/identity.test.ts",
+        "tests/integration/access.test.ts",
+        "tests/integration/auth.test.ts",
+        "tests/integration/audit.test.ts",
+        "tests/integration/reservations.test.ts",
+        "tests/integration/booking.test.ts",
+        "tests/integration/clinical-evolutions.test.ts",
+        "tests/integration/management-reports.test.ts",
+        "tests/integration/audit-queries.test.ts"
+      ],
+      "exit_code": 1,
+      "log_sha256": "e722244c3d430847bd6efc22eed375589e8bc47cc2e55e64ef09f1a3e3fcde38",
+      "summary_lines": [
+        "# tests 48",
+        "# pass 42",
+        "# fail 6",
+        "# skipped 0",
+        "# duration_ms 106014.995201"
+      ],
+      "failure_names": [
+        "not ok 7 - audit is append-only and stores only bounded metadata",
+        "not ok 8 - audit failure rolls back a sensitive mutation in the same transaction",
+        "not ok 10 - HTTP real exige Origin/CSRF e nunca inclui refresh no JSON",
+        "not ok 34 - reference seed contains exactly five roles",
+        "not ok 35 - normalized email and CPF uniqueness hold under concurrency",
+        "not ok 36 - two dependents remain scoped and inactive accounts preserve foreign keys"
+      ],
+      "elapsed_seconds": 106.2742597359993,
+      "archive_sha256": "82f23b1b4004bdf992b0f6db6146cf7a14398530aed2d9d2cb944c5c7bee5daf"
+    }
+  ],
+  "measurement_retries": 0,
+  "exit_code": 1,
+  "finished_at": "2026-12-11T04:53:30.709087+00:00",
+  "cleanup_verified": true,
+  "earlier_lint_sha256": "4f7d14500d5dfd339f225c5471569486d8141016d1e5784ec07ad96fd960bc84",
+  "unit_result": "66/66, no skips",
+  "final_code_lint": "518 files passed; formatter disabled for four frozen preexisting video JSON artifacts",
+  "scope_lint": "3 changed files passed including formatter",
+  "unit_lint_logs": [
+    {
+      "name": "node",
+      "sha256": "9d879f361cd70af07d69fdb5e9f10f29b19f55df8f9a6914b4ad11be7afc3a39",
+      "archive_sha256": "c860776cdfb2795cba035e20e5267a75b34c1993c8dbbf018e910f0b5ede7a45"
+    },
+    {
+      "name": "lint",
+      "sha256": "d42648246bf01b1a8e117328d266abae18f8f352282e2daa501fcf8cbbf2c679",
+      "archive_sha256": "a527fbc0a1a66a3557906914b1883d79d68e244dfa9d93fa2a4acd215b24ddb5"
+    }
+  ],
+  "initial_failures_classification": {
+    "control_database_not_migrated": 5,
+    "auth_fixture_shared_storage_with_other_key": 1
+  },
+  "retry": "59-prisma-format-regression-retry.json",
+  "final_affected_regression": "59-prisma-format-regression-retry.json",
+  "distinct_integration_cases_passed_across_batches": 48,
+  "single_final_full48_run_claimed": false,
+  "all_own_resources_cleaned": true,
+  "final_source_hashes": {
+    "apps/backend/src/infrastructure/persistence/prisma/client.ts": "ce1d0757d9bc170470bbf85a82c0e7e0f3f0dd139cc214c72bfcda820a92ab30",
+    "apps/backend/tests/benchmarks/prisma-error-format.ts": "f059be717893dc49543701fc549d43203791843a384f41c0c08584b626cd6674",
+    "apps/backend/tests/integration/auth.test.ts": "890d1eb123943c603ffe6ba8b98f2187c5010daf5be14dd67f27c28f6864280e"
+  },
+  "structure": {
+    "result": "passed",
+    "spec_count": 100,
+    "requirement_count": 85,
+    "input_digest_sha256": "aa774986a644776565432b69a5d806a0dfd2b644430f764dfc7c88721dc13b35",
+    "errors": []
+  }
+}

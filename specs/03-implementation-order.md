@@ -280,3 +280,6 @@ BE-051/P-106 concluída em 11/12/2026: quatro cenários reduzidos com 120 s de a
 
 
 **BE-051 — diagnóstico CPU em11/12/2026:** carga diagnóstica interrompida por corrida do wrapper du, sem relatório HTTP final/aceite. Perfil exato API/thread0 preservado e analisado offline:172.561amostras,43,08% das ativas em frames próprios Prisma. Limpeza dos recursos próprios confirmada após concluir remoção do pai temporário; nenhum excesso5GB demonstrado. Estado/evidências52–55, resultado `_work/55-cpu-diagnostic-results.md`. Nenhuma alteração de produto/contrato ou aceite novo; P-107 solicita esclarecimento da unidade de abertura, mantendo critério atual até resposta.
+
+
+**Complemento BE-002 —11/12/2026:** factory Prisma com errorFormat=minimal, preservando códigos/metadados de erro em benchmark real P2002/P2003/P2025. Consultas equivalentes; mediana5,25→5,06ms em microensaio, sem ganho HTTP/SLO comprovado.48 casos distintos de integração aprovados em lotes (42/48 inicial com falhas de preparação/fixture,8/8 afetados após correção),66/66 Node e lint518/escopo3 aprovados. Fixture auth isolado; dois containers/diretórios próprios removidos. Fontes/resultados `_work/56-prisma-error-format.md`,57–59. Sem mudança de esquema ou contrato; demais metas M4 continuam parciais.

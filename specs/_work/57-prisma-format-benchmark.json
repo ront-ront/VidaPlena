@@ -1,0 +1,77 @@
+{
+  "format": "vidaplena.prisma-format-benchmark.v1",
+  "measuredAt": "2026-12-11T04:51:42.276Z",
+  "node": "v22.22.0",
+  "prisma": "7.10.0",
+  "clientSourceSha256": "ce1d0757d9bc170470bbf85a82c0e7e0f3f0dd139cc214c72bfcda820a92ab30",
+  "benchmarkSourceSha256": "f059be717893dc49543701fc549d43203791843a384f41c0c08584b626cd6674",
+  "variants": {
+    "baseline": "errorFormat=colorless",
+    "current": "factory createPrismaClient, errorFormat=minimal"
+  },
+  "workload": "Session lookup with active user, current roles and permissions; same data/SQL shape; sequential reads.",
+  "trialsPerVariant": 12,
+  "readsPerTrial": 50,
+  "warmupReadsPerVariant": 10,
+  "alternatedOrder": true,
+  "baseline": {
+    "msPerReadByBatch": [
+      5.3071573399999945,
+      5.85202808,
+      5.740186800000011,
+      5.410519239999994,
+      4.272224999999999,
+      5.361494500000008,
+      5.321148699999994,
+      5.1981202200000185,
+      5.178625539999993,
+      5.022904879999987,
+      4.931173620000009,
+      4.920944019999988
+    ],
+    "p50Ms": 5.252638780000007,
+    "p95Ms": 5.790515376000006
+  },
+  "current": {
+    "msPerReadByBatch": [
+      4.620668060000007,
+      5.853364160000001,
+      5.495596480000004,
+      5.548493859999999,
+      3.835517940000009,
+      5.126785619999992,
+      5.167912859999997,
+      5.11455915999999,
+      3.65086292,
+      4.5334361800000265,
+      4.915226640000001,
+      4.995916960000032
+    ],
+    "p50Ms": 5.055238060000011,
+    "p95Ms": 5.6856854949999995
+  },
+  "medianRatio": 1.0390487485766389,
+  "responsesEqual": true,
+  "responseSha256": "ec4edbf2592089d77dcec07399c0485accd92469f9f98f935b211b48f6a42028",
+  "errorChecks": [
+    {
+      "code": "P2002",
+      "codeAndMetadataEqual": true,
+      "metadataSha256": "fac9eef76f9298c8fe0bbf9b17d38bd8b98e4aa4522f6cf25fc55857d05845c9"
+    },
+    {
+      "code": "P2003",
+      "codeAndMetadataEqual": true,
+      "metadataSha256": "73fe34855ca9498f67c918bd30fa3f4989236ec503d47ae05da5af22426db6da"
+    },
+    {
+      "code": "P2025",
+      "codeAndMetadataEqual": true,
+      "metadataSha256": "af357102feae2b9d13c7082bdb7489aaef453d923c85b0e848c206d3097e61ca"
+    }
+  ],
+  "diagnosticOnly": true,
+  "sloAcceptance": false,
+  "limitation": "Banco pequeno aquecido e consultas sequenciais. Não mede latência HTTP sob50/150 usuários nem aprova metas da M4.",
+  "fixtureRemoved": true
+}

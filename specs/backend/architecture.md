@@ -82,3 +82,6 @@ Oportunidade pós-commit é revalidada: reserva que precede o consumidor impede 
 ## Implementação BE-038 — fundação documental
 
 Portas SignatureProvider/CanonicalDocuments na aplicação; adaptadores dev/disabled e JCS ficam em infrastructure/documents, com DI por aplicação. DocumentTypeVersion e ClinicalDocumentVoid são append-only; ClinicalDocument congela bytes/evidência cifrados na emissão. Catálogo e engine usam transação Prisma com auditoria; prescrição/exame/documentos específicos injetam policies nas próprias specs. Sem policy/provedor exigido,503 mantém draft. Biblioteca canonicalize5.1.0 produz JSON técnico canônico; PDF de apresentação é responsabilidade dos consumidores. Não equivale a assinatura PAdES/ICP-Brasil, e dev não roda em ambiente implantado.
+
+
+Prisma/BE-002: a factory usa errorFormat=minimal para evitar captura de callsite por consulta no runtime instalado, mantendo tradução HTTP e metadados de erro. Benchmark e regressões56–59 documentam equivalência funcional; nenhuma homologação de desempenho é inferida dessa configuração. O modo modifica a apresentação interna do erro, não códigos, constraints ou políticas de autorização.

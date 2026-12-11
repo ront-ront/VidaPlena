@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
+import { mkdtempSync } from 'node:fs'
+import { rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { Secret, TOTP } from 'otpauth'
 import request from 'supertest'
@@ -22,6 +26,7 @@ const control = createPrismaClient(base)
 const databaseName = `vp_${randomUUID().replaceAll('-', '')}_test`
 const url = new URL(base)
 url.pathname = `/${databaseName}`
+const directory = mkdtempSync(join(tmpdir(), 'vida-auth-'))
 const config = loadConfig({
   APP_ENV: 'test',
   DATABASE_URL: url.toString(),
@@ -29,6 +34,8 @@ const config = loadConfig({
   JWT_SECRET: randomBytes(32).toString('hex'),
   FILE_ENCRYPTION_KEY: randomBytes(32).toString('base64'),
   AUTH_BCRYPT_ROUNDS: '10',
+  FILE_STORAGE_PATH: join(directory, 'files'),
+  EMAIL_MAILBOX_PATH: join(directory, 'mail'),
 })
 const db = createPrismaClient(config.databaseUrl)
 const provisioning = composeProvisioning(config, db)
@@ -86,6 +93,7 @@ after(async () => {
   if (created)
     await control.$executeRawUnsafe(`DROP DATABASE "${databaseName}"`)
   await control.$disconnect()
+  await rm(directory, { recursive: true, force: true })
 })
 
 test('MFA TOTP, refresh rotativo e reuse revogam a sessão; inatividade invalida o principal', async () => {

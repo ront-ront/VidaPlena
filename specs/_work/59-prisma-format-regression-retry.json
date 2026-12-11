@@ -1,0 +1,29 @@
+{
+  "spec": "BE-002",
+  "at": "2026-12-11T04:55:56.212168+00:00",
+  "owned_container": "vidaplena-prisma-format-0d164d43-e170-42e3-a649-727bcccd3d46",
+  "owned_directory": "/dev/shm/vidaplena-prisma-format-retry-x_k_ng7f",
+  "control_migrations_applied": true,
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-concurrency=1",
+    "tests/integration/identity.test.ts",
+    "tests/integration/audit.test.ts",
+    "tests/integration/auth.test.ts"
+  ],
+  "exit_code": 0,
+  "log_sha256": "ccf94176532a72e66969871d53c94c6758ec2ed45d8fea2e0ca4af58c1b866a6",
+  "summary_lines": [
+    "# tests 8",
+    "# pass 8",
+    "# fail 0",
+    "# skipped 0",
+    "# duration_ms 11389.237952"
+  ],
+  "failure_names": [],
+  "archive_sha256": "b900c21bcd4a076a44a478577d57e90e6bc2824024c73b9f17489e5a70c146b3",
+  "cleanup_verified": true
+}
